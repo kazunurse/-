@@ -433,6 +433,25 @@ button.sec{background:var(--card);color:var(--ink);text-shadow:none}
 .av.talk{transform:scale(1.25);z-index:39;transition:transform .2s}
 @keyframes sayin{from{opacity:0;transform:scale(.4) translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.say{animation:none}}
+/* v17: タップでお客さんカード（写真＋声） */
+#tkOv{position:fixed;inset:0;z-index:9000;background:rgba(10,20,40,.55);display:none;align-items:center;justify-content:center;padding:16px}
+#tkOv.on{display:flex}
+#tkCard{background:#fff;color:#1b2a41;border:3px solid #1b2a41;border-radius:22px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:18px 18px 14px;box-shadow:0 12px 30px rgba(0,0,0,.35);animation:tkin .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes tkin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+#tkCard .tkTop{display:flex;gap:14px;align-items:center}
+#tkCard .av{position:relative!important;left:auto!important;top:auto!important;width:110px!important;height:110px!important;flex:0 0 110px;border-width:5px!important;cursor:default}
+#tkCard .av.speak{animation:tkbob .5s ease-in-out infinite alternate}
+@keyframes tkbob{from{transform:translateY(0) scale(1)}to{transform:translateY(-4px) scale(1.04)}}
+#tkCard .who{font-size:.85rem;line-height:1.5}
+#tkCard .who b{font-size:1.05rem}
+#tkCard .q{margin:14px 0 4px;font-weight:800;font-size:.95rem}
+#tkCard .bub{position:relative;background:#f3f8ff;border:2px solid #1b2a41;border-radius:16px;padding:10px 12px;font-size:1rem;line-height:1.6;font-weight:600}
+#tkCard .bub.if{background:#fff6e0}
+#tkCard .bub.now{box-shadow:0 0 0 4px #ffd43b}
+#tkCard .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:flex-end}
+#tkCard .btns button{border:2px solid #1b2a41;border-radius:12px;padding:7px 12px;font-weight:700;background:#fff;color:#1b2a41;cursor:pointer;font-size:.9rem}
+#tkCard .btns .main{background:#2a9df4;color:#fff;border-color:#0b6fb8}
+@media(prefers-reduced-motion:reduce){#tkCard,#tkCard .av.speak{animation:none}}
 </style>
 </head>
 <body>
@@ -535,7 +554,7 @@ button.sec{background:var(--card);color:var(--ink);text-shadow:none}
 </div>
 <div class="tabpane" data-pane="plaza"><h2>お客さんが 集まるよ！</h2>
 <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:1.2rem">🎪 ペルソナ広場（お客さんがばらまかれます）</h3><button class="sec" id="replay">もう一度ばらまく</button></div>
-<div class="sub">お客さんが、すきな ツアーに あつまるよ！ お店を タップすると、買った 理由が 見られるよ。</div>
+<div class="sub">お客さんが、すきな ツアーに あつまるよ！ <b>人を タップすると、なんで 選んだか しゃべって くれるよ！</b>（お店を タップすると、買った 理由の 一覧へ）</div>
 <div id="plazaTotal" style="font-weight:800;margin:6px 0"></div>
 <div style="overflow-x:auto"><div id="plaza"></div></div>
 <div class="sub" id="legend" style="margin-top:6px"></div></div>
@@ -2479,6 +2498,72 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   if(!cur||!cur.voices)return;
   const go=()=>{talkOnce(el,avs,cur);talkT=setInterval(()=>talkOnce(el,avs,cur),1700)};
   talkStart=setTimeout(go,animate?300+100*22+1600:800);
+ };
+})();
+
+/* v17: お客さんをタップ → 写真つきカードで「なんで選んだ？」を声で話す＋「こうだったら買ったのになー」 */
+(function(){
+ const ov=document.createElement('div');ov.id='tkOv';ov.innerHTML='<div id="tkCard" role="dialog" aria-modal="true"></div>';document.body.appendChild(ov);
+ ov.addEventListener('click',e=>{if(e.target===ov)close()});
+ function close(){try{speechSynthesis.cancel()}catch(e){}ov.classList.remove('on')}
+ const nm=id=>{const r=state.rows.find(x=>x.id===id);return r?(r.name||'(名前なし)')+'さんのツアー':''};
+ function ifText(p,cur){
+  const as=cur.assign[p.id];const d=cur.detail&&cur.detail[p.id];if(!as||!d)return '';
+  const me=d[as.tid];if(!me)return '';let best=null;
+  Object.keys(d).forEach(tid=>{if(tid===as.tid)return;if(!best||d[tid][4]>d[best][4])best=tid});
+  if(!best)return '';const o=d[best];const st=state.stage;const like=(p.interests||[])[0]||'好きなもの';
+  if(st>=5&&!o[2])return nm(best)+'、知っていたら行ってみたかったなー！広告があったら気づけたのに。';
+  if(st>=2&&o[1]<me[1]-0.1)return nm(best)+'、もう少し安かったら買ったのになー！';
+  if(o[0]<me[0]-0.05)return nm(best)+'に、わたしの好きな「'+like+'」がもっとあったら買ったのになー！';
+  if(o[5]<me[5]-0.02)return nm(best)+'、もう少し近くだったら買ったのになー！';
+  return nm(best)+'も、あとひと押しあったら買ったのになー！';
+ }
+ function pickVoice(p){
+  const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^ja/i.test(v.lang));if(!vs.length)return null;
+  const male=/Otoya|Hattori|Ichiro|Keita|Eddy|Reed|Rocko|Grandpa|男|Male/i;const old=p.age==='60代以上';
+  if(old){const g=vs.find(v=>(p.gender==='男性'?/Grandpa/:/Grandma/).test(v.name));if(g)return g}
+  const pool=vs.filter(v=>(p.gender==='男性')===male.test(v.name)&&!/Grand/.test(v.name));
+  const L=pool.length?pool:vs;return L[Math.floor(hash01('vo'+p.id)*L.length)];
+ }
+ function say(list,p,av){
+  try{speechSynthesis.cancel()}catch(e){return}
+  if(!('speechSynthesis' in window))return;
+  const v=pickVoice(p);const old=p.age==='60代以上';
+  list.forEach((it,i)=>{
+   const u=new SpeechSynthesisUtterance(it.t.replace(/[「」]/g,''));u.lang='ja-JP';if(v)u.voice=v;
+   u.rate=old?0.9:1.05;u.pitch=p.gender==='男性'?(old?0.8:0.95):(old?1.05:1.3);
+   u.onstart=()=>{av.classList.add('speak');document.querySelectorAll('#tkCard .bub').forEach(b=>b.classList.remove('now'));it.el.classList.add('now')};
+   u.onend=()=>{if(i===list.length-1){av.classList.remove('speak');it.el.classList.remove('now')}};
+   speechSynthesis.speak(u);
+  });
+ }
+ window.openTalk=function(p,a){
+  const cur=state.cycles[state.stage];if(!cur)return;
+  const v=cur.voices&&cur.voices.find(z=>z.id===p.id);
+  const as=cur.assign[p.id];
+  const card=document.getElementById('tkCard');
+  const cls=[...a.classList].filter(c=>/^(low|mid|high|fi|f[AB]\d)$/.test(c)).join(' ');
+  const why=v?v.text:'（まだ どのツアーも 選んでいません）';const wif=ifText(p,cur);
+  card.innerHTML='<div class="tkTop"><div class="av '+cls+'"></div><div class="who"><b>'+esc(p.age+'の'+p.gender)+'</b>（'+esc(p.family)+'）<br>'+esc(p.region)+'に住んでいる・予算'+p.budget+'万円<br>好きなもの：'+esc((p.interests||[]).join('・'))+(as?'<br>選んだ：<b>'+esc(nm(as.tid))+'</b>':'')+'</div></div>'+
+   '<div class="q">なんで このツアーを 選んだの？</div><div class="bub b1">'+esc(why)+'</div>'+
+   (wif?'<div class="q">ほかのツアーは？</div><div class="bub if b2">'+esc(wif)+'</div>':'')+
+   '<div class="btns"><button class="main" id="tkAgain">🔊 もう一回きく</button><button id="tkCalc">くわしい数字</button><button id="tkClose">とじる</button></div>';
+  ov.classList.add('on');
+  const big=card.querySelector('.av');
+  const list=[{t:why,el:card.querySelector('.b1')}];if(wif)list.push({t:wif,el:card.querySelector('.b2')});
+  if(v)say(list,p,big);
+  document.getElementById('tkAgain').onclick=()=>say(list,p,big);
+  document.getElementById('tkClose').onclick=close;
+  document.getElementById('tkCalc').onclick=()=>{close();state.calcPid=p.id;save();renderCalc();const c=document.getElementById('calc');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
+ };
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+ try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+ const prev=drawPlaza;
+ drawPlaza=function(animate){
+  prev.apply(this,arguments);
+  const el=document.getElementById('plaza');const cur=state.cycles[state.stage];if(!el||!cur)return;
+  const o=currentOpts();const ps=makePersonas(o.seed,cur.opts&&cur.opts.n);
+  [...el.querySelectorAll('.av')].forEach((a,i)=>{const p=ps[i];if(!p)return;a.onclick=()=>openTalk(p,a)});
  };
 })();
 </script>
