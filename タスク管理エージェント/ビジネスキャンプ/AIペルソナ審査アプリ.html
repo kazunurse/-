@@ -736,6 +736,30 @@ html.kidMode body>#kEv.on{display:flex!important}
 .evSub{background:#fff!important;color:#1b2a41!important}
 .kEvMe{font-size:1.3rem;font-weight:900}.kEvMe b{font-size:2rem}.kEvMe.plus b{color:#2b8a3e}.kEvMe.minus b{color:#c92a2a}
 #kEvOk{font-size:1.3rem!important;padding:8px 36px!important;background:#37b24d!important;color:#fff!important}
+/* v29: サイコロ タイム */
+#dcOv,#kDice{position:fixed;inset:0;z-index:9480;display:none;align-items:center;justify-content:center;padding:12px;background:radial-gradient(circle at 50% 40%,#37b24d,#0b3d2e 70%)}
+#dcOv.on,#kDice.on{display:flex}
+html.kidMode body>#kDice.on{display:flex!important}
+.dcBox{width:min(820px,100%);max-height:96vh;overflow:auto;background:#fffdf5;color:#1b2a41;border:5px solid #1b2a41;border-radius:26px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 8px 0 #1b2a41}
+.dcHead{display:flex;align-items:center;gap:10px;width:100%}.dcHead .sensei{width:60px;height:68px}.dcT{font-size:clamp(1.8rem,6vw,2.8rem);font-weight:900;color:#2b8a3e;flex:1}.dcNo{font-weight:800}
+.dcWho{display:flex;align-items:center;gap:12px}.dcWho .pav{width:90px;height:90px}.dcWho b{font-size:1.7rem;display:block}.dcWho span{font-weight:700}
+.dScene{perspective:700px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dCube{width:120px;height:120px;position:relative;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(25deg)}
+.dCube.jump{animation:dJump .5s ease-in-out 3 alternate}
+.dCube.land{animation:none}
+@keyframes dJump{to{translate:0 -40px}}
+.dFace{position:absolute;inset:0;background:#fff;border:4px solid #1b2a41;border-radius:18px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12px;box-sizing:border-box;gap:4px;backface-visibility:hidden}
+.dFace i{border-radius:50%}.dFace i.on{background:#1b2a41}.dFace.f1 i.on{background:#e03131;transform:scale(1.3)}
+.dFace.f1{transform:translateZ(60px)}.dFace.f6{transform:rotateX(180deg) translateZ(60px)}.dFace.f2{transform:rotateY(90deg) translateZ(60px)}.dFace.f5{transform:rotateY(-90deg) translateZ(60px)}.dFace.f3{transform:rotateX(90deg) translateZ(60px)}.dFace.f4{transform:rotateX(-90deg) translateZ(60px)}
+.dShadow{width:110px;height:16px;border-radius:50%;background:rgba(0,0,0,.18);margin-top:26px}
+.dcRes{min-height:60px;text-align:center}.dcNum{font-size:3.2rem;font-weight:900;line-height:1;color:#e8590c;animation:scPop .5s cubic-bezier(.2,1.8,.4,1)}.dcMsg{font-size:1.3rem;font-weight:800}
+.dcAct{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dcBtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#dcRoll{font-size:1.4rem!important;background:#f76707!important;color:#fff!important;padding:10px 30px!important}.dcSub{background:#fff!important;color:#1b2a41!important}
+.dcMean{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:.78rem}.dcMean span{background:#f1f3f5;border-radius:999px;padding:2px 10px}.dcMean b{color:#e8590c}
+.kDNum{font-size:5rem;font-weight:900;color:#e8590c;line-height:1}
+.kDTap{font-size:1.6rem!important;padding:22px 30px!important;background:#f76707!important;color:#fff!important;border-radius:24px!important;animation:fbPulse 1s infinite}
+#kDOk{font-size:1.3rem!important;padding:8px 36px!important;background:#37b24d!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){.dCube.jump{animation:none}}
 </style>
 </head>
 <body>
@@ -3530,7 +3554,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   return out;
  }
  function hostDoc(){
-  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>({id:r.id,name:r.name,av:r.avatar,dest:r.dest||''})),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,at:Date.now()};
+  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>({id:r.id,name:r.name,av:r.avatar,dest:r.dest||''})),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
  }
  function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,700)}
  async function pushNow(){const s=S();if(!s.on||!s.room)return;try{await api.put(s.room,'host',hostDoc());setStatus()}catch(e){setStatus('送れませんでした')}}
@@ -3553,7 +3577,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   }catch(e){setStatus('つながりません')}
   busy=false;
  }
- function mergeKid(id,d){
+ function mergeKid(id,d){try{window.__onKidDoc&&window.__onKidDoc(id,d)}catch(e){}
   let r=state.rows.find(x=>x.id===id);let ch=false;
   if(!r){if(persons().length>=15)return false;r=newRow();r.id=id;r.dest='';state.rows.push(r);ch=true;try{SFX.coin()}catch(e){};window.v18speak&&d.name&&v18speak(d.name+'社長、ようこそ！',null,{rate:1.05,pitch:1.25})}
   ['name','dest','inn','title','copy','sp1','sp2','sp3'].forEach(k=>{if(d[k]!=null&&r[k]!==d[k]){r[k]=String(d[k]).slice(0,40);ch=true}});
@@ -3616,7 +3640,17 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const root=document.createElement('div');root.id='kid';document.body.appendChild(root);
   function send(){clearTimeout(sendT);dirty=true;sendT=setTimeout(async()=>{if(sending){send();return}sending=true;dirty=false;mark('おくっています…');try{const j=await api.put(room,'p_'+me.id,me);mark(j&&j.ok?'先生に おくったよ ✓':(j&&j.error==='too_big'?'画像が 大きすぎるよ':'おくれなかった。もう一度 ためしてね'))}catch(e){mark('つながらないよ。Wi-Fiを たしかめてね')}sending=false;if(dirty)send()},600)}
   function mark(t){const m=document.getElementById('kSend');if(m)m.textContent=t}
-  async function pull(){try{const j=await api.get(room,'&key=host');if(j&&j.ok){const h=(j.items||[]).find(x=>x.key==='host');if(h){let d;try{d=JSON.parse(h.json)}catch(e){}if(d){const first=!host;const seqUp=host&&d.seq>host.seq;if(d.ev){if(!first&&d.ev.id!==window.__lastEv)setTimeout(()=>kidEvent(d.ev),seqUp?4500:0);window.__lastEv=d.ev.id}host=d;if(first||seqUp||!document.getElementById('kMain'))draw();else drawLive();if(seqUp)turn()}}else if(!host){root.innerHTML='<div class="kWait"><i class="sensei s1"></i><b>先生の PC を まっています…</b><span>へや '+esc(room)+'</span></div>'}}}catch(e){}}
+  async function pull(){try{const j=await api.get(room,'&key=host');if(j&&j.ok){const h=(j.items||[]).find(x=>x.key==='host');if(h){let d;try{d=JSON.parse(h.json)}catch(e){}if(d){const first=!host;const seqUp=host&&d.seq>host.seq;kidDice(d.dice);if(d.ev){if(!first&&d.ev.id!==window.__lastEv)setTimeout(()=>kidEvent(d.ev),seqUp?4500:0);window.__lastEv=d.ev.id}host=d;if(first||seqUp||!document.getElementById('kMain'))draw();else drawLive();if(seqUp)turn()}}else if(!host){root.innerHTML='<div class="kWait"><i class="sensei s1"></i><b>先生の PC を まっています…</b><span>へや '+esc(room)+'</span></div>'}}}catch(e){}}
+  function kidDice(dc){
+   let o=document.getElementById('kDice');if(!o){o=document.createElement('div');o.id='kDice';document.body.appendChild(o)}
+   if(!dc||dc.pid!==me.id){o.classList.remove('on');return}
+   if(dc.roll){if(window.__kDiceShown===dc.seq)return;window.__kDiceShown=dc.seq;
+    o.innerHTML='<div class="evBox"><div class="evT">サイコロ！</div><div class="kDNum">'+dc.roll+'</div><div class="kEvMe">'+esc(dc.msg||'')+'</div><button id="kDOk">OK</button></div>';o.classList.add('on');try{SFX.fanfare()}catch(e){};document.getElementById('kDOk').onclick=()=>o.classList.remove('on');return}
+   if(window.__kDiceAsk===dc.seq&&o.classList.contains('on'))return;window.__kDiceAsk=dc.seq;
+   o.innerHTML='<div class="evBox"><div class="evT">きみの ばん！</div><div class="kEvMe">大きな サイコロを たたこう！</div><button id="kDTap" class="kDTap">サイコロを たたく！</button></div>';o.classList.add('on');
+   try{if(navigator.vibrate)navigator.vibrate(200)}catch(e){}
+   document.getElementById('kDTap').onclick=()=>{me.diceTap=Date.now();me.diceTapFor=dc.seq;saveMe();send();const b=document.getElementById('kDTap');b.disabled=true;b.textContent='ころころ… 先生の 画面を 見てね！'};
+  }
   function kidEvent(ev){
    let o=document.getElementById('kEv');if(!o){o=document.createElement('div');o.id='kEv';document.body.appendChild(o)}
    const mine=(ev.hits||[]).find(h=>h.id===me.id);
@@ -3698,6 +3732,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    S.push({t:(k===6?'さいごの ターン':k+'回目の ターン')+'：'+TODO[k-1],say:(k===6?'さいごの ターン！ ':k+'回目の ターン！ ')+'スマホで、'+TODO[k-1]+'。できたら 手を あげてね！',go:()=>{closeAll();const f=state.stage;state.stage=k;save();renderStage();renderResults();try{markNeed()}catch(e){};if(k<=f)showTurn(k,Math.max(0,k-1));showTab('input')},quiet:true});
    S.push({t:k+'回目：お客さん 100人に 見せる',say:'みんな できたかな？ それじゃあ、お客さん 100人に 見せるよ！ どの ツアーに あつまるかな？',check:()=>missing(k),go:()=>{closeAll();if(players().length){const before=state.rows.length;state.rows=state.rows.filter(r=>r.name||r.parent||r.title||r.sp1);if(state.rows.length!==before){save();try{renderInputs()}catch(e){}}}state.stage=k;runCycleNow()}});
    S.push({t:k+'回目の ランキング発表',say:k+'回目の ランキングを 発表するよ！',go:()=>{closeAll();showTab('rank');setTimeout(()=>rankShow('cycle'),300)},quiet:true});
+   if(k%2===0)S.push({t:'サイコロ タイム！',say:'サイコロ タイム！ ひとりずつ、大きな サイコロを ふるよ！',go:()=>{closeAll();try{openDiceTime()}catch(e){}},quiet:true});
    S.push({t:(k===6?'さいごの イベント タイム！':'イベント タイム！'),say:'ここで… イベント タイム！ なにが おきるかな？',go:()=>{closeAll();try{openEvent()}catch(e){}},quiet:true});
    if(k===5)S.push({t:'広告大賞の 発表',say:'つぎは、広告大賞の 発表だよ！ お客さんを いちばん 連れてきた 広告は どれかな？',go:()=>{closeAll();showTab('ads');setTimeout(()=>{const b=document.getElementById('adAwardShow');if(b)b.click();else v18speak('まだ 広告の 記録が ないよ。',null,{})},500)},quiet:true});
   }
@@ -3705,7 +3740,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}}});
   return S;
  }
- function closeAll(){['syncOv','joinOv','ordOv','tkOv','guideOv','evOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
  function idx(){return Math.max(0,Math.min(steps().length,Number(state.flowStep||0)))}
@@ -3832,6 +3867,71 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  /* サイコロタブに ボタン */
  const game=document.querySelector('.tabpane[data-pane="game"]');
  if(game){const b=document.createElement('button');b.className='guideBtn';b.innerHTML='<i class="sensei s1"></i><span>イベント タイム（ルーレット）</span>';b.onclick=openEvent;const h=game.querySelector('h2');game.insertBefore(b,h?h.nextSibling:game.firstChild)}
+})();
+
+/* ===== v29：サイコロ タイム（マリオパーティー風）＝大きい サイコロ・じゅんばんに・子どもは スマホで「たたく」 ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+ const face=n=>'<div class="dFace f'+n+'">'+[1,2,3,4,5,6,7,8,9].map(p=>'<i'+(PIPS[n].includes(p)?' class="on"':'')+'></i>').join('')+'</div>';
+ const ROT={1:'rotateX(0deg) rotateY(0deg)',2:'rotateX(0deg) rotateY(-90deg)',3:'rotateX(-90deg) rotateY(0deg)',4:'rotateX(90deg) rotateY(0deg)',5:'rotateX(0deg) rotateY(90deg)',6:'rotateX(180deg) rotateY(0deg)'};
+ const MEAN={1:'問い合わせ さっとう！ +20万',2:'台風で キャンセル… -10万',3:'チャンスカード！',4:'AI審査員に ちょうせん！',5:'SNSで バズった！ +30万',6:'ダブルブッキング… -20万'};
+ const ov=document.createElement('div');ov.id='dcOv';document.body.appendChild(ov);
+ let order=[],idx=0,rolling=false,tapSeen={};
+ const P=()=>persons().filter(r=>r.name);
+ function cur(){return state.rows.find(r=>r.id===order[idx])}
+ function setTurn(extra){const r=cur();state.diceTurn=r?Object.assign({pid:r.id,name:r.name,seq:Date.now()},extra||{}):null;save();try{window.syncPushSoon&&syncPushSoon()}catch(e){}}
+ window.openDiceTime=function(){
+  const pl=P();if(!pl.length){alert('先に さんかしゃを とうろくしてね');return}
+  const po=(state.presentOrder||[]).filter(id=>pl.some(r=>r.id===id));
+  order=po.concat(pl.map(r=>r.id).filter(id=>!po.includes(id)));idx=0;
+  ov.classList.add('on');render();setTurn();
+  window.v18speak&&v18speak('サイコロ タイム！ ひとりずつ、サイコロを ふるよ！ さいしょは、'+cur().name+'社長！',null,{rate:1.05,pitch:1.2});
+ };
+ function render(){
+  const r=cur();
+  ov.innerHTML='<div class="dcBox"><div class="dcHead"><i class="sensei s0"></i><div class="dcT">サイコロ タイム！</div><div class="dcNo">'+(idx+1)+' / '+order.length+'人目</div></div>'+
+   (r?'<div class="dcWho">'+playerAvatarHtml(r,'big')+'<div><b>'+esc(r.name)+' 社長</b><span>の ばん！（'+diceCount(r.id)+'回 ふった）</span></div></div>':'<div class="dcWho"><b>みんな ふり おわったよ！</b></div>')+
+   '<div class="dScene"><div class="dCube" id="dCube">'+[1,2,3,4,5,6].map(face).join('')+'</div><div class="dShadow"></div></div>'+
+   '<div class="dcRes" id="dcRes"><span class="sub">スマホの「たたく！」か、下の ボタンで ふってね</span></div><div class="dcAct" id="dcAct"></div>'+
+   '<div class="dcBtns">'+(r?'<button id="dcRoll">サイコロを ふる！</button>':'')+'<button id="dcNext" class="dcSub">'+(idx<order.length-1?'つぎの 社長へ ▶':'おわり')+'</button><button id="dcClose" class="dcSub">とじる</button></div>'+
+   '<div class="dcMean">'+[1,2,3,4,5,6].map(n=>'<span><b>'+n+'</b> '+MEAN[n]+'</span>').join('')+'</div></div>';
+  const rb=document.getElementById('dcRoll');if(rb)rb.onclick=roll;
+  document.getElementById('dcNext').onclick=()=>{if(rolling)return;if(idx<order.length-1){idx++;render();setTurn();const n=cur();window.v18speak&&v18speak('つぎは、'+n.name+'社長！',null,{pitch:1.2})}else{state.diceTurn=null;save();try{syncPushSoon()}catch(e){};ov.classList.remove('on')}};
+  document.getElementById('dcClose').onclick=()=>{if(rolling)return;state.diceTurn=null;save();try{syncPushSoon()}catch(e){};ov.classList.remove('on')};
+ }
+ function roll(){
+  const r=cur();if(!r||rolling)return;
+  if(diceCount(r.id)>=3&&!confirm(r.name+'社長は もう 3回 ふっています。もう一度 ふりますか？'))return;
+  rolling=true;const rb=document.getElementById('dcRoll');if(rb){rb.disabled=true;rb.textContent='ころころ…'}
+  const n=randInt(6)+1;const cube=document.getElementById('dCube');
+  const sx=360*(3+randInt(3)),sy=360*(3+randInt(3));
+  cube.style.transition='none';cube.style.transform='rotateX(0deg) rotateY(0deg)';void cube.offsetWidth;
+  cube.classList.add('jump');let t=0;const tick=setInterval(()=>{try{SFX.rattle()}catch(e){};if(++t>10)clearInterval(tick)},120);
+  setTimeout(()=>{cube.style.transition='transform 1.4s cubic-bezier(.15,.9,.25,1)';cube.style.transform='rotateX('+sx+'deg) rotateY('+sy+'deg) '+ROT[n]},20);
+  setTimeout(()=>{
+   cube.classList.remove('jump');cube.classList.add('land');
+   const res=document.getElementById('diceResult'),act=document.getElementById('diceAction');
+   if(res)res.innerHTML='';if(act)act.innerHTML='';
+   try{diceResolve(r,n)}catch(e){console.error(e)}
+   const out=document.getElementById('dcRes');out.innerHTML='<div class="dcNum">'+n+'</div><div class="dcMsg">'+MEAN[n]+'</div>';
+   const a2=document.getElementById('dcAct');if(act&&a2){[...act.children].forEach(ch=>a2.appendChild(ch));a2.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>{a2.innerHTML='';const last=diceState().history.slice(-1)[0];setTurn({roll:n,msg:MEAN[n],delta:last?last.delta:0,done:1});out.insertAdjacentHTML('beforeend','<div class="dcMsg">'+(last&&last.delta>0?'+'+last.delta+'万！':'0円')+'</div>')},50)}))}
+   const last=diceState().history.slice(-1)[0];
+   setTurn({roll:n,msg:MEAN[n],delta:last?last.delta:0,done:(n===3||n===4)?0:1});
+   window.v18speak&&v18speak(n+'！ '+MEAN[n].replace(/[+-]\d+万/,'').trim()+(n===3?' カードの おだいに ちょうせんしよう！':n===4?' AIに たのんで、おもしろい こたえを 出そう！':''),null,{rate:1.05,pitch:1.2});
+   const rb2=document.getElementById('dcRoll');if(rb2){rb2.disabled=false;rb2.textContent='もう一回 ふる'}
+   rolling=false;try{const sp=document.querySelector('.dcWho span');if(sp)sp.textContent='の ばん！（'+diceCount(r.id)+'回 ふった）';renderRankBar()}catch(e){}
+  },1600);
+ }
+ /* 子どもの「たたく！」を うけとる */
+ window.__onKidDoc=function(id,d){
+  if(!ov.classList.contains('on')||!d||!d.diceTap||rolling)return;
+  const r=cur();const turn=state.diceTurn;if(!r||r.id!==id||!turn||turn.roll||d.diceTapFor!==turn.seq)return;
+  if(window.__lastTapUsed===turn.seq)return;window.__lastTapUsed=turn.seq;roll();
+ };
+ /* サイコロタブに 入口 */
+ const game=document.querySelector('.tabpane[data-pane="game"]');
+ if(game){const b=document.createElement('button');b.className='guideBtn';b.innerHTML='<i class="sensei s0"></i><span>サイコロ タイム（大きい サイコロで じゅんばんに）</span>';b.onclick=openDiceTime;const h=game.querySelector('h2');game.insertBefore(b,h?h.nextSibling:game.firstChild)}
 })();
 </script>
 </body>
