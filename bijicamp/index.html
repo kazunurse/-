@@ -463,6 +463,30 @@ button.sec{background:var(--card);color:var(--ink);text-shadow:none}
 #tkCard .tkQs .qbtns button{border:2px solid #1b2a41;border-radius:999px;padding:6px 11px;background:#fff;color:#1b2a41;font-weight:700;font-size:.85rem;cursor:pointer}
 #tkCard .tkQs .qbtns button:active{transform:scale(.95)}
 #tkCard .bub.qa{background:#eefbea;margin-top:8px}
+/* v19: 広告ギャラリー */
+.adForm{display:grid;gap:8px}.adForm label{display:grid;gap:4px;font-weight:700;font-size:.9rem}.adForm textarea,.adForm select{font-size:.95rem;padding:6px;border-radius:8px;border:2px solid var(--ink,#1b2a41);font-family:inherit}
+.adBtnBig{font-size:1rem;padding:9px 18px;border-radius:12px;font-weight:800;justify-self:start;margin-top:4px}
+.adBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
+.adSeg button{border:2px solid #1b2a41;background:#fff;color:#1b2a41;padding:5px 10px;font-weight:700;border-radius:0;font-size:.85rem}.adSeg button:first-child{border-radius:10px 0 0 10px}.adSeg button:last-child{border-radius:0 10px 10px 0;border-left:0}.adSeg button.on{background:#1b2a41;color:#fff}
+.adGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.adCard{background:#fff;color:#1b2a41;border:3px solid #1b2a41;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.adCard.using{box-shadow:0 0 0 4px #ffd43b}.adCard.hid{opacity:.55;border-style:dashed}
+.adImgW{position:relative}.adImgW img{width:100%;border-radius:10px;display:block;aspect-ratio:4/3;object-fit:cover;background:#f3f3f3}
+.adTag{position:absolute;left:6px;top:6px;background:#ffd43b;color:#3b2a00;font-weight:800;font-size:.75rem;padding:2px 8px;border-radius:999px;border:2px solid #1b2a41}.adTag.gray{background:#ddd;left:auto;right:6px}
+.adMeta{font-size:.9rem}.adEff{font-size:.9rem;background:#f3f8ff;border-radius:10px;padding:6px 8px}.adEff b{font-size:1.15rem;color:#0b6fb8}
+.adCard details summary,.adTools details summary{cursor:pointer;font-weight:700;font-size:.85rem}
+.adPrompt{white-space:pre-wrap;font-family:inherit;font-size:.85rem;background:#fffbe8;border:1px dashed #c9a227;border-radius:8px;padding:6px 8px;margin:6px 0}
+.adActs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.adMini{font-size:.8rem;padding:5px 10px;border-radius:10px;border:2px solid #1b2a41;background:#fff;color:#1b2a41;font-weight:700;cursor:pointer}
+.adMini.danger{color:#c92a2a;border-color:#c92a2a}.adMini.ai{background:#7048e8;color:#fff;border-color:#5f3dc4}
+.adAward .adTop{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.adAward .adTop img{width:220px;max-width:100%;border-radius:12px;border:3px solid #f08c00}
+.adCrown{display:inline-block;background:linear-gradient(135deg,#ffd43b,#f08c00);color:#3b2a00;font-weight:900;padding:3px 12px;border-radius:999px}
+.adWho{font-size:1.2rem;font-weight:800;margin-top:6px}.adBig{font-size:1rem;margin-top:4px}.adBig b{font-size:1.8rem;color:#e8590c}
+.adRank{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:12px 0 6px}.adRank li{display:flex;align-items:center;gap:6px;background:#f8f9fa;border-radius:10px;padding:4px 8px 4px 4px;font-size:.85rem}.adRank img{width:46px;height:34px;object-fit:cover;border-radius:6px}
+.adTools{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:0 0 10px}.adTools details{flex:1;min-width:240px}.adTools textarea{width:100%;font-family:inherit;font-size:.85rem;border-radius:8px;border:2px solid #1b2a41;padding:6px;margin:6px 0}
+.adRev{background:#f4f0ff;border:2px solid #7048e8;border-radius:12px;padding:8px;font-size:.85rem;line-height:1.55;display:grid;gap:6px}
+.adScore{font-weight:800}.adScore b{font-size:1.6rem;color:#5f3dc4}.rvG span{color:#444}.rvB ul{margin:2px 0 0;padding-left:18px}.rvO{font-weight:800;color:#5f3dc4}
+@media(prefers-color-scheme:dark){.adCard,.adSeg button{background:#fff;color:#1b2a41}}
 </style>
 </head>
 <body>
@@ -1247,7 +1271,7 @@ function runCycleNow(){
  o.n=PN();const personas=makePersonas(o.seed,o.n);
  const tours=rows.map(r=>({id:r.id,name:r.name||'(名前なし)',dest:r.dest,inn:r.inn,price:r.price,title:r.title,copy:r.copy||'',sp1:r.sp1,sp2:r.sp2,sp3:r.sp3,ad:r.ad,imgScore:r.imgScore||0}));
  const ev=evaluate(tours,personas,o);
- state.cycles[o.stage]={results:ev.results,warn:ev.warn,assign:ev.assign,detail:ev.detail,voices:ev.voices,opts:o,at:new Date().toLocaleString('ja-JP')};
+ state.cycles[o.stage]={results:ev.results,warn:ev.warn,assign:ev.assign,detail:ev.detail,voices:ev.voices,opts:o,at:new Date().toLocaleString('ja-JP')};try{window.v19MarkAds&&v19MarkAds(o.stage)}catch(e){}
  save();renderResults();clearTimeout(window.__pt);clearTimeout(window.__pb);clearTimeout(window.__pd);window.__plazaAnim=true;showTab('plaza');setTimeout(()=>drawPlaza(true),150);window.__pd=setTimeout(()=>{if(document.querySelector('.tabpane.on').dataset.pane==='plaza')SFX.drum()},4300);window.__pb=setTimeout(()=>{const c=state.cycles[state.stage];if(!c||document.querySelector('.tabpane.on').dataset.pane!=='plaza')return;const L=state.rows.filter(r=>c.results[r.id]).sort((a,b)=>c.results[b.id].revenue-c.results[a.id].revenue);if(L.length){const t=L[0];showBanner(t.name+'さんが 今回の1位！',t.dest+'のツアー　'+c.results[t.id].count+'人 ／ '+c.results[t.id].revenue+'万円')}},5800);window.__pt=setTimeout(()=>{window.__plazaAnim=false;showTab('result');setTimeout(showRankPrompt,1500)},9500);
  renderFlow();ringBackup();if(state.autoDl!==false)backupNow(true);
 }
@@ -2723,6 +2747,216 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  const rowEl=document.getElementById('rankShow');
  if(rowEl&&rowEl.parentElement){const b=document.createElement('button');b.id='reportBtn';b.textContent='🖨 社長の通知表（印刷）';b.style.cssText='font-size:1.1rem;padding:10px 22px';b.onclick=()=>openReport();rowEl.parentElement.appendChild(b)}
  try{speechSynthesis.getVoices()}catch(e){}
+})();
+
+/* ===== v19：広告ギャラリー（貼る・命令文・見せる/隠す）＋「この広告で○人来た」表彰 ===== */
+(function(){
+ function gal(){if(!Array.isArray(state.adGallery))state.adGallery=[];return state.adGallery}
+ function tours(){const out=[];persons().forEach(r=>toursOf(r).forEach((t,k)=>{if(t.dest||t.name||r.name)out.push({t,owner:r,label:(r.name||'なまえなし')+(k?'（'+(k+1)+'つ目）':'')+'　'+(t.dest||'行き先未定')+(t.title?'「'+t.title+'」':'')})}));return out}
+ function tourById(id){return state.rows.find(r=>r.id===id)}
+ function ownerOf(t){return t&&t.parent?state.rows.find(r=>r.id===t.parent)||t:t}
+ function item(id){return gal().find(x=>x.id===id)}
+ /* 入力タブで貼った画像もギャラリーに入れる */
+ function syncFromInput(){
+  let ch=false;
+  state.rows.forEach(r=>{
+   if(r.img&&!(r.adItem&&item(r.adItem))){
+    const same=gal().find(x=>x.tid===r.id&&x.img===r.img);
+    if(same){r.adItem=same.id}else{const it={id:'ad'+Date.now()+Math.floor(Math.random()*1000),tid:r.id,img:r.img,prompt:'',at:new Date().toLocaleString('ja-JP'),show:true};gal().push(it);r.adItem=it.id}
+    ch=true;
+   }
+   if(r.adItem&&item(r.adItem)&&r.img!==item(r.adItem).img&&r.img){/* 入力タブで差し替えられた */const same=gal().find(x=>x.tid===r.id&&x.img===r.img);if(!same){r.adItem=null;ch=true;return syncFromInput()}}
+  });
+  if(ch)save();
+ }
+ window.v19MarkAds=function(stage){
+  const c=state.cycles[stage];if(!c)return;c.adUsed={};
+  state.rows.forEach(r=>{if(r.ad&&r.img){const it=r.adItem&&item(r.adItem);if(it)c.adUsed[r.id]=it.id}});
+ };
+ /* 広告ごとの「広告で来た人」 */
+ function effect(it){
+  const by=[];let sum=0;
+  Object.keys(state.cycles).map(Number).sort((a,b)=>a-b).forEach(k=>{
+   if(k<5)return;const c=state.cycles[k];if(!c||!c.adUsed||c.adUsed[it.tid]!==it.id)return;
+   const res=c.results&&c.results[it.tid];if(!res)return;const n=(res.why&&res.why.ad)||0;by.push({k,n,all:res.count});sum+=n;
+  });
+  return {sum,by};
+ }
+ /* 隠した広告は、広場・ランキングに出さない */
+ const prevPic=tourPic;
+ tourPic=function(r){if(r&&r.adItem){const it=item(r.adItem);if(it&&it.show===false)return posterSvg(r)}return prevPic(r)};
+ function resize(file,cb){
+  const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const W=560,sc=Math.min(1,W/im.width);const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.72))};im.onerror=()=>alert('この画像は読みこめませんでした');im.src=rd.result};rd.readAsDataURL(file);
+ }
+ function use(it){const t=tourById(it.tid);if(!t)return;t.img=it.img;t.adItem=it.id;it.show=true;save();try{renderInputs();renderResults()}catch(e){}renderAds()}
+ let filt='all';
+ window.renderAds=function(){
+  const el=document.getElementById('adsBox');if(!el)return;
+  syncFromInput();
+  const T=tours();
+  const st=state.stage;
+  /* 表彰 */
+  const ranked=gal().map(it=>({it,e:effect(it)})).filter(x=>x.e.sum>0).sort((a,b)=>b.e.sum-a.e.sum);
+  let h='<div class="card adAward"><h3 style="margin-top:0">広告で 来た お客さん ランキング</h3>';
+  if(!ranked.length){h+='<div class="sub">'+(st<5?'広告は 5回目から 使えます。5回目以降に「ペルソナ100人に見せる」と、ここに「この広告を見て 来た人」の数が出ます。':'まだ 広告で 来た人の 記録が ありません。広告に チェックを入れて、画像を貼ってから「ペルソナ100人に見せる」を押してね。')+'</div>'}
+  else{
+   const top=ranked[0];const tt=tourById(top.it.tid);const ow=ownerOf(tt);
+   h+='<div class="adTop"><img src="'+top.it.img+'" alt=""><div><div class="adCrown">いちばん 効いた 広告！</div><div class="adWho">'+esc((ow&&ow.name)||'なまえなし')+' 社長　<span class="sub">'+esc((tt&&tt.dest)||'')+'</span></div><div class="adBig">広告を見て 来た人 <b>'+top.e.sum+'</b> 人</div>'+(top.it.prompt?'<details><summary>どんな 命令文で 作った？</summary><pre class="adPrompt">'+esc(top.it.prompt)+'</pre></details>':'')+'</div></div>';
+   if(ranked.length>1)h+='<ol class="adRank">'+ranked.slice(0,8).map((x,i)=>{const t=tourById(x.it.tid);const o=ownerOf(t);return '<li><img src="'+x.it.img+'" alt=""><span>'+(i+1)+'位　'+esc((o&&o.name)||'なまえなし')+'　<b>'+x.e.sum+'人</b></span></li>'}).join('')+'</ol>';
+   h+='<button id="adAwardShow" class="adBtnBig">広告の 表彰を 発表する</button>';
+  }
+  h+='</div>';
+  /* 追加フォーム */
+  h+='<div class="card"><h3 style="margin-top:0">広告を 貼る</h3><div class="adForm">'+
+   '<label>どの ツアー？<select id="adTour">'+T.map(x=>'<option value="'+x.t.id+'">'+esc(x.label)+(x.t.ad?'':'（広告なし）')+'</option>').join('')+'</select></label>'+
+   '<label>画像<input type="file" id="adFile" accept="image/*"></label>'+
+   '<label>ChatGPTに 打った 命令文（コピーして はりつけ）<textarea id="adPromptIn" rows="3" placeholder="例：沖縄の青い海で ジンベエザメと泳ぐ 家族の ポスターを作って。「夏休み限定」と大きく入れて"></textarea></label>'+
+   '<button id="adAdd" class="adBtnBig">ギャラリーに 追加</button></div><div class="sub">追加すると、そのツアーで「いま使う広告」になります。広告の 効果が 出るのは、入力タブで「広告」に チェックが 入っているツアーだけ（5回目から）。</div></div>';
+  /* 一覧 */
+  const list=gal().filter(x=>filt==='all'||x.show!==false);
+  h+='<div class="adBar"><b>ギャラリー（'+gal().length+'枚）</b><span class="adSeg"><button data-f="all" class="'+(filt==='all'?'on':'')+'">ぜんぶ</button><button data-f="show" class="'+(filt==='show'?'on':'')+'">見せている ものだけ</button></span></div>';
+  if(!list.length)h+='<div class="card sub">まだ 広告が ありません。上の「広告を 貼る」から 追加してね。</div>';
+  h+='<div class="adGrid">'+list.map(it=>{
+   const t=tourById(it.tid);const o=ownerOf(t);const e=effect(it);const using=t&&t.adItem===it.id;const hid=it.show===false;
+   return '<div class="adCard'+(hid?' hid':'')+(using?' using':'')+'" data-id="'+it.id+'"><div class="adImgW"><img src="'+it.img+'" alt="">'+(using?'<span class="adTag">いま 使っている</span>':'')+(hid?'<span class="adTag gray">かくしています</span>':'')+'</div>'+
+    '<div class="adMeta"><b>'+esc((o&&o.name)||'なまえなし')+' 社長</b>　<span class="sub">'+esc((t&&t.dest)||'（ツアーが ありません）')+'</span></div>'+
+    '<div class="adEff">'+(e.sum?'この広告を見て 来た人：<b>'+e.sum+'人</b><br><span class="sub">'+e.by.map(b=>b.k+'回目 '+b.n+'人').join('・')+'</span>':'<span class="sub">まだ 記録なし</span>')+'</div>'+
+    '<details'+(it.prompt?'':' class="noP"')+'><summary>命令文を 見る</summary>'+(it.prompt?'<pre class="adPrompt">'+esc(it.prompt)+'</pre>':'<div class="sub">命令文は まだ ありません</div>')+'<button class="adMini" data-act="edit">命令文を 書く・直す</button></details>'+
+    '<div class="adActs">'+(using?'':'<button class="adMini" data-act="use">この広告を 使う</button>')+'<button class="adMini" data-act="vis">'+(hid?'見せる':'かくす')+'</button><button class="adMini danger" data-act="del">けす</button></div></div>';
+  }).join('')+'</div>';
+  el.innerHTML=h;
+  /* イベント */
+  el.querySelectorAll('.adSeg button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;renderAds()});
+  const add=document.getElementById('adAdd');
+  if(add)add.onclick=()=>{
+   const f=document.getElementById('adFile').files[0];const tid=document.getElementById('adTour').value;
+   if(!tid){alert('先に 入力タブで ツアーを 作ってね');return}
+   if(!f){alert('画像を えらんでね');return}
+   resize(f,img=>{const it={id:'ad'+Date.now(),tid,img,prompt:document.getElementById('adPromptIn').value.trim(),at:new Date().toLocaleString('ja-JP'),show:true};gal().push(it);use(it);try{SFX.coin()}catch(e){}});
+  };
+  el.querySelectorAll('.adCard').forEach(card=>{
+   const it=item(card.dataset.id);if(!it)return;
+   card.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+    const a=b.dataset.act;const t=tourById(it.tid);
+    if(a==='use')use(it);
+    else if(a==='vis'){it.show=it.show===false;save();try{renderResults()}catch(e){}renderAds()}
+    else if(a==='edit'){const v=prompt('ChatGPTに 打った 命令文を はりつけてね',it.prompt||'');if(v!==null){it.prompt=v.trim();save();renderAds()}}
+    else if(a==='del'){if(!confirm('この広告を ギャラリーから けしますか？（もとに もどせません）'))return;state.adGallery=gal().filter(x=>x.id!==it.id);if(t&&t.adItem===it.id){delete t.adItem;delete t.img}save();try{renderInputs();renderResults()}catch(e){}renderAds()}
+   });
+  });
+  const sh=document.getElementById('adAwardShow');if(sh)sh.onclick=()=>adAward(ranked);
+ };
+ /* 表彰の発表（ランキング発表と同じ画面を使う） */
+ function adAward(ranked){
+  const ov=document.getElementById('rankOv'),list=document.getElementById('rankList');if(!ov||!list)return;
+  document.getElementById('rankTitle').textContent='広告 大賞！';ov.style.display='block';list.innerHTML='';
+  const data=ranked.slice(0,3);const order=data.map((x,i)=>i).reverse();
+  try{speechSynthesis.cancel()}catch(e){}
+  order.forEach((i,n)=>{
+   const tt=700+n*1600+(i===0?1300:0);const x=data[i];const t=tourById(x.it.tid);const o=ownerOf(t);const nm=((o&&o.name)||'なまえなし')+'社長';
+   if(i===0)setTimeout(()=>{try{SFX.drum()}catch(e){};window.v18speak&&v18speak('広告大賞は……',null,{rate:.85})},Math.max(0,tt-1500));
+   setTimeout(()=>{
+    const d=document.createElement('div');
+    d.style.cssText='margin:10px 0;padding:14px 18px;border-radius:16px;background:'+(i===0?'linear-gradient(135deg,#ffd43b,#f08c00)':'rgba(255,255,255,.14)')+';color:'+(i===0?'#3b2a00':'#fff')+';font-size:'+(i===0?'1.5rem':'1.15rem')+';font-weight:800;transform:scale(.2);opacity:0;transition:all .5s cubic-bezier(.2,1.6,.4,1)';
+    d.innerHTML='<img src="'+x.it.img+'" style="max-width:300px;max-height:190px;border-radius:12px;display:block;margin:0 auto 6px" alt="">'+(i+1)+'位　'+esc(nm)+'<div style="font-size:.95rem">この広告を見て 来た人 '+x.e.sum+'人</div>'+(i===0&&x.it.prompt?'<div style="font-size:.8rem;font-weight:500;margin-top:6px;text-align:left;background:rgba(255,255,255,.6);border-radius:10px;padding:6px 10px">命令文：'+esc(x.it.prompt)+'</div>':'');
+    list.insertBefore(d,list.firstChild);requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transform='scale(1)';d.style.opacity='1'}));
+    if(i===0){try{SFX.fanfare();confetti()}catch(e){};window.v18speak&&v18speak(nm+'！おめでとう！',null,{queue:true,pitch:1.25})}else{try{SFX.coin()}catch(e){};window.v18speak&&v18speak((i+1)+'位、'+nm+'！',null,{rate:1.05})}
+   },tt);
+  });
+ }
+ /* タブとペインを足す */
+ const tabs=document.getElementById('tabs');
+ if(tabs&&!tabs.querySelector('[data-tab="ads"]')){
+  const b=document.createElement('button');b.dataset.tab='ads';b.textContent='🖼 広告';
+  const after=tabs.querySelector('[data-tab="rank"]');if(after&&after.nextSibling)tabs.insertBefore(b,after.nextSibling);else tabs.appendChild(b);
+  b.addEventListener('click',()=>showTab('ads'));
+  const rp=document.querySelector('.tabpane[data-pane="rank"]');
+  const p=document.createElement('div');p.className='tabpane';p.dataset.pane='ads';p.innerHTML='<h2>広告 ギャラリー</h2><div class="sub" style="margin-bottom:8px">作った 広告を 貼って、どんな 命令文で 作ったかも 残せるよ。「かくす」にした 広告は、広場や 発表に 出ません。</div><div id="adsBox"></div>';
+  if(rp&&rp.parentNode)rp.parentNode.insertBefore(p,rp.nextSibling);else document.body.appendChild(p);
+ }
+ const prevShow=showTab;
+ showTab=function(t){prevShow.apply(this,arguments);if(t==='ads'){try{renderAds()}catch(e){console.error(e)}}};
+ if(state.tab==='ads')showTab('ads');
+})();
+/* ===== v19：AI講評（広告代理店の先生）＝画像＋命令文を見て、点数・なぜ良いか・もっと良くするには ===== */
+(function(){
+ const DEF_KH=['3秒で「どこへ行く、どんな旅か」が分かる（パッと見で伝わらない広告は読まれない）',
+  '「だれに向けた広告か」がはっきりしている（家族向け？友だち同士？おじいちゃんおばあちゃん？）',
+  '行くと「どんな気持ちになれるか」（たのしい・おいしい・いやされる）が絵から伝わる',
+  'キャッチコピーは短く強く（目安13文字くらい）。いちばん大きな文字は1つだけ',
+  '主役（いちばん見せたいもの）は1つ。色は2〜3色にしぼると目立つ',
+  '「いま申し込む理由」がある（夏休み限定・先着・値段のお得さ）',
+  'ツアーの中身（行き先・宿・観光スポット・値段）とウソなく合っている',
+  '命令文のくふう：だれに・何を・どんな雰囲気・入れる文字・色を、具体的に書いているほど良い広告になる'];
+ function kh(){return (state.adKnowhow&&state.adKnowhow.trim())?state.adKnowhow:DEF_KH.map((x,i)=>(i+1)+'. '+x).join('\n')}
+ async function callVision(img,text){
+  const key=aiKey();if(!key)throw new Error('キーが入っていません');
+  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),45000);
+  const mt=(img.match(/^data:(image\/[a-z]+);base64,/)||[])[1]||'image/jpeg';const b64=img.split(',')[1];
+  try{let res,txt;
+   if(aiProv()==='openai'){
+    res=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',signal:ctrl.signal,headers:{'content-type':'application/json','authorization':'Bearer '+key},body:JSON.stringify({model:aiModelName(),max_tokens:1200,messages:[{role:'user',content:[{type:'image_url',image_url:{url:img}},{type:'text',text}]}]})});
+    if(!res.ok)throw new Error('HTTP '+res.status);const j=await res.json();txt=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';
+   }else{
+    res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctrl.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:aiModelName(),max_tokens:1200,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:mt,data:b64}},{type:'text',text}]}]})});
+    if(!res.ok)throw new Error('HTTP '+res.status);const j=await res.json();txt=(j.content||[]).map(c=>c.text||'').join('');
+   }
+   return txt;
+  }finally{clearTimeout(to)}
+ }
+ function effectOf(it){let s=0;Object.keys(state.cycles).forEach(k=>{const c=state.cycles[k];if(Number(k)>=5&&c&&c.adUsed&&c.adUsed[it.tid]===it.id){const r=c.results[it.tid];if(r&&r.why)s+=r.why.ad||0}});return s}
+ function buildPrompt(it){
+  const t=state.rows.find(r=>r.id===it.tid)||{};
+  return 'あなたは、子ども向けビジネス体験キャンプで講評をする「広告代理店のベテランの先生」です。小学生〜中学生が、旅行会社の社長になって、自分のツアーの広告をChatGPTで作りました。画像の広告を見て、講評してください。\n\n'+
+  '【ツアーの中身】行き先：'+(t.dest||'')+'／宿：'+(t.inn||'')+'／値段：'+(t.price||'')+'万円／タイトル：'+(t.title||'')+'／キャッチコピー：'+(t.copy||'')+'／観光スポット：'+[t.sp1,t.sp2,t.sp3].filter(Boolean).join('・')+'\n'+
+  '【この広告を作った命令文】'+(it.prompt||'（なし）')+'\n'+
+  '【結果】アプリの中のお客さん100人のうち、この広告を見て来た人：'+effectOf(it)+'人\n\n'+
+  '【プロの広告づくりのコツ（これを物差しにして見る）】\n'+kh()+'\n\n'+
+  'ルール：子どもが読んで分かる、やさしい日本語で。まず良いところを、具体的に、なぜ良いのか（お客さんの気持ちがどう動くか）まで説明する。直すところは「こうすると、もっと良くなる」の形で、すぐ試せることを書く。けなさない。\n'+
+  '次のJSONだけを返してください（前後に文章を付けない）：{"score":0〜100の整数,"good":[{"point":"良いところ","why":"なぜ良いのか"},{"point":"...","why":"..."}],"better":["もっと良くするアイデア1","アイデア2"],"promptTip":"次に命令文に足すと良い言葉や書き方（例つき）","oneword":"社長への応援のひとこと（30文字以内）"}';
+ }
+ function parse(txt){const m=String(txt).match(/\{[\s\S]*\}/);if(!m)throw new Error('答えが読めませんでした');return JSON.parse(m[0])}
+ function reviewHtml(rv){
+  if(!rv)return '';
+  return '<div class="adRev"><div class="adScore">AI先生の 点数 <b>'+(rv.score|0)+'</b><small>/100</small></div>'+
+   (rv.good||[]).map(g=>'<div class="rvG"><b>いいね！</b> '+esc(g.point||'')+'<br><span>なぜ いいの？ → '+esc(g.why||'')+'</span></div>').join('')+
+   ((rv.better||[]).length?'<div class="rvB"><b>もっと 良くするには</b><ul>'+rv.better.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul></div>':'')+
+   (rv.promptTip?'<div class="rvP"><b>命令文の コツ</b><br>'+esc(rv.promptTip)+'</div>':'')+
+   (rv.oneword?'<div class="rvO">'+esc(rv.oneword)+'</div>':'')+'</div>';
+ }
+ async function review(it,btn){
+  if(!aiKey()){alert('AI講評は、本物のAIの キーが 入っている PC だけで 使えます。\n（先生のPCで、設定の「本物のAI」から キーを 入れてね。URL版には キーを 入れない きまりです）');return}
+  if(btn){btn.disabled=true;btn.textContent='AI先生が 見ています…'}
+  try{const rv=parse(await callVision(it.img,buildPrompt(it)));rv.at=new Date().toLocaleString('ja-JP');it.review=rv;save()}
+  catch(e){alert('AI講評が できませんでした：'+e.message)}
+  renderAds();
+ }
+ const prevR=window.renderAds;
+ window.renderAds=function(){
+  prevR();
+  const el=document.getElementById('adsBox');if(!el)return;
+  el.querySelectorAll('.adCard').forEach(card=>{
+   const it=(state.adGallery||[]).find(x=>x.id===card.dataset.id);if(!it)return;
+   const acts=card.querySelector('.adActs');
+   const w=document.createElement('div');w.innerHTML=reviewHtml(it.review);if(it.review)card.insertBefore(w,acts);
+   const b=document.createElement('button');b.className='adMini ai';b.textContent=it.review?'AI講評を やりなおす':'AI先生に 講評してもらう';b.onclick=()=>review(it,b);acts.insertBefore(b,acts.firstChild);
+  });
+  const bar=el.querySelector('.adBar');
+  if(bar){
+   const tools=document.createElement('div');tools.className='adTools';
+   tools.innerHTML='<button class="adMini ai" id="adRevAll">まだの広告を まとめて AI講評</button><details><summary>AI先生の 物差し（広告づくりの コツ）を 見る・書きかえる</summary><textarea id="adKh" rows="9">'+esc(kh())+'</textarea><div class="sub">かず学長の 営業・広告の ノウハウを ここに 書き足すと、AI先生が それを 物差しにして 講評します。</div><button class="adMini" id="adKhSave">保存</button> <button class="adMini" id="adKhReset">はじめの 内容に もどす</button></details>';
+   bar.parentNode.insertBefore(tools,bar.nextSibling);
+   document.getElementById('adKhSave').onclick=()=>{state.adKnowhow=document.getElementById('adKh').value;save();alert('保存しました')};
+   document.getElementById('adKhReset').onclick=()=>{if(confirm('はじめの 内容に もどしますか？')){delete state.adKnowhow;save();renderAds()}};
+   document.getElementById('adRevAll').onclick=async e=>{
+    if(!aiKey()){review({},null);return}
+    const todo=(state.adGallery||[]).filter(x=>!x.review&&x.show!==false);if(!todo.length){alert('講評が まだの 広告は ありません');return}
+    e.target.disabled=true;for(let i=0;i<todo.length;i++){e.target.textContent='AI先生が 見ています… '+(i+1)+'/'+todo.length;try{const rv=parse(await callVision(todo[i].img,buildPrompt(todo[i])));rv.at=new Date().toLocaleString('ja-JP');todo[i].review=rv;save()}catch(err){}}
+    renderAds();
+   };
+  }
+ };
+ window.__adReviewHtml=reviewHtml;window.__adBuildPrompt=buildPrompt;
 })();
 </script>
 </body>
