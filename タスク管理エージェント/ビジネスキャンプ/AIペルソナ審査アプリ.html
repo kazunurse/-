@@ -3517,9 +3517,10 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  const GAS='https://script.google.com/macros/s/AKfycbz2WtinhA5ixdCZCA7knWN0aQ6yvq5gsTBfZtKYcPCzkHiki0ba7aYGx09q3KRso6HkZA/exec';
  const qs=new URLSearchParams(location.search);
  const KID_ROOM=(qs.get('room')||'').replace(/[^0-9A-Za-z]/g,'').slice(0,8);
+ const tf=(u,o,ms)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(u,Object.assign({},o,{signal:c.signal})).then(r=>r.json()).finally(()=>clearTimeout(t))};
  const api={
-  async get(room,extra){const u=GAS+'?a=get&room='+encodeURIComponent(room)+(extra||'');const r=await fetch(u,{cache:'no-store'});return r.json()},
-  async put(room,key,obj){const r=await fetch(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'put',room,key,token:key==='host'?window.__hostToken:undefined,json:JSON.stringify(obj)})});return r.json()},
+  async get(room,extra){const u=GAS+'?a=get&room='+encodeURIComponent(room)+(extra||'');return tf(u,{cache:'no-store'},12000)},
+  async put(room,key,obj){return tf(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'put',room,key,token:key==='host'?window.__hostToken:undefined,json:JSON.stringify(obj)})},20000)},
   async clear(room){const r=await fetch(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'clear',room,token:window.__hostToken})});return r.json()}
  };
  window.__syncApi=api;
@@ -3556,21 +3557,21 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  function hostDoc(){
   return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>({id:r.id,name:r.name,av:r.avatar,dest:r.dest||''})),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
  }
- function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,700)}
+ function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
  async function pushNow(){const s=S();if(!s.on||!s.room)return;try{await api.put(s.room,'host',hostDoc());setStatus()}catch(e){setStatus('送れませんでした')}}
  window.syncPushSoon=pushSoon;
  async function poll(){
-  const s=S();if(!s.on||!s.room||busy)return;busy=true;
+  const s=S();if(!s.on||!s.room)return;if(busy&&Date.now()-busy<25000)return;busy=Date.now();
   try{
    const j=await api.get(s.room,'&since='+lastT);
    if(j&&j.ok){let ch=false;
     (j.items||[]).forEach(it=>{
-     if(it.key==='host')return;if(!/^p_/.test(it.key))return;lastT=Math.max(lastT,it.t-1);
+     if(it.key==='host')return;if(/^h_/.test(it.key)){const k=it.key.slice(2);seen[k]=Math.max(seen[k]||0,Date.now()-Math.max(0,(j.t||it.t)-it.t));return}if(!/^p_/.test(it.key))return;
      if(applied[it.key]>=it.t)return;applied[it.key]=it.t;
      let d;try{d=JSON.parse(it.json)}catch(e){return}
      seen[it.key.slice(2)]=Date.now();
      if(mergeKid(it.key.slice(2),d))ch=true;
-    });
+    });if(j.t)lastT=Math.max(0,j.t-20000);
     if(ch){save();try{renderInputs();renderResults();renderStage()}catch(e){};if(document.querySelector('.tabpane.on[data-pane="ads"]'))try{renderAds()}catch(e){};pushSoon()}
    }
    setStatus();
@@ -3579,6 +3580,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  }
  function mergeKid(id,d){try{window.__onKidDoc&&window.__onKidDoc(id,d)}catch(e){}
   let r=state.rows.find(x=>x.id===id);let ch=false;
+  if(!r&&!d.name)return false;
   if(!r){if(persons().length>=15)return false;r=newRow();r.id=id;r.dest='';state.rows.push(r);ch=true;try{SFX.coin()}catch(e){};window.v18speak&&d.name&&v18speak(d.name+'社長、ようこそ！',null,{rate:1.05,pitch:1.25})}
   ['name','dest','inn','title','copy','sp1','sp2','sp3'].forEach(k=>{if(d[k]!=null&&r[k]!==d[k]){r[k]=String(d[k]).slice(0,40);ch=true}});
   if(d.av!=null&&r.avatar!==d.av){r.avatar=d.av;ch=true}
@@ -3605,11 +3607,11 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  const ov=document.createElement('div');ov.id='syncOv';document.body.appendChild(ov);
  const chip=document.createElement('button');chip.id='syncChip';chip.onclick=()=>openSync();document.body.appendChild(chip);
  function setStatus(msg){
-  const s=S();const now=Date.now();const live=Object.keys(seen).filter(k=>now-seen[k]<60000).length;
+  const s=S();const now=Date.now();const live=Object.keys(seen).filter(k=>now-seen[k]<45000).length;
   chip.style.display=s.on?'flex':'none';chip.innerHTML='<i></i>連動中 '+esc(s.room||'')+'　'+(msg?esc(msg):live+'台');chip.classList.toggle('err',!!msg);
   const st=document.getElementById('syncState');if(st)st.innerHTML=s.on?('<b>連動中</b>　つながっている端末：'+live+'台'+(msg?'　<span style="color:#c92a2a">'+esc(msg)+'</span>':'')):'とまっています';
  }
- function start(){const s=S();if(!s.room)s.room=newRoom();if(!s.token){const a=new Uint8Array(18);crypto.getRandomValues(a);s.token=[...a].map(x=>x.toString(16).padStart(2,'0')).join('')}window.__hostToken=s.token;s.on=true;save();lastT=0;applied={};clearInterval(pollT);pollT=setInterval(poll,3000);poll();pushNow();render();setStatus()}
+ function start(){const s=S();if(!s.room)s.room=newRoom();if(!s.token){const a=new Uint8Array(18);crypto.getRandomValues(a);s.token=[...a].map(x=>x.toString(16).padStart(2,'0')).join('')}window.__hostToken=s.token;s.on=true;save();lastT=0;applied={};clearInterval(pollT);pollT=setInterval(poll,2000);poll();pushNow();render();setStatus()}
  function stop(){const s=S();s.on=false;save();clearInterval(pollT);render();setStatus()}
  function render(){
   const s=S();const url=s.room?kidUrl(s.room):'';
@@ -3626,7 +3628,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  window.openSync=function(){ov.classList.add('on');render()};
  const rules=document.querySelector('.tabpane[data-pane="rules"]');
  if(rules){const b=document.createElement('button');b.className='guideBtn';b.innerHTML='<i class="pav pa7"></i><span>③ みんなの 端末と つなぐ（連動モード）</span>';b.onclick=openSync;const g=[...rules.querySelectorAll('.guideBtn')].pop();rules.insertBefore(b,g?g.nextSibling:rules.firstChild)}
- window.__hostToken=S().token;if(S().on){pollT=setInterval(poll,3000);setTimeout(()=>{poll();pushNow()},800)}
+ window.__hostToken=S().token;if(S().on){pollT=setInterval(poll,2000);setTimeout(()=>{poll();pushNow()},800)}
  setStatus();
 
  /* ================= 子どもの端末（子） ================= */
@@ -3638,9 +3640,9 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const saveMe=()=>{try{localStorage.setItem(LS,JSON.stringify(me))}catch(e){}};saveMe();
   let host=null,lastSeq=null,sendT=null,sending=false,dirty=false;
   const root=document.createElement('div');root.id='kid';document.body.appendChild(root);
-  function send(){clearTimeout(sendT);dirty=true;sendT=setTimeout(async()=>{if(sending){send();return}sending=true;dirty=false;mark('おくっています…');try{const j=await api.put(room,'p_'+me.id,me);mark(j&&j.ok?'先生に おくったよ ✓':(j&&j.error==='too_big'?'画像が 大きすぎるよ':'おくれなかった。もう一度 ためしてね'))}catch(e){mark('つながらないよ。Wi-Fiを たしかめてね')}sending=false;if(dirty)send()},600)}
+  function send(){clearTimeout(sendT);dirty=true;sendT=setTimeout(async()=>{if(sending){send();return}sending=true;dirty=false;mark('おくっています…');try{const j=await api.put(room,'p_'+me.id,me);mark(j&&j.ok?'先生に おくったよ ✓':(j&&j.error==='too_big'?'画像が 大きすぎるよ':'おくれなかった。もう一度 ためしてね'))}catch(e){mark('つながらないよ。Wi-Fiを たしかめてね')}sending=false;if(dirty)send()},300)}
   function mark(t){const m=document.getElementById('kSend');if(m)m.textContent=t}
-  async function pull(){try{const j=await api.get(room,'&key=host');if(j&&j.ok){const h=(j.items||[]).find(x=>x.key==='host');if(h){let d;try{d=JSON.parse(h.json)}catch(e){}if(d){const first=!host;const seqUp=host&&d.seq>host.seq;kidDice(d.dice);if(d.ev){if(!first&&d.ev.id!==window.__lastEv)setTimeout(()=>kidEvent(d.ev),seqUp?4500:0);window.__lastEv=d.ev.id}host=d;if(first||seqUp||!document.getElementById('kMain'))draw();else drawLive();if(seqUp)turn()}}else if(!host){root.innerHTML='<div class="kWait"><i class="sensei s1"></i><b>先生の PC を まっています…</b><span>へや '+esc(room)+'</span></div>'}}}catch(e){}}
+  async function pull(){try{const j=await api.get(room,'&key=host');if(j&&j.ok){const h=(j.items||[]).find(x=>x.key==='host');if(h){let d;try{d=JSON.parse(h.json)}catch(e){}if(d){const first=!host;const seqUp=host&&d.seq>host.seq;kidDice(d.dice);if(d.ev){if(!first&&d.ev.id!==window.__lastEv)setTimeout(()=>kidEvent(d.ev),seqUp?4500:0);window.__lastEv=d.ev.id}host=d;if(!me.name&&document.getElementById('kName'))updJoin();else if(first||seqUp||!document.getElementById('kMain'))draw();else drawLive();if(seqUp)turn()}}else if(!host){root.innerHTML='<div class="kWait"><i class="sensei s1"></i><b>先生の PC を まっています…</b><span>へや '+esc(room)+'</span></div>'}}}catch(e){}}
   function kidDice(dc){
    let o=document.getElementById('kDice');if(!o){o=document.createElement('div');o.id='kDice';document.body.appendChild(o)}
    if(!dc||dc.pid!==me.id){o.classList.remove('on');return}
@@ -3659,7 +3661,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    document.getElementById('kEvOk').onclick=()=>o.classList.remove('on');
   }
   function turn(){try{state.rows=host.players.map(p=>({id:p.id,name:p.name,avatar:p.av,dest:p.dest}));showTurn(host.stage,Math.max(0,host.stage-1))}catch(e){}}
-  setInterval(pull,3500);pull();
+  setInterval(pull,2500);pull();setInterval(()=>{if(sending||document.hidden)return;api.put(room,'h_'+me.id,{hb:Date.now()}).catch(()=>{})},20000);setTimeout(()=>{api.put(room,'h_'+me.id,{hb:Date.now()}).catch(()=>{})},1500);
   const PRF=Object.keys(PREF),INNS=Object.keys(INN);
   function draw(){
    if(!me.name){drawJoin();return}
@@ -3703,12 +3705,13 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const ro=document.getElementById('kRevOut');const rvw=r&&r.reviews&&me.adId&&r.reviews[me.adId];
    if(ro&&rvw&&window.__adReviewHtml){ro.innerHTML=window.__adReviewHtml(rvw);const b=document.getElementById('kRev');if(b){b.disabled=false;b.textContent='AI講評を やりなおす'}}
   }
+  function updJoin(){const used=(host?host.players:[]).filter(p=>p.id!==me.id).map(p=>p.av);root.querySelectorAll('.jAv').forEach(b=>b.classList.toggle('used',used.includes(+b.dataset.k)));const sb=document.getElementById('kJs');if(sb)sb.textContent='へや '+room+(host?'　先生の PC と つながったよ':'　先生の PC を さがしています…')}
   function drawJoin(){
    const used=(host?host.players:[]).filter(p=>p.id!==me.id).map(p=>p.av);
    let pick=me.av!=null?me.av:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].find(k=>!used.includes(k))||0;
    root.innerHTML='<div class="jBox kJoin"><div class="jHead"><i class="sensei s0"></i><div><div class="jT">ようこそ！ 社長の 登録</div><div class="jS">ニックネームと キャラを えらんでね。<b>ほんとうの 名前は 書かないよ。</b></div></div></div>'+
     '<div class="jPick">'+[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(k=>'<button class="jAv'+(k===pick?' on':'')+(used.includes(k)?' used':'')+'" data-k="'+k+'"><i class="pav pa'+k+'"></i></button>').join('')+'</div>'+
-    '<div class="jRow"><input id="kName" maxlength="10" placeholder="ニックネーム（10文字まで）"><button id="kGo">とうろく！</button></div><div class="sub">へや '+esc(room)+(host?'　先生の PC と つながったよ':'　先生の PC を さがしています…')+'</div></div>';
+    '<div class="jRow"><input id="kName" maxlength="10" placeholder="ニックネーム（10文字まで）"><button id="kGo">とうろく！</button></div><div class="sub" id="kJs">へや '+esc(room)+(host?'　先生の PC と つながったよ':'　先生の PC を さがしています…')+'</div></div>';
    root.querySelectorAll('.jAv').forEach(b=>b.onclick=()=>{pick=+b.dataset.k;root.querySelectorAll('.jAv').forEach(x=>x.classList.toggle('on',x===b))});
    document.getElementById('kGo').onclick=()=>{const n=document.getElementById('kName').value.trim();if(!n)return;if(host&&host.players.some(p=>p.id!==me.id&&p.name===n)){alert('同じ 名前の 社長が いるよ');return}me.name=n;me.av=pick;saveMe();send();try{SFX.coin()}catch(e){};window.v18speak&&v18speak(n+'社長、ようこそ！',null,{pitch:1.25});draw()};
   }
