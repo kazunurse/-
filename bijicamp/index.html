@@ -559,6 +559,12 @@ button.sec{background:var(--card);color:var(--ink);text-shadow:none}
 .phOpt{background:#fffbe8;border:2px dashed #c9a227;border-radius:12px;padding:8px 10px;display:grid;gap:4px}.phL{font-weight:800;font-size:.85rem;color:#8a5a00}.phT{font-size:.9rem;line-height:1.6}.phOpt .adMini{justify-self:start}
 @media(max-width:600px){.gFoot .gSen{width:60px;height:66px}.gCrowd{grid-template-columns:repeat(6,1fr)}.gCrowd .gIcon:nth-child(n+19){display:none}}
 @media(prefers-reduced-motion:reduce){#guideOv *{animation:none!important}}
+/* v22: 文字の二重（影）をやめて読みやすく */
+button,.tabs button,.tabs button.on,.tabs button:nth-child(n).on,#run,#runFloat,#rankShow,#rankShowC,button[style*="gradient"]{text-shadow:0 1px 0 rgba(0,0,0,.18)!important;letter-spacing:.02em!important}
+h2,.tabpane>h2,.ttl,.gtoast.promo,.hero p{text-shadow:0 2px 0 rgba(0,0,0,.22)!important}
+.guideBtn{font-size:1.1rem!important;background:#ffe066!important;color:#1b2a41!important;padding:10px 20px 10px 10px!important}
+.guideBtn span{line-height:1.4;text-align:left}
+.adMini,.gCtl button,.adSeg button,#tkCard .btns button,#tkCard .tkQs .qbtns button{font-weight:800!important}
 </style>
 </head>
 <body>
@@ -3114,7 +3120,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  window.openGuide=function(kind){G=GUIDES[kind]||GUIDES.game;ov.querySelector('.gTitle').textContent=kind==='ad'?'広告の 作り方':'ゲームの せつめい';playing=true;ov.classList.add('on');show(0)};
  /* ボタンを置く：ルールタブ・広告タブ・上の帯 */
  function btn(kind,label){const b=document.createElement('button');b.className='guideBtn';b.innerHTML='<i class="sensei s0"></i><span>'+label+'</span>';b.onclick=()=>openGuide(kind);return b}
- const rules=document.querySelector('.tabpane[data-pane="rules"]');if(rules){const h=rules.querySelector('h2');rules.insertBefore(btn('game','AI先生が しゃべって 説明するよ（スタート）'),h?h.nextSibling:rules.firstChild)}
+ const rules=document.querySelector('.tabpane[data-pane="rules"]');if(rules){const h=rules.querySelector('h2');rules.insertBefore(btn('game','▶ スタート：AI先生が しゃべって 説明するよ'),h?h.nextSibling:rules.firstChild)}
  /* 広告タブ：説明ボタン・お手本・命令文ヒント */
  function tplPrompt(t){
   const sp=[t.sp1,t.sp2,t.sp3].filter(Boolean);
