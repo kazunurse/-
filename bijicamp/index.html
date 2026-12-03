@@ -673,6 +673,40 @@ html.kidMode body{background:#eaf3fb!important}
 .kVoice .gIcon.av{width:46px!important;height:46px!important;flex:0 0 46px}
 .kFoot{text-align:center;margin-top:14px}
 .kJoin{margin-top:20px}
+/* v26: 進行ナビ */
+#flowBar{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:8900;width:min(760px,calc(100% - 20px));display:flex;align-items:center;gap:10px;background:#fffdf5;border:4px solid #1b2a41;border-radius:20px;padding:6px 10px;box-shadow:0 6px 0 #1b2a41;color:#1b2a41}
+#flowBar .fbSen{width:52px;height:58px}
+.fbMid{flex:1;min-width:0}.fbNo{font-size:.75rem;font-weight:800;color:#556}.fbT{font-size:1rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis}.fbT b{color:#e8590c}
+.fbProg{height:6px;background:#e9ecef;border-radius:3px;margin-top:4px;overflow:hidden}.fbProg i{display:block;height:100%;background:linear-gradient(90deg,#69db7c,#2a9df4)}
+.fbBtns{display:flex;gap:6px}.fbBtns button{font-size:.85rem!important;padding:6px 10px!important;background:#fff!important;color:#1b2a41!important}
+.fbBtns .go{font-size:1.15rem!important;padding:8px 18px!important;background:#f76707!important;color:#fff!important;animation:fbPulse 1.8s infinite}
+@keyframes fbPulse{50%{transform:scale(1.06)}}
+#flowBar.mini{width:auto;left:auto;right:10px;transform:none;padding:0;border:0;background:none;box-shadow:none}
+#flowBar.mini button{display:flex;align-items:center;gap:6px;background:#ffe066!important;color:#1b2a41!important;font-size:.9rem!important}#flowBar.mini .sensei{width:30px;height:34px}
+#syncChip{bottom:96px!important}
+body{padding-bottom:90px}
+.flowStartBtn{background:#69db7c!important;font-size:1.15rem!important}
+@media(max-width:600px){#flowBar .fbSen{display:none}.fbT{font-size:.85rem}.fbBtns .go{font-size:1rem!important;padding:6px 12px!important}}
+/* v26: オープニング */
+#opOv{position:fixed;inset:0;z-index:9800;display:flex;align-items:center;justify-content:center;padding:14px;background:linear-gradient(180deg,#4dabf7 0%,#a5d8ff 55%,#b2f2bb 100%);overflow:hidden;transition:opacity .5s}
+#opOv.out{opacity:0;pointer-events:none}
+.opSky i{position:absolute;width:160px;height:56px;background:#fff;border-radius:40px;opacity:.85;animation:opCloud 28s linear infinite}
+.opSky i:nth-child(1){top:8%;left:-20%}.opSky i:nth-child(2){top:22%;left:-40%;animation-duration:36s;transform:scale(.7)}.opSky i:nth-child(3){top:62%;left:-30%;animation-duration:32s}.opSky i:nth-child(4){top:40%;left:-60%;animation-duration:42s;transform:scale(.5)}.opSky i:nth-child(5){top:78%;left:-50%;animation-duration:38s}
+@keyframes opCloud{to{left:120%}}
+.opBox{position:relative;text-align:center;color:#1b2a41;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:900px}
+.opSub{font-weight:900;letter-spacing:.2em;background:#1b2a41;color:#fff;border-radius:999px;padding:4px 18px;animation:gPop .6s .2s both}
+.opTitle{display:flex;flex-direction:column;line-height:1.05;font-weight:900;font-size:clamp(2.6rem,10vw,5.6rem);color:#fff;text-shadow:0 5px 0 #1b2a41,4px 0 0 #1b2a41,-4px 0 0 #1b2a41,0 -4px 0 #1b2a41,4px 4px 0 #1b2a41,-4px 4px 0 #1b2a41;animation:opTitle 1s .3s both cubic-bezier(.2,1.5,.4,1)}
+.opTitle span:last-child{color:#ffe066}
+@keyframes opTitle{from{opacity:0;transform:scale(.3) rotate(-10deg)}to{opacity:1;transform:rotate(-3deg)}}
+.opLead{font-size:clamp(1rem,2.6vw,1.35rem);font-weight:800;background:#fff;border:3px solid #1b2a41;border-radius:16px;padding:8px 16px;animation:gPop .6s .9s both}
+.opCast{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.opCast .pav{width:64px;height:64px;animation:opJump 1.2s infinite alternate ease-in-out}
+@keyframes opJump{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.opBtns{display:flex;flex-direction:column;align-items:center;gap:10px;animation:gPop .6s 1.2s both}
+.opMain{font-size:clamp(1.4rem,4vw,2rem)!important;padding:14px 48px!important;background:#f76707!important;color:#fff!important;border-radius:20px!important;animation:fbPulse 1.6s infinite}
+.opSub2{font-size:1rem!important;background:#fff!important;color:#1b2a41!important}
+.opSen{position:absolute;right:-110px;bottom:-10px;width:120px;height:140px;animation:senW 2.4s ease-in-out infinite}
+@media(max-width:900px){.opSen{display:none}}
+@media(prefers-reduced-motion:reduce){#opOv *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -3432,8 +3466,8 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  const KID_ROOM=(qs.get('room')||'').replace(/[^0-9A-Za-z]/g,'').slice(0,8);
  const api={
   async get(room,extra){const u=GAS+'?a=get&room='+encodeURIComponent(room)+(extra||'');const r=await fetch(u,{cache:'no-store'});return r.json()},
-  async put(room,key,obj){const r=await fetch(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'put',room,key,json:JSON.stringify(obj)})});return r.json()},
-  async clear(room){const r=await fetch(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'clear',room})});return r.json()}
+  async put(room,key,obj){const r=await fetch(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'put',room,key,token:key==='host'?window.__hostToken:undefined,json:JSON.stringify(obj)})});return r.json()},
+  async clear(room){const r=await fetch(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'clear',room,token:window.__hostToken})});return r.json()}
  };
  window.__syncApi=api;
  const PRICE_STEP=5;
@@ -3447,7 +3481,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  const S=()=>{state.sync=state.sync||{};return state.sync};
  let pollT=null,pushT=null,lastT=0,applied={},seen={},busy=false,reviewing={};
  function newRoom(){const ch='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';let s='';for(let i=0;i<5;i++)s+=ch[Math.floor(Math.random()*ch.length)];return s}
- function kidUrl(room){return location.origin+location.pathname.replace(/index\.html$/,'')+'?room='+room}
+ function kidUrl(room){return 'https://kazunurse.github.io/-/bijicamp/?room='+room}
  function resultsFor(){
   const K=Math.max(maxRun(),state.stage);const P=persons().filter(r=>r.name);
   const fin=P.map(r=>({r,f:ledgerPerson(r,K).final})).sort((a,b)=>b.f-a.f);
@@ -3522,7 +3556,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   chip.style.display=s.on?'flex':'none';chip.innerHTML='<i></i>連動中 '+esc(s.room||'')+'　'+(msg?esc(msg):live+'台');chip.classList.toggle('err',!!msg);
   const st=document.getElementById('syncState');if(st)st.innerHTML=s.on?('<b>連動中</b>　つながっている端末：'+live+'台'+(msg?'　<span style="color:#c92a2a">'+esc(msg)+'</span>':'')):'とまっています';
  }
- function start(){const s=S();if(!s.room)s.room=newRoom();s.on=true;save();lastT=0;applied={};clearInterval(pollT);pollT=setInterval(poll,3000);poll();pushNow();render();setStatus()}
+ function start(){const s=S();if(!s.room)s.room=newRoom();if(!s.token){const a=new Uint8Array(18);crypto.getRandomValues(a);s.token=[...a].map(x=>x.toString(16).padStart(2,'0')).join('')}window.__hostToken=s.token;s.on=true;save();lastT=0;applied={};clearInterval(pollT);pollT=setInterval(poll,3000);poll();pushNow();render();setStatus()}
  function stop(){const s=S();s.on=false;save();clearInterval(pollT);render();setStatus()}
  function render(){
   const s=S();const url=s.room?kidUrl(s.room):'';
@@ -3532,14 +3566,14 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   ov.querySelector('.syX').onclick=()=>ov.classList.remove('on');
   const b1=document.getElementById('syStart');if(b1)b1.onclick=start;
   const b2=document.getElementById('syStop');if(b2)b2.onclick=stop;
-  const b3=document.getElementById('syNew');if(b3)b3.onclick=()=>{if(!confirm('へやを 作りなおすと、子どもの 端末は 新しい QRコードで 入りなおしに なります。いいですか？'))return;S().room=newRoom();save();start()};
+  const b3=document.getElementById('syNew');if(b3)b3.onclick=()=>{if(!confirm('へやを 作りなおすと、子どもの 端末は 新しい QRコードで 入りなおしに なります。いいですか？'))return;S().room=newRoom();S().token='';save();start()};
   const q=document.getElementById('syQr');if(q&&url){if(window.QRCode){q.innerHTML='';new QRCode(q,{text:url,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}else q.innerHTML='<div class="sub">（QRコードは ネットが あると 出ます）</div>'}
   setStatus();
  }
  window.openSync=function(){ov.classList.add('on');render()};
  const rules=document.querySelector('.tabpane[data-pane="rules"]');
  if(rules){const b=document.createElement('button');b.className='guideBtn';b.innerHTML='<i class="pav pa7"></i><span>③ みんなの 端末と つなぐ（連動モード）</span>';b.onclick=openSync;const g=[...rules.querySelectorAll('.guideBtn')].pop();rules.insertBefore(b,g?g.nextSibling:rules.firstChild)}
- if(S().on){pollT=setInterval(poll,3000);setTimeout(()=>{poll();pushNow()},800)}
+ window.__hostToken=S().token;if(S().on){pollT=setInterval(poll,3000);setTimeout(()=>{poll();pushNow()},800)}
  setStatus();
 
  /* ================= 子どもの端末（子） ================= */
@@ -3610,6 +3644,90 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   }
   draw();
  }
+})();
+
+/* ===== v26：進行ナビ（AI先生が しゃべりながら「つぎへ」で ゲームを すすめる） ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const TODO=['行き先を えらんでね','宿と 値段を きめてね','タイトルと キャッチコピーを 考えてね','観光スポットを 3つ えらんでね','広告を 作って 貼ってね','さいごの 仕上げを してね'];
+ const NEED=[['dest','行き先'],['inn','宿'],['title','タイトル'],['sp1','観光スポット']];
+ function players(){return persons().filter(r=>r.name)}
+ function missing(k){const P=players();const need=NEED.slice(0,Math.min(k,4));const out=[];P.forEach(r=>{const m=need.filter(n=>!r[n[0]]).map(n=>n[1]);if(m.length)out.push(r.name+'（'+m.join('・')+'）')});return out}
+ function steps(){
+  const S=[];
+  S.push({t:'みんなの スマホと つなごう',say:'まずは、みんなの スマホと つなごう！ 画面の QRコードを 読んで、社長の 登録を してね。',go:()=>{try{openSync();const b=document.getElementById('syStart');if(b&&!(state.sync&&state.sync.on))b.click()}catch(e){}}});
+  S.push({t:'ゲームの せつめい',say:'みんな そろったかな？ じゃあ、ゲームの せつめいを するよ！',go:()=>{try{document.getElementById('syncOv').classList.remove('on')}catch(e){};openGuide('game')}});
+  S.push({t:'発表の じゅんばんを きめよう',say:'発表の じゅんばんを、ルーレットで きめよう！',go:()=>{try{openOrder()}catch(e){}}});
+  for(let k=1;k<=6;k++){
+   S.push({t:(k===6?'さいごの ターン':k+'回目の ターン')+'：'+TODO[k-1],say:(k===6?'さいごの ターン！ ':k+'回目の ターン！ ')+'スマホで、'+TODO[k-1]+'。できたら 手を あげてね！',go:()=>{closeAll();const f=state.stage;state.stage=k;save();renderStage();renderResults();try{markNeed()}catch(e){};if(k<=f)showTurn(k,Math.max(0,k-1));showTab('input')},quiet:true});
+   S.push({t:k+'回目：お客さん 100人に 見せる',say:'みんな できたかな？ それじゃあ、お客さん 100人に 見せるよ！ どの ツアーに あつまるかな？',check:()=>missing(k),go:()=>{closeAll();if(players().length){const before=state.rows.length;state.rows=state.rows.filter(r=>r.name||r.parent||r.title||r.sp1);if(state.rows.length!==before){save();try{renderInputs()}catch(e){}}}state.stage=k;runCycleNow()}});
+   S.push({t:k+'回目の ランキング発表',say:k+'回目の ランキングを 発表するよ！',go:()=>{closeAll();showTab('rank');setTimeout(()=>rankShow('cycle'),300)},quiet:true});
+   if(k===5)S.push({t:'広告大賞の 発表',say:'つぎは、広告大賞の 発表だよ！ お客さんを いちばん 連れてきた 広告は どれかな？',go:()=>{closeAll();showTab('ads');setTimeout(()=>{const b=document.getElementById('adAwardShow');if(b)b.click();else v18speak('まだ 広告の 記録が ないよ。',null,{})},500)},quiet:true});
+  }
+  S.push({t:'ぜんたいの ランキング発表',say:'いよいよ、さいごの 発表だよ！ ゆうしょうは だれかな？',go:()=>{closeAll();showTab('rank');setTimeout(()=>rankShow('all'),300)},quiet:true});
+  S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}}});
+  return S;
+ }
+ function closeAll(){['syncOv','joinOv','ordOv','tkOv','guideOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
+ const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
+ function idx(){return Math.max(0,Math.min(steps().length,Number(state.flowStep||0)))}
+ function render(){
+  const S=steps();const i=idx();const cur=S[i];
+  if(state.flowHide){bar.className='mini';bar.innerHTML='<button id="fbOpen"><i class="sensei s0"></i>進行ナビ</button>';document.getElementById('fbOpen').onclick=()=>{state.flowHide=0;save();render()};return}
+  bar.className='';
+  bar.innerHTML='<i class="sensei s0 fbSen"></i><div class="fbMid"><div class="fbNo">ステップ '+Math.min(i+1,S.length)+' / '+S.length+'</div><div class="fbT">'+(cur?'つぎは：<b>'+cur.t+'</b>':'<b>ぜんぶ おわったよ！ おつかれさま！</b>')+'</div><div class="fbProg"><i style="width:'+Math.round(i/S.length*100)+'%"></i></div></div>'+
+   '<div class="fbBtns"><button id="fbBack" title="ひとつ もどる">もどる</button>'+(cur?'<button id="fbGo" class="go">つぎへ ▶</button>':'<button id="fbReset" class="go">さいしょから</button>')+'<button id="fbHide" title="小さくする">ー</button></div>';
+  const go=document.getElementById('fbGo');if(go)go.onclick=next;
+  document.getElementById('fbBack').onclick=()=>{state.flowStep=Math.max(0,i-1);save();render();const p=steps()[state.flowStep];if(p)say('もどったよ。つぎは、'+p.t)};
+  const rs=document.getElementById('fbReset');if(rs)rs.onclick=()=>{if(!confirm('進行ナビを さいしょに もどしますか？（データは けしません）'))return;state.flowStep=0;save();render()};
+  document.getElementById('fbHide').onclick=()=>{state.flowHide=1;save();render()};
+ }
+ function next(){
+  const S=steps();const i=idx();const cur=S[i];if(!cur)return;
+  if(cur.check){const m=cur.check();if(m.length&&!confirm('まだ 入力が おわっていない 社長が いるよ：\n'+m.join('\n')+'\n\nこのまま すすめますか？')){say('まだ の 社長が いるよ。もう少し まってね。');return}}
+  say(cur.say);
+  state.flowStep=i+1;save();render();
+  setTimeout(()=>{try{cur.go()}catch(e){console.error(e)}},cur.quiet?50:900);
+ }
+ window.flowNext=next;
+ render();
+ document.addEventListener('keydown',e=>{if(e.key==='PageDown'&&!e.target.closest('input,textarea,select')){e.preventDefault();next()}});
+ /* ルールタブにも 入口 */
+ const rules=document.querySelector('.tabpane[data-pane="rules"]');
+ if(rules){const b=document.createElement('button');b.className='guideBtn flowStartBtn';b.innerHTML='<i class="sensei s2"></i><span>▶ 進行ナビで はじめる（つぎへ を押すだけ）</span>';b.onclick=()=>{state.flowHide=0;if(!state.flowStep){state.flowStep=0}save();render();next()};const h=rules.querySelector('h2');rules.insertBefore(b,h?h.nextSibling:rules.firstChild)}
+})();
+/* ===== v26：オープニング画面（ゲームを はじめる／つづきから） ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const ov=document.createElement('div');ov.id='opOv';
+ const hasGame=()=>Object.keys(state.cycles||{}).length>0||(state.flowStep||0)>0||persons().some(r=>r.name);
+ function render(){
+  ov.innerHTML='<div class="opSky"><i></i><i></i><i></i><i></i><i></i></div><div class="opBox">'+
+   '<div class="opSub">AIビジネスキャンプ</div><div class="opTitle"><span>ビジキャン</span><span>ツアーランド</span></div>'+
+   '<div class="opLead">旅行会社の 社長に なって、AIの お客さん 100人に ツアーを 売ろう！</div>'+
+   '<div class="opCast">'+[0,1,2,3,4,5,6,7].map(k=>'<i class="pav pa'+k+'" style="animation-delay:'+(k*0.12)+'s"></i>').join('')+'</div>'+
+   '<div class="opBtns"><button id="opNew" class="opMain">ゲームを はじめる</button>'+(hasGame()?'<button id="opCont" class="opSub2">つづきから</button>':'')+'<button id="opSkip" class="opSub2">先生の 画面へ</button></div>'+
+   '<i class="sensei s0 opSen"></i></div>';
+  document.getElementById('opNew').onclick=()=>{
+   if(hasGame()&&!confirm('新しい ゲームを はじめますか？\nいまの 社長・ツアー・結果・広告は きえて、さいしょから に なります。\n（のこしたい ときは「キャンセル」→「つづきから」）'))return;
+   if(hasGame()){try{if(typeof ringBackup==='function')ringBackup()}catch(e){}
+    state.rows=[];state.cycles={};state.stage=1;state.adGallery=[];state.presentOrder=[];state.flowStep=0;state.flowHide=0;state.sync={};state.joinShown=1;state.mapPos={};state.mapDone={};
+    save();try{renderInputs();renderResults();renderStage()}catch(e){}}
+   else{state.flowStep=0;state.flowHide=0;state.joinShown=1;save()}
+   try{SFX.fanfare()}catch(e){}
+   window.v18speak&&v18speak('ようこそ！ ビジキャン ツアーランドへ！ きょうは みんなが 旅行会社の 社長だよ！',null,{rate:1.02,pitch:1.2});
+   close();setTimeout(()=>{try{location.hash='';}catch(e){};const b=document.getElementById('fbGo');if(b)b.click()},4200);
+  };
+  const c=document.getElementById('opCont');if(c)c.onclick=()=>{try{SFX.good()}catch(e){};close();window.v18speak&&v18speak('つづきから はじめるよ！',null,{pitch:1.2})};
+  document.getElementById('opSkip').onclick=close;
+ }
+ function close(){ov.classList.add('out');setTimeout(()=>ov.remove(),500)}
+ window.openOpening=function(){if(!ov.isConnected)document.body.appendChild(ov);ov.classList.remove('out');render()};
+ const jo=document.getElementById('joinOv');if(jo)jo.classList.remove('on');
+ openOpening();
+ const rules=document.querySelector('.tabpane[data-pane="rules"]');
+ if(rules){const b=document.createElement('button');b.className='guideBtn';b.innerHTML='<i class="sensei s0"></i><span>オープニング画面を 出す</span>';b.onclick=openOpening;rules.appendChild(b)}
 })();
 </script>
 </body>
