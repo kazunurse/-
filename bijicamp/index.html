@@ -565,6 +565,31 @@ h2,.tabpane>h2,.ttl,.gtoast.promo,.hero p{text-shadow:0 2px 0 rgba(0,0,0,.22)!im
 .guideBtn{font-size:1.1rem!important;background:#ffe066!important;color:#1b2a41!important;padding:10px 20px 10px 10px!important}
 .guideBtn span{line-height:1.4;text-align:left}
 .adMini,.gCtl button,.adSeg button,#tkCard .btns button,#tkCard .tkQs .qbtns button{font-weight:800!important}
+/* v23: ターン紹介 */
+#turnOv{position:fixed;inset:0;z-index:9400;display:none;align-items:center;justify-content:center;padding:14px;background:radial-gradient(circle at 50% 45%,#3b2f7a 0%,#141b3d 65%)}
+#turnOv.on{display:flex}
+.tBox{width:min(900px,100%);display:flex;flex-direction:column;align-items:center;gap:18px}
+.tBoard{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:nowrap;padding:70px 12px 12px;width:100%}
+.tSq{flex:1;max-width:130px;background:#fff;border:4px solid #1b2a41;border-radius:16px;padding:8px 4px;text-align:center;box-shadow:0 5px 0 #1b2a41;color:#1b2a41;transition:all .3s}
+.tSq b{display:block;font-size:1.5rem;line-height:1.1}.tSq span{font-size:.78rem;font-weight:800}
+.tSq.done{background:#d3f9d8}.tSq.now{background:#ffe066}
+.tSq.flash{animation:tFlash .6s 3}
+@keyframes tFlash{50%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(255,224,102,.7),0 5px 0 #1b2a41}}
+.tTok{position:absolute;width:64px;height:72px;left:0;top:0;transition:left .38s cubic-bezier(.3,.7,.4,1),top .38s;z-index:2}
+.tTok.hop{animation:tHop .42s ease}
+@keyframes tHop{40%{transform:translateY(-28px)}100%{transform:none}}
+.tBanner{background:linear-gradient(135deg,#ff6b6b,#f59f00);border:5px solid #1b2a41;border-radius:24px;padding:16px 26px;text-align:center;color:#fff;box-shadow:0 8px 0 #1b2a41;opacity:0;transform:scale(.3) rotate(-8deg)}
+.tBanner.in{animation:tBan .7s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tBan{to{opacity:1;transform:scale(1) rotate(-2deg)}}
+.tBox.last .tBanner{background:linear-gradient(135deg,#7048e8,#e64980)}
+.tNum{font-size:clamp(2.2rem,8vw,4.4rem);font-weight:900;line-height:1.15;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tTodo{font-size:clamp(1.05rem,3vw,1.5rem);font-weight:800;margin-top:6px}.tTodo b{background:#fff;color:#1b2a41;border-radius:10px;padding:2px 10px;display:inline-block;margin-top:4px}
+.tShow{margin-top:10px;font-size:.95rem;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}.tShow span{background:rgba(255,255,255,.25);border:2px solid #fff;border-radius:999px;padding:2px 10px}
+.tGo{font-size:1.4rem!important;padding:10px 40px!important;background:#37b24d!important;color:#fff!important;opacity:0;transform:translateY(20px);transition:all .4s}
+.tGo.in{opacity:1;transform:none}
+.turnAgain{margin-left:10px;font-size:.8rem!important;padding:3px 10px!important;background:#ffe066!important;color:#1b2a41!important;box-shadow:0 3px 0 #1b2a41!important}
+@media(max-width:600px){.tSq span{display:none}.tSq b{font-size:1.2rem}.tTok{width:46px;height:52px}}
+@media(prefers-reduced-motion:reduce){#turnOv *{animation:none!important;transition:none!important}.tBanner,.tGo{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -3162,6 +3187,53 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    };
   }
  };
+})();
+
+/* ===== v23：ターン紹介（マリオパーティー風）＝回が進むと、すごろくでコマが進んで「○回目の ターン！」 ===== */
+(function(){
+ const TODO=['行き先を えらぶ','宿と 値段を きめる','タイトルと キャッチコピーを 作る','旅行スケジュール（観光スポット 3つ）を 作る','広告を 作って、ミニ発表！','さいごの ピッチ！ ぜんぶで 勝負！'];
+ const SHORT=['行き先','宿・値段','タイトル','スケジュール','広告','さいご'];
+ const HEADS=['行き先','宿・値段','タイトル・コピー','観光スポット','広告'];
+ const ov=document.createElement('div');ov.id='turnOv';document.body.appendChild(ov);
+ let timers=[];
+ function close(){timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){};ov.classList.remove('on')}
+ ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.tGo'))close()});
+ window.showTurn=function(n,from){
+  n=Math.max(1,Math.min(6,n|0));from=Math.max(0,Math.min(n,(from==null?n-1:from)|0));
+  timers.forEach(clearTimeout);timers=[];
+  const last=n===6;const st=STAGES[n-1];
+  const show=(st.show||[]).map((v,i)=>v?HEADS[i]:null).filter(Boolean);
+  ov.innerHTML='<div class="tBox'+(last?' last':'')+'">'+
+   '<div class="tBoard">'+[1,2,3,4,5,6].map(k=>'<div class="tSq'+(k<n?' done':'')+(k===n?' now':'')+'" data-k="'+k+'"><b>'+k+'</b><span>'+SHORT[k-1]+'</span></div>').join('')+'<i class="sensei s0 tTok"></i></div>'+
+   '<div class="tBanner"><div class="tNum">'+(last?'さいごの ターン！':n+'回目の ターン！')+'</div><div class="tTodo">こんどは：<b>'+TODO[n-1]+'</b></div>'+
+   '<div class="tShow">お客さんに 見せるもの：'+show.map(x=>'<span>'+x+'</span>').join('')+'</div></div>'+
+   '<button class="tGo">スタート！</button></div>';
+  ov.classList.add('on');
+  const tok=ov.querySelector('.tTok');const sqs=[...ov.querySelectorAll('.tSq')];
+  const place=k=>{const s=sqs[Math.max(0,k-1)];if(!s)return;const b=ov.querySelector('.tBoard').getBoundingClientRect(),r=s.getBoundingClientRect();tok.style.left=(r.left-b.left+r.width/2-tok.offsetWidth/2)+'px';tok.style.top=(r.top-b.top-tok.offsetHeight+18)+'px'};
+  place(from||1);if(!from)tok.style.opacity='0';
+  let t=500;
+  if(!from){timers.push(setTimeout(()=>{tok.style.opacity='1';tok.classList.add('hop');place(1)},t));t+=500}
+  for(let k=Math.max(from,1)+(from?1:0);k<=n;k++){
+   if(!from&&k===1)continue;
+   timers.push(setTimeout(()=>{tok.classList.remove('hop');void tok.offsetWidth;tok.classList.add('hop');place(k);try{SFX.pop()}catch(e){}},t));t+=520;
+  }
+  timers.push(setTimeout(()=>{sqs[n-1].classList.add('flash');ov.querySelector('.tBanner').classList.add('in');try{last?SFX.fanfare():SFX.good()}catch(e){};try{burst&&burst(['★','✦','●'],last?30:16,1800)}catch(e){}
+   tok.className='sensei s2 tTok hop';place(n);
+   window.v18speak&&v18speak((last?'さいごの ターン！ ':n+'回目の ターン！ ')+'こんどは、'+TODO[n-1].replace(/（.*?）/,''),null,{rate:1.05,pitch:1.2})},t+150));
+  timers.push(setTimeout(()=>ov.querySelector('.tGo').classList.add('in'),t+900));
+ };
+ /* 回が すすんだら 自動で 出す */
+ let lastStage=state.stage;
+ const prevRS=renderStage;
+ renderStage=function(){
+  prevRS.apply(this,arguments);
+  if(state.stage>lastStage){const f=lastStage;lastStage=state.stage;setTimeout(()=>showTurn(state.stage,f),250)}
+  else lastStage=state.stage;
+  const d=document.getElementById('stageDesc');
+  if(d&&!d.querySelector('.turnAgain')){const b=document.createElement('button');b.className='turnAgain';b.textContent='ターン紹介を 見る';b.onclick=e=>{e.preventDefault();showTurn(state.stage,0)};d.appendChild(b)}
+ };
+ try{renderStage()}catch(e){}
 })();
 </script>
 </body>
