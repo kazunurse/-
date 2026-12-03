@@ -790,6 +790,24 @@ html.kidMode body>#kDice.on{display:flex!important}
 .gcmImg{position:relative;height:180px;background:#e8e8ed}.gcmImg img{width:100%;height:100%;object-fit:cover}.gcmImg em{position:absolute;left:10px;top:10px;font-style:normal;background:#1d1d1f;color:#fff;font-weight:900;border-radius:50%;width:44px;height:44px;line-height:44px}
 .gcmBody{padding:12px 16px}.gcmBody b{display:block;font-size:22px}.gcmBody span{display:block;color:#424245;font-size:16px;margin-top:4px}
 .kNote{background:#f5f5f7;color:#1d1d1f;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.55;margin:6px 0}
+.dcCard{margin:10px auto 0;max-width:560px;background:#fff;color:#1d1d1f;border-radius:16px;padding:12px 16px;text-align:center}.dcCard small{display:block;color:#6e6e73;font-weight:700;font-size:13px}.dcCard b{display:block;font-size:clamp(20px,3vw,28px);line-height:1.4;margin:4px 0}.dcCard span{display:block;color:#6e6e73;font-size:13px}
+.kCardQ{background:#fff;color:#1d1d1f;border-radius:14px;padding:10px 12px;margin:8px 0}.kCardQ small{display:block;color:#6e6e73;font-size:12px;font-weight:700}.kCardQ b{display:block;font-size:19px;line-height:1.45}
+#qtOv{position:fixed;inset:0;z-index:9460;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.6)}#qtOv.on{display:flex}
+.qtBox{width:min(900px,100%);max-height:96vh;overflow:auto;background:#f5f5f7;color:#1d1d1f;border-radius:22px;padding:20px 24px}
+.qtHead{display:flex;gap:12px;align-items:center;margin-bottom:12px}.qtHead .sensei{width:64px;height:64px;flex:none}.qtT{font-size:28px;font-weight:900}.qtS{color:#6e6e73;font-size:15px;font-weight:600}.qtNo{margin-left:auto;background:#1d1d1f;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800}
+.qtQ{background:#fff;border-radius:16px;padding:18px 20px;font-size:clamp(22px,3.2vw,34px);font-weight:900;line-height:1.45;text-align:center}
+.qtCh{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.qtC{background:#fff;border-radius:14px;padding:14px;text-align:center;font-size:clamp(18px,2.4vw,26px);font-weight:800;border:3px solid transparent}
+.qtC em{display:block;font-style:normal;color:#6e6e73;font-size:15px}.qtC.ok{border-color:#2b8a3e;background:#ebfbee}.qtC.ng{opacity:.45}.qtC small{display:block;font-size:13px;color:#2b8a3e;font-weight:700;margin-top:4px}
+.qtTime{height:10px;background:#d2d2d7;border-radius:6px;margin:12px 0;overflow:hidden}.qtTime i{display:block;height:100%;background:#1d1d1f;transition:width 1s linear}
+.qtLast{text-align:center;font-weight:900;font-size:20px;margin:-4px 0 6px}
+.qtExp{background:#fff;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:17px}
+.qtWho{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qtWho span{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:14px;color:#86868b;cursor:pointer}.qtWho .pav{width:28px;height:28px}.qtWho span.done{color:#1d1d1f}.qtWho span.win{color:#2b8a3e;background:#ebfbee}
+.qtBtns{display:flex;gap:10px;justify-content:center;margin-top:14px}.qtBtns button{background:#1d1d1f;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:18px;font-weight:800;cursor:pointer}.qtBtns .qtSub{background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}
+@media(max-width:600px){.qtCh{grid-template-columns:1fr}}
+#kQz{display:none}html.kidMode body>#kQz.on{display:flex!important;position:fixed;inset:0;z-index:9476;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.6)}
+.kQb{background:#fff!important;color:#1d1d1f!important;text-align:center}.kQb .evT{color:#1d1d1f!important}.kQp{color:#6e6e73;font-weight:700;font-size:13px}.kQq{font-size:19px;font-weight:800;line-height:1.5;margin:6px 0 12px}
+.kQch{display:flex;flex-direction:column;gap:8px}.kQch button{display:flex;align-items:center;gap:10px;background:#f5f5f7;color:#1d1d1f;border:2px solid transparent;border-radius:14px;padding:14px;font-size:18px;font-weight:800;text-align:left}.kQch button em{font-style:normal;background:#1d1d1f;color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;flex:none}.kQch button.on{border-color:#1c7ed6;background:#e7f5ff}
+.kQw{margin-top:10px;color:#1c7ed6;font-weight:800}.kQres{font-size:26px;font-weight:900;margin:6px 0}.kQres.ok{color:#2b8a3e}.kQres.ng{color:#6e6e73}.kQa{font-size:17px}.kQe{color:#424245;font-size:14px;margin:6px 0 12px}#kQok{width:100%;background:#1d1d1f;color:#fff;border:0;border-radius:14px;padding:14px;font-size:18px;font-weight:900}
 </style>
 </head>
 <body>
@@ -3600,7 +3618,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   return out;
  }
  function hostDoc(){
-  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):''}}),tc:state.tcAsk||null,res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
+  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):''}}),tc:state.tcAsk||null,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[]}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
  }
  function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
  let pushing=false,pushAgain=false,lastPush=0;
@@ -3654,11 +3672,11 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  const ov=document.createElement('div');ov.id='syncOv';document.body.appendChild(ov);
  const chip=document.createElement('button');chip.id='syncChip';chip.onclick=()=>openSync();document.body.appendChild(chip);
  function setStatus(msg){
-  const s=S();const now=Date.now();const live=Object.keys(seen).filter(k=>now-seen[k]<45000).length;
+  const s=S();const now=Date.now();const live=Object.keys(seen).filter(k=>now-seen[k]<75000).length;
   chip.style.display=s.on?'flex':'none';chip.innerHTML='<i></i>連動中 '+esc(s.room||'')+'　'+(msg?esc(msg):live+'台');chip.classList.toggle('err',!!msg);
   const st=document.getElementById('syncState');if(st)st.innerHTML=s.on?('<b>連動中</b>　つながっている端末：'+live+'台'+(msg?'　<span style="color:#c92a2a">'+esc(msg)+'</span>':'')):'とまっています';
  }
- function start(){const s=S();if(!s.room)s.room=newRoom();if(!s.token){const a=new Uint8Array(18);crypto.getRandomValues(a);s.token=[...a].map(x=>x.toString(16).padStart(2,'0')).join('')}window.__hostToken=s.token;s.on=true;save();lastT=0;applied={};clearInterval(pollT);pollT=setInterval(poll,2000);poll();pushNow();render();setStatus()}
+ function start(){const s=S();if(!s.room)s.room=newRoom();if(!s.token){const a=new Uint8Array(18);crypto.getRandomValues(a);s.token=[...a].map(x=>x.toString(16).padStart(2,'0')).join('')}window.__hostToken=s.token;s.on=true;save();lastT=0;applied={};clearInterval(pollT);pollT=setInterval(poll,2500);poll();pushNow();render();setStatus()}
  function stop(){const s=S();s.on=false;save();clearInterval(pollT);render();setStatus()}
  function render(){
   const s=S();const url=s.room?kidUrl(s.room):'';
@@ -3675,7 +3693,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  window.openSync=function(){ov.classList.add('on');render()};
  const rules=document.querySelector('.tabpane[data-pane="rules"]');
  if(rules){const b=document.createElement('button');b.className='guideBtn';b.innerHTML='<i class="pav pa7"></i><span>③ みんなの 端末と つなぐ（連動モード）</span>';b.onclick=openSync;const g=[...rules.querySelectorAll('.guideBtn')].pop();rules.insertBefore(b,g?g.nextSibling:rules.firstChild)}
- window.__hostToken=S().token;if(S().on){pollT=setInterval(poll,2000);setTimeout(()=>{poll();pushNow()},800)}
+ window.__hostToken=S().token;if(S().on){pollT=setInterval(poll,2500);setTimeout(()=>{poll();pushNow()},800)}
  setStatus();
 
  /* ================= 子どもの端末（子） ================= */
@@ -3689,14 +3707,14 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const root=document.createElement('div');root.id='kid';document.body.appendChild(root);
   function send(){clearTimeout(sendT);dirty=true;sendT=setTimeout(async()=>{if(sending){send();return}sending=true;dirty=false;mark('おくっています…');let okk=false;try{const j=await api.put(room,'p_'+me.id,me);okk=!!(j&&j.ok);mark(okk?'先生に おくったよ ✓':(j&&j.error==='too_big'?'画像が 大きすぎるよ':'おくりなおしています…'));if(j&&j.error==='too_big')okk=true}catch(e){mark('おくりなおしています…')}sending=false;if(dirty)send();else if(!okk)setTimeout(()=>{if(!sending)send()},2500)},300)}
   function mark(t){const m=document.getElementById('kSend');if(m)m.textContent=t}
-  let pulling=0;async function pull(){if(pulling&&Date.now()-pulling<15000)return;pulling=Date.now();try{const j=await api.get(room,'&key=host');if(j&&j.ok){const h=(j.items||[]).find(x=>x.key==='host');if(h){let d;try{d=JSON.parse(h.json)}catch(e){}if(d){const first=!host;const seqUp=host&&d.seq>host.seq;kidDice(d.dice);kidTC(d);if(d.ev){if(!first&&d.ev.id!==window.__lastEv)setTimeout(()=>kidEvent(d.ev),seqUp?4500:0);window.__lastEv=d.ev.id}host=d;if(me.name&&!sending&&!(d.players||[]).some(p=>p.id===me.id)&&Date.now()-(window.__heal||0)>8000){window.__heal=Date.now();send()}if(!me.name&&document.getElementById('kName'))updJoin();else if(first||seqUp||!document.getElementById('kMain'))draw();else drawLive();if(seqUp)turn()}}else if(!host){root.innerHTML='<div class="kWait"><i class="sensei s1"></i><b>先生の PC を まっています…</b><span>へや '+esc(room)+'</span></div>'}}}catch(e){}pulling=0}
+  let pulling=0;async function pull(){if(pulling&&Date.now()-pulling<15000)return;pulling=Date.now();try{const j=await api.get(room,'&key=host');if(j&&j.ok){const h=(j.items||[]).find(x=>x.key==='host');if(h){let d;try{d=JSON.parse(h.json)}catch(e){}if(d){const first=!host;const seqUp=host&&d.seq>host.seq;kidDice(d.dice);kidTC(d);kidQuiz(d.quiz);if(d.ev){if(!first&&d.ev.id!==window.__lastEv)setTimeout(()=>kidEvent(d.ev),seqUp?4500:0);window.__lastEv=d.ev.id}host=d;if(me.name&&!sending&&!(d.players||[]).some(p=>p.id===me.id)&&Date.now()-(window.__heal||0)>8000){window.__heal=Date.now();send()}if(!me.name&&document.getElementById('kName'))updJoin();else if(first||seqUp||!document.getElementById('kMain'))draw();else drawLive();if(seqUp)turn()}}else if(!host){root.innerHTML='<div class="kWait"><i class="sensei s1"></i><b>先生の PC を まっています…</b><span>へや '+esc(room)+'</span></div>'}}}catch(e){}pulling=0}
   function kidDice(dc){
    let o=document.getElementById('kDice');if(!o){o=document.createElement('div');o.id='kDice';document.body.appendChild(o)}
    let bn=document.getElementById('kDBan');if(!bn){bn=document.createElement('div');bn.id='kDBan';document.body.appendChild(bn)}
    if(dc&&dc.pid!==me.id&&me.name){bn.innerHTML='🎲 いまは <b>'+esc(dc.name||'')+' 社長</b>が サイコロを ふる ばん！'+(dc.roll?' → <b>'+dc.roll+'</b> '+esc(dc.msg||''):'');bn.classList.add('on')}else bn.classList.remove('on');
    if(!dc||dc.pid!==me.id){o.classList.remove('on');return}
    if(dc.roll){if(window.__kDiceShown===dc.seq)return;window.__kDiceShown=dc.seq;
-    o.innerHTML='<div class="evBox"><div class="evT">サイコロ！</div><div class="kDNum">'+dc.roll+'</div><div class="kEvMe">'+esc(dc.msg||'')+'</div><button id="kDOk">OK</button></div>';o.classList.add('on');try{SFX.fanfare()}catch(e){};document.getElementById('kDOk').onclick=()=>o.classList.remove('on');return}
+    o.innerHTML='<div class="evBox"><div class="evT">サイコロ！</div><div class="kDNum">'+dc.roll+'</div><div class="kEvMe">'+esc(dc.msg||'')+''+(dc.card?'<div class="kCardQ"><small>チャンスカードの おだい</small><b>'+esc(dc.card)+'</b></div>':'')+(dc.done&&dc.card?'<div class="kEvMe">'+(dc.delta>0?'クリア！ +'+dc.delta+'万':'ざんねん… 0円')+'</div>':'')+'</div><button id="kDOk">OK</button></div>';o.classList.add('on');try{SFX.fanfare()}catch(e){};document.getElementById('kDOk').onclick=()=>o.classList.remove('on');return}
    if(window.__kDiceAsk===dc.seq&&o.classList.contains('on'))return;window.__kDiceAsk=dc.seq;
    o.innerHTML='<div class="evBox"><div class="evT">きみの ばん！</div><div class="kEvMe">大きな サイコロを たたこう！</div><button id="kDTap" class="kDTap">サイコロを たたく！</button></div>';o.classList.add('on');
    try{if(navigator.vibrate)navigator.vibrate(200)}catch(e){}
@@ -3716,6 +3734,20 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const pick=yes=>{me.tcAns={seq:tc.seq,yes:!!yes};if(yes&&!me.t2)me.t2={inn:'ホテル',price:20};saveMe();send();o.innerHTML='<div class="evBox tcK"><div class="evT">'+(yes?'先生に おくったよ！':'わかった！')+'</div><div class="tcKq">'+(yes?'2つ目の ツアーの 入力が 出るまで まってね':'また あとで 買えるかも')+'</div><button id="tcOk">OK</button></div>';document.getElementById('tcOk').onclick=()=>o.classList.remove('on')};
    document.getElementById('tcYes').onclick=()=>pick(1);document.getElementById('tcNo').onclick=()=>pick(0);
   }
+  function kidQuiz(z){
+   let o=document.getElementById('kQz');if(!o){o=document.createElement('div');o.id='kQz';document.body.appendChild(o)}
+   if(!me.name||!z){o.classList.remove('on');return}
+   const key=z.seq+'|'+(z.reveal?1:0)+'|'+(me.qa&&me.qa.seq===z.seq?me.qa.i:'');
+   if(window.__qzKey===key)return;window.__qzKey=key;
+   const mine=me.qa&&me.qa.seq===z.seq?me.qa.i:null;
+   const head='<div class="evT">クイズ タイム！</div><div class="kQp">'+esc(z.pref)+'</div><div class="kQq">'+esc(z.q)+'</div>';
+   if(z.reveal){const ok=mine===z.ans;
+    o.innerHTML='<div class="evBox kQb">'+head+'<div class="kQres '+(ok?'ok':'ng')+'">'+(mine==null?'こたえなかったね':ok?'せいかい！ +5万':'ざんねん…')+'</div><div class="kQa">こたえ：<b>'+'ABC'[z.ans]+' '+esc(z.ch[z.ans])+'</b></div><div class="kQe">'+esc(z.exp||'')+'</div><button id="kQok">OK</button></div>';
+    o.classList.add('on');try{ok?SFX.good():SFX.bad()}catch(e){};document.getElementById('kQok').onclick=()=>o.classList.remove('on');return}
+   o.innerHTML='<div class="evBox kQb">'+head+'<div class="kQch">'+z.ch.map((c,i)=>'<button data-qi="'+i+'" class="'+(mine===i?'on':'')+'"'+(mine!=null?' disabled':'')+'><em>'+'ABC'[i]+'</em>'+esc(c)+'</button>').join('')+'</div>'+(mine!=null?'<div class="kQw">こたえたよ！ 先生の 画面を 見てね</div>':'')+'</div>';
+   o.classList.add('on');try{if(mine==null&&navigator.vibrate)navigator.vibrate(120)}catch(e){}
+   o.querySelectorAll('[data-qi]').forEach(b=>b.onclick=()=>{me.qa={seq:z.seq,i:+b.dataset.qi};saveMe();send();try{SFX.tick()}catch(e){};window.__qzKey='';kidQuiz(z)});
+  }
   function kidEvent(ev){
    let o=document.getElementById('kEv');if(!o){o=document.createElement('div');o.id='kEv';document.body.appendChild(o)}
    const mine=(ev.hits||[]).find(h=>h.id===me.id);
@@ -3724,7 +3756,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    document.getElementById('kEvOk').onclick=()=>o.classList.remove('on');
   }
   function turn(){try{state.rows=host.players.map(p=>({id:p.id,name:p.name,avatar:p.av,dest:p.dest}));showTurn(host.stage,Math.max(0,host.stage-1))}catch(e){}}
-  setInterval(pull,2500);pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});setInterval(()=>{if(sending||document.hidden)return;api.put(room,'h_'+me.id,{hb:Date.now()}).catch(()=>{})},20000);setTimeout(()=>{api.put(room,'h_'+me.id,{hb:Date.now()}).catch(()=>{})},1500);
+  setInterval(pull,3000);pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});setInterval(()=>{if(sending||document.hidden)return;api.put(room,'h_'+me.id,{hb:Date.now()}).catch(()=>{})},30000);setTimeout(()=>{api.put(room,'h_'+me.id,{hb:Date.now()}).catch(()=>{})},1500);
   const PRF=Object.keys(PREF),INNS=Object.keys(INN);
   function draw(){
    if(!me.name){drawJoin();return}
@@ -3760,7 +3792,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml='<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div><div id="kSend" class="sub"></div></div>'+f2+ad+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v31</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v32</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=(el.tagName==='INPUT'&&el.type!=='checkbox')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const pr=document.getElementById('kPrompt');if(pr)pr.addEventListener('input',()=>{me.adPrompt=pr.value.slice(0,600);saveMe();send()});
@@ -3812,6 +3844,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    S.push({t:(k===6?'さいごの ターン':k+'回目の ターン')+'：'+TODO[k-1],say:(k===6?'さいごの ターン！ ':k+'回目の ターン！ ')+'スマホで、'+TODO[k-1]+'。できたら 手を あげてね！',go:()=>{closeAll();const f=state.stage;state.stage=k;save();renderStage();renderResults();try{markNeed()}catch(e){};if(k<=f)showTurn(k,Math.max(0,k-1));showTab('input')},quiet:true});
    S.push({t:k+'回目：お客さん 100人に 見せる',say:'みんな できたかな？ それじゃあ、お客さん 100人に 見せるよ！ どの ツアーに あつまるかな？',check:()=>missing(k),go:()=>{closeAll();if(players().length){const before=state.rows.length;state.rows=state.rows.filter(r=>r.name||r.parent||r.title||r.sp1);if(state.rows.length!==before){save();try{renderInputs()}catch(e){}}}state.stage=k;runCycleNow()}});
    S.push({t:k+'回目の ランキング発表',say:k+'回目の ランキングを 発表するよ！',go:()=>{closeAll();showTab('rank');setTimeout(()=>rankShow('cycle'),300)},quiet:true});
+   if(k%2===1)S.push({t:'クイズ タイム！',say:'クイズ タイム！',go:()=>{closeAll();try{openQuiz()}catch(e){}},quiet:true});
    if(k===1||k===3)S.push({t:'ツアーコンダクター タイム（2つ目の ツアー）',say:'ここで、ツアーコンダクター タイム！',go:()=>{closeAll();try{openTC()}catch(e){}},quiet:true});
    if(k%2===0)S.push({t:'サイコロ タイム！',say:'サイコロ タイム！ ひとりずつ、大きな サイコロを ふるよ！',go:()=>{closeAll();try{openDiceTime()}catch(e){}},quiet:true});
    S.push({t:(k===6?'さいごの イベント タイム！':'イベント タイム！'),say:'ここで… イベント タイム！ なにが おきるかな？',go:()=>{closeAll();try{openEvent()}catch(e){}},quiet:true});
@@ -3821,7 +3854,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}}});
   return S;
  }
- function closeAll(){['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
  function idx(){return Math.max(0,Math.min(steps().length,Number(state.flowStep||0)))}
@@ -3995,11 +4028,12 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const res=document.getElementById('diceResult'),act=document.getElementById('diceAction');
    if(res)res.innerHTML='';if(act)act.innerHTML='';
    try{diceResolve(r,n)}catch(e){console.error(e)}
-   const out=document.getElementById('dcRes');out.innerHTML='<div class="dcNum">'+n+'</div><div class="dcMsg">'+MEAN[n]+'</div>';
-   const a2=document.getElementById('dcAct');if(act&&a2){[...act.children].forEach(ch=>a2.appendChild(ch));a2.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>{a2.innerHTML='';const last=diceState().history.slice(-1)[0];setTurn({roll:n,msg:MEAN[n],delta:last?last.delta:0,done:1});out.insertAdjacentHTML('beforeend','<div class="dcMsg">'+(last&&last.delta>0?'+'+last.delta+'万！':'0円')+'</div>')},50)}))}
+   const h0=diceState().history.slice(-1)[0];const card=(n===3&&h0&&/：/.test(h0.note||''))?String(h0.note).split('：').slice(1).join('：'):'';
+   const out=document.getElementById('dcRes');out.innerHTML='<div class="dcNum">'+n+'</div><div class="dcMsg">'+MEAN[n]+'</div>'+(card?'<div class="dcCard"><small>チャンスカードの おだい</small><b>'+esc(card)+'</b><span>できたら「クリア」、できなかったら「失敗」を 先生が おしてね</span></div>':'');
+   const a2=document.getElementById('dcAct');if(act&&a2){[...act.children].forEach(ch=>a2.appendChild(ch));a2.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>{a2.innerHTML='';const last=diceState().history.slice(-1)[0];setTurn({roll:n,msg:MEAN[n],card,delta:last?last.delta:0,done:1});out.insertAdjacentHTML('beforeend','<div class="dcMsg">'+(last&&last.delta>0?'+'+last.delta+'万！':'0円')+'</div>')},50)}))}
    const last=diceState().history.slice(-1)[0];
-   setTurn({roll:n,msg:MEAN[n],delta:last?last.delta:0,done:n===3?0:1});
-   window.v18speak&&v18speak(n+'！ '+MEAN[n].replace(/[+-]\d+万/,'').trim()+(n===3?' カードの おだいに ちょうせんしよう！':''),null,{rate:1.05,pitch:1.2});
+   setTurn({roll:n,msg:MEAN[n],card,delta:last?last.delta:0,done:n===3?0:1});
+   window.v18speak&&v18speak(n+'！ '+MEAN[n].replace(/[+-]\d+万/,'').trim()+(n===3?' おだいは、'+card+'。 ちょうせんしよう！':''),null,{rate:1.05,pitch:1.2});
    const rb2=document.getElementById('dcRoll');if(rb2){rb2.disabled=false;rb2.textContent='もう一回 ふる'}
    rolling=false;try{const sp=document.querySelector('.dcWho span');if(sp)sp.textContent='の ばん！（'+diceCount(r.id)+'回 ふった）';renderRankBar()}catch(e){}
   },1600);
@@ -4064,6 +4098,77 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  };
  /* 入口：ルールタブ と サイコロタブ */
  [['rules'],['game']].forEach(([pane])=>{const t=document.querySelector('.tabpane[data-pane="'+pane+'"]');if(!t)return;const b=document.createElement('button');b.className='guideBtn';b.innerHTML='<i class="sensei s1"></i><span>ツアーコンダクター タイム（称号を 買うか きく）</span>';b.onclick=openTC;const h=t.querySelector('h2');t.insertBefore(b,h?h.nextSibling:t.firstChild)});
+})();
+
+/* ===== v32：クイズ タイム（先生の 画面に もんだい → みんな スマホで こたえる → せいかいで コイン） ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const PTS=5,SEC=30;
+ const ov=document.createElement('div');ov.id='qtOv';document.body.appendChild(ov);
+ const P=()=>persons().filter(r=>r.name);
+ const ALLQ=()=>(typeof QUIZ!=='undefined'?QUIZ:[]).concat(typeof QUIZ2!=='undefined'?QUIZ2:[]);
+ const push=()=>{try{window.syncPushSoon&&syncPushSoon()}catch(e){}};
+ let timer=null,left=0,answers={};
+ function pickQ(){
+  const used=state.quizUsed=state.quizUsed||[];const all=ALLQ();
+  const dests=P().flatMap(r=>toursOf(r).map(t=>t.dest)).filter(Boolean);
+  let pool=all.map((q,i)=>({q,i})).filter(x=>!used.includes(x.i));
+  if(!pool.length){state.quizUsed=[];pool=all.map((q,i)=>({q,i}))}
+  const mine=pool.filter(x=>dests.includes(x.q[0]));
+  const src=(mine.length&&Math.random()<0.7)?mine:pool;
+  const x=src[Math.floor(Math.random()*src.length)];state.quizUsed.push(x.i);
+  const ch=x.q[2].map((t,k)=>({t,ok:k===x.q[3]}));for(let a=ch.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[ch[a],ch[b]]=[ch[b],ch[a]]}
+  return {pref:x.q[0],q:x.q[1],ch:ch.map(c=>c.t),ans:ch.findIndex(c=>c.ok),exp:x.q[4]||''};
+ }
+ function cur(){return state.quizNow}
+ function render(){
+  const z=cur();const A=answers;const shown=z&&z.reveal;
+  ov.innerHTML='<div class="qtBox"><div class="qtHead"><i class="sensei '+(shown?'s2':'s1')+'"></i><div><div class="qtT">クイズ タイム！</div><div class="qtS">スマホで こたえてね。せいかいで <b>+'+PTS+'万</b></div></div><div class="qtNo">'+(z?esc(z.pref):'')+'</div></div>'+
+   (z?'<div class="qtQ">'+esc(z.q)+'</div><div class="qtCh">'+z.ch.map((c,i)=>'<div class="qtC'+(shown?(i===z.ans?' ok':' ng'):'')+'"><em>'+'ABC'[i]+'</em><span>'+esc(c)+'</span>'+(shown?'<small>'+P().filter(r=>A[r.id]===i).map(r=>esc(r.name)).join('・')+'</small>':'')+'</div>').join('')+'</div>'+
+    (shown?'<div class="qtExp">'+esc(z.exp)+'</div>':'<div class="qtTime"><i id="qtBar" style="width:'+(left/SEC*100)+'%"></i></div>')+
+    '<div class="qtWho">'+P().map(r=>'<span class="'+(A[r.id]!=null?'done':'')+(shown&&A[r.id]===z.ans?' win':'')+'">'+playerAvatarHtml(r)+esc(r.name)+(shown?(A[r.id]===z.ans?' +'+PTS+'万':''):(A[r.id]!=null?' ✓':''))+'</span>').join('')+'</div>'
+   :'<div class="qtQ sub">「もんだいを 出す」を おしてね</div>')+
+   '<div class="qtBtns">'+(z&&!shown?'<button id="qtShow">こたえを 見る</button>':'<button id="qtNew">'+(z?'つぎの もんだい':'もんだいを 出す')+'</button>')+'<button id="qtClose" class="qtSub">とじる</button></div>'+
+   '<div class="sub" style="margin-top:6px;text-align:center">スマホが ない 人は、名前を おして こたえを えらべます</div></div>';
+  const nb=document.getElementById('qtNew');if(nb)nb.onclick=ask;
+  const sb=document.getElementById('qtShow');if(sb)sb.onclick=reveal;
+  document.getElementById('qtClose').onclick=()=>{clearInterval(timer);if(state.quizNow&&!state.quizNow.reveal)reveal(true);state.quizNow=null;save();push();ov.classList.remove('on')};
+  ov.querySelectorAll('.qtWho span').forEach((el,k)=>el.onclick=()=>{const z=cur();if(!z||z.reveal)return;const r=P()[k];const v=prompt(r.name+'社長の こたえ（A・B・C）');const i='ABC'.indexOf(String(v||'').trim().toUpperCase());if(i>=0){answers[r.id]=i;render()}});
+ }
+ function ask(){
+  clearInterval(timer);const z=pickQ();answers={};
+  state.quizNow={seq:Date.now(),pref:z.pref,q:z.q,ch:z.ch,ans:z.ans,exp:z.exp,reveal:0};save();push();
+  left=SEC;render();try{SFX.fanfare()}catch(e){}
+  window.v18speak&&v18speak('もんだい！ '+z.q+' '+z.ch.map((c,i)=>'ABC'[i]+'、'+c).join('。 ')+'。',null,{rate:1.0,pitch:1.15});
+  timer=setInterval(()=>{left=Math.max(0,left-1);const b=document.getElementById('qtBar');if(b)b.style.width=(left/SEC*100)+'%';if(left<=3&&left>0)try{SFX.tick()}catch(e){};
+   const all=P().length&&P().every(r=>answers[r.id]!=null);if(left<=0||all){clearInterval(timer);if(!all){const b=document.getElementById('qtBar');if(b)b.parentNode.insertAdjacentHTML('afterend','<div class="qtLast">しめきり！</div>')}setTimeout(reveal,all?600:3500)}},1000);
+ }
+ function reveal(silent){
+  const z=cur();if(!z||z.reveal)return;clearInterval(timer);
+  const right=P().filter(r=>answers[r.id]===z.ans).map(r=>r.id);
+  z.reveal=1;z.right=right;
+  if(right.length){state.events=state.events||[];state.events.push({id:'Q'+z.seq,k:state.stage,t:'クイズ せいかい',d:z.q,c:'good',hits:right.map(id=>({id,amt:PTS})),at:new Date().toLocaleString('ja-JP')})}
+  save();try{renderLedger();renderSheet();renderRankBar()}catch(e){}push();render();
+  if(silent===true)return;
+  try{right.length?SFX.good():SFX.bad()}catch(e){}
+  const names=right.map(id=>(state.rows.find(r=>r.id===id)||{}).name+'社長');
+  window.v18speak&&v18speak('こたえは、'+'ABC'[z.ans]+'、'+z.ch[z.ans]+'！ '+z.exp+' '+(names.length?names.join('、')+'、せいかい！ '+PTS+'万 ゲット！':'こんかいは、せいかい なし！'),null,{rate:1.02,pitch:1.2});
+ }
+ window.openQuiz=function(){if(!P().length){alert('先に さんかしゃを とうろくしてね');return}ov.classList.add('on');state.quizNow=null;render();window.v18speak&&v18speak('クイズ タイム！ 先生の 画面に もんだいが 出るよ。スマホで こたえてね。せいかいすると、'+PTS+'万 ゲット！',null,{rate:1.02,pitch:1.2})};
+ /* 子どもの こたえ */
+ const prevKid=window.__onKidDoc;
+ window.__onKidDoc=function(id,d){
+  try{prevKid&&prevKid(id,d)}catch(e){}
+  const z=cur();if(!z||z.reveal||!d||!d.qa||d.qa.seq!==z.seq)return;
+  if(answers[id]===d.qa.i)return;if(answers[id]!=null)return;
+  if(!state.rows.some(r=>r.id===id))return;
+  answers[id]=Number(d.qa.i);try{SFX.coin()}catch(e){}
+  if(ov.classList.contains('on'))setTimeout(()=>{const w=ov.querySelector('.qtWho');if(w&&!cur().reveal)render()},0);
+  if(P().every(r=>answers[r.id]!=null)){clearInterval(timer);setTimeout(reveal,600)}
+ };
+ /* 入口 */
+ const game=document.querySelector('.tabpane[data-pane="game"]');
+ if(game){const b=document.createElement('button');b.className='guideBtn';b.innerHTML='<i class="sensei s2"></i><span>クイズ タイム（みんな スマホで こたえる）</span>';b.onclick=openQuiz;const h=game.querySelector('h2');game.insertBefore(b,h?h.nextSibling:game.firstChild)}
 })();
 </script>
 </body>
