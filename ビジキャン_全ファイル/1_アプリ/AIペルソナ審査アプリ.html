@@ -930,6 +930,7 @@ html.kidMode #viewBtns{display:none}
 #nlX,.ncSub{background:#e8e8ed!important;color:#1d1d1f!important}
 .ncGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(91mm,1fr));gap:12px;justify-items:center;background:#f5f5f7;border-radius:14px;padding:14px}
 @media (max-width:640px){.ncGrid{grid-template-columns:1fr}.ncGrid .nc{transform:scale(.9);transform-origin:top center}}
+#guideOv .gWrap{height:min(860px,100%)!important}#guideOv .gStage{overflow-y:auto!important;justify-content:safe center!important;padding:8px 18px!important}#guideOv .gH{margin:0 0 8px!important}#guideOv .gHow{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important;width:min(940px,100%)!important}#guideOv .gHow>div{grid-template-columns:1fr!important;align-content:start!important;gap:2px!important;padding:8px 12px!important;font-size:clamp(13px,1.5vw,18px)!important;line-height:1.4!important}@media (max-width:900px){#guideOv .gHow{grid-template-columns:1fr 1fr}}#guideOv .gHow i{display:none!important}#guideOv .gHow span{color:#424245}@media (max-width:600px){#guideOv .gHow{grid-template-columns:1fr}}#guideOv .gSay{font-size:clamp(.85rem,1.6vw,1rem)!important;padding:8px 12px!important;margin-bottom:6px!important}
 </style>
 </head>
 <body>
@@ -3454,7 +3455,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    {t:'お客さんが ツアーを えらぶ',v:'<div class="gShop"><div class="gStore">きみの ツアー</div>'+Array.from({length:7},(_,i)=>icon(ICS[i],'walk'+(i%4))).join('')+'</div>',s:'s1',say:'お客さんは、じぶんに ぴったりの ツアーを 1つ えらぶ。たくさん 来てくれたら、売上 アップ！'},
    {t:'なんで えらんだの？ 聞いてみよう',v:'<div class="gTalk">'+icon('fB1','big')+'<div class="gBub">海が 大好きだから、このツアーに したよ！<br>もう少し 安かったら、もっと よかったなー！</div></div>',s:'s0',say:'広場で 人を タップすると、なんで えらんだか しゃべって くれるよ。こうだったら 買ったのに、という 声も 聞けるから、つぎの 作戦に 使おう。'},
    {t:'やると どうなる？',v:'<div class="gHow"><div style="animation-delay:'+(0.3)+'s"><b>行き先を えらぶ</b><i>→</i><span>その場所が 好きな お客さんが 来る</span></div><div style="animation-delay:'+(1.0)+'s"><b>宿と 値段を きめる</b><i>→</i><span>安いと 来る人が ふえる／高いと 1人ぶんの 売上が ふえる</span></div><div style="animation-delay:'+(1.7)+'s"><b>タイトル・キャッチコピー</b><i>→</i><span>目に とまって、えらばれやすく なる</span></div><div style="animation-delay:'+(2.4)+'s"><b>観光スポットを 3つ</b><i>→</i><span>そのスポットが 好きな 人が えらぶ</span></div><div style="animation-delay:'+(3.1)+'s"><b>広告を 出す（5回目から）</b><i>→</i><span>知ってくれる 人が ふえる（お金が かかる）</span></div><div style="animation-delay:'+(3.5)+'s"><b>広告の 画像を 貼る</b><i>→</i><span>ランキングの カードの 上に きみの 広告が 出る・AI先生が 点数を つける</span></div><div style="animation-delay:'+(4.2)+'s"><b>広場の 人を タップ</b><i>→</i><span>えらんだ 理由と「こうだったら 買ったのに」が 聞ける</span></div></div>',s:'s1',say:'やることと、どうなるかを 見てみよう。行き先を えらぶと、その場所が 好きな お客さんが 来る。値段が 安いと 来る人が ふえて、高いと 1人ぶんの 売上が ふえる。タイトルや キャッチコピーで 目に とまる。観光スポットは、そのスポットが 好きな 人が えらぶ。5回目からは 広告で、知ってくれる 人が ふえるよ。'},
-   {t:'お金が ふえる・へる しくみ',v:'<div class="gHow"><div><b>お客さんが 来る</b><i>→</i><span>売上で お金が ふえる</span></div><div><b>サイコロ（2・4・6回目の あと）</b><i>→</i><span>スマホで たたく。出た目で ふえたり へったり</span></div><div><b>イベント</b><i>→</i><span>ルーレットで、だれかの お金が うごく</span></div><div><b>さいごに</b><i>→</i><span>お金が いちばん 多い 社長が ゆうしょう</span></div></div>',s:'s0',say:'お金の しくみだよ。お客さんが 来ると、売上で お金が ふえる。2回目、4回目、6回目の あとは サイコロ タイム。スマホで サイコロを たたくと、出た目で お金が ふえたり へったり する。イベントでも お金が うごくよ。さいごに お金が いちばん 多い 社長が ゆうしょう！'},
+   {t:'お金が ふえる・へる しくみ',v:'<div class="gHow"><div><b>お客さんが 来る</b><i>→</i><span>売上で お金が ふえる</span></div><div><b>サイコロ（ときどき）</b><i>→</i><span>スマホで たたく。出た目で ふえたり へったり</span></div><div><b>イベント</b><i>→</i><span>ルーレットで、だれかの お金が うごく</span></div><div><b>さいごに</b><i>→</i><span>お金が いちばん 多い 社長が ゆうしょう</span></div></div>',s:'s0',say:'お金の しくみだよ。お客さんが 来ると、売上で お金が ふえる。ときどき サイコロ タイムが あるよ。スマホで サイコロを たたくと、出た目で お金が ふえたり へったり する。イベントでも お金が うごくよ。さいごに お金が いちばん 多い 社長が ゆうしょう！'},
    {t:'見せる回は ぜんぶで 6回',v:'<div class="gRounds">'+[1,2,3,4,5,6].map(n=>'<span style="animation-delay:'+(0.3+n*0.45)+'s">'+n+'回目</span>').join('')+'</div>',s:'s1',say:'お客さんに 見せる 回は、ぜんぶで 6回。回が すすむと、見せるものが ふえていくよ。5回目からは、広告も 使える！'},
    {t:'さあ、はじめよう！',v:'<div class="gGo">いちばんの 社長を めざそう！</div>',s:'s2',say:'お客さんの 気持ちを 考えて、いちばんの 社長を めざそう！ さあ、はじめよう！'}
   ],
@@ -3982,11 +3983,11 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
     (me.adImg?'<button id="kRev" class="kSmall ai">AI先生に 講評してもらう</button>':'')+'<div id="kRevOut"></div></div>'}
    const NOW=['行き先を えらぼう → その場所が 好きな お客さんが 来るよ','宿と 値段を きめよう → 安いと 来る人が ふえる／高いと 1人ぶんの 売上が ふえる','タイトルと キャッチコピーを 考えよう → 目に とまって えらばれやすく なる','観光スポットを 3つ 書こう → そのスポットが 好きな 人が えらぶ','広告を 作ろう → 知ってくれる 人が ふえる（お金が かかる）','さいごの 仕上げ → いちばん 売れる ツアーに しよう'];
    const rs=host&&host.rs&&host.rs.open?host.rs:null;
-   const rsHtml=rs?'<div class="kRs"><b>AIで しらべよう！</b><div class="kRsT">'+esc(rs.t)+'</div><div class="kRsAsk" id="kRsAsk">'+esc(String(rs.ask).replace(/\{dest\}/g,me.dest||'〇〇県'))+'</div><button class="kSmall" id="kRsCopy">命令文を コピー</button><div class="kRsTip">① 役わりを きめる　② だれに・なにを・いくつ　③ うのみに しない</div><label>わかったこと（メモ）<textarea id="kRsMemo" rows="3" maxlength="200">'+esc(me.memo&&me.memo.seq===rs.seq?me.memo.text:'')+'</textarea></label><div class="sub">書くと 先生の 画面に 出るよ</div></div>':'';
+   const rsHtml=rs?'<div class="kRs"><b>AIで しらべよう！</b><div class="kRsT">'+esc(rs.t)+'</div><div class="kRsAsk" id="kRsAsk">'+esc(String(rs.ask).replace(/\{dest\}/g,me.dest||'〇〇県'))+'</div><button class="kSmall" id="kRsCopy">命令文を コピー</button><div class="kRsTip">'+esc(rs.tip||'① 役わりを きめる　② だれに・なにを・いくつ　③ うのみに しない')+'</div><label>わかったこと（メモ）<textarea id="kRsMemo" rows="3" maxlength="200">'+esc(me.memo&&me.memo.seq===rs.seq?me.memo.text:'')+'</textarea></label><div class="sub">書くと 先生の 画面に 出るよ</div></div>':'';
    const nowHtml=rsHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div><div id="kSend" class="sub"></div></div>'+f2+ad+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v37</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v38</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=(el.tagName==='INPUT'&&el.type!=='checkbox')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4038,7 +4039,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   S.push({t:'AIの 使い方 べんきょう会',say:'AIの 使い方を べんきょう するよ！',go:()=>{try{document.getElementById('guideOv').classList.remove('on')}catch(e){};try{openEx('ai')}catch(e){}},quiet:true});
   S.push({t:'発表の じゅんばんを きめよう',say:'発表の じゅんばんを、ルーレットで きめよう！',go:()=>{try{openOrder()}catch(e){}}});
   /* v36：アプリ内の スケジュール（予定タブ）の 順番どおり */
-  const RSN=['','どの 県に しようかな？','宿の ちがい','タイトルの アイデア','グルメと 観光スポット','名物と 歴史'];
+  const RSN=['','どんな 県が あるかな？','宿の ちがい','タイトルの アイデア','グルメと 観光スポット','名物と 歴史'];
   const rs=k=>S.push({t:'AIで しらべよう：'+RSN[k],say:'AIで しらべよう タイム！',go:()=>{closeAll();try{openResearch(k)}catch(e){}},quiet:true});
   const ex=(t,id,sy)=>S.push({t,say:sy,go:()=>{closeAll();try{openEx(id)}catch(e){}},quiet:true});
   const turn=k=>S.push({t:(k===6?'さいごの ターン':k+'回目の ターン')+'：'+TODO[k-1],say:(k===6?'さいごの ターン！ ':k+'回目の ターン！ ')+'スマホで、'+TODO[k-1]+'。できたら 手を あげてね！',go:()=>{closeAll();const f=state.stage;state.stage=k;save();renderStage();renderResults();try{markNeed()}catch(e){};if(k<=f)showTurn(k,Math.max(0,k-1));showTab('input')},quiet:true});
@@ -4459,7 +4460,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
 
  /* ---------- B. AIで しらべよう タイム ---------- */
  const RS={
-  1:{t:'どの 県に しようかな？',why:'行き先を きめる 前に、どんな ところか しらべよう',ask:'あなたは 旅行の プロです。小学生に わかるように、日本の 都道府県で「グルメ」「自然」「歴史」が たのしめる ところを 3つずつ 教えて。'},
+  1:{t:'どんな 県が あるかな？',why:'日本には 47の 都道府県が あるよ。まずは どんな ところが あるか しらべて、行ってみたい 県を 見つけよう',ask:'日本の 47都道府県を、北から じゅんばんに 教えて。それぞれの 県で 有名な ものを 1つずつ、小学生に わかるように 書いて。',tip:'まずは ふつうに 聞いてみよう　→　気になる 県が あったら「〇〇県って どんな ところ？」と もう一回 聞こう　→　行ってみたい 県を 2〜3こ メモ'},
   2:{t:'宿の ちがいを しらべよう',why:'ゲストハウス・ホテル・旅館の ちがいを 知って、宿を えらぼう',ask:'あなたは 旅行会社の 先輩です。{dest}で とまれる 宿の しゅるい（ゲストハウス・ホテル・旅館）の ちがいと、どんな お客さんに 人気かを、小学生に わかるように 教えて。'},
   3:{t:'タイトルの アイデアを もらおう',why:'AIに 案を 出してもらって、いちばん いいのを えらぶか、自分で 直そう',ask:'あなたは 広告の プロです。{dest}への 旅行ツアーの タイトルを 5つ 考えて。どんな 人が 行きたくなるかも 書いて。'},
   4:{t:'グルメと 観光スポットを しらべよう',why:'行き先で 有名な 食べものと 場所を しらべて、観光スポットに 使おう',ask:'あなたは {dest}の 観光ガイドです。{dest}で 有名な グルメを 3つと、観光スポットを 3つ、1行ずつ 小学生に わかるように 教えて。'},
@@ -4470,14 +4471,14 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const z=state.research;if(!z)return;const m=RS[z.n];const memos=state.rsMemo||{};
   rsOv.innerHTML='<div class="rsBox"><div class="rsHead"><i class="sensei s1"></i><div><div class="rsT">AIで しらべよう！</div><div class="rsS">'+m.t+'</div></div></div>'+
    '<div class="rsWhy">'+m.why+'</div>'+
-   '<div class="rsAsk"><small>AIへの 命令文の れい（スマホに 出ているよ）</small><b>'+esc(m.ask.replace(/\{dest\}/g,'（きみの 行き先）'))+'</b><div class="rsTips"><span>① 役わりを きめる</span><span>② だれに・なにを・いくつ</span><span>③ うのみに しない</span></div></div>'+
+   '<div class="rsAsk"><small>AIへの 命令文の れい（スマホに 出ているよ）</small><b>'+esc(m.ask.replace(/\{dest\}/g,'（きみの 行き先）'))+'</b><div class="rsTips">'+(m.tip?'<span>'+esc(m.tip)+'</span>':'<span>① 役わりを きめる</span><span>② だれに・なにを・いくつ</span><span>③ うのみに しない</span>')+'</div></div>'+
    '<div class="rsList">'+P().map(r=>{const t=memos[r.id];return '<div class="rsItem'+(t?' done':'')+'" data-id="'+r.id+'">'+playerAvatarHtml(r)+'<b>'+esc(r.name)+'</b><span>'+(t?esc(t):'しらべ中…')+'</span></div>'}).join('')+'</div>'+
    '<div class="rsBtns"><button id="rsClose">おわり</button></div><div class="sub" style="text-align:center;margin-top:6px">メモを おすと、読み上げるよ</div></div>';
   document.getElementById('rsClose').onclick=()=>{if(state.research)state.research.open=0;save();push();rsOv.classList.remove('on')};
   rsOv.querySelectorAll('.rsItem.done').forEach(el=>el.onclick=()=>{const r=state.rows.find(x=>x.id===el.dataset.id);say((r?r.name+'社長の メモ。':'')+(memos[el.dataset.id]||''))});
  }
  window.openResearch=function(n){
-  if(!RS[n])return;state.research={seq:Date.now(),n,t:RS[n].t,ask:RS[n].ask,open:1};state.rsMemo={};save();push();
+  if(!RS[n])return;state.research={seq:Date.now(),n,t:RS[n].t,ask:RS[n].ask,tip:RS[n].tip||'',open:1};state.rsMemo={};save();push();
   rsOv.classList.add('on');rsRender();
   say('AIで しらべよう タイム！ '+RS[n].t+'。 スマホに 命令文の れいが 出ているよ。コピーして ChatGPTに 聞いてみよう。わかったことを、スマホに メモして 先生に おくってね。');
  };
