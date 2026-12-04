@@ -3970,7 +3970,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
     const lim2=(()=>{try{return limitOf({dest:t2.dest||'京都',inn:t2.inn||'ホテル',price:t2.price||20})}catch(e){return 100}})();
     const sel2=(k,arr,dis)=>'<select data-k2="'+k+'"><option value="">（えらぶ）</option>'+arr.map(x=>'<option'+(t2[k]===x?' selected':'')+(dis&&dis.includes(x)?' disabled':'')+'>'+x+(dis&&dis.includes(x)?'（もう えらばれた）':'')+'</option>').join('')+'</select>';
     const pr2=[];for(let q=5;q<=Math.max(5,lim2);q+=5)pr2.push(q);
-    let g='<label>行き先'+sel2('dest',PRF,used2)+'</label><label>宿'+sel2('inn',INNS)+'</label><label>値段（万円）<select data-k2="price">'+pr2.map(q=>'<option'+(Number(t2.price)===q?' selected':'')+'>'+q+'</option>').join('')+'</select></label>';
+    let g='<label>行き先'+sel2('dest',PRF,used2)+'</label>';if(st>=2)g+='<label>宿'+sel2('inn',INNS)+'</label><label>値段（万円）<select data-k2="price">'+pr2.map(q=>'<option'+(Number(t2.price)===q?' selected':'')+'>'+q+'</option>').join('')+'</select></label>';
     if(st>=3)g+='<label>タイトル<input data-k2="title" maxlength="24" value="'+esc(t2.title||'')+'"></label><label>キャッチコピー<input data-k2="copy" maxlength="30" value="'+esc(t2.copy||'')+'"></label>';
     if(st>=4)g+='<label>観光スポット 1<input data-k2="sp1" maxlength="20" value="'+esc(t2.sp1||'')+'"></label><label>観光スポット 2<input data-k2="sp2" maxlength="20" value="'+esc(t2.sp2||'')+'"></label><label>観光スポット 3<input data-k2="sp3" maxlength="20" value="'+esc(t2.sp3||'')+'"></label>';
     f2='<div class="kCard k2"><h3>2つ目の ツアー（ツアーコンダクター）</h3><div class="kForm">'+g+'</div></div>'}
@@ -3987,7 +3987,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div><div id="kSend" class="sub"></div></div>'+f2+ad+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v38</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v39</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=(el.tagName==='INPUT'&&el.type!=='checkbox')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4335,8 +4335,10 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   }
   const c=kidsOf(r)[0];
   if(c&&d.t2&&typeof d.t2==='object'){
-   ['dest','inn','title','copy','sp1','sp2','sp3'].forEach(k=>{if(d.t2[k]!=null&&c[k]!==d.t2[k]){c[k]=String(d.t2[k]).slice(0,40);ch=true}});
-   if(d.t2.price!=null){const p=Math.max(5,Math.min(limitOf(c)||100,Math.round(Number(d.t2.price)/5)*5||5));if(c.price!==p){c.price=p;ch=true}}
+   const st2=state.stage||1;const okK={dest:1,inn:2,title:3,copy:3,sp1:4,sp2:4,sp3:4};
+   if(st2<2){if(c.inn!=='ホテル'){c.inn='ホテル';ch=true}if(c.price!==20){c.price=20;ch=true}}
+   ['dest','inn','title','copy','sp1','sp2','sp3'].forEach(k=>{if(st2<okK[k])return;if(d.t2[k]!=null&&c[k]!==d.t2[k]){c[k]=String(d.t2[k]).slice(0,40);ch=true}});
+   if(st2>=2&&d.t2.price!=null){const p=Math.max(5,Math.min(limitOf(c)||100,Math.round(Number(d.t2.price)/5)*5||5));if(c.price!==p){c.price=p;ch=true}}
   }
   if(ch)setTimeout(refresh,0);
  };
