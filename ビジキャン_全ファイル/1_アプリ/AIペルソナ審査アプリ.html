@@ -1056,6 +1056,49 @@ body:has(#flowBar:not(.mini)) [id$="Ov"].on{padding-bottom:84px!important}
 @keyframes k2fl{0%,100%{box-shadow:0 0 0 0 rgba(0,113,227,0)}50%{box-shadow:0 0 0 6px rgba(0,113,227,.45)}}.k2.flash{animation:k2fl .8s ease-in-out 4}
 .kAdCard h3{color:#c25e00}.kAdSteps{margin:6px 0 8px;padding-left:1.4em;font-size:.95rem;line-height:1.6}.kAdSteps li{margin:2px 0}
 .kRevHow{background:#eef5ff;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.95rem;line-height:1.6}.kRevHow b:first-child{display:block;color:#0071e3}
+#fjOv{display:none;position:fixed;inset:0;z-index:9800;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:2vh 2vw}
+#fjOv.on{display:flex}
+.fjBox{background:#fff;color:#1d1d1f;border-radius:18px;padding:16px 18px;width:min(640px,96vw);max-height:90vh;display:flex;flex-direction:column}
+.fjT{font-weight:800;font-size:1.2rem;margin-bottom:8px}
+.fjList{overflow:auto;display:flex;flex-direction:column;gap:4px}
+.fjList button{display:flex;gap:10px;align-items:center;text-align:left;border:0;border-radius:10px;padding:8px 12px;background:#f5f5f7;color:#1d1d1f;font-size:1rem;cursor:pointer}
+.fjList button em{font-style:normal;color:#6e6e73;min-width:2.2em}
+.fjList button.done{color:#86868b}
+.fjList button.now{background:#0071e3;color:#fff}.fjList button.now em{color:#fff}
+.fjBtns{display:flex;justify-content:flex-end;margin-top:8px}.fjBtns button{border:0;border-radius:10px;padding:8px 16px;background:#e8e8ed;font-weight:700;cursor:pointer}
+#kNl{display:none;position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:10px}
+#kNl.on{display:flex}
+.kNlB{max-height:92vh;overflow:auto}
+.kNlBtns{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.kNlBtns button,.kNlBtns a{display:block;text-align:center;font-size:1.05rem;padding:12px;border-radius:12px;border:0;background:#0071e3;color:#fff;font-weight:800;text-decoration:none}
+.kNlBtns a{background:#1d1d1f}
+.kNlMsg{color:#0b7a3e;font-weight:800;min-height:1.2em;text-align:center}
+.kNlX{margin-top:8px;width:100%;padding:10px;border-radius:12px;border:0;background:#e8e8ed;font-weight:700}
+#kNlBtn{display:none;position:fixed;right:10px;bottom:10px;z-index:9900;padding:10px 14px;border-radius:999px;border:0;background:#1d1d1f;color:#fff;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#kNlBtn.on{display:block}
+html.kidMode body>#kNl.on{display:flex!important}html.kidMode body>#kBz.on{display:block!important}html.kidMode body>#kNlBtn.on{display:block!important}
+#fpOv{display:none;position:fixed;inset:0;z-index:9300;background:#fffdf5;color:#1d1d1f;padding:2vh 3vw;align-items:center;justify-content:center}
+#fpOv.on{display:flex}
+.fpBox{width:min(1100px,100%);max-height:calc(100vh - 100px);overflow:auto}
+.fpHead{display:flex;gap:14px;align-items:center}.fpHead .sensei{width:70px;height:78px;flex:0 0 auto}
+.fpT{font-size:clamp(1.8rem,4vw,3rem);font-weight:900}.fpS{font-size:clamp(1rem,1.8vw,1.3rem);color:#424245;font-weight:600}
+.fpHow{background:#fff;border-radius:16px;padding:14px 20px;margin:12px 0;border:3px solid #e8590c}
+.fpHow>b{color:#e8590c;font-size:1.1rem}.fpHow ol{margin:6px 0 0;padding-left:1.6em;font-size:clamp(1.1rem,2.2vw,1.5rem);line-height:1.7}
+.fpOrder{background:#f5f5f7;border-radius:14px;padding:10px 14px}.fpOrder>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.fpOrder span{background:#fff;border-radius:999px;padding:4px 12px;font-weight:700}
+.fpBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.fpBtns button{font-size:1.15rem;padding:12px 22px;border-radius:14px;border:0;background:#e8590c;color:#fff;font-weight:800;cursor:pointer}
+.fpBtns .fpSub{background:#e8e8ed;color:#1d1d1f}
+.fpTop{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1.2rem;color:#6e6e73}
+.fpTime{font-size:clamp(2.4rem,6vw,4rem);color:#1d1d1f;font-variant-numeric:tabular-nums}.fpTime.low{color:#e03131}
+.fpMain{display:flex;gap:3vw;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.fpImg{max-height:52vh;max-width:min(560px,90vw);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.fpNoImg{width:300px;height:220px;border-radius:14px;background:#f5f5f7;display:flex;align-items:center;justify-content:center;color:#86868b;font-weight:700}
+.fpInfo{min-width:260px;max-width:440px}.fpInfo .pav{width:80px;height:80px}
+.fpName{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:900;margin:6px 0}
+.fpTour{background:#f5f5f7;border-radius:12px;padding:8px 12px;margin-top:6px}.fpTour b{display:block;font-size:1.2rem}.fpTour span{display:block;color:#424245}.fpTour small{color:#6e6e73}
+.fpMini{text-align:center;background:#fff4d6;border-radius:12px;padding:8px;font-weight:700}
+.byPhone{background:#0071e3;color:#fff;border-radius:14px;padding:12px 16px;margin:8px 0 10px;font-size:clamp(1rem,2vw,1.3rem);line-height:1.5}.byPhone b{display:block;font-size:1.3em}
+.pbTour{background:#f5f5f7;border-radius:12px;padding:8px 10px;margin:6px 0;text-align:left;color:#1d1d1f}.pbTour img{display:block;width:100%;max-height:200px;object-fit:contain;border-radius:8px;margin-bottom:6px;background:#fff}.pbTour b{display:block;font-size:1.05rem}.pbTour span{display:block;color:#424245;font-size:.95rem}.pbTour small{color:#6e6e73}
 </style>
 </head>
 <body>
@@ -3873,7 +3916,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   return out;
  }
  function hostDoc(){
-  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[]}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
+  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,nlm:window.__nlmPublic?__nlmPublic():null,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[]}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
  }
  function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
  let pushing=false,pushAgain=false,lastPush=0;
@@ -4022,6 +4065,19 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
       else{o.innerHTML='<div class="evBox kMgB"><div class="evT">ミニゲーム：営業トーク</div><div class="kMgQ">きみの ツアーを お客さんに 売りこもう！<br><small>① だれに ② なにが いい？ ③ いくら？ ④ いまだけ！</small></div><textarea id="kMgIn" rows="4" maxlength="240" placeholder="れい：家族みんなで、沖縄の きれいな 海と ソーキそばを たのしもう！ 1人 25万円。夏休みだけの とくべつ ツアー！">'+(mine!=null?esc(mine):'')+'</textarea><button id="kMgGo">'+(mine!=null?'なおして おくる':'先生に おくる')+'</button>'+(mine!=null?'<div class="kMgS">おくったよ！</div>':'')+'</div>';o.classList.add('on');
        document.getElementById('kMgGo').onclick=()=>{const v=document.getElementById('kMgIn').value.trim();if(!v)return;me.mgA={seq:z.seq,v};me.mg={seq:z.seq,v};saveMe();send();window.__mgKey='';kidExtra(d)}}}
     }}
+   /* NotebookLM（スマホ） */
+   {let o=document.getElementById('kNl');if(!o){o=document.createElement('div');o.id='kNl';document.body.appendChild(o)}
+    let fb=document.getElementById('kNlBtn');if(!fb){fb=document.createElement('button');fb.id='kNlBtn';fb.textContent='NotebookLM の 資料';document.body.appendChild(fb);fb.onclick=()=>{window.__nlKey='';window.__nlForce=1;kidExtra(host||d)}}
+    const z=d.nlm;if(!me.name||!z){o.classList.remove('on');fb.classList.remove('on');window.__nlKey=''}
+    else{fb.classList.add('on');const k=String(z.seq);if(window.__nlKey!==k||window.__nlForce){window.__nlKey=k;window.__nlForce=0;
+     const mine=t=>{if(!t||!t.dest)return '';const sp=[t.sp1,t.sp2,t.sp3].filter(Boolean);return '【'+me.name+' 社長の ツアー】\n行き先：'+t.dest+'（京都から 出発）\n'+(t.title?'ツアーの 名前：'+t.title+'\n':'')+(t.copy?'キャッチコピー：'+t.copy+'\n':'')+(sp.length?'見どころ：'+sp.join('・')+'\n':'')+(t.inn?'とまる ところ：'+t.inn+'\n':'')+(t.price?'値段：1人 '+t.price+'万円\n':'')};
+     const myText=[mine(me),me.t2?mine(Object.assign({},me.t2)):''].filter(Boolean).join('\n');
+     o.innerHTML='<div class="evBox kNlB"><div class="evT">NotebookLMで ピッチの じゅんび</div><ol class="kAdSteps"><li>「NotebookLMを ひらく」→ 先生と いっしょに ノートを 作る</li><li>「ソースを 追加」→「コピーした テキスト」に 資料を はりつける</li><li>「台本の たのみ方」を はりつけて 聞く</li><li>「音声解説」で ラジオみたいに 聞いてみる</li></ol>'+
+      '<div class="kNlBtns"><button data-c="me">自分の 資料を コピー</button><button data-c="all">みんなの 資料を まとめて コピー</button><button data-c="ask">台本の たのみ方を コピー</button><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">NotebookLMを ひらく</a></div><div class="kNlMsg" id="kNlMsg"></div><div class="sub">AIの 台本は そのまま 読まないで、自分の ことばに なおそう</div><button id="kNlX" class="kNlX">とじる</button></div>';
+     o.classList.add('on');
+     const cp=(t,lab)=>{const m=document.getElementById('kNlMsg');const ok=()=>{m.textContent=lab+'を コピーしたよ！ NotebookLMに はりつけてね'};try{navigator.clipboard.writeText(t).then(ok,()=>fbk())}catch(e){fbk()}function fbk(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){m.textContent='コピーできなかったよ'}a.remove()}};
+     o.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c==='me'){if(!myText){document.getElementById('kNlMsg').textContent='まだ ツアーの 行き先が ないよ';return}cp(myText,'自分の 資料')}else if(c==='all')cp(z.all||'','みんなの 資料');else cp(z.ask||'','台本の たのみ方')});
+     document.getElementById('kNlX').onclick=()=>o.classList.remove('on')}}}
    /* バズりマン */
    {let bz=document.getElementById('kBz');if(!bz){bz=document.createElement('div');bz.id='kBz';document.body.appendChild(bz)}
     const b=d.bz;if(!me.name||!b){bz.classList.remove('on');window.__bzKey=''}
@@ -4124,7 +4180,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div><div id="kSend" class="sub"></div></div>'+f2+ad+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v46</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v48</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4216,7 +4272,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   ex('学び：広告・タイトル・伝え方の コツ','ad','広告と 伝え方の コツを おさらい するよ。');
   turn(6);roul(2);roul(3);evt();buzz();
   S.push({t:'NotebookLMで ピッチの じゅんび',say:'さいごの ピッチの じゅんびを、AIで するよ！',go:()=>{closeAll();try{openNlm()}catch(e){}},quiet:true});
-  talk('最終ピッチ（1人 2〜3分）','最終ピッチ！ ひとり 2〜3分で、自分の ツアーを 発表しよう！');
+  S.push({t:'最終ピッチ（1人 2〜3分）',say:'最終ピッチ！',go:()=>{closeAll();try{openFinalPitch()}catch(e){}},quiet:true});
   show(6);
   S.push({t:'購入：お客さんコインで 友だちの ツアーを 買おう',say:'さいごは 購入タイム！',go:()=>{closeAll();try{openBuy()}catch(e){}},quiet:true});
   roul(4);
@@ -4226,26 +4282,27 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}},quiet:true});
   return S;
  }
- function closeAll(){['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
- function idx(){return Math.max(0,Math.min(steps().length,Number(state.flowStep||0)))}
+ function idx(){const S=steps();let i=Math.max(0,Math.min(S.length,Number(state.flowStep||0)));if(state.flowT&&i>0&&(!S[i-1]||S[i-1].t!==state.flowT)){let best=-1,bd=1e9;S.forEach((x,j)=>{if(x.t===state.flowT&&Math.abs(j-(i-1))<bd){bd=Math.abs(j-(i-1));best=j}});if(best>=0){i=best+1;state.flowStep=i;save()}}return i}
  function render(){
   const S=steps();const i=idx();const cur=S[i];
   if(state.flowHide){bar.className='mini';bar.innerHTML='<button id="fbOpen"><i class="sensei s0"></i>進行ナビ</button>';document.getElementById('fbOpen').onclick=()=>{state.flowHide=0;save();render()};return}
   bar.className='';
   bar.innerHTML='<i class="sensei s0 fbSen"></i><div class="fbMid"><div class="fbNo">ステップ '+Math.min(i+1,S.length)+' / '+S.length+'</div><div class="fbT">'+(cur?'つぎは：<b>'+cur.t+'</b>':'<b>ぜんぶ おわったよ！ おつかれさま！</b>')+'</div><div class="fbProg"><i style="width:'+Math.round(i/S.length*100)+'%"></i></div></div>'+
-   '<div class="fbBtns"><button id="fbBack" title="ひとつ もどる">もどる</button>'+(cur?'<button id="fbGo" class="go">つぎへ ▶</button>':'<button id="fbReset" class="go">さいしょから</button>')+'<button id="fbHide" title="小さくする">ー</button></div>';
+   '<div class="fbBtns"><button id="fbBack" title="ひとつ もどる">もどる</button>'+(cur?'<button id="fbGo" class="go">つぎへ ▶</button>':'<button id="fbReset" class="go">さいしょから</button>')+'<button id="fbList" title="ステップの 一覧から えらぶ">一覧</button><button id="fbHide" title="小さくする">ー</button></div>';
   const go=document.getElementById('fbGo');if(go)go.onclick=next;
-  document.getElementById('fbBack').onclick=()=>{state.flowStep=Math.max(0,i-1);save();render();const p=steps()[state.flowStep];if(p)say('もどったよ。つぎは、'+p.t)};
+  document.getElementById('fbBack').onclick=()=>{state.flowStep=Math.max(0,i-1);{const P=steps()[state.flowStep-1];state.flowT=P?P.t:''}save();render();const p=steps()[state.flowStep];if(p)say('もどったよ。つぎは、'+p.t)};
   const rs=document.getElementById('fbReset');if(rs)rs.onclick=()=>{if(!confirm('進行ナビを さいしょに もどしますか？（データは けしません）'))return;state.flowStep=0;save();render()};
   document.getElementById('fbHide').onclick=()=>{state.flowHide=1;save();render()};
+  const fl=document.getElementById('fbList');if(fl)fl.onclick=()=>{let o=document.getElementById('fjOv');if(!o){o=document.createElement('div');o.id='fjOv';document.body.appendChild(o)}const L=steps();const cur=idx();o.innerHTML='<div class="fjBox"><div class="fjT">ステップの 一覧（おすと そこから はじめる）</div><div class="fjList">'+L.map((x,j)=>'<button data-j="'+j+'" class="'+(j<cur?'done':j===cur?'now':'')+'"><em>'+(j+1)+'</em>'+x.t+'</button>').join('')+'</div><div class="fjBtns"><button id="fjX">とじる</button></div></div>';o.classList.add('on');o.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;state.flowStep=j;state.flowT=j>0?L[j-1].t:'';save();o.classList.remove('on');render()});document.getElementById('fjX').onclick=()=>o.classList.remove('on');const n=o.querySelector('.now');if(n)n.scrollIntoView({block:'center'})};
  }
  function next(){
   const S=steps();const i=idx();const cur=S[i];if(!cur)return;
   if(cur.check){const m=cur.check();if(m.length&&!confirm('まだ 入力が おわっていない 社長が いるよ：\n'+m.join('\n')+'\n\nこのまま すすめますか？')){say('まだ の 社長が いるよ。もう少し まってね。');return}}
   say(cur.say);
-  state.flowStep=i+1;save();render();
+  state.flowStep=i+1;state.flowT=cur.t;save();render();
   setTimeout(()=>{try{cur.go()}catch(e){console.error(e)}},cur.quiet?50:900);
  }
  window.flowNext=next;
@@ -4864,7 +4921,7 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
  function render(){
   const z=cur();if(!z){ov.classList.remove('on');return}
   const c=tally(z);const [a,b]=z.pair;const voters=P().filter(r=>!z.pair.includes(r.id));const nv=Object.keys(z.votes||{}).length;
-  const side=id=>{const r=R(id);const t=(z.texts||{})[id];return '<div class="pbSide'+(z.win===id?' win':'')+'">'+playerAvatarHtml(r,'big')+'<b>'+esc(r.name||'')+'</b><div class="pbTxt">'+(z.phase==='write'?(t?'書けたよ ✓':'書いている…'):esc(t||'（書けなかった）'))+'</div>'+(z.phase!=='write'?'<div class="pbVote"><em>'+c[id]+'</em>票</div><button class="pbSay" data-say="'+id+'">読み上げ</button>':'')+'</div>'};
+  const side=id=>{const r=R(id);const t=(z.texts||{})[id];const T=toursOf(r).find(x=>x.dest)||r;const g=(state.adGallery||[]).filter(x=>toursOf(r).some(u=>u.id===x.tid)&&x.show!==false);const im=g.length?g[g.length-1].img:'';return '<div class="pbSide'+(z.win===id?' win':'')+'">'+playerAvatarHtml(r,'big')+'<b>'+esc(r.name||'')+'</b><div class="pbTour">'+(im?'<img src="'+im+'" alt="">':'')+'<b>'+esc(T.dest||'')+(T.title?'「'+esc(T.title)+'」':'')+'</b>'+(T.copy?'<span>'+esc(T.copy)+'</span>':'')+'<small>'+[T.sp1,T.sp2,T.sp3].filter(Boolean).map(esc).join('・')+(T.price?'　'+T.price+'万円':'')+'</small></div><div class="pbTxt">'+(z.phase==='write'?(t?'書けたよ ✓':'書いている…'):esc(t||'（書けなかった）'))+'</div>'+(z.phase!=='write'?'<div class="pbVote"><em>'+c[id]+'</em>票</div><button class="pbSay" data-say="'+id+'">読み上げ</button>':'')+'</div>'};
   ov.innerHTML='<div class="pbBox"><div class="pbHead"><i class="sensei s2"></i><div><div class="pbT">営業トーク たいけつ！</div><div class="pbS">'+(z.phase==='write'?'2人は スマホで 営業トークを 書こう（だれに・なにが いい・いくら・いまだけ！）':z.phase==='vote'?'みんなは スマホで「買いたい！」と 思った ほうに 投票しよう':'けっか はっぴょう！ かったら +10万')+'</div></div></div>'+
    '<div class="pbArena">'+side(a)+'<div class="pbVs">VS</div>'+side(b)+'</div>'+
    (z.phase==='vote'?'<div class="pbCount">投票 '+nv+' / '+voters.length+'人</div>':'')+
@@ -4991,7 +5048,7 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
   const c=tally();const T=tours();const max=Math.max(1,...T.map(t=>c[t.id].coin));
   const sorted=z.phase==='done'?T.slice().sort((a,b)=>c[b.id].coin-c[a.id].coin):T;
   ov.innerHTML='<div class="byBox"><div class="byHead"><i class="sensei s2"></i><div><div class="byT">お客さんコインで 買おう！</div><div class="byS">'+(z.phase==='done'?'けっか はっぴょう！ 買って もらった お金は、その 社長の 売上に なるよ':'みんなに お客さんコイン '+BUDGET+'万円。スマホで、友だちの ツアーを 買おう（自分の ツアーは 買えないよ）')+'</div></div></div>'+
-   '<div class="byList">'+sorted.map((t,i)=>{const x=c[t.id];return '<div class="byRow'+(z.phase==='done'&&i===0&&x.coin?' top':'')+'">'+playerAvatarHtml(R(t.owner))+'<div class="byInfo"><b>'+esc(t.on)+' 社長</b><span>'+esc(t.dest)+(t.title?'「'+esc(t.title)+'」':'')+'　'+t.price+'万円</span><div class="byBar"><i style="width:'+(x.coin/max*100)+'%"></i></div>'+(z.phase==='done'&&x.who.length?'<small>買った人：'+x.who.map(esc).join('・')+'</small>':'')+'</div><div class="byNum"><em>'+x.n+'</em>人<br><b>'+x.coin+'万</b></div></div>'}).join('')+'</div>'+
+   (z.phase!=='done'?'<div class="byPhone"><b>みんな、スマホを 見てね！</b>きみは いま お客さん。スマホに 出ている ツアーから、行きたい ツアーを えらんで「買う」を おそう（50万円まで・自分の ツアーは 買えないよ）</div>':'')+'<div class="byList">'+sorted.map((t,i)=>{const x=c[t.id];return '<div class="byRow'+(z.phase==='done'&&i===0&&x.coin?' top':'')+'">'+playerAvatarHtml(R(t.owner))+'<div class="byInfo"><b>'+esc(t.on)+' 社長</b><span>'+esc(t.dest)+(t.title?'「'+esc(t.title)+'」':'')+'　'+t.price+'万円</span><div class="byBar"><i style="width:'+(x.coin/max*100)+'%"></i></div>'+(z.phase==='done'&&x.who.length?'<small>買った人：'+x.who.map(esc).join('・')+'</small>':'')+'</div><div class="byNum"><em>'+x.n+'</em>人<br><b>'+x.coin+'万</b></div></div>'}).join('')+'</div>'+
    (z.phase!=='done'?'<div class="byWho">'+P().map(r=>{const s=spent(r.id);return '<span class="'+(s?'on':'')+'">'+esc(r.name)+' のこり '+(BUDGET-s)+'万</span>'}).join('')+'</div>':'')+
    '<div class="byBtns">'+(z.phase!=='done'?'<button id="byEnd">しめきり・けっか はっぴょう</button>':'')+'<button id="byClose" class="bySub">とじる</button></div></div>';
   const e=document.getElementById('byEnd');if(e)e.onclick=finish;
@@ -5047,14 +5104,14 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
     (t.price?'値段：1人 '+t.price+'万円\n':'');
   }).join('\n');
  }
- const ASK='この ツアーを、小学生が 1分で 発表する ための 台本を 作って。\n・さいしょは「みなさん！」で はじめる\n・見どころを 3つ 入れる\n・むずかしい ことばは つかわない\n・さいごは「ぜひ 来てください！」で おわる';
+ const ASK='この ツアーを、小学生が 2分で 発表する ための 台本を 作って。\n・さいしょは「みなさん！」で はじめる\n・見どころを 3つ 入れる\n・むずかしい ことばは つかわない\n・さいごは「ぜひ 来てください！」で おわる';
 
  /* --- NotebookLM --- */
  const nl=document.createElement('div');nl.id='nlOv';document.body.appendChild(nl);
  const NS=[
   {t:'NotebookLMで ピッチの じゅんび',b:'<p>NotebookLMは、<b>入れた 資料だけを 読んで</b> こたえて くれる AI。</p><p>自分の ツアーの 資料を 入れて、<b>発表の 台本</b>を いっしょに 作ろう！</p>',s:'さいごの ピッチの じゅんびを、AIで するよ。ノートブック エルエムは、入れた 資料だけを 読んで こたえて くれる AIなんだ。自分の ツアーの 資料を 入れて、発表の 台本を 作ろう！'},
   {t:'1. 資料を 入れる',b:'<p>先生が 「ソースを 追加」→「コピーした テキスト」に、<b>みんなの ツアーの 資料</b>を はりつけるよ。</p><p class="nlNote">この 画面の 下の「資料を コピー」ボタンで コピーできます</p>',s:'まず、ツアーの 資料を ノートブック エルエムに 入れるよ。'},
-  {t:'2. 台本を たのむ',b:'<p class="nlEx">'+E(ASK).replace(/\n/g,'<br>')+'</p><p>ツアーの 名前を 入れて 聞くと、その 人の 台本が 出るよ。</p>',s:'つぎに、1分で 発表する 台本を 作って、と たのもう。'},
+  {t:'2. 台本を たのむ',b:'<p class="nlEx">'+E(ASK).replace(/\n/g,'<br>')+'</p><p>最終ピッチは <b>1人 2〜3分</b>。話す じゅんばんは「名前と 行き先 → だれに → 見どころ 3つ → 宿と 値段 → ぜひ 来てください！」。</p>',s:'つぎに、1分で 発表する 台本を 作って、と たのもう。'},
   {t:'3. 音声で きいてみる',b:'<p>「<b>音声解説</b>」を 押すと、2人の AIが <b>ラジオ番組みたいに</b> ツアーを しょうかい して くれる。</p><p>いい 言い方は まねして、自分の ことばで 発表しよう！</p>',s:'さいごに、音声解説を ためしてみよう。2人の AIが、ラジオ番組みたいに ツアーを しょうかい してくれるよ。いい 言い方は まねして、自分の ことばで 発表しよう！'},
   {t:'やくそく',b:'<p>AIの 台本は <b>そのまま 読まない</b>。自分の ことばに なおそう。</p><p>名前・学校・顔の 写真は 入れないよ。</p>',s:'やくそく。AIの 台本は、そのまま 読まないで、自分の ことばに なおそうね。'}
  ];
@@ -5072,9 +5129,11 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
   document.getElementById('nlAll').onclick=e=>copy(L.map(src).join('\n\n'),e.target);
   document.getElementById('nlAsk').onclick=e=>copy(ASK,e.target);
   nl.querySelectorAll('.nlRow button').forEach(b=>b.onclick=()=>copy(src(L[+b.dataset.i]),b));
-  document.getElementById('nlX').onclick=()=>nl.classList.remove('on');
+  document.getElementById('nlX').onclick=()=>{nl.classList.remove('on')};
  }
- window.openNlm=function(){ni=0;nl.classList.add('on');nlRender();setTimeout(()=>say(NS[0].s),300)};
+ window.openNlm=function(){ni=0;nl.classList.add('on');state.nlm={seq:Date.now(),open:1};save();try{syncPushSoon()}catch(e){};nlRender();setTimeout(()=>say(NS[0].s+' スマホにも、資料を コピーする ボタンが 出たよ！'),300)};
+ window.__nlmPublic=function(){const z=state.nlm;if(!z||!z.open)return null;return {seq:z.seq,all:P().map(src).join('\n\n'),ask:ASK}};
+ window.closeNlmKid=function(){if(state.nlm){state.nlm.open=0;save();try{syncPushSoon()}catch(e){}}};
 
  /* --- 社長の 名刺 --- */
  const nc=document.createElement('div');nc.id='ncOv';document.body.appendChild(nc);
@@ -5278,6 +5337,40 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   document.getElementById('rtX').onclick=()=>ov.classList.remove('on');
  }
  window.openResultTime=function(){ov.classList.add('on');render();say('けっかを 見る 時間だよ。スマホでも、自分の けっかと、みんなの 順位、お客さんの 声が 見られるよ。上の 人の ツアーは、なにが ちがうかな？ くらべて みよう！')};
+})();
+
+/* ===== v48：最終ピッチ（だれが・なにを 話すか・タイマー・広告ポスターを 大きく） ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
+ const ov=document.createElement('div');ov.id='fpOv';document.body.appendChild(ov);
+ let order=[],i=-1,left=150,iv=null,run=false;
+ const P=()=>persons().filter(r=>r.name);
+ const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+ function ad(r){const g=(state.adGallery||[]).filter(x=>toursOf(r).some(t=>t.id===x.tid)&&x.show!==false);return g.length?g[g.length-1].img:''}
+ function stop(){run=false;clearInterval(iv)}
+ function tick(){if(!ov.classList.contains('on')){stop();return}left--;const e=document.getElementById('fpTime');if(left===30)say('あと 30びょう！');if(left<=0){stop();render();say('じかん です！ はくしゅ！');return}if(e)e.textContent=fmt(left)}
+ function render(){
+  if(i<0){
+   ov.innerHTML='<div class="fpBox"><div class="fpHead"><i class="sensei s2"></i><div><div class="fpT">最終ピッチ（1人 2〜3分）</div><div class="fpS">お客さんの 前で、自分の ツアーを 売りこもう！ これが さいごの 一発勝負</div></div></div>'+
+    '<div class="fpHow"><b>話す じゅんばん（この 順で 話すと 伝わるよ）</b><ol><li><b>ツアーの 名前</b>と 行き先</li><li><b>だれに</b> おすすめ？（家族・友だち など）</li><li><b>見どころ 3つ</b>（名物・観光スポット）</li><li><b>宿</b>と <b>値段</b></li><li>広告ポスターを 見せて「<b>ぜひ 来てください！</b>」</li></ol></div>'+
+    '<div class="fpOrder"><b>発表の じゅんばん</b><div>'+order.map((r,k)=>'<span>'+(k+1)+'. '+esc(r.name)+'</span>').join('')+'</div></div>'+
+    '<div class="fpBtns"><button id="fpStart">1人目を よぶ ▶</button><button id="fpX" class="fpSub">とじる</button></div></div>';
+   document.getElementById('fpStart').onclick=()=>{i=0;left=150;stop();render();call()};
+  }else{
+   const r=order[i];const T=toursOf(r).filter(t=>t.dest);const img=r?ad(r):'';
+   ov.innerHTML='<div class="fpBox"><div class="fpTop"><span>最終ピッチ　'+(i+1)+' / '+order.length+'人目</span><span class="fpTime'+(left<=30?' low':'')+'" id="fpTime">'+(left<=0?'じかん！':fmt(left))+'</span></div>'+
+    '<div class="fpMain">'+(img?'<img class="fpImg" src="'+img+'" alt="">':'<div class="fpNoImg">広告ポスター なし</div>')+'<div class="fpInfo">'+playerAvatarHtml(r)+'<div class="fpName">'+esc(r.name)+' 社長</div>'+T.map(t=>'<div class="fpTour"><b>'+esc(t.dest)+(t.title?'「'+esc(t.title)+'」':'')+'</b>'+(t.copy?'<span>'+esc(t.copy)+'</span>':'')+'<small>'+[t.sp1,t.sp2,t.sp3].filter(Boolean).map(esc).join('・')+(t.price?'　'+t.price+'万円':'')+'</small></div>').join('')+'</div></div>'+
+    '<div class="fpMini">① 名前と行き先 → ② だれに → ③ 見どころ3つ → ④ 宿と値段 → ⑤「ぜひ 来てください！」</div>'+
+    '<div class="fpBtns"><button id="fpPrev" class="fpSub">← まえの 人</button><button id="fpGo">'+(run?'一時停止':left<=0?'もう一回':'スタート')+'</button><button id="fpNext">'+(i<order.length-1?'つぎの 人 ▶':'ぜんいん おわり！')+'</button><button id="fpX" class="fpSub">とじる</button></div></div>';
+   document.getElementById('fpGo').onclick=()=>{if(run){stop();render();return}if(left<=0)left=150;run=true;clearInterval(iv);iv=setInterval(tick,1000);render()};
+   document.getElementById('fpPrev').onclick=()=>{if(i>0){i--;left=150;stop();render();call()}};
+   document.getElementById('fpNext').onclick=()=>{stop();if(i<order.length-1){i++;left=150;render();call()}else{ov.classList.remove('on');say('ぜんいん、おつかれさま！ 大きな はくしゅ！')}};
+  }
+  document.getElementById('fpX').onclick=()=>{stop();ov.classList.remove('on')};
+ }
+ function call(){const r=order[i];if(r)say((i+1)+'人目は、'+r.name+'社長！ じゅんびが できたら、スタートを おしてね。')}
+ window.openFinalPitch=function(){const pl=P();const po=(state.presentOrder||[]).filter(id=>pl.some(r=>r.id===id));order=po.map(id=>pl.find(r=>r.id===id)).concat(pl.filter(r=>!po.includes(r.id)));i=-1;left=150;stop();ov.classList.add('on');render();say('最終ピッチ！ ひとり 2〜3分で、お客さんの 前で ツアーを 売りこもう。名前と 行き先、だれに おすすめか、見どころ 3つ、宿と 値段、さいごに 広告ポスターを 見せて、ぜひ 来てください！ この じゅんばんで 話すと 伝わるよ。')};
 })();
 </script>
 </body>
