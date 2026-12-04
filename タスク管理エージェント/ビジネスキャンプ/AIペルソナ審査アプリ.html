@@ -1055,6 +1055,7 @@ body:has(#flowBar:not(.mini)) [id$="Ov"].on{padding-bottom:84px!important}
 .kAdRule{background:#fff4d6;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:.95rem;line-height:1.5}.kAdRule b{display:block;color:#c25e00}.kAdWarn{background:#ffe3e3;color:#c92a2a;font-weight:800;border-radius:10px;padding:8px 10px;margin:6px 0}
 @keyframes k2fl{0%,100%{box-shadow:0 0 0 0 rgba(0,113,227,0)}50%{box-shadow:0 0 0 6px rgba(0,113,227,.45)}}.k2.flash{animation:k2fl .8s ease-in-out 4}
 .kAdCard h3{color:#c25e00}.kAdSteps{margin:6px 0 8px;padding-left:1.4em;font-size:.95rem;line-height:1.6}.kAdSteps li{margin:2px 0}
+.kRevHow{background:#eef5ff;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.95rem;line-height:1.6}.kRevHow b:first-child{display:block;color:#0071e3}
 </style>
 </head>
 <body>
@@ -3872,7 +3873,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   return out;
  }
  function hostDoc(){
-  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[]}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
+  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[]}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
  }
  function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
  let pushing=false,pushAgain=false,lastPush=0;
@@ -4115,7 +4116,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
     '<label>ChatGPTに 打った 命令文<textarea id="kPrompt" rows="3">'+esc(me.adPrompt||'')+'</textarea></label>'+
     '<div class="kNote">画像を 入れると → ランキングの カードの いちばん 上に きみの 広告が 出るよ（みんなが 見る）。AI先生が 点数も つける。<b>ふざけた ことばは お客さんが いやがるよ</b></div><label class="kFile">広告の 画像を えらぶ<input type="file" id="kImg" accept="image/*"></label>'+
     (me.adImg?'<img class="kAdImg" src="'+me.adImg+'" alt="">':'')+
-    (me.adImg?'<button id="kRev" class="kSmall ai">AI先生に 講評してもらう</button>':'')+'<div id="kRevOut"></div><label class="kChk"><input type="checkbox" data-k="ad"'+(me.ad?' checked':'')+'> 広告を 出す（お金が かかるよ）</label></div>'}
+    (me.adImg?(host&&host.ai?'<div class="kRevHow"><b>AI先生に 見てもらおう</b>AI先生が きみの ポスターを 見て、<b>点数</b>と「<b>もっと よくなる ヒント</b>」を 教えてくれるよ。ヒントを 見て 作りなおしても いいよ。</div><button id="kRev" class="kSmall ai">AI先生に 講評してもらう</button>':'<div class="kRevHow"><b>自分で 見なおそう</b>（いまは AI先生は お休み中）<br>□ タイトルが 大きく 読める？<br>□ 行き先の 名物・景色が 入っている？<br>□ だれ向けか・値段が わかる？<br>□ ふざけた ことばが 入っていない？</div>'):'')+'<div id="kRevOut"></div><label class="kChk"><input type="checkbox" data-k="ad"'+(me.ad?' checked':'')+'> 広告を 出す（お金が かかるよ）</label></div>'}
    const NOW=['行き先を えらぼう → その場所が 好きな お客さんが 来るよ','宿と 値段を きめよう → 安いと 来る人が ふえる／高いと 1人ぶんの 売上が ふえる','タイトルと キャッチコピーを 考えよう → 目に とまって えらばれやすく なる','観光スポットを 3つ 書こう → そのスポットが 好きな 人が えらぶ','広告ポスターを 作ろう → ChatGPTで ポスターの 画像を 作って、下の「広告」に 入れる（知ってくれる 人が ふえる）','さいごの 仕上げ → いちばん 売れる ツアーに しよう'];
    const rs=host&&host.rs&&host.rs.open?host.rs:null;
    const rsHtml=rs?'<div class="kRs"><b>AIで しらべよう！</b><div class="kRsT">'+esc(rs.t)+'</div>'+(rs.goal?'<div class="kRsGoal"><b>なんの ために？</b> '+esc(rs.goal)+'<br><b>このあと：</b>'+esc(rs.next||'')+'</div>':'')+'<div class="kRsAsk" id="kRsAsk">'+esc(String(rs.ask).replace(/\{dest\}/g,me.dest||'〇〇県'))+'</div><button class="kSmall" id="kRsCopy">命令文を コピー</button><div class="kRsTip">'+esc(rs.tip||'① 役わりを きめる　② だれに・なにを・いくつ　③ うのみに しない')+'</div><label>わかったこと（メモ）<span class="sub">AIの こたえを そのまま はらないで、大事な ところを 自分の ことばで 100文字まで</span><textarea id="kRsMemo" rows="3" maxlength="100">'+esc(me.memo&&me.memo.seq===rs.seq?me.memo.text:'')+'</textarea></label><div class="kRsCnt" id="kRsCnt"></div><div class="sub">書くと 先生の 画面に 出るよ</div></div>':'';
@@ -4123,7 +4124,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div><div id="kSend" class="sub"></div></div>'+f2+ad+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v45</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v46</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4588,6 +4589,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    {t:'広告って なに？',b:'<p>広告は、<b>「この ツアー、行きたい！」と 思って もらう ための お知らせ</b>。</p><p>駅や お店に はってある ポスターを 思い出してね。パッと 見て、なんの ポスターか わかるよね。</p>',say:'広告って なにかな？ この ツアー、行きたい！と 思って もらう ための お知らせだよ。駅や お店の ポスターを 思い出してね。パッと 見て、なんの ポスターか わかるよね。'},
    {t:'いい ポスターの コツ 3つ',b:'<div class="exRow"><span>① 大きな 文字で<b>タイトル</b></span><span>② 行き先の<b>名物・景色</b></span><span>③ だれ向けか<b>・値段</b></span></div><p>見た しゅんかんに、<b>どこへ・なにが たのしい・いくら</b> が わかると 強い！</p>',say:'いい ポスターの コツは 3つ。1つめ、大きな 文字で タイトル。2つめ、行き先の 名物や 景色。3つめ、だれ向けか と 値段。見た しゅんかんに、どこへ、なにが たのしいか、いくらかが わかると 強いよ。'},
    {t:'AIに たのむ 命令文',b:'<p class="exEx">あなたは 旅行会社の デザイナーです。<br>「<b>沖縄 ジンベエザメと 泳ごう</b>」という ツアーの 広告ポスターを 作って。<br>青い 海と ジンベエザメ、家族が 笑っている。<br>いちばん 大きく「沖縄 ジンベエザメツアー」、下に「1人 25万円」。</p><p>① 役わり ② ツアーの 名前 ③ 入れたい 絵 ④ 入れたい 文字 を 書くと うまく いくよ</p>',say:'AIに たのむ ときは、役わり、ツアーの 名前、入れたい 絵、入れたい 文字の 4つを 書くと うまく いくよ。'},
+   {t:'できたら AI先生に 見てもらおう',b:'<p>ポスターを 入れたら「<b>AI先生に 講評してもらう</b>」を おしてみよう。</p><p>AI先生が ポスターを 見て、<b>点数</b>と「<b>もっと よくなる ヒント</b>」を 教えてくれる。</p><p>ヒントを 見て、命令文を かえて 作りなおすと、もっと いい ポスターに なるよ！</p>',say:'ポスターを 入れたら、AI先生に 講評してもらう を おしてみよう。AI先生が ポスターを 見て、点数と、もっと よくなる ヒントを 教えてくれるよ。ヒントを 見て 作りなおすと、もっと いい ポスターに なるよ！'},
    {t:'やくそく',b:'<p>本当の 人の <b>顔や 名前</b>、有名な キャラクターは 入れない。</p><p><b>本当に ないこと</b>（「日本一！」など）は 書かない。</p><p>だれが 見ても いやな 気持ちに ならない ことばに しよう。</p>',say:'やくそく。本当の 人の 顔や 名前、有名な キャラクターは 入れないよ。本当に ないことは 書かない。だれが 見ても いやな 気持ちに ならない ことばに しようね。'},
    {t:'やってみよう！',b:'<p>スマホの「広告ポスターを 作ろう！」を ひらいて、</p><p>①「命令文の ひな形を 作る」→ ② ChatGPTに はりつけて <b>ポスターの 画像を 作る</b> → ③ 画像を 保存 → ④「広告の 画像を えらぶ」で 入れる</p><p>うまく いかなかったら、ことばを かえて もう一度 たのもう！</p>',say:'じゃあ、やってみよう！ スマホで 命令文の ひな形を 作って、チャットジーピーティーで ポスターの 画像を 作ってね。できたら 保存して、広告の 画像を えらぶ から 入れよう。うまく いかなかったら、ことばを かえて もう一度 たのもう！'}
   ]},
