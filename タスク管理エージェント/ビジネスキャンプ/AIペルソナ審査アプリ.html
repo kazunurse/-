@@ -993,6 +993,7 @@ body:has([id$="Ov"].on) #flowBar:not(.mini){z-index:9700;left:auto;right:12px;tr
 body:has([id$="Ov"].on) #flowBar:not(.mini) .fbMid,body:has([id$="Ov"].on) #flowBar:not(.mini) #fbHide,body:has([id$="Ov"].on) #flowBar:not(.mini) .fbSen{display:none!important}
 body:has([id$="Ov"].on) #flowBar:not(.mini) #fbGo::before{content:'進行：'}
 body:has(#flowBar:not(.mini)) [id$="Ov"].on{padding-bottom:84px!important}
+.rsGoal{background:#fff;border-radius:16px;padding:14px 18px;margin:10px 0 6px;border:3px solid #0071e3}.rsGoal b{display:block;color:#0071e3;font-size:1rem}.rsGoal p{margin:4px 0;font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:700;line-height:1.5}.rsGoal span{display:inline-block;background:#0071e3;color:#fff;border-radius:999px;padding:4px 14px;font-weight:700}.kRsGoal{background:#eef5ff;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:.95rem;line-height:1.5}.kRsGoal b{color:#0071e3}
 </style>
 </head>
 <body>
@@ -4047,11 +4048,11 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
     (me.adImg?'<button id="kRev" class="kSmall ai">AI先生に 講評してもらう</button>':'')+'<div id="kRevOut"></div></div>'}
    const NOW=['行き先を えらぼう → その場所が 好きな お客さんが 来るよ','宿と 値段を きめよう → 安いと 来る人が ふえる／高いと 1人ぶんの 売上が ふえる','タイトルと キャッチコピーを 考えよう → 目に とまって えらばれやすく なる','観光スポットを 3つ 書こう → そのスポットが 好きな 人が えらぶ','広告を 作ろう → 知ってくれる 人が ふえる（お金が かかる）','さいごの 仕上げ → いちばん 売れる ツアーに しよう'];
    const rs=host&&host.rs&&host.rs.open?host.rs:null;
-   const rsHtml=rs?'<div class="kRs"><b>AIで しらべよう！</b><div class="kRsT">'+esc(rs.t)+'</div><div class="kRsAsk" id="kRsAsk">'+esc(String(rs.ask).replace(/\{dest\}/g,me.dest||'〇〇県'))+'</div><button class="kSmall" id="kRsCopy">命令文を コピー</button><div class="kRsTip">'+esc(rs.tip||'① 役わりを きめる　② だれに・なにを・いくつ　③ うのみに しない')+'</div><label>わかったこと（メモ）<span class="sub">AIの こたえを そのまま はらないで、大事な ところを 自分の ことばで 100文字まで</span><textarea id="kRsMemo" rows="3" maxlength="100">'+esc(me.memo&&me.memo.seq===rs.seq?me.memo.text:'')+'</textarea></label><div class="kRsCnt" id="kRsCnt"></div><div class="sub">書くと 先生の 画面に 出るよ</div></div>':'';
+   const rsHtml=rs?'<div class="kRs"><b>AIで しらべよう！</b><div class="kRsT">'+esc(rs.t)+'</div>'+(rs.goal?'<div class="kRsGoal"><b>なんの ために？</b> '+esc(rs.goal)+'<br><b>このあと：</b>'+esc(rs.next||'')+'</div>':'')+'<div class="kRsAsk" id="kRsAsk">'+esc(String(rs.ask).replace(/\{dest\}/g,me.dest||'〇〇県'))+'</div><button class="kSmall" id="kRsCopy">命令文を コピー</button><div class="kRsTip">'+esc(rs.tip||'① 役わりを きめる　② だれに・なにを・いくつ　③ うのみに しない')+'</div><label>わかったこと（メモ）<span class="sub">AIの こたえを そのまま はらないで、大事な ところを 自分の ことばで 100文字まで</span><textarea id="kRsMemo" rows="3" maxlength="100">'+esc(me.memo&&me.memo.seq===rs.seq?me.memo.text:'')+'</textarea></label><div class="kRsCnt" id="kRsCnt"></div><div class="sub">書くと 先生の 画面に 出るよ</div></div>':'';
    const nowHtml=rsHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div><div id="kSend" class="sub"></div></div>'+f2+ad+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v41</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v42</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=(el.tagName==='INPUT'&&el.type!=='checkbox')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4527,17 +4528,17 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
 
  /* ---------- B. AIで しらべよう タイム ---------- */
  const RS={
-  1:{t:'どんな 県が あるかな？',why:'日本には 47の 都道府県が あるよ。まずは どんな ところが あるか しらべて、行ってみたい 県を 見つけよう',ask:'日本の 47都道府県を、北から じゅんばんに 教えて。それぞれの 県で 有名な ものを 1つずつ、小学生に わかるように 書いて。',tip:'まずは ふつうに 聞いてみよう　→　気になる 県が あったら「〇〇県って どんな ところ？」と もう一回 聞こう　→　行ってみたい 県を 2〜3こ メモ'},
-  2:{t:'宿の ちがいを しらべよう',why:'ゲストハウス・ホテル・旅館の ちがいを 知って、宿を えらぼう',ask:'あなたは 旅行会社の 先輩です。{dest}で とまれる 宿の しゅるい（ゲストハウス・ホテル・旅館）の ちがいと、どんな お客さんに 人気かを、小学生に わかるように 教えて。'},
-  3:{t:'タイトルの アイデアを もらおう',why:'AIに 案を 出してもらって、いちばん いいのを えらぶか、自分で 直そう',ask:'あなたは 広告の プロです。{dest}への 旅行ツアーの タイトルを 5つ 考えて。どんな 人が 行きたくなるかも 書いて。'},
-  4:{t:'グルメと 観光スポットを しらべよう',why:'行き先で 有名な 食べものと 場所を しらべて、観光スポットに 使おう',ask:'あなたは {dest}の 観光ガイドです。{dest}で 有名な グルメを 3つと、観光スポットを 3つ、1行ずつ 小学生に わかるように 教えて。'},
-  5:{t:'名物と 歴史を しらべよう',why:'広告や 発表の ヒントに なるよ',ask:'あなたは 社会の 先生です。{dest}の 名物と 歴史を、小学生に わかるように 3行で 教えて。'}
+  1:{t:'どんな 県が あるかな？',goal:'ツアーの 行き先を きめる ため。お客さんは、自分の「好きなもの」が ある 県の ツアーに あつまるよ。',next:'行ってみたい 県を 1つ えらぶ',why:'日本には 47の 都道府県が あるよ。まずは どんな ところが あるか しらべて、行ってみたい 県を 見つけよう',ask:'日本の 47都道府県を、北から じゅんばんに 教えて。それぞれの 県で 有名な ものを 1つずつ、小学生に わかるように 書いて。',tip:'まずは ふつうに 聞いてみよう　→　気になる 県が あったら「〇〇県って どんな ところ？」と もう一回 聞こう　→　行ってみたい 県を 2〜3こ メモ'},
+  2:{t:'宿の ちがいを しらべよう',goal:'宿と 値段を きめる ため。宿の しゅるいで、来る お客さんと 1人ぶんの 売上が かわるよ。',next:'スマホで 宿と 値段を きめる',why:'ゲストハウス・ホテル・旅館の ちがいを 知って、宿を えらぼう',ask:'あなたは 旅行会社の 先輩です。{dest}で とまれる 宿の しゅるい（ゲストハウス・ホテル・旅館）の ちがいと、どんな お客さんに 人気かを、小学生に わかるように 教えて。'},
+  3:{t:'タイトルの アイデアを もらおう',goal:'タイトルと キャッチコピーを 作る ため。目に とまる ことばだと、お客さんに えらばれやすく なるよ。',next:'タイトルと キャッチコピーを 書く',why:'AIに 案を 出してもらって、いちばん いいのを えらぶか、自分で 直そう',ask:'あなたは 広告の プロです。{dest}への 旅行ツアーの タイトルを 5つ 考えて。どんな 人が 行きたくなるかも 書いて。'},
+  4:{t:'グルメと 観光スポットを しらべよう',goal:'観光スポットを 3つ きめる ため。その スポットが 好きな お客さんが 来てくれるよ。',next:'観光スポットを 3つ 書く',why:'行き先で 有名な 食べものと 場所を しらべて、観光スポットに 使おう',ask:'あなたは {dest}の 観光ガイドです。{dest}で 有名な グルメを 3つと、観光スポットを 3つ、1行ずつ 小学生に わかるように 教えて。'},
+  5:{t:'名物と 歴史を しらべよう',goal:'ご当地クイズと、広告・発表で つかう ため。くわしく 知っている ほど、お客さんに 伝わるよ。',next:'ご当地 クイズ大会！ そのあと 広告を 作るよ',why:'広告や 発表の ヒントに なるよ',ask:'あなたは 社会の 先生です。{dest}の 名物と 歴史を、小学生に わかるように 3行で 教えて。'}
  };
  const rsOv=document.createElement('div');rsOv.id='rsOv';document.body.appendChild(rsOv);
  function rsRender(){
   const z=state.research;if(!z)return;const m=RS[z.n];const memos=state.rsMemo||{};
   rsOv.innerHTML='<div class="rsBox"><div class="rsHead"><i class="sensei s1"></i><div><div class="rsT">AIで しらべよう！</div><div class="rsS">'+m.t+'</div></div></div>'+
-   '<div class="rsWhy">'+m.why+'</div>'+
+   '<div class="rsGoal"><b>なんの ために しらべるの？</b><p>'+esc(m.goal)+'</p><span>このあと：'+esc(m.next)+'</span></div><div class="rsWhy">'+m.why+'</div>'+
    '<div class="rsAsk"><small>AIへの 命令文の れい（スマホに 出ているよ）</small><b>'+esc(m.ask.replace(/\{dest\}/g,'（きみの 行き先）'))+'</b><div class="rsTips">'+(m.tip?'<span>'+esc(m.tip)+'</span>':'<span>① 役わりを きめる</span><span>② だれに・なにを・いくつ</span><span>③ うのみに しない</span>')+'</div></div>'+
    '<div class="rsList">'+P().map(r=>{const t=memos[r.id];return '<div class="rsItem'+(t?' done':'')+'" data-id="'+r.id+'">'+playerAvatarHtml(r)+'<b>'+esc(r.name)+'</b><span>'+(t?esc(t):'しらべ中…')+'</span></div>'}).join('')+'</div>'+
    '<div class="rsBtns"><button id="rsClose">おわり</button></div><div class="sub" style="text-align:center;margin-top:6px">メモを おすと、読み上げるよ</div></div>';
@@ -4545,9 +4546,9 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   rsOv.querySelectorAll('.rsItem.done').forEach(el=>el.onclick=()=>{const r=state.rows.find(x=>x.id===el.dataset.id);say((r?r.name+'社長の メモ。':'')+(memos[el.dataset.id]||''))});
  }
  window.openResearch=function(n){
-  if(!RS[n])return;state.research={seq:Date.now(),n,t:RS[n].t,ask:RS[n].ask,tip:RS[n].tip||'',open:1};state.rsMemo={};save();push();
+  if(!RS[n])return;state.research={seq:Date.now(),n,t:RS[n].t,ask:RS[n].ask,tip:RS[n].tip||'',goal:RS[n].goal||'',next:RS[n].next||'',open:1};state.rsMemo={};save();push();
   rsOv.classList.add('on');rsRender();
-  say('AIで しらべよう タイム！ '+RS[n].t+'。 スマホに 命令文の れいが 出ているよ。コピーして ChatGPTに 聞いてみよう。わかったことを、スマホに メモして 先生に おくってね。');
+  say('AIで しらべよう タイム！ '+RS[n].t+(/[？！]$/.test(RS[n].t)?' ':'。 ')+'なんの ために しらべるかと いうと、'+RS[n].goal+' このあと、'+RS[n].next+(/[よ！]$/.test(RS[n].next)?'':'よ')+'。 スマホに 命令文の れいが 出ているよ。コピーして ChatGPTに 聞いてみよう。わかったことを、スマホに メモして 先生に おくってね。');
  };
 
  /* ---------- C. お客さん代表AIの 判断 ---------- */
