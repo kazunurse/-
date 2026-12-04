@@ -1099,6 +1099,37 @@ html.kidMode body>#kNl.on{display:flex!important}html.kidMode body>#kBz.on{displ
 .fpMini{text-align:center;background:#fff4d6;border-radius:12px;padding:8px;font-weight:700}
 .byPhone{background:#0071e3;color:#fff;border-radius:14px;padding:12px 16px;margin:8px 0 10px;font-size:clamp(1rem,2vw,1.3rem);line-height:1.5}.byPhone b{display:block;font-size:1.3em}
 .pbTour{background:#f5f5f7;border-radius:12px;padding:8px 10px;margin:6px 0;text-align:left;color:#1d1d1f}.pbTour img{display:block;width:100%;max-height:200px;object-fit:contain;border-radius:8px;margin-bottom:6px;background:#fff}.pbTour b{display:block;font-size:1.05rem}.pbTour span{display:block;color:#424245;font-size:.95rem}.pbTour small{color:#6e6e73}
+.ev2 .ev2Step{background:#f5f5f7;border-radius:14px;padding:10px 12px;margin:8px 0}
+.ev2 .ev2Step.off{opacity:.45}
+.ev2 .ev2Step.ok{background:#eef5ff}
+.ev2 .ev2H{font-weight:800;margin-bottom:6px}.ev2 .ev2H b{color:#0071e3}
+.ev2Who,.ev2Ev{display:flex;flex-wrap:wrap;gap:6px}
+.ev2Who button{display:flex;align-items:center;gap:6px;border:2px solid transparent;border-radius:999px;padding:4px 10px 4px 4px;background:#fff;font-weight:700;cursor:pointer}
+.ev2Who button .pav{width:30px;height:30px;border-width:2px}
+.ev2Ev button{border:2px solid transparent;border-radius:12px;padding:6px 10px;background:#fff;cursor:pointer;text-align:left}
+.ev2Ev button b{display:block;font-size:.95rem}.ev2Ev button small{font-weight:800}
+.ev2Ev button.good small{color:#2b8a3e}.ev2Ev button.bad small{color:#e03131}
+.ev2Who button.on,.ev2Ev button.on{border-color:#0071e3;background:#e6f0fd}
+.ev2Who button.flash,.ev2Ev button.flash{background:#ffe066;border-color:#f59f00;transform:scale(1.06)}
+.ev2Spin{margin-top:8px;border:0;border-radius:10px;padding:8px 16px;background:#1d1d1f;color:#fff;font-weight:800;cursor:pointer}
+.ev2Res{display:flex;gap:16px;align-items:center;border-radius:16px;padding:18px;margin:10px 0;background:#ebfbee;font-size:1.15rem}.ev2Res .pav{width:90px!important;height:90px!important}
+.ev2Res.bad{background:#fff0f0}.ev2Res .pav{width:64px;height:64px}
+.ev2Res b{display:block;font-size:1.2rem}.ev2Res span{display:block}.ev2Res em{font-style:normal;font-size:1.6rem;font-weight:900}
+.ev2Todo{margin-top:4px;background:#fff;border-radius:10px;padding:6px 10px;font-weight:700}
+#apOv{display:none;position:fixed;inset:0;z-index:9300;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:2vh 2vw}
+#apOv.on{display:flex}
+.apBox{background:#fff;color:#1d1d1f;border-radius:20px;padding:18px 22px;width:min(1000px,96vw);max-height:calc(100vh - 110px);overflow:auto}
+.apHead{display:flex;gap:12px;align-items:center}.apHead .sensei{width:64px;height:70px;flex:0 0 auto}.apHead>div:nth-child(2){flex:1}
+.apT{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:900;color:#c25e00}.apS{font-size:1.05rem}
+.apTime{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;font-variant-numeric:tabular-nums}
+.apHow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.apHow span{background:#fff4d6;border-radius:999px;padding:6px 12px;font-weight:700}
+.apPick{background:#eef5ff;border-radius:12px;padding:8px 12px;line-height:1.7}
+.apList{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}.apN{font-weight:800;margin-right:6px}
+.apList span{background:#f5f5f7;border-radius:999px;padding:4px 10px}.apList span.ok{background:#d3f9d8;font-weight:700}
+.apBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.apBtns button{font-size:1.05rem;padding:10px 18px;border-radius:12px;border:0;background:#c25e00;color:#fff;font-weight:800;cursor:pointer}.apBtns .apSub{background:#e8e8ed;color:#1d1d1f}
+.kTop1{display:block;font-size:.8rem;color:#c25e00;font-weight:800}
+.kSeeAll{margin-top:4px;border:0;border-radius:999px;padding:3px 10px;background:#0071e3;color:#fff;font-size:.75rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -4180,7 +4211,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div><div id="kSend" class="sub"></div></div>'+f2+ad+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v48</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v49</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4194,7 +4225,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   function drawLive(){
    if(!host)return;const st=host.stage;const r=(host.res||{})[me.id];
    const tt=document.getElementById('kTurn');if(tt)tt.textContent=(st===6?'さいごの ターン':st+'回目の ターン');
-   const kc=document.getElementById('kCoin');if(kc&&r)kc.innerHTML='<b>'+r.coin+'</b>万<span>'+r.rank+'位 / '+r.of+'人</span>';
+   const kc=document.getElementById('kCoin');if(kc&&r){const R=host.res||{};const t1=Object.keys(R).find(id=>R[id]&&R[id].rank===1);const p1=t1&&(host.players||[]).find(x=>x.id===t1);kc.innerHTML='<b>'+r.coin+'</b>万<span>'+r.rank+'位 / '+r.of+'人</span>'+(p1?'<small class="kTop1">1位：'+esc(p1.name)+' 社長</small>':'')+'<button class="kSeeAll" type="button">みんなの 順位</button>';const sb=kc.querySelector('.kSeeAll');if(sb)sb.onclick=()=>{const a=document.querySelector('.kAll');if(a)a.scrollIntoView({behavior:'smooth',block:'center'})}}
    const box=document.getElementById('kRes');
    const allRk=(function(){const R=host.res||{};const nm=id=>{const p=(host.players||[]).find(x=>x.id===id);return p?p.name:''};const L=Object.keys(R).filter(id=>R[id]&&R[id].rank).sort((a,b)=>R[a].rank-R[b].rank);return L.length?'<div class="kQ">みんなの 順位（ぜんたい＝いまの お金）</div><div class="kAll">'+L.map(id=>'<div class="'+(id===me.id?'me':'')+'"><b>'+R[id].rank+'位</b><span>'+esc(nm(id))+' 社長</span><em>'+R[id].coin+'万'+(R[id].crank?'<small> 今回'+R[id].crank+'位</small>':'')+'</em></div>').join('')+'</div>':''})();
    if(box){if(!r||!r.k)box.innerHTML='<h3>けっか</h3><div class="sub">先生が「ペルソナ100人に見せる」を 押すと、ここに けっかが 出るよ。</div>'+allRk;
@@ -4261,7 +4292,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   talk('地域しらべ：自分の 行き先を しらべよう','今から、じっさいに 自分たちが 行く ところを しらべて みよう！ しらべたら、ご当地 クイズ 大会だよ！');
   rs(5);
   S.push({t:'ご当地 クイズ 大会！',say:'しらべた かな？ それじゃあ、ご当地 クイズ 大会！ みんなの 行き先から 出るよ！',go:()=>{closeAll();window.__quizMine=true;try{openQuiz()}catch(e){}},quiet:true});
-  ex('せつめい：広告で なぜ 売れる？','ad','広告の せつめいだよ。');ex('広告ポスターの 作り方 べんきょう会','poster','広告ポスターの 作り方を べんきょう するよ。');turn(5);tc(5);
+  ex('せつめい：広告で なぜ 売れる？','ad','広告の せつめいだよ。');ex('広告ポスターの 作り方 べんきょう会','poster','広告ポスターの 作り方を べんきょう するよ。');turn(5);tc(5);S.push({t:'広告ポスターを 作って えらぶ 時間',say:'広告ポスターを 作って えらぶ 時間！',go:()=>{closeAll();try{openAdPick()}catch(e){}},quiet:true});
   S.push({t:'ミニ発表：営業トーク たいけつ',say:'ミニ発表の 時間！ 営業トーク たいけつ だよ！',go:()=>{closeAll();try{openPitch()}catch(e){}},quiet:true});
   show(5);
   S.push({t:'みんなの 広告を 大画面で 見よう',say:'みんなの 広告を 見てみよう！',go:()=>{closeAll();try{openAdShow()}catch(e){}},quiet:true});
@@ -4282,7 +4313,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}},quiet:true});
   return S;
  }
- function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
  function idx(){const S=steps();let i=Math.max(0,Math.min(S.length,Number(state.flowStep||0)));if(state.flowT&&i>0&&(!S[i-1]||S[i-1].t!==state.flowT)){let best=-1,bd=1e9;S.forEach((x,j)=>{if(x.t===state.flowT&&Math.abs(j-(i-1))<bd){bd=Math.abs(j-(i-1));best=j}});if(best>=0){i=best+1;state.flowStep=i;save()}}return i}
@@ -5371,6 +5402,84 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  }
  function call(){const r=order[i];if(r)say((i+1)+'人目は、'+r.name+'社長！ じゅんびが できたら、スタートを おしてね。')}
  window.openFinalPitch=function(){const pl=P();const po=(state.presentOrder||[]).filter(id=>pl.some(r=>r.id===id));order=po.map(id=>pl.find(r=>r.id===id)).concat(pl.filter(r=>!po.includes(r.id)));i=-1;left=150;stop();ov.classList.add('on');render();say('最終ピッチ！ ひとり 2〜3分で、お客さんの 前で ツアーを 売りこもう。名前と 行き先、だれに おすすめか、見どころ 3つ、宿と 値段、さいごに 広告ポスターを 見せて、ぜひ 来てください！ この じゅんばんで 話すと 伝わるよ。')};
+})();
+
+/* ===== v49：イベントは「だれに？」→「どんな イベント？」の 2だんかい（ルーレットでも、先生が えらんでも OK） ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.05,pitch:1.2})}catch(e){}};
+ const P=()=>persons().filter(r=>r.name);
+ const EV=[
+  {t:'テレビで しょうかい された！',d:'ツアーが テレビに 出て、お客さんが ふえた！',c:'good',amt:20,todo:'つぎの 発表で「テレビで しょうかい された ツアー」と 言って みよう'},
+  {t:'海外から お客さんが きた！',d:'海外の 旅行会社から、とつぜんの 予約が 入った！',c:'good',amt:25,todo:'海外の 人にも 伝わる ように、ツアーの いい ところを 考えて みよう'},
+  {t:'ボーナスコイン ゲット！',d:'ボーナスコインが ふってきた！',c:'good',amt:15,todo:'もらった コインで、広告を 出すのも アリ！'},
+  {t:'口コミが ひろがった！',d:'「たのしかった！」の 口コミが SNSで 話題に！',c:'good',amt:10,todo:'口コミで ほめられた ところを、タイトルや 広告に 入れて みよう'},
+  {t:'おうえん コイン！',d:'みんなから おうえんの コインが とどいた！',c:'good',amt:30,todo:'ここから ぎゃくてんを ねらおう！'},
+  {t:'台風が きちゃった…',d:'ツアーが 1日 おやすみに なって、お金が かかった…',c:'bad',amt:-10,todo:'天気が わるい 日でも たのしめる 場所（水族館・博物館など）を 入れると 安心'},
+  {t:'バスが こしょう…',d:'代わりの バスを 用意したので、お金が かかった…',c:'bad',amt:-10,todo:'ざんねん！ でも つぎの お客さんで とりかえそう'},
+  {t:'予約の まちがい…',d:'予約を まちがえて、おわびの お金が かかった…',c:'bad',amt:-15,todo:'お客さんの ことは ていねいに 確認しよう'}
+ ];
+ const ov=document.getElementById('evOv')||(()=>{const o=document.createElement('div');o.id='evOv';document.body.appendChild(o);return o})();
+ let who=null,ev=null,busy=false,done=false;
+ function render(){
+  const L=P();
+  ov.innerHTML='<div class="evBox ev2"><div class="evHead"><i class="sensei s1"></i><div class="evT">イベント タイム！</div></div>'+
+   (done?'':'<div class="ev2Step'+(who?' ok':'')+'"><div class="ev2H">① だれに？'+(who?'　<b>'+esc(who.name)+' 社長</b>':'')+'</div><div class="ev2Who" id="ev2Who">'+L.map(r=>'<button data-w="'+r.id+'" class="'+(who&&who.id===r.id?'on':'')+'"'+(done?' disabled':'')+'>'+playerAvatarHtml(r)+'<span>'+esc(r.name)+'</span></button>').join('')+'</div>'+(done?'':'<button class="ev2Spin" id="ev2SpinW">ルーレットで きめる</button>')+'</div>'+
+   '<div class="ev2Step'+(ev?' ok':'')+(who?'':' off')+'"><div class="ev2H">② どんな イベント？'+(ev?'　<b>'+esc(ev.t)+'</b>':'')+'</div><div class="ev2Ev" id="ev2Ev">'+EV.map((e,i)=>'<button data-e="'+i+'" class="'+e.c+(ev===e?' on':'')+'"'+(!who||done?' disabled':'')+'><b>'+e.t+'</b><small>'+(e.amt>0?'+':'')+e.amt+'万</small></button>').join('')+'</div>'+(done||!who?'':'<button class="ev2Spin" id="ev2SpinE">ルーレットで きめる</button>')+'</div>')+
+   (done&&who&&ev?'<div class="ev2Res '+ev.c+'">'+playerAvatarHtml(who)+'<div><b>'+esc(who.name)+' 社長に「'+esc(ev.t)+'」</b><span>'+esc(ev.d)+'</span><em>'+(ev.amt>0?'+':'')+ev.amt+'万円</em><div class="ev2Todo">どうする？ → '+esc(ev.todo)+'</div></div></div>':'')+
+   '<div class="evBtns">'+(who&&ev&&!done?'<button id="ev2Go">けってい！</button>':'')+(done?'<button id="ev2Again" class="evSub">もう一回（先生だけ）</button>':'')+'<button id="evClose" class="evSub">とじる</button></div></div>';
+  ov.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{if(busy||done)return;who=P().find(r=>r.id===b.dataset.w);render()});
+  ov.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{if(busy||done||!who)return;ev=EV[+b.dataset.e];render()});
+  const sw=document.getElementById('ev2SpinW');if(sw)sw.onclick=()=>spin('w');
+  const se=document.getElementById('ev2SpinE');if(se)se.onclick=()=>spin('e');
+  const go=document.getElementById('ev2Go');if(go)go.onclick=apply;
+  const ag=document.getElementById('ev2Again');if(ag)ag.onclick=()=>{if(!confirm('もう一回 イベントを おこしますか？'))return;who=null;ev=null;done=false;render()};
+  document.getElementById('evClose').onclick=()=>{if(busy)return;ov.classList.remove('on')};
+ }
+ function spin(kind){
+  if(busy)return;busy=true;const L=kind==='w'?P():EV;const box=document.getElementById(kind==='w'?'ev2Who':'ev2Ev');const btns=[...box.querySelectorAll('button')];
+  const win=Math.floor(Math.random()*L.length);let i=0,delay=60;const total=18+Math.floor(Math.random()*8)+((win-((18)%L.length))+L.length)%L.length;
+  const step=()=>{btns.forEach(b=>b.classList.remove('flash'));const k=i%L.length;btns[k]&&btns[k].classList.add('flash');try{SFX.tick()}catch(e){}
+   if(i<total){i++;delay=Math.min(320,delay*1.1);setTimeout(step,delay)}
+   else{busy=false;if(kind==='w'){who=L[k];render();say(who.name+'社長に、イベント！ つぎは、どんな イベントかな？')}else{ev=L[k];render();setTimeout(apply,600)}}};
+  step();
+ }
+ function apply(){
+  if(!who||!ev||done)return;done=true;
+  const hits=[{id:who.id,amt:ev.amt}];const id='E'+Date.now();
+  state.events=state.events||[];state.events.push({id,k:state.stage,t:ev.t,d:who.name+'社長：'+ev.d,c:ev.c,hits,at:new Date().toLocaleString('ja-JP')});
+  state.lastEvent={id,t:ev.t,d:who.name+'社長：'+ev.d,c:ev.c,hits};save();try{renderLedger();renderSheet();renderRankBar()}catch(x){}
+  try{(ev.c==='bad'?(SFX.bad||SFX.tick):SFX.fanfare)()}catch(x){}
+  try{window.syncPushSoon&&syncPushSoon()}catch(x){}
+  render();
+  say(who.name+'社長に、'+ev.t+' '+ev.d.replace(/[！？]/g,'。')+' '+(ev.amt>0?ev.amt+'万円 ゲット！ おめでとう！':-ev.amt+'万円 へっちゃった… どんまい！')+' '+ev.todo);
+ }
+ window.openEvent=function(){if(!P().length){alert('先に さんかしゃを とうろくしてね');return}who=null;ev=null;done=false;busy=false;ov.classList.add('on');render();say('イベント タイム！ まずは、だれに イベントが おきるかな？ ルーレットで きめよう！')};
+})();
+
+/* ===== v49：広告ポスターを 作って えらぶ 時間 ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
+ const P=()=>persons().filter(r=>r.name);
+ const ov=document.createElement('div');ov.id='apOv';document.body.appendChild(ov);
+ let left=600,iv=null,run=false;
+ const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+ const has=r=>(state.adGallery||[]).some(x=>toursOf(r).some(t=>t.id===x.tid)&&x.show!==false);
+ function stop(){run=false;clearInterval(iv)}
+ function render(){
+  const L=P();const n=L.filter(has).length;
+  ov.innerHTML='<div class="apBox"><div class="apHead"><i class="sensei s2"></i><div><div class="apT">広告ポスターを 作って えらぶ 時間</div><div class="apS">ChatGPTで ポスターを <b>2〜3まい</b> 作って、<b>いちばん いい 1まい</b>を えらんで スマホから 入れよう</div></div><div class="apTime" id="apTime">'+(left<=0?'おわり！':fmt(left))+'</div></div>'+
+   '<div class="apHow"><span>① 命令文の ひな形を 作る</span><span>② ChatGPTで 2〜3まい 作る</span><span>③ くらべて いちばん いいのを えらぶ</span><span>④ 「広告の 画像を えらぶ」で 入れる</span><span>⑤ AI先生に 見てもらう</span></div>'+
+   '<div class="apPick"><b>えらぶ ときの チェック</b>　□ タイトルが 大きく 読める　□ 行き先の 名物・景色が ある　□ だれ向けか・値段が わかる　□ ふざけた ことばが ない</div>'+
+   '<div class="apList"><div class="apN">入れた 人：'+n+' / '+L.length+'人</div>'+L.map(r=>'<span class="'+(has(r)?'ok':'')+'">'+esc(r.name)+(has(r)?' ✓':'')+'</span>').join('')+'</div>'+
+   '<div class="apBtns"><button id="apGo">'+(run?'一時停止':left<=0?'もう一回':'タイマー スタート（10分）')+'</button><button id="apShow" class="apSub">みんなの 広告を 見る</button><button id="apX" class="apSub">とじる</button></div></div>';
+  document.getElementById('apGo').onclick=()=>{if(run){stop();render();return}if(left<=0)left=600;run=true;clearInterval(iv);iv=setInterval(tick,1000);render()};
+  document.getElementById('apShow').onclick=()=>{try{openAdShow()}catch(e){}};
+  document.getElementById('apX').onclick=()=>{stop();ov.classList.remove('on')};
+ }
+ function tick(){if(!ov.classList.contains('on')){stop();return}left--;if(left===60)say('あと 1分！ いちばん いい ポスターを 入れてね');if(left<=0){stop();render();say('しゅうりょう！');return}const e=document.getElementById('apTime');if(e)e.textContent=fmt(left);if(left%5===0)render()}
+ window.openAdPick=function(){left=600;stop();ov.classList.add('on');render();say('広告ポスターを 作って えらぶ 時間だよ。チャットジーピーティーで ポスターを 2〜3まい 作って、いちばん いい 1まいを えらんで、スマホから 入れよう！');};
 })();
 </script>
 </body>
