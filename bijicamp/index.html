@@ -887,6 +887,22 @@ html.kidMode #viewBtns{display:none}
 #agOv>.agX{align-self:center;font-size:18px;padding:.6em 1.4em;border-radius:999px;border:0;margin-top:2vh}
 .agOpen{display:block;width:100%;margin:0 0 12px;padding:14px;font-size:1.1rem;font-weight:900;border-radius:14px;background:#1d1d1f;color:#fff;border:0;cursor:pointer}
 @media (max-width:700px){.agOne{flex-direction:column}.agCap{flex:none}.agOne img{max-width:96vw;max-height:55vh}.agGrid.n3,.agGrid.n4,.agGrid.n5,.agGrid.n6{grid-template-columns:1fr 1fr}}
+#byOv{display:none;position:fixed;inset:0;z-index:9200;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:2vh 2vw}
+#byOv.on{display:flex}
+.byBox{background:#fff;color:#1d1d1f;border-radius:20px;padding:20px;width:min(1100px,96vw);max-height:94vh;overflow:auto}
+.byHead{display:flex;gap:12px;align-items:center}.byT{font-size:clamp(22px,2.6vw,38px);font-weight:900}.byS{font-size:clamp(14px,1.3vw,20px);color:#555}
+.byList{display:grid;gap:8px;margin:14px 0}
+.byRow{display:flex;align-items:center;gap:12px;background:#f5f5f7;border-radius:14px;padding:10px 14px}.byRow.top{background:#fff4c2}
+.byInfo{flex:1;min-width:0}.byInfo b{font-size:clamp(16px,1.6vw,24px)}.byInfo span{display:block;color:#555;font-size:clamp(13px,1.2vw,18px)}.byInfo small{color:#555}
+.byBar{height:10px;background:#e5e5ea;border-radius:99px;margin-top:6px;overflow:hidden}.byBar i{display:block;height:100%;background:#0071e3;transition:width .5s}
+.byNum{text-align:right;font-size:clamp(13px,1.2vw,18px)}.byNum em{font-style:normal;font-size:clamp(22px,2.4vw,36px);font-weight:900}.byNum b{color:#0071e3}
+.byWho{display:flex;flex-wrap:wrap;gap:6px}.byWho span{background:#f5f5f7;border-radius:99px;padding:4px 10px;font-size:14px;color:#888}.byWho span.on{color:#1d1d1f;font-weight:700}
+.byBtns{display:flex;gap:10px;justify-content:center;margin-top:12px}.byBtns button{font-size:18px;padding:10px 22px;border-radius:99px;border:0;background:#1d1d1f;color:#fff;font-weight:800;cursor:pointer}.byBtns .bySub{background:#e5e5ea;color:#1d1d1f}
+#kBy{display:none}html.kidMode body>#kBy.on{display:flex!important;position:fixed;inset:0;z-index:9476;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.6)}
+.kByB{max-height:90vh;overflow:auto;width:100%}.kByLeft{font-size:17px;margin:6px 0}.kByLeft b{font-size:26px;color:#0071e3}
+.kByList{display:grid;gap:8px;text-align:left}.kByRow{display:flex;gap:8px;align-items:center;background:#f5f5f7;border-radius:12px;padding:8px 10px}.kByRow.on{background:#e8f2ff}
+.kByRow>div{flex:1;min-width:0}.kByRow b{display:block;font-size:15px}.kByRow span{font-size:13px;color:#555}
+.kByRow button{min-width:84px;padding:8px;border-radius:12px;border:0;background:#0071e3;color:#fff;font-weight:800;font-size:15px;line-height:1.2}.kByRow.on button{background:#1d1d1f}.kByRow button:disabled{background:#c7c7cc}
 </style>
 </head>
 <body>
@@ -3699,7 +3715,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   return out;
  }
  function hostDoc(){
-  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq}:null,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[]}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
+  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq}:null,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[]}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
  }
  function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
  let pushing=false,pushAgain=false,lastPush=0;
@@ -3830,6 +3846,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    o.querySelectorAll('[data-qi]').forEach(b=>b.onclick=()=>{me.qa={seq:z.seq,i:+b.dataset.qi};saveMe();send();try{SFX.tick()}catch(e){};window.__qzKey='';kidQuiz(z)});
   }
   function kidExtra(d){
+   try{kidBuy(d.buy)}catch(e){}
    /* ミニゲーム */
    let o=document.getElementById('kMg');if(!o){o=document.createElement('div');o.id='kMg';document.body.appendChild(o)}
    const z=d.mg;kidBattle(z&&z.type==='battle'?z:null);
@@ -3856,6 +3873,22 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
     f.classList.add('on');try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
     document.getElementById('kApo').addEventListener('input',e=>{me.apo={seq:fl.seq,text:e.target.value.slice(0,200)};saveMe();send()})}
    else{f.innerHTML=(window.FLAME_IMG?FLAME_IMG(0):'')+'<b>'+esc(fl.name)+'社長に 炎上マンが ついた！</b><div class="sub">SNSで 炎上… お客さんが へっちゃう</div>';f.classList.add('on');setTimeout(()=>f.classList.remove('on'),8000)}
+  }
+  function kidBuy(z){
+   let o=document.getElementById('kBy');if(!o){o=document.createElement('div');o.id='kBy';document.body.appendChild(o)}
+   if(!me.name||!z){o.classList.remove('on');window.__byKey='';return}
+   const picks=(me.buy&&me.buy.seq===z.seq)?me.buy.picks:[];
+   const key=z.seq+'|'+z.phase+'|'+picks.join(',')+'|'+z.tours.length;if(window.__byKey===key)return;window.__byKey=key;
+   const T=z.tours;const sum=picks.reduce((a,id)=>{const t=T.find(x=>x.id===id);return a+(t?t.price:0)},0);const left=z.budget-sum;
+   let h='<div class="evBox kByB"><div class="evT">お客さんコインで 買おう！</div>';
+   if(z.phase==='done'){const got=(z.result||{})[me.id]||0;h+='<div class="kQres ok">しめきり！</div><div class="kQa">きみの ツアーは、友だちに <b>'+got+'万円</b> 買って もらったよ！</div><div class="kQa">きみが 買った ツアー：'+(picks.length?picks.map(id=>{const t=T.find(x=>x.id===id);return t?esc(t.on)+'社長':''}).join('・'):'なし')+'</div><button id="kByOk">OK</button>'}
+   else{
+    h+='<div class="kByLeft">のこり <b>'+left+'</b>万円 <small>（'+z.budget+'万円 もっているよ）</small></div><div class="kByList">'+
+     T.filter(t=>t.owner!==me.id).map(t=>{const on=picks.includes(t.id);const can=on||t.price<=left;return '<div class="kByRow'+(on?' on':'')+'"><div><b>'+esc(t.on)+' 社長</b><span>'+esc(t.dest)+(t.title?'「'+esc(t.title)+'」':'')+'</span></div><button data-by="'+t.id+'"'+(can?'':' disabled')+'>'+(on?'買った ✓<br><small>やめる</small>':t.price+'万円<br><small>'+(can?'買う':'たりない')+'</small>')+'</button></div>'}).join('')+'</div><div class="kMgS">行きたい ツアーを 買おう。先生が しめきるまで 変えられるよ</div>';
+   }
+   o.innerHTML=h+'</div>';o.classList.add('on');
+   o.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>{const id=b.dataset.by;let p=picks.slice();if(p.includes(id))p=p.filter(x=>x!==id);else p.push(id);me.buy={seq:z.seq,picks:p};saveMe();send();try{SFX.coin()}catch(e){};window.__byKey='';kidBuy(z)});
+   const ok=document.getElementById('kByOk');if(ok)ok.onclick=()=>o.classList.remove('on');
   }
   function kidBattle(z){
    let o=document.getElementById('kPb');if(!o){o=document.createElement('div');o.id='kPb';document.body.appendChild(o)}
@@ -4011,13 +4044,15 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   ex('学び：広告・タイトル・伝え方の コツ','ad','広告と 伝え方の コツを おさらい するよ。');
   turn(6);roul(2);roul(3);evt();
   talk('最終ピッチ（1人 2〜3分）','最終ピッチ！ ひとり 2〜3分で、自分の ツアーを 発表しよう！');
-  show(6);roul(4);
+  show(6);
+  S.push({t:'購入：お客さんコインで 友だちの ツアーを 買おう',say:'さいごは 購入タイム！',go:()=>{closeAll();try{openBuy()}catch(e){}},quiet:true});
+  roul(4);
   S.push({t:'広告大賞の 発表',say:'つぎは、広告大賞の 発表だよ！ お客さんを いちばん 連れてきた 広告は どれかな？',go:()=>{closeAll();showTab('ads');setTimeout(()=>{const b=document.getElementById('adAwardShow');if(b)b.click();else v18speak('まだ 広告の 記録が ないよ。',null,{})},500)},quiet:true});
   S.push({t:'ぜんたいの ランキング発表',say:'いよいよ、さいごの 発表だよ！ ゆうしょうは だれかな？',go:()=>{closeAll();showTab('rank');setTimeout(()=>rankShow('all'),300)},quiet:true});
   S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}}});
   return S;
  }
- function closeAll(){['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
  function idx(){return Math.max(0,Math.min(steps().length,Number(state.flowStep||0)))}
@@ -4718,6 +4753,58 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
  document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;if(e.key==='Escape')close();if(cur>=0&&e.key==='ArrowRight')document.getElementById('agNext').click();if(cur>=0&&e.key==='ArrowLeft')document.getElementById('agPrev').click()});
  const prevR=window.renderAds;
  window.renderAds=function(){prevR();const el=document.getElementById('adsBox');if(!el)return;const b=document.createElement('button');b.className='agOpen';b.textContent='みんなの 広告を 大画面で 見せる';b.onclick=openAdShow;el.insertBefore(b,el.firstChild)};
+})();
+
+/* ===== v36：お客さんコイン 50万円で 友だちの ツアーを スマホで 買う ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const BUDGET=50;
+ const push=()=>{try{window.syncPushSoon&&syncPushSoon()}catch(e){}};
+ const say=(t,o)=>{try{window.v18speak&&v18speak(t,null,Object.assign({rate:1.02,pitch:1.15},o||{}))}catch(e){}};
+ const P=()=>persons().filter(r=>r.name);
+ const R=id=>state.rows.find(x=>x.id===id)||{};
+ const own=t=>t&&t.parent?t.parent:t&&t.id;
+ function tours(){const o=[];P().forEach(r=>toursOf(r).forEach(t=>{if(t.dest)o.push({id:t.id,owner:r.id,on:r.name,dest:t.dest,title:t.title||'',price:Math.max(1,Number(t.price)||0)})}));return o}
+ function cur(){return state.buy||null}
+ function spent(pid){const z=cur();const T=tours();return ((z.picks||{})[pid]||[]).reduce((a,id)=>{const t=T.find(x=>x.id===id);return a+(t?t.price:0)},0)}
+ function tally(){const z=cur();const c={};tours().forEach(t=>c[t.id]={n:0,coin:0,who:[]});Object.keys(z.picks||{}).forEach(pid=>(z.picks[pid]||[]).forEach(id=>{const t=tours().find(x=>x.id===id);if(t&&c[id]){c[id].n++;c[id].coin+=t.price;c[id].who.push(R(pid).name)}}));return c}
+ const ov=document.createElement('div');ov.id='byOv';document.body.appendChild(ov);
+ function render(){
+  const z=cur();if(!z){ov.classList.remove('on');return}
+  const c=tally();const T=tours();const max=Math.max(1,...T.map(t=>c[t.id].coin));
+  const sorted=z.phase==='done'?T.slice().sort((a,b)=>c[b.id].coin-c[a.id].coin):T;
+  ov.innerHTML='<div class="byBox"><div class="byHead"><i class="sensei s2"></i><div><div class="byT">お客さんコインで 買おう！</div><div class="byS">'+(z.phase==='done'?'けっか はっぴょう！ 買って もらった お金は、その 社長の 売上に なるよ':'みんなに お客さんコイン '+BUDGET+'万円。スマホで、友だちの ツアーを 買おう（自分の ツアーは 買えないよ）')+'</div></div></div>'+
+   '<div class="byList">'+sorted.map((t,i)=>{const x=c[t.id];return '<div class="byRow'+(z.phase==='done'&&i===0&&x.coin?' top':'')+'">'+playerAvatarHtml(R(t.owner))+'<div class="byInfo"><b>'+esc(t.on)+' 社長</b><span>'+esc(t.dest)+(t.title?'「'+esc(t.title)+'」':'')+'　'+t.price+'万円</span><div class="byBar"><i style="width:'+(x.coin/max*100)+'%"></i></div>'+(z.phase==='done'&&x.who.length?'<small>買った人：'+x.who.map(esc).join('・')+'</small>':'')+'</div><div class="byNum"><em>'+x.n+'</em>人<br><b>'+x.coin+'万</b></div></div>'}).join('')+'</div>'+
+   (z.phase!=='done'?'<div class="byWho">'+P().map(r=>{const s=spent(r.id);return '<span class="'+(s?'on':'')+'">'+esc(r.name)+' のこり '+(BUDGET-s)+'万</span>'}).join('')+'</div>':'')+
+   '<div class="byBtns">'+(z.phase!=='done'?'<button id="byEnd">しめきり・けっか はっぴょう</button>':'')+'<button id="byClose" class="bySub">とじる</button></div></div>';
+  const e=document.getElementById('byEnd');if(e)e.onclick=finish;
+  document.getElementById('byClose').onclick=()=>{ov.classList.remove('on');if(state.buy&&state.buy.phase==='done'){state.buy=null;save();push()}};
+ }
+ function finish(){
+  const z=cur();if(!z||z.phase==='done')return;const c=tally();const T=tours();
+  const hits={};T.forEach(t=>{if(c[t.id].coin)hits[t.owner]=(hits[t.owner]||0)+c[t.id].coin});
+  state.events=state.events||[];state.events.push({id:'BUY'+z.seq,k:state.stage,t:'お客さんコインで 買って もらった',d:'友だちが お客さんコインで ツアーを 買った',c:'good',hits:Object.keys(hits).map(id=>({id,amt:hits[id]})),at:new Date().toLocaleString('ja-JP')});
+  z.phase='done';z.result=hits;save();try{renderLedger();renderSheet();renderRankBar()}catch(e){}push();render();try{SFX.fanfare()}catch(e){}
+  const top=T.slice().sort((a,b)=>c[b.id].coin-c[a.id].coin)[0];
+  say('しめきり！ けっかは… いちばん 買われたのは、'+(top&&c[top.id].coin?top.on+'社長の '+(top.title||top.dest)+'！ '+c[top.id].n+'人が 買って、'+c[top.id].coin+'万円！':'…だれも 買わなかったよ。')+' 買って もらった お金は、売上に なったよ！',{pitch:1.2});
+ }
+ window.openBuy=function(){
+  if(P().length<2){alert('2人 いじょう 必要です');return}
+  if(!state.buy||state.buy.phase==='done')state.buy={seq:Date.now(),phase:'open',picks:{}};
+  save();push();ov.classList.add('on');render();
+  say('お客さんコインで 買おう！ みんなに お客さんコイン '+BUDGET+'万円を くばるよ。お客さんに なったつもりで、行きたい 友だちの ツアーを スマホで 買ってね。自分の ツアーは 買えないよ。買って もらった お金は、その 社長の 売上に なるよ！');
+ };
+ window.__buyPublic=function(){const z=cur();if(!z)return null;const o={seq:z.seq,phase:z.phase,budget:BUDGET,tours:tours()};if(z.phase==='done'){o.result=z.result||{}}return o};
+ const prevKid=window.__onKidDoc;
+ window.__onKidDoc=function(id,d){
+  try{prevKid&&prevKid(id,d)}catch(e){}
+  const z=cur();if(!z||z.phase!=='open'||!d||!d.buy||d.buy.seq!==z.seq||!Array.isArray(d.buy.picks))return;
+  const T=tours();let sum=0;const ok=[];
+  d.buy.picks.forEach(tid=>{const t=T.find(x=>x.id===tid);if(!t||t.owner===id||ok.includes(tid))return;if(sum+t.price>BUDGET)return;sum+=t.price;ok.push(tid)});
+  const before=JSON.stringify((z.picks||{})[id]||[]);if(before===JSON.stringify(ok))return;
+  z.picks=z.picks||{};z.picks[id]=ok;save();push();try{SFX.coin()}catch(e){}
+  if(ov.classList.contains('on'))setTimeout(render,0);
+ };
 })();
 </script>
 </body>
