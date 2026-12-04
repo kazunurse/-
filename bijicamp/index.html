@@ -3638,9 +3638,10 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const left=P().filter(r=>!order.includes(r.id));
   ov.innerHTML='<div class="oBox"><div class="oT">発表の じゅんばん ルーレット</div>'+
    '<div class="oWheel"><div class="oSlot">'+(left[0]?playerAvatarHtml(left[0],'big'):'')+'<b class="oName">'+(left.length?'？？？':'ぜんいん きまった！')+'</b></div></div>'+
-   '<div class="oBtns">'+(left.length?'<button id="oSpin">'+(order.length?'つぎの 人を きめる！':'ルーレット スタート！')+'</button>':'')+'<button id="oReset" class="oSub">やりなおす</button><button id="oClose" class="oSub">とじる</button></div>'+
+   '<div class="oBtns">'+(left.length?'<button id="oSpin">'+(order.length?'つぎの 人を きめる！':'ルーレット スタート！')+'</button>':'')+(left.length>1?'<button id="oAll" class="oSub">のこりを まとめて きめる</button>':'')+'<button id="oReset" class="oSub">やりなおす</button><button id="oClose" class="oSub">とじる</button></div>'+
    '<ol class="oList">'+order.map((id,i)=>{const r=state.rows.find(x=>x.id===id);return r?'<li>'+'<span class="oNo">'+(i+1)+'</span>'+playerAvatarHtml(r)+'<b>'+esc(r.name)+'</b> 社長</li>':''}).join('')+'</ol></div>';
   const sp=document.getElementById('oSpin');if(sp)sp.onclick=spin;
+  const oa=document.getElementById('oAll');if(oa)oa.onclick=()=>{if(spinning)return;const l=P().filter(r=>!order.includes(r.id));for(let a=l.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[l[a],l[b]]=[l[b],l[a]]}l.forEach(r=>order.push(r.id));state.presentOrder=order.slice();save();try{SFX.fanfare()}catch(e){};render();window.v18speak&&v18speak('じゅんばんが きまったよ！ 1番は、'+(state.rows.find(x=>x.id===order[0])||{}).name+'社長！',null,{rate:1.05,pitch:1.2})};
   document.getElementById('oReset').onclick=()=>{if(spinning)return;order=[];render()};
   document.getElementById('oClose').onclick=()=>{if(spinning)return;ov.classList.remove('on')};
  }
@@ -3744,6 +3745,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   let r=state.rows.find(x=>x.id===id);let ch=false;
   if(!r&&!d.name)return false;
   if(!r){if(persons().length>=15)return false;r=newRow();r.id=id;r.dest='';state.rows.push(r);ch=true;try{SFX.coin()}catch(e){};window.v18speak&&d.name&&v18speak(d.name+'社長、ようこそ！',null,{rate:1.05,pitch:1.25})}
+  if(d.dest&&!PREF[d.dest]){const z=String(d.dest).replace(/[県府都]$/,'');if(PREF[z])d.dest=z}
   ['name','dest','inn','title','copy','sp1','sp2','sp3'].forEach(k=>{if(d[k]!=null&&r[k]!==d[k]){r[k]=String(d[k]).slice(0,40);ch=true}});
   if(d.av!=null&&r.avatar!==d.av){r.avatar=d.av;ch=true}
   if(d.price!=null){const p=Math.max(5,Math.min(limitOf(r)||100,Math.round(Number(d.price)/5)*5||5));if(r.price!==p){r.price=p;ch=true}}
@@ -4049,7 +4051,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   roul(4);
   S.push({t:'広告大賞の 発表',say:'つぎは、広告大賞の 発表だよ！ お客さんを いちばん 連れてきた 広告は どれかな？',go:()=>{closeAll();showTab('ads');setTimeout(()=>{const b=document.getElementById('adAwardShow');if(b)b.click();else v18speak('まだ 広告の 記録が ないよ。',null,{})},500)},quiet:true});
   S.push({t:'ぜんたいの ランキング発表',say:'いよいよ、さいごの 発表だよ！ ゆうしょうは だれかな？',go:()=>{closeAll();showTab('rank');setTimeout(()=>rankShow('all'),300)},quiet:true});
-  S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}}});
+  S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}},quiet:true});
   return S;
  }
  function closeAll(){['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
@@ -4535,7 +4537,7 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
   flOv.className='on alarm';flRender('spin');try{SFX.bad()}catch(e){}
   say('たいへん！ SNSで 炎上！ 炎上マンが 出たぞ！ だれに つくんだ…！？',{pitch:0.9});
   const K=Math.max(maxRun(),state.stage);const ranked=pl.map(r=>({r,f:ledgerPerson(r,K).final})).sort((a,b)=>b.f-a.f).map(x=>x.r);
-  const pool=ranked.flatMap((r,i)=>Array(Math.max(1,ranked.length-i)).fill(r));
+  const bad=r=>{try{return toursOf(r).some(t=>vulgarF(t,3)<1)}catch(e){return false}};const pool=ranked.flatMap((r,i)=>Array(Math.max(1,ranked.length-i)*(bad(r)?8:1)).fill(r));
   const win=pool[Math.floor(Math.random()*pool.length)];
   let i=0,delay=70;const total=20+Math.floor(Math.random()*8);const slot=()=>document.getElementById('flSlot');
   const step=()=>{const r=i<total?pl[i%pl.length]:win;const s=slot();if(s)s.innerHTML=playerAvatarHtml(r,'big')+'<b>'+esc(r.name)+'</b>';try{SFX.tick()}catch(e){};
