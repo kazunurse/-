@@ -1266,6 +1266,24 @@ html.kidMode body>#kRace.on,html.kidMode body>#kJump.on,html.kidMode body>#kTalk
 .tdSide{max-width:520px}.tdWho{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:900}.tdAsk{font-size:clamp(1.2rem,2.2vw,1.7rem);margin:10px 0}.tdAsk b{color:#0071e3}
 .tdTour div{background:#f5f5f7;border-radius:10px;padding:6px 10px;margin:4px 0;font-weight:700}.tdHint{color:#424245}
 @media (max-width:640px){.rcLane{grid-template-columns:70px 1fr 44px}.jpBar{grid-template-columns:32px 80px 1fr 50px}.dmGoal{flex-direction:column}}
+/* v52 */
+.kBud{display:flex;gap:12px;align-items:center;background:#fff4d6;border-radius:14px;padding:10px;margin:6px 0}
+.kBudImg{width:72px;height:72px;border-radius:16px;object-fit:cover;flex:0 0 auto;background:#fff}.kBudImg.none{display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;color:#adb5bd}
+.kBudTx small{display:block;color:#6e6e73;font-weight:700}.kBudTx b{font-size:1.6rem;display:block;line-height:1.2}.kBudTx span{font-size:.85rem;color:#424245}
+.kBudArt{background:#f5f5f7;border-radius:12px;padding:8px 10px;margin:4px 0 8px}.kBudArt summary{font-weight:800;color:#0071e3;cursor:pointer}
+.kBudNote{font-size:.85rem;color:#424245;background:#eef5ff;border-radius:10px;padding:6px 10px;margin:2px 0 8px}.kBudNote b{color:#e8590c}
+.kBud2{background:#fff4d6;border-radius:10px;padding:8px 10px;margin:4px 0}
+.kChgNote{background:#eef5ff;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.9rem}.kChgNote b{display:block;color:#0071e3}
+.rtNm{display:flex;flex-direction:column;min-width:0}.rtCh{font-size:.72em;color:#e8590c;font-weight:700}
+.mpMapW{position:relative;flex:0 0 auto}.mpRt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.mpRt line{stroke:#e8590c;stroke-width:.06;stroke-dasharray:.18 .12;opacity:.75}
+.jpGrid.big .jpT{position:relative}.mpBud{width:clamp(18px,2.4vw,32px);height:clamp(18px,2.4vw,32px);border-radius:6px;object-fit:cover;background:#fff}
+.jpGrid.big .jpT{overflow:visible}.mpCnt{position:absolute;right:-3px;top:-5px;z-index:3;font-style:normal;background:#e8590c;color:#fff;border-radius:999px;padding:0 5px;font-size:clamp(8px,.9vw,12px);font-weight:900}
+.bdGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bdItem{background:#f5f5f7;border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bdItem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#fff}.bdItem i{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#e9ecef;color:#adb5bd;font-style:normal;font-weight:800}
+.bdItem.ok{background:#fff4d6}.bdItem span{font-size:.85rem;color:#6e6e73}
+#bdOv{display:none;position:fixed;inset:0;z-index:9300;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:2vh 2vw}#bdOv.on{display:flex}
 </style>
 </head>
 <body>
@@ -4084,7 +4102,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   return out;
  }
  function hostDoc(){
-  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||'',apo:state.flame.apology||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,nlm:window.__nlmPublic?__nlmPublic():null,boss:window.__bossPublic?__bossPublic():null,race:window.__racePublic?__racePublic():null,jump:window.__jumpPublic?__jumpPublic():null,talk:window.__talkPublic?__talkPublic():null,fast:window.__fast?(__fast()?1:0):0,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[];o.amt=z.amt||{}}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
+  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):'',lk:window.__tourLocked&&__tourLocked(r)?1:0,lk2:c&&window.__tourLocked&&__tourLocked(c)?1:0,bd:r.buddyId||''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||'',apo:state.flame.apology||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,nlm:window.__nlmPublic?__nlmPublic():null,boss:window.__bossPublic?__bossPublic():null,race:window.__racePublic?__racePublic():null,jump:window.__jumpPublic?__jumpPublic():null,talk:window.__talkPublic?__talkPublic():null,fast:window.__fast?(__fast()?1:0):0,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[];o.amt=z.amt||{}}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
  }
  function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
  let pushing=false,pushAgain=false,lastPush=0;
@@ -4339,7 +4357,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const sel=(k,arr,dis)=>'<select data-k="'+k+'"><option value="">（えらぶ）</option>'+arr.map(x=>'<option'+(me[k]===x?' selected':'')+(dis&&dis.includes(x)?' disabled':'')+'>'+x+(dis&&dis.includes(x)?'（もう えらばれた）':'')+'</option>').join('')+'</select>';
    const prices=[];for(let p=5;p<=Math.max(5,lim);p+=PRICE_STEP)prices.push(p);
    let f='';
-   f+='<label>行き先'+sel('dest',PRF,used)+'</label>'+(window.__jpMap?__jpMap(me.dest,used,'1'):'');
+   const mpB=(host?host.players:[]).find(p=>p.id===me.id)||{};if(mpB.lk&&mpB.dest){if(me.dest!==mpB.dest){me.dest=mpB.dest;saveMe()}f+=(window.__buddyCard?__buddyCard(mpB.dest,me,1):'')}else f+='<label>相棒の 県（行き先）'+sel('dest',PRF,used)+'</label>'+(window.__jpMap?__jpMap(me.dest,used,'1'):'')+'<div class="kBudNote">えらんだ 県は きみの <b>相棒</b>！ 1回目の お客さんに 見せたら、さいごまで かわらないよ</div>'+(me.dest&&window.__buddyCard?__buddyCard(me.dest,me,0):'');
    if(st>=2)f+='<label>宿'+sel('inn',INNS)+'</label><label>値段（万円）<select data-k="price">'+prices.map(p=>'<option'+(Number(me.price)===p?' selected':'')+'>'+p+'</option>').join('')+'</select></label>';
    if(st>=3)f+='<label>タイトル<textarea class="kLong" data-k="title" maxlength="24" rows="2">'+esc(me.title||'')+'</textarea></label><label>キャッチコピー<textarea class="kLong" data-k="copy" maxlength="30" rows="2">'+esc(me.copy||'')+'</textarea></label>';
    if(st>=4)f+='<label>観光スポット 1<input data-k="sp1" maxlength="20" value="'+esc(me.sp1||'')+'"></label><label>観光スポット 2<input data-k="sp2" maxlength="20" value="'+esc(me.sp2||'')+'"></label><label>観光スポット 3<input data-k="sp3" maxlength="20" value="'+esc(me.sp3||'')+'"></label>';
@@ -4350,7 +4368,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
     const lim2=(()=>{try{return limitOf({dest:t2.dest||'京都',inn:t2.inn||'ホテル',price:t2.price||20})}catch(e){return 100}})();
     const sel2=(k,arr,dis)=>'<select data-k2="'+k+'"><option value="">（えらぶ）</option>'+arr.map(x=>'<option'+(t2[k]===x?' selected':'')+(dis&&dis.includes(x)?' disabled':'')+'>'+x+(dis&&dis.includes(x)?'（もう えらばれた）':'')+'</option>').join('')+'</select>';
     const pr2=[];for(let q=5;q<=Math.max(5,lim2);q+=5)pr2.push(q);
-    let g='<label>行き先'+sel2('dest',PRF,used2)+'</label>'+(window.__jpMap?__jpMap(t2.dest,used2,'2'):'');if(st>=2)g+='<label>宿'+sel2('inn',INNS)+'</label><label>値段（万円）<select data-k2="price">'+pr2.map(q=>'<option'+(Number(t2.price)===q?' selected':'')+'>'+q+'</option>').join('')+'</select></label>';
+    let g=(mine2.lk2&&mine2.d2)?'<div class="kBud2">2つ目の 相棒の 県：<b>'+esc(mine2.d2)+'</b>（さいごまで いっしょ）</div>':'<label>2つ目の 相棒の 県'+sel2('dest',PRF,used2)+'</label>'+(window.__jpMap?__jpMap(t2.dest,used2,'2'):'');if(mine2.lk2&&mine2.d2&&t2.dest!==mine2.d2){t2.dest=mine2.d2;saveMe()}if(st>=2)g+='<label>宿'+sel2('inn',INNS)+'</label><label>値段（万円）<select data-k2="price">'+pr2.map(q=>'<option'+(Number(t2.price)===q?' selected':'')+'>'+q+'</option>').join('')+'</select></label>';
     if(st>=3)g+='<label>タイトル<textarea class="kLong" data-k2="title" maxlength="24" rows="2">'+esc(t2.title||'')+'</textarea></label><label>キャッチコピー<textarea class="kLong" data-k2="copy" maxlength="30" rows="2">'+esc(t2.copy||'')+'</textarea></label>';
     if(st>=4)g+='<label>観光スポット 1<input data-k2="sp1" maxlength="20" value="'+esc(t2.sp1||'')+'"></label><label>観光スポット 2<input data-k2="sp2" maxlength="20" value="'+esc(t2.sp2||'')+'"></label><label>観光スポット 3<input data-k2="sp3" maxlength="20" value="'+esc(t2.sp3||'')+'"></label>';
     f2='<div class="kCard k2"><h3>2つ目の ツアー（ツアーコンダクター）</h3><div class="kForm">'+g+'</div></div>'+(st>=5?'<!--A2--><div class="kCard kAdCard k2ad"><h3>2つ目の ツアーの 広告ポスター</h3><div class="kAdRule"><b>ツアーコンダクターは ポスターも 2まい 出せる！</b>2つ目の ツアー用の ポスターを 作って 入れよう。</div><button id="kTpl2" class="kSmall">2つ目の 命令文の ひな形を 作る</button><div id="kTplOut2"></div><label class="kFile">2つ目の 広告の 画像を えらぶ<input type="file" id="kImg2" accept="image/*"></label>'+(t2.adImg?'<img class="kAdImg" src="'+t2.adImg+'" alt="">':'')+'<label class="kChk"><input type="checkbox" id="kAd2"'+(t2.ad?' checked':'')+'> 2つ目の 広告も 出す（お金が かかるよ）</label></div>':'')}
@@ -4367,8 +4385,8 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const mlog=me.memoLog||{};const mks=Object.keys(mlog).filter(k=>mlog[k]&&mlog[k].text).sort();const memoHtml=mks.length?'<details class="kMemoLog"'+(rs?'':' open')+'><summary>しらべメモ（'+mks.length+'こ）を 見かえす</summary>'+mks.map(k=>'<div><small>'+esc(mlog[k].t||'')+'</small>'+esc(mlog[k].text)+'</div>').join('')+'</details>':'';
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
-    nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div><div id="kSend" class="sub"></div></div>'+f2.split('<!--A2-->')[0]+ad+(f2.split('<!--A2-->')[1]||'')+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v51</div></div>';
+    nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div>'+(st>=3?'<div class="kChgNote"><b>値段・タイトル・キャッチコピーは 毎回 かえて いいよ</b>かえると お客さんの 数が どう かわるか 見てみよう！</div>':'')+'<div id="kSend" class="sub"></div></div>'+f2.split('<!--A2-->')[0]+ad+(f2.split('<!--A2-->')[1]||'')+
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v52</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4443,13 +4461,14 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const tk=m=>S.push({t:m==='tour'?'サイコロ はっぴょう：ツアー しょうかい':'サイコロ はっぴょう：学んだ こと',say:'',go:()=>{closeAll();try{openTalkDice(m)}catch(e){}},quiet:true});
   /* 1日目 */
   rs(1);ex('せつめい：交通費（出発は 京都）','travel','お金の しくみを せつめい するよ。');turn(1);
-  S.push({t:'日本地図で みんなの 行き先を 見よう',say:'',go:()=>{closeAll();try{openMap()}catch(e){}},quiet:true});
-  show(1);voice();dice(1);
+  S.push({t:'日本地図で みんなの 相棒の 県を 見よう',say:'',go:()=>{closeAll();try{openMap()}catch(e){}},quiet:true});
+  S.push({t:'ChatGPTで 相棒キャラを 作ろう',say:'',go:()=>{closeAll();try{openBuddy()}catch(e){}},quiet:true});
+  show(1);S.push({t:'地図で けっかを 見よう（1回目）',say:'',go:()=>{closeAll();try{openMap()}catch(e){}},quiet:true});voice();dice(1);
   rs(2);ex('せつめい：宿・人件費・値段','inn','宿と 値段の せつめいだよ。');turn(2);show(2);
   S.push({t:'ミニゲーム：お金の 計算',say:'ミニゲームの 時間だよ！',go:()=>{closeAll();try{openCalc()}catch(e){}},quiet:true});
   S.push({t:'おやつタイム',say:'おやつタイム！',go:()=>{closeAll();try{openSnack()}catch(e){}},quiet:true});
   roul(1);dice(2);evt();S.push({t:'ミニゲーム：レース！',say:'',go:()=>{closeAll();try{openRace()}catch(e){}},quiet:true});
-  rs(3);turn(3);show(3);voice();tk('learn');
+  rs(3);turn(3);show(3);voice();S.push({t:'地図で けっかを 見よう（3回目）',say:'',go:()=>{closeAll();try{openMap()}catch(e){}},quiet:true});tk('learn');
   S.push({t:'炎上マン 出現！？',say:'あれ… なにか 来たぞ…',go:()=>{closeAll();try{openFlame()}catch(e){}},quiet:true});
   rs(4);turn(4);buzz();show(4);tk('tour');
   talk('地域しらべ：自分の 行き先を しらべよう','今から、じっさいに 自分たちが 行く ところを しらべて みよう！ しらべたら、ご当地 クイズ 大会だよ！');
@@ -4476,7 +4495,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}},quiet:true});
   return S;
  }
- function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','bsOv','bnOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv','raceOv','jumpOv','mapOv','demoOv','tdOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','bsOv','bnOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv','raceOv','jumpOv','mapOv','demoOv','tdOv','bdOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
  function idx(){const S=steps();let i=Math.max(0,Math.min(S.length,Number(state.flowStep||0)));if(state.flowT&&i>0&&(!S[i-1]||S[i-1].t!==state.flowT)){let best=-1,bd=1e9;S.forEach((x,j)=>{if(x.t===state.flowT&&Math.abs(j-(i-1))<bd){bd=Math.abs(j-(i-1));best=j}});if(best>=0){i=best+1;state.flowStep=i;save()}}return i}
@@ -4490,7 +4509,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   document.getElementById('fbBack').onclick=()=>{state.flowStep=Math.max(0,i-1);{const P=steps()[state.flowStep-1];state.flowT=P?P.t:''}save();render();const p=steps()[state.flowStep];if(p)say('もどったよ。つぎは、'+p.t)};
   const rs=document.getElementById('fbReset');if(rs)rs.onclick=()=>{if(!confirm('進行ナビを さいしょに もどしますか？（データは けしません）'))return;state.flowStep=0;save();render()};
   document.getElementById('fbHide').onclick=()=>{state.flowHide=1;save();render()};
-  const fl=document.getElementById('fbList');if(fl)fl.onclick=()=>{let o=document.getElementById('fjOv');if(!o){o=document.createElement('div');o.id='fjOv';document.body.appendChild(o)}const L=steps();const cur=idx();o.innerHTML='<div class="fjBox"><div class="fjT">ステップの 一覧（おすと そこから はじめる）</div><div class="fjList">'+L.map((x,j)=>'<button data-j="'+j+'" class="'+(j<cur?'done':j===cur?'now':'')+'"><em>'+(j+1)+'</em>'+x.t+'</button>').join('')+'</div><div class="fjUra"><b>裏メニュー（いつでも 出せる・ながれは そのまま）</b><div>'+[['tc','ツアーコンダクター タイム'],['boss1','コロナ大魔王'],['boss2','ゾンビ神'],['race','レース'],['jump','ジャンプ'],['tour','サイコロ：ツアー しょうかい'],['learn','サイコロ：学んだ こと'],['map','日本地図'],['demo','デモ（ものがたり）']].map(x=>'<button data-u="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div><div class="fjBtns"><button id="fjX">とじる</button></div></div>';o.classList.add('on');o.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{o.classList.remove('on');closeAll();const u=b.dataset.u;try{({tc:()=>openTC(),boss1:()=>openBoss(1),boss2:()=>openBoss(2),race:()=>openRace(),jump:()=>openJump(),tour:()=>openTalkDice('tour'),learn:()=>openTalkDice('learn'),map:()=>openMap(),demo:()=>openDemo()})[u]()}catch(e){}});o.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;state.flowStep=j;state.flowT=j>0?L[j-1].t:'';save();o.classList.remove('on');render()});document.getElementById('fjX').onclick=()=>o.classList.remove('on');const n=o.querySelector('.now');if(n)n.scrollIntoView({block:'center'})};
+  const fl=document.getElementById('fbList');if(fl)fl.onclick=()=>{let o=document.getElementById('fjOv');if(!o){o=document.createElement('div');o.id='fjOv';document.body.appendChild(o)}const L=steps();const cur=idx();o.innerHTML='<div class="fjBox"><div class="fjT">ステップの 一覧（おすと そこから はじめる）</div><div class="fjList">'+L.map((x,j)=>'<button data-j="'+j+'" class="'+(j<cur?'done':j===cur?'now':'')+'"><em>'+(j+1)+'</em>'+x.t+'</button>').join('')+'</div><div class="fjUra"><b>裏メニュー（いつでも 出せる・ながれは そのまま）</b><div>'+[['tc','ツアーコンダクター タイム'],['boss1','コロナ大魔王'],['boss2','ゾンビ神'],['race','レース'],['jump','ジャンプ'],['tour','サイコロ：ツアー しょうかい'],['learn','サイコロ：学んだ こと'],['map','日本地図'],['buddy','相棒キャラ'],['demo','デモ（ものがたり）']].map(x=>'<button data-u="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div><div class="fjBtns"><button id="fjX">とじる</button></div></div>';o.classList.add('on');o.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{o.classList.remove('on');closeAll();const u=b.dataset.u;try{({tc:()=>openTC(),boss1:()=>openBoss(1),boss2:()=>openBoss(2),race:()=>openRace(),jump:()=>openJump(),tour:()=>openTalkDice('tour'),learn:()=>openTalkDice('learn'),map:()=>openMap(),buddy:()=>openBuddy(),demo:()=>openDemo()})[u]()}catch(e){}});o.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;state.flowStep=j;state.flowT=j>0?L[j-1].t:'';save();o.classList.remove('on');render()});document.getElementById('fjX').onclick=()=>o.classList.remove('on');const n=o.querySelector('.now');if(n)n.scrollIntoView({block:'center'})};
  }
  function next(){
   const S=steps();const i=idx();const cur=S[i];if(!cur)return;
@@ -5528,7 +5547,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   const L=rows();const K=Math.max(maxRun(),state.stage);
   ov.innerHTML='<div class="rtBox"><div class="rtHead"><i class="sensei s1"></i><div><div class="rtT">けっかを 見る 時間</div><div class="rtS">'+K+'回目まで の けっか。スマホでも、自分の けっかと <b>みんなの 順位</b>、お客さんの 声が 見られるよ</div></div></div>'+
    '<div class="rtTbl"><div class="rtTh"><span>ぜんたい</span><span>社長</span><span>今回 来た 人</span><span>今回の 売上（今回の 順位）</span><span>いまの お金</span></div>'+
-   L.map((x,i)=>'<div class="rtTr'+(i<3?' top':'')+'"><span class="rk">'+(i+1)+'位</span><span class="nm">'+playerAvatarHtml(x.r)+esc(x.r.name)+'</span><span>'+x.n+'人</span><span>'+x.rev+'万 <small class="cr">（今回 '+x.cr+'位）</small></span><span class="co">'+x.f+'万</span></div>').join('')+'</div>'+
+   L.map((x,i)=>'<div class="rtTr'+(i<3?' top':'')+'"><span class="rk">'+(i+1)+'位</span><span class="nm">'+playerAvatarHtml(x.r)+'<span class="rtNm">'+esc(x.r.name)+(window.__chgOf?'<small class="rtCh">'+__chgOf(x.r)+'</small>':'')+'</span></span><span>'+x.n+'人</span><span>'+x.rev+'万 <small class="cr">（今回 '+x.cr+'位）</small></span><span class="co">'+x.f+'万</span></div>').join('')+'</div>'+
    '<div class="rtNote"><b>2つの 順位が あるよ</b>：「今回の 順位」は この回の 売上の じゅんばん。「ぜんたいの 順位」は いま もっている お金（はじめの 150万 − 交通費・宿代など ＋ これまでの 売上）の じゅんばん。<br>見る ポイント：上の 人の ツアーは、なにが ちがうかな？ 行き先・値段・タイトルを くらべて みよう</div>'+
    '<div class="rtBtns"><button id="rtX">とじる</button></div></div>';
   document.getElementById('rtX').onclick=()=>ov.classList.remove('on');
@@ -5786,9 +5805,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  const ov=document.createElement('div');ov.id='mapOv';document.body.appendChild(ov);
  function render(){
   const L=persons().filter(r=>r.name);const at={};
-  L.forEach(r=>toursOf(r).forEach((t,i)=>{if(t.dest){(at[t.dest]=at[t.dest]||[]).push({r,two:i>0})}}));
-  ov.innerHTML='<div class="mpBox"><div class="mpHead"><div class="mpT">日本地図で みんなの 行き先を 見よう</div><div class="mpS">★ 京都から 出発！ 遠いほど 交通費が かかるけど、特別な 旅に なるよ</div></div>'+
-   '<div class="mpWrap"><div class="jpGrid big">'+tiles((p,st)=>{const a=at[p]||[];return '<div class="jpT'+(a.length?' on':'')+(p==='京都'?' kyo':'')+(p.length>=3?' l3':'')+'" style="'+st+'"><span>'+p+'</span>'+(a.length?'<div class="mpAv">'+a.map(x=>playerAvatarHtml(x.r)).join('')+'</div>':'')+'</div>'})+'</div>'+
+  L.forEach(r=>toursOf(r).forEach((t,i)=>{if(t.dest){(at[t.dest]=at[t.dest]||[]).push({r,t,two:i>0})}}));
+  ov.innerHTML='<div class="mpBox"><div class="mpHead"><div class="mpT">日本地図で みんなの 行き先を 見よう</div><div class="mpS">★ 京都から 出発！ 線は ツアーの ルート。'+(maxRun()?'数字は '+maxRun()+'回目に 来た お客さん':'遠いほど 交通費が かかるけど、特別な 旅に なるよ')+'</div></div>'+
+   '<div class="mpWrap"><div class="mpMapW">'+(window.__routes?__routes(Object.keys(at)):'')+'<div class="jpGrid big">'+tiles((p,st)=>{const a=at[p]||[];const cn=a.reduce((n,x)=>n+(window.__lastCount?__lastCount(x.t):0),0);return '<div class="jpT'+(a.length?' on':'')+(p==='京都'?' kyo':'')+(p.length>=3?' l3':'')+'" style="'+st+'"><span>'+p+'</span>'+(a.length?'<div class="mpAv">'+a.map(x=>x.r.buddy&&!x.two?'<img class="mpBud" src="'+x.r.buddy+'" alt="">':playerAvatarHtml(x.r)).join('')+'</div>':'')+(cn?'<em class="mpCnt">'+cn+'人</em>':'')+'</div>'})+'</div></div>'+
    '<div class="mpList">'+L.map(r=>'<span>'+playerAvatarHtml(r)+esc(r.name)+'：'+esc(toursOf(r).map(t=>t.dest).filter(Boolean).join('・')||'まだ')+'</span>').join('')+'</div></div>'+
    '<div class="mpBtns"><button id="mpRe">さいしんに する</button><button id="mpX" class="mpSub">とじる</button></div></div>';
   document.getElementById('mpRe').onclick=render;document.getElementById('mpX').onclick=()=>ov.classList.remove('on');
@@ -5806,7 +5825,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  const S=[
   {t:'ものがたり',b:'<div class="dmStory"><div class="dmBig">きみは きょうから<br><b>旅行会社の 社長！</b></div><p>京都の 小さな 旅行会社。お金は <b>150万円</b>。<br>日本中から やってくる <b>お客さん 100人</b>に、「行きたい！」と 思って もらえる ツアーを 作って、会社を 大きく しよう！</p></div>'},
   {t:'ゴール',b:'<div class="dmGoal"><div class="dmTrophy"></div><div><div class="dmBig">2日目の さいごに<br><b>いちばん お金を ふやした 社長が ゆうしょう！</b></div><p>とちゅうで ボスを たおしたり、ミニゲームで かつと ボーナスも！<br>さいごは みんなの 前で ツアーを 発表するよ。</p></div></div>'},
-  {t:'① 日本地図で 行き先を えらぶ',b:'<div class="dmRow">'+phone('<div class="dmL">行き先</div>'+mini()+'<div class="dmPick">高知 に きめた！</div>')+'<div class="dmTxt"><p>スマホの 地図を タップ。</p><p>ほかの 人と <b>おなじ 県は えらべない</b>よ。</p><p>遠い 県は 交通費が 高いけど、<b>特別な 旅</b>に なる。</p></div></div>'},
+  {t:'① 日本地図で 相棒の 県を えらぶ',b:'<div class="dmRow">'+phone('<div class="dmL">行き先</div>'+mini()+'<div class="dmPick">高知 に きめた！</div>')+'<div class="dmTxt"><p>スマホの 地図を タップ。えらんだ 県は きみの <b>相棒</b>。さいごまで いっしょ！</p><p>ChatGPTで <b>相棒キャラの イラスト</b>も 作るよ。</p><p>ほかの 人と <b>おなじ 県は えらべない</b>よ。</p><p>遠い 県は 交通費が 高いけど、<b>特別な 旅</b>に なる。</p></div></div>'},
   {t:'② スマホで ツアーを 作る',b:'<div class="dmRow">'+phone('<div class="dmF"><span>宿</span><b class="ty t1">ホテル</b></div><div class="dmF"><span>値段</span><b class="ty t2">20万円</b></div><div class="dmF"><span>タイトル</span><b class="ty t3">カツオと 海の 高知旅</b></div><div class="dmF"><span>観光スポット</span><b class="ty t4">桂浜・ひろめ市場</b></div>')+'<div class="dmTxt"><p>ターンごとに すこしずつ 入力するよ。</p><p>1回目＝行き先 → 2回目＝宿と 値段 → 3回目＝タイトル …</p><p>AIで しらべる 時間も あるよ。</p></div></div>'},
   {t:'③ AIの お客さん 100人が えらぶ',b:'<div class="dmCust"><div class="dmDots">'+Array.from({length:24},(_,i)=>'<i style="--d:'+(i*0.12)+'s;--x:'+[0,1,2][i%3]+'"></i>').join('')+'</div><div class="dmTours"><span>北海道 ツアー</span><span class="hot">高知 ツアー</span><span>沖縄 ツアー</span></div></div><p class="dmC">お客さんには 1人ずつ 好みが ある。<b>好みに あう ツアー</b>に あつまるよ。</p>'},
   {t:'④ 売上 ＝ 来た 人 × 値段',b:'<div class="dmCalc"><span>12人</span><em>×</em><span>20万円</span><em>＝</em><b>240万円！</b></div><p class="dmC">交通費や 宿代を はらって、のこった お金で 順位が きまる。</p>'},
@@ -5971,6 +5990,53 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   const key=z.id+'|'+z.ask;if(window.__tdK===key)return;window.__tdK=key;
   o.innerHTML='<div class="evBox"><div class="evT">きみが あたった！</div><div class="kMgQ">'+esc(z.t)+'<br>おだい：<b>'+esc(z.ask)+'</b></div><div class="sub">1分で 話そう。話せたら +5万！</div><button id="ktOk">OK</button></div>';
   o.classList.add('on');try{navigator.vibrate&&navigator.vibrate([100,60,100])}catch(e){}document.getElementById('ktOk').onclick=()=>o.classList.remove('on')});
+})();
+
+/* ===== v52：相棒の 県（固定）／相棒キャラ（ChatGPT）／地図の ルートと 人数／かえた ところ ===== */
+(function(){
+ const famous=p=>{try{const L=[];(SPOT_IDX||[]).forEach(s=>{if(s.pref===p&&s.name===s.main&&!L.includes(s.name))L.push(s.name)});return L.slice(0,4)}catch(e){return []}};
+ const tplOf=p=>{const f=famous(p);return '「'+p+'」の ご当地キャラクターを 作って。'+(f.length?f.slice(0,2).join('と')+'を モチーフに して、':'')+'かわいくて 元気な、小学生が 好きな イラスト。白い 背景、正方形、文字は 入れない。'};
+ window.__tourLocked=function(t){try{return Object.keys(state.cycles||{}).some(k=>{const c=state.cycles[k];return c&&c.results&&c.results[t.id]})}catch(e){return false}};
+ /* スマホ：相棒カード */
+ window.__buddyCard=function(p,me,locked){const f=famous(p);const reg=(typeof REGION_OF!=='undefined'&&REGION_OF[p])||'';
+  return '<div class="kBud">'+(me.buddyImg?'<img class="kBudImg" src="'+me.buddyImg+'" alt="">':'<div class="kBudImg none">？</div>')+'<div class="kBudTx"><small>きみの 相棒の 県'+(locked?'（さいごまで いっしょ）':'')+'</small><b>'+esc(p)+'</b><span>'+esc(reg)+(f.length?'　名物：'+esc(f.join('・')):'')+'</span></div></div>'+
+   '<details class="kBudArt"'+(me.buddyImg?'':' open')+'><summary>ChatGPTで 相棒キャラを 作ろう</summary><ol class="kAdSteps"><li>「命令文を 作る」を おして コピー</li><li>ChatGPTに はりつけて、イラストを 作ってもらう（気に入るまで 何回でも OK！）</li><li>できた 画像を 長おしして 保存</li><li>下の「相棒キャラの 画像を えらぶ」で 入れる</li></ol><button type="button" class="kSmall" id="kBudTpl">命令文を 作る</button><div id="kBudOut"></div><label class="kFile">相棒キャラの 画像を えらぶ<input type="file" id="kBudFile" accept="image/*"></label></details>'};
+ document.addEventListener('click',e=>{const K=window.__kid;if(!K)return;
+  if(e.target.id==='kBudTpl'){const p=K.me.dest;if(!p)return;const t=tplOf(p);document.getElementById('kBudOut').innerHTML='<div class="phOpt"><div class="phT">'+esc(t)+'</div><button type="button" class="kSmall" id="kBudCopy">コピーする</button></div>'}
+  if(e.target.id==='kBudCopy'){try{navigator.clipboard.writeText(tplOf(K.me.dest))}catch(x){}e.target.textContent='コピーしたよ！'}});
+ document.addEventListener('change',e=>{const K=window.__kid;if(!K||e.target.id!=='kBudFile')return;const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=async()=>{K.mark('画像を 小さくしています…');const me=K.me;let img=await window.__shrinkImg(rd.result,12000);if(!img){K.mark('この画像は つかえないよ');return}me.buddyImg=img;me.buddyId='C'+Date.now();if(JSON.stringify(me).length>86000){const s2=await window.__shrinkImg(rd.result,6000);if(s2)me.buddyImg=s2}K.saveMe();K.send();K.draw()};rd.readAsDataURL(fl)});
+ if(document.documentElement.classList.contains('kidMode'))return;
+
+ /* 先生：ロック（1回 お客さんに 見せたら 県は かえない）＋ 相棒キャラを うけとる */
+ const prevKid=window.__onKidDoc;
+ window.__onKidDoc=function(id,d){
+  try{const r=state.rows.find(x=>x.id===id);if(r&&d){
+   if(d.dest!=null&&r.dest&&__tourLocked(r)&&d.dest!==r.dest)delete d.dest;
+   const c=kidsOf(r)[0];if(c&&d.t2&&d.t2.dest!=null&&c.dest&&__tourLocked(c)&&d.t2.dest!==c.dest)delete d.t2.dest;
+   if(d.buddyImg&&d.buddyId&&r.buddyId!==d.buddyId){r.buddy=d.buddyImg;r.buddyId=d.buddyId;save();try{SFX.coin()}catch(e){}try{syncPushSoon()}catch(e){}setTimeout(()=>{['bdOv','mapOv'].forEach(i=>{const o=document.getElementById(i);if(o&&o.classList.contains('on'))(i==='bdOv'?bRender:window.openMap)()})},50)}
+  }}catch(e){}
+  return prevKid&&prevKid(id,d);
+ };
+ /* 地図：ルートと 人数 */
+ window.__lastCount=function(t){const K=maxRun();const c=K&&state.cycles[K];const x=c&&c.results&&c.results[t.id];return x?(x.count||0):0};
+ window.__routes=function(ps){const T=window.JP_TILES;if(!T)return '';const c=p=>{const t=T[p];return [(t[0]+(t[2]||1)/2),(t[1]+(t[3]||1)/2)]};const k=c('京都');
+  return '<svg class="mpRt" viewBox="0 0 14 12" preserveAspectRatio="none">'+ps.filter(p=>p!=='京都'&&T[p]).map(p=>{const q=c(p);return '<line x1="'+k[0]+'" y1="'+k[1]+'" x2="'+q[0]+'" y2="'+q[1]+'"/>'}).join('')+'</svg>'};
+ /* かえた ところ */
+ const prevRun=runCycleNow;
+ runCycleNow=function(){try{const K=state.stage;state.snap=state.snap||{};const o={};persons().forEach(r=>toursOf(r).forEach(t=>o[t.id]={p:t.price,c:t.copy||'',t:t.title||'',i:t.inn||''}));state.snap[K]=o}catch(e){}return prevRun.apply(this,arguments)};
+ window.__chgOf=function(r){const K=maxRun();const sn=state.snap||{};const a=sn[K]&&sn[K][r.id];let b=null;for(let k=K-1;k>=1;k--){if(sn[k]&&sn[k][r.id]){b=sn[k][r.id];break}}if(!a||!b)return '';const L=[];
+  if(a.p!==b.p)L.push('値段 '+b.p+'→'+a.p+'万');if(a.i!==b.i&&b.i)L.push('宿');if(a.t!==b.t&&b.t)L.push('タイトル');if(a.c!==b.c&&b.c)L.push('キャッチコピー');
+  return L.length?'かえた：'+L.join('・'):'そのまま'};
+ /* 相棒キャラ 一覧 */
+ const ov=document.createElement('div');ov.id='bdOv';document.body.appendChild(ov);
+ function bRender(){const L=persons().filter(r=>r.name);const n=L.filter(r=>r.buddy).length;
+  ov.innerHTML='<div class="gmBox"><div class="gmTop"><div class="gmT">ChatGPTで 相棒キャラを 作ろう</div><div class="gmTime">'+n+' / '+L.length+'人</div></div>'+
+   '<div class="gmHow"><b>やりかた</b><span>① スマホの「相棒キャラを 作ろう」→「命令文を 作る」→ コピー</span><span>② ChatGPTに はりつけて イラストを 作ってもらう。<b>「もっと 元気に」「帽子を かぶせて」など、たのみ方を かえて あそんでみよう！</b></span><span>③ 気に入った 画像を 保存して、スマホから 入れる → 地図や カードに 出るよ</span><span>ひみつの やくそく：自分や 友だちの 顔写真・名前は 入れない</span></div>'+
+   '<div class="bdGrid">'+L.map(r=>'<div class="bdItem'+(r.buddy?' ok':'')+'">'+(r.buddy?'<img src="'+r.buddy+'" alt="">':'<i>まだ</i>')+'<b>'+esc(r.name)+'</b><span>'+esc(r.dest||'')+'</span></div>').join('')+'</div>'+
+   '<div class="gmBtns"><button id="bdX" class="gmSub">とじる</button></div></div>';
+  document.getElementById('bdX').onclick=()=>ov.classList.remove('on');
+ }
+ window.openBuddy=function(){ov.classList.add('on');bRender()};
 })();
 </script>
 </body>
