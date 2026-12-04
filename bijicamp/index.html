@@ -904,6 +904,32 @@ html.kidMode #viewBtns{display:none}
 .kByRow>div{flex:1;min-width:0}.kByRow b{display:block;font-size:15px}.kByRow span{font-size:13px;color:#555}
 .kByRow button{min-width:84px;padding:8px;border-radius:12px;border:0;background:#0071e3;color:#fff;font-weight:800;font-size:15px;line-height:1.2}.kByRow.on button{background:#1d1d1f}.kByRow button:disabled{background:#c7c7cc}
 .dcAllList{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;text-align:left;margin:6px 0}.dcAllList span{background:#f5f5f7;border-radius:10px;padding:6px 10px;font-size:15px}.dcAllList b{font-size:20px;margin:0 4px}
+
+#nlOv,#ncOv{display:none;position:fixed;inset:0;z-index:9200;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:2vh 2vw}
+#nlOv.on,#ncOv.on{display:flex}
+.nlBox,.ncBox{background:#fff;color:#1d1d1f;border-radius:20px;padding:20px;width:min(1100px,96vw);max-height:94vh;overflow:auto}
+.nlHead,.ncHead{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.nlHead .sensei,.ncHead .sensei{width:72px;height:72px;flex:0 0 auto}
+.nlT,.ncT{font-size:1.7rem;font-weight:800}
+.nlNo,.ncS{color:#6e6e73;font-size:1rem}
+.nlBody{font-size:1.35rem;line-height:1.7;background:#f5f5f7;border-radius:14px;padding:16px 20px;min-height:150px}
+.nlBody p{margin:.3em 0}
+.nlEx{background:#fff;border-radius:10px;padding:10px 14px;font-size:1.15rem}
+.nlNote{color:#6e6e73;font-size:1rem}
+.nlNav,.nlFoot,.ncBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+.nlBox button,.ncBox button{font-size:1.05rem;padding:10px 18px;border-radius:12px;border:0;background:#0071e3;color:#fff;font-weight:700;cursor:pointer}
+.nlBox button:disabled{opacity:.35}
+.nlSrc{margin-top:10px;border-top:1px solid #d2d2d7;padding-top:10px}
+.nlSrcH{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.nlSrcH b{margin-right:auto;font-size:1.1rem}
+.nlSrcH button,.nlRow button{background:#f5f5f7;color:#1d1d1f;font-size:.95rem;padding:7px 12px}
+.nlRow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #f0f0f2}
+.nlRow .pav{width:40px;height:40px;border-width:2px}
+.nlRow span{flex:1;font-weight:700}
+.nlRow small{display:block;font-weight:400;color:#6e6e73}
+#nlX,.ncSub{background:#e8e8ed!important;color:#1d1d1f!important}
+.ncGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(91mm,1fr));gap:12px;justify-items:center;background:#f5f5f7;border-radius:14px;padding:14px}
+@media (max-width:640px){.ncGrid{grid-template-columns:1fr}.ncGrid .nc{transform:scale(.9);transform-origin:top center}}
 </style>
 </head>
 <body>
@@ -3960,7 +3986,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div><div id="kSend" class="sub"></div></div>'+f2+ad+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v36</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v37</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=(el.tagName==='INPUT'&&el.type!=='checkbox')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4046,16 +4072,18 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   dice(3);
   ex('学び：広告・タイトル・伝え方の コツ','ad','広告と 伝え方の コツを おさらい するよ。');
   turn(6);roul(2);roul(3);evt();
+  S.push({t:'NotebookLMで ピッチの じゅんび',say:'さいごの ピッチの じゅんびを、AIで するよ！',go:()=>{closeAll();try{openNlm()}catch(e){}},quiet:true});
   talk('最終ピッチ（1人 2〜3分）','最終ピッチ！ ひとり 2〜3分で、自分の ツアーを 発表しよう！');
   show(6);
   S.push({t:'購入：お客さんコインで 友だちの ツアーを 買おう',say:'さいごは 購入タイム！',go:()=>{closeAll();try{openBuy()}catch(e){}},quiet:true});
   roul(4);
   S.push({t:'広告大賞の 発表',say:'つぎは、広告大賞の 発表だよ！ お客さんを いちばん 連れてきた 広告は どれかな？',go:()=>{closeAll();showTab('ads');setTimeout(()=>{const b=document.getElementById('adAwardShow');if(b)b.click();else v18speak('まだ 広告の 記録が ないよ。',null,{})},500)},quiet:true});
   S.push({t:'ぜんたいの ランキング発表',say:'いよいよ、さいごの 発表だよ！ ゆうしょうは だれかな？',go:()=>{closeAll();showTab('rank');setTimeout(()=>rankShow('all'),300)},quiet:true});
+  S.push({t:'社長の 名刺を つくろう',say:'社長の 名刺を つくるよ！',go:()=>{closeAll();try{openCards()}catch(e){}},quiet:true});
   S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}},quiet:true});
   return S;
  }
- function closeAll(){['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','nlOv','ncOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
  function idx(){return Math.max(0,Math.min(steps().length,Number(state.flowStep||0)))}
@@ -4822,6 +4850,88 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
   z.picks=z.picks||{};z.picks[id]=ok;save();push();try{SFX.coin()}catch(e){}
   if(ov.classList.contains('on'))setTimeout(render,0);
  };
+})();
+
+/* ===== v37：NotebookLMで ピッチの じゅんび ＋ 社長の 名刺 ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const say=(t,o)=>{try{window.v18speak&&v18speak(t,null,Object.assign({rate:1.02,pitch:1.15},o||{}))}catch(e){}};
+ const P=()=>persons().filter(r=>r.name);
+ const E=s=>esc(s==null?'':String(s));
+ function copy(t,btn){
+  const ok=()=>{if(btn){const o=btn.textContent;btn.textContent='コピーしたよ！';setTimeout(()=>btn.textContent=o,1500)}};
+  try{navigator.clipboard.writeText(t).then(ok,()=>fb())}catch(e){fb()}
+  function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+ }
+ function src(r){
+  return toursOf(r).filter(t=>t.dest).map((t,i)=>{
+   const sp=[t.sp1,t.sp2,t.sp3].filter(Boolean);
+   return '【'+r.name+' 社長の ツアー'+(i?'（2つ目）':'')+'】\n'+
+    '行き先：'+t.dest+'（京都から 出発）\n'+
+    (t.title?'ツアーの 名前：'+t.title+'\n':'')+
+    (t.copy?'キャッチコピー：'+t.copy+'\n':'')+
+    (sp.length?'見どころ：'+sp.join('・')+'\n':'')+
+    (t.inn?'とまる ところ：'+t.inn+'\n':'')+
+    (t.price?'値段：1人 '+t.price+'万円\n':'');
+  }).join('\n');
+ }
+ const ASK='この ツアーを、小学生が 1分で 発表する ための 台本を 作って。\n・さいしょは「みなさん！」で はじめる\n・見どころを 3つ 入れる\n・むずかしい ことばは つかわない\n・さいごは「ぜひ 来てください！」で おわる';
+
+ /* --- NotebookLM --- */
+ const nl=document.createElement('div');nl.id='nlOv';document.body.appendChild(nl);
+ const NS=[
+  {t:'NotebookLMで ピッチの じゅんび',b:'<p>NotebookLMは、<b>入れた 資料だけを 読んで</b> こたえて くれる AI。</p><p>自分の ツアーの 資料を 入れて、<b>発表の 台本</b>を いっしょに 作ろう！</p>',s:'さいごの ピッチの じゅんびを、AIで するよ。ノートブック エルエムは、入れた 資料だけを 読んで こたえて くれる AIなんだ。自分の ツアーの 資料を 入れて、発表の 台本を 作ろう！'},
+  {t:'1. 資料を 入れる',b:'<p>先生が 「ソースを 追加」→「コピーした テキスト」に、<b>みんなの ツアーの 資料</b>を はりつけるよ。</p><p class="nlNote">この 画面の 下の「資料を コピー」ボタンで コピーできます</p>',s:'まず、ツアーの 資料を ノートブック エルエムに 入れるよ。'},
+  {t:'2. 台本を たのむ',b:'<p class="nlEx">'+E(ASK).replace(/\n/g,'<br>')+'</p><p>ツアーの 名前を 入れて 聞くと、その 人の 台本が 出るよ。</p>',s:'つぎに、1分で 発表する 台本を 作って、と たのもう。'},
+  {t:'3. 音声で きいてみる',b:'<p>「<b>音声解説</b>」を 押すと、2人の AIが <b>ラジオ番組みたいに</b> ツアーを しょうかい して くれる。</p><p>いい 言い方は まねして、自分の ことばで 発表しよう！</p>',s:'さいごに、音声解説を ためしてみよう。2人の AIが、ラジオ番組みたいに ツアーを しょうかい してくれるよ。いい 言い方は まねして、自分の ことばで 発表しよう！'},
+  {t:'やくそく',b:'<p>AIの 台本は <b>そのまま 読まない</b>。自分の ことばに なおそう。</p><p>名前・学校・顔の 写真は 入れないよ。</p>',s:'やくそく。AIの 台本は、そのまま 読まないで、自分の ことばに なおそうね。'}
+ ];
+ let ni=0;
+ function nlRender(){
+  const s=NS[ni];const L=P();
+  nl.innerHTML='<div class="nlBox"><div class="nlHead"><i class="sensei s1"></i><div><div class="nlT">'+s.t+'</div><div class="nlNo">'+(ni+1)+' / '+NS.length+'</div></div></div><div class="nlBody">'+s.b+'</div>'+
+   '<div class="nlNav"><button id="nlPrev"'+(ni?'':' disabled')+'>← まえ</button><button id="nlNext"'+(ni<NS.length-1?'':' disabled')+'>つぎ →</button><button id="nlOpen">NotebookLMを ひらく</button></div>'+
+   '<div class="nlSrc"><div class="nlSrcH"><b>みんなの ツアーの 資料</b><button id="nlAll">ぜんいん まとめて コピー</button><button id="nlAsk">台本の たのみ方を コピー</button></div>'+
+   (L.length?L.map((r,i)=>'<div class="nlRow">'+playerAvatarHtml(r)+'<span>'+E(r.name)+' 社長<small>'+E(toursOf(r).map(t=>t.dest).filter(Boolean).join('・')||'まだ 行き先なし')+'</small></span><button data-i="'+i+'">資料を コピー</button></div>').join(''):'<p class="nlNote">まだ 社長が いません</p>')+
+   '</div><div class="nlFoot"><button id="nlX">とじる</button></div></div>';
+  document.getElementById('nlPrev').onclick=()=>{if(ni>0){ni--;nlRender();say(NS[ni].s)}};
+  document.getElementById('nlNext').onclick=()=>{if(ni<NS.length-1){ni++;nlRender();say(NS[ni].s)}};
+  document.getElementById('nlOpen').onclick=()=>window.open('https://notebooklm.google.com/','_blank');
+  document.getElementById('nlAll').onclick=e=>copy(L.map(src).join('\n\n'),e.target);
+  document.getElementById('nlAsk').onclick=e=>copy(ASK,e.target);
+  nl.querySelectorAll('.nlRow button').forEach(b=>b.onclick=()=>copy(src(L[+b.dataset.i]),b));
+  document.getElementById('nlX').onclick=()=>nl.classList.remove('on');
+ }
+ window.openNlm=function(){ni=0;nl.classList.add('on');nlRender();setTimeout(()=>say(NS[0].s),300)};
+
+ /* --- 社長の 名刺 --- */
+ const nc=document.createElement('div');nc.id='ncOv';document.body.appendChild(nc);
+ function avImg(r){const d=document.createElement('div');d.style.cssText='position:absolute;left:-9999px';d.innerHTML=playerAvatarHtml(r);document.body.appendChild(d);const i=d.firstChild;const u=i?getComputedStyle(i).backgroundImage:'none';d.remove();return u}
+ function card(r){
+  const t=toursOf(r).find(x=>x.dest)||r;
+  const co=t.dest?t.dest+'ツアーズ':'ツアーランド';
+  return '<div class="nc"><div class="ncTop"><span class="ncCo">'+E(co)+'</span><span class="ncLogo">ビジキャン ツアーランド</span></div>'+
+   '<div class="ncMid"><i class="ncAv" style="background-image:'+avImg(r).replace(/"/g,"'")+'"></i><div><div class="ncRole">代表取締役 社長</div><div class="ncName">'+E(r.name)+'</div></div></div>'+
+   '<div class="ncTour">'+(t.title?'「'+E(t.title)+'」':E(t.dest||''))+'</div>'+(t.copy?'<div class="ncCopy">'+E(t.copy)+'</div>':'')+'</div>';
+ }
+ const CARD_CSS='.nc{box-sizing:border-box;width:91mm;height:55mm;border:1px solid #d2d2d7;border-radius:3mm;padding:4mm 5mm;background:#fff;color:#1d1d1f;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;display:flex;flex-direction:column;overflow:hidden}.ncTop{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.6mm solid #0071e3;padding-bottom:1.5mm}.ncCo{font-size:11pt;font-weight:700}.ncLogo{font-size:6.5pt;color:#6e6e73}.ncMid{display:flex;align-items:center;gap:4mm;margin-top:3mm}.ncAv{display:block;width:17mm;height:17mm;border-radius:50%;border:.5mm solid #1d1d1f;background-size:cover;background-position:center;flex:0 0 auto}.ncRole{font-size:7pt;color:#6e6e73}.ncName{font-size:18pt;font-weight:700;letter-spacing:.05em}.ncTour{margin-top:auto;font-size:8.5pt;font-weight:700;color:#0071e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ncCopy{font-size:7pt;color:#424245;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
+ function ncRender(){
+  const L=P();
+  nc.innerHTML='<div class="ncBox"><div class="ncHead"><i class="sensei s2"></i><div><div class="ncT">社長の 名刺が できたよ！</div><div class="ncS">名前・行き先・ツアーの 名前・キャッチコピーから 自動で 作ったよ。印刷して、切って くばろう</div></div></div>'+
+   '<div class="ncGrid">'+(L.length?L.map(card).join(''):'<p>まだ 社長が いません</p>')+'</div>'+
+   '<div class="ncBtns"><button id="ncPrint">印刷する（A4・1まいに 10人）</button><button id="ncX" class="ncSub">とじる</button></div></div>';
+  document.getElementById('ncPrint').onclick=printCards;
+  document.getElementById('ncX').onclick=()=>nc.classList.remove('on');
+ }
+ function printCards(){
+  const L=P();if(!L.length)return;
+  const w=window.open('','_blank');if(!w){alert('新しいタブが 開けませんでした。ポップアップを 許可してください');return}
+  w.document.open();w.document.write('<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>社長の名刺</title><style>@page{size:A4;margin:11mm 14mm}body{margin:0}'+CARD_CSS+'.pg{display:grid;grid-template-columns:91mm 91mm;grid-auto-rows:55mm;gap:0;page-break-after:always}.pg:last-child{page-break-after:auto}.nc{border-radius:0;border:.2mm dashed #b0b0b5}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>');
+  for(let i=0;i<L.length;i+=10)w.document.write('<div class="pg">'+L.slice(i,i+10).map(card).join('')+'</div>');
+  w.document.write('<script>setTimeout(()=>print(),600)<\/script></body></html>');w.document.close();
+ }
+ window.openCards=function(){nc.classList.add('on');ncRender();say('みんなの 社長の 名刺が できたよ！ 印刷して、おうちの 人や 友だちに くばってみよう！')};
+ const st=document.createElement('style');st.textContent=CARD_CSS;document.head.appendChild(st);
 })();
 </script>
 </body>
