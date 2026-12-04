@@ -1284,6 +1284,33 @@ html.kidMode body>#kRace.on,html.kidMode body>#kJump.on,html.kidMode body>#kTalk
 .bdItem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#fff}.bdItem i{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#e9ecef;color:#adb5bd;font-style:normal;font-weight:800}
 .bdItem.ok{background:#fff4d6}.bdItem span{font-size:.85rem;color:#6e6e73}
 #bdOv{display:none;position:fixed;inset:0;z-index:9300;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:2vh 2vw}#bdOv.on{display:flex}
+/* v53 */
+#ocOv{display:none;position:fixed;inset:0;z-index:9300;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:2vh 2vw}#ocOv.on{display:flex}
+.ocTag,.qtOff{background:#2b8a3e;color:#fff;border-radius:999px;padding:3px 12px;font-weight:800;font-size:.9rem}
+.ocQ{font-size:clamp(1.5rem,3.2vw,2.5rem);font-weight:800;line-height:1.5;background:#f5f5f7;border-radius:16px;padding:18px 22px;margin:6px 0 10px}
+.ocH{background:#fff9db;border-radius:12px;padding:8px 14px;font-weight:700;margin-bottom:8px;font-size:1.15rem}
+.ocA{font-size:clamp(1.4rem,2.6vw,2rem);text-align:center;margin:6px 0 10px}.ocA b{color:#e8590c;font-size:1.3em}
+.ocRule{background:#eef5ff;border-radius:12px;padding:8px 14px;margin-bottom:10px;font-weight:700}
+.ocWho{display:flex;flex-wrap:wrap;gap:8px}.ocWho button{color:#1d1d1f!important;box-shadow:none!important;min-height:0!important;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:4px 14px 4px 4px;background:#f5f5f7;font-weight:800;font-size:1rem;cursor:pointer}
+.ocWho button .pav{width:32px;height:32px}.ocWho button.on{background:#d3f9d8;color:#2b8a3e}.ocWho button i{font-style:normal;background:#e8590c;color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.ocEnd{font-weight:900;color:#2b8a3e;padding:10px}.gmBtns button:disabled{opacity:.4}
+.mgOffRow{display:flex;justify-content:flex-end;margin:-4px 0 6px}.mgOffB{border:0;border-radius:999px;padding:6px 14px;background:#2b8a3e;color:#fff;font-weight:800;cursor:pointer}
+.stS{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.stArt{position:relative;width:min(380px,40vw);aspect-ratio:4/3;border-radius:22px;background:linear-gradient(#bde0fe,#e7f5ff 60%,#b2f2bb 60%);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.stArt.dark{background:radial-gradient(circle at 50% 40%,#5f3dc4,#212529 75%)}
+.stArt .jpGrid.dm{width:86%}
+.stSun{position:absolute;right:8%;top:8%;width:18%;aspect-ratio:1;border-radius:50%;background:#ffd43b;box-shadow:0 0 0 8px rgba(255,212,59,.35);animation:dmPop 2s ease-in-out infinite}
+.stM{position:absolute;bottom:40%;width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;border-bottom:90px solid #74b816}.stM.m1{left:4%}.stM.m2{left:30%;border-bottom-color:#5c940d;transform:scale(1.2);transform-origin:bottom}.stM.m3{left:58%;border-bottom-color:#82c91e}
+.stM.m2::after{content:'';position:absolute;left:-20px;top:4px;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:28px solid #fff}
+.stP{position:absolute;bottom:12%;width:22px;height:34px;border-radius:11px 11px 4px 4px;background:#ff8787;animation:stWalk 3s linear infinite}.stP.p2{background:#4dabf7;animation-delay:-.8s}.stP.p3{background:#ffa94d;animation-delay:-1.6s}.stP.p4{background:#9775fa;animation-delay:-2.3s}
+@keyframes stWalk{0%{left:-10%}100%{left:105%}}
+.stBoss{width:62%;animation:stShake 1.2s ease-in-out infinite}.stBoss svg,.stBoss>*{width:100%;height:auto}
+@keyframes stShake{25%{transform:rotate(-4deg) scale(1.04)}75%{transform:rotate(4deg) scale(1.04)}}
+.stShop{width:46%;aspect-ratio:1;background:#fff;border-radius:12px 12px 4px 4px;box-shadow:0 6px 0 #ced4da;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10%;position:relative}.stShop b{background:#e8590c;color:#fff;border-radius:8px;padding:2px 10px;font-size:clamp(.8rem,1.4vw,1.1rem)}.stShop i{position:absolute;bottom:0;width:30%;height:40%;background:#8d5524;border-radius:6px 6px 0 0}
+.stYou{position:absolute;right:12%;bottom:14%;background:#0071e3;color:#fff;font-weight:900;border-radius:999px;padding:8px 14px;animation:dmPop 1.4s ease-in-out infinite}
+.stTx{max-width:520px;font-size:clamp(1.1rem,1.9vw,1.5rem);line-height:1.8}.stTx p{margin:4px 0;opacity:0;animation:stIn .6s forwards}.stTx p:nth-child(2){animation-delay:.9s}.stTx p:nth-child(3){animation-delay:1.8s}
+@keyframes stIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stTx b{color:#0071e3}.stTx b.bad{color:#7048e8}.stTx b.you{color:#e8590c;font-size:1.2em}.stTitle{color:#e8590c!important;font-size:1.2em}
 </style>
 </head>
 <body>
@@ -4102,7 +4129,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   return out;
  }
  function hostDoc(){
-  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):'',lk:window.__tourLocked&&__tourLocked(r)?1:0,lk2:c&&window.__tourLocked&&__tourLocked(c)?1:0,bd:r.buddyId||''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||'',apo:state.flame.apology||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,nlm:window.__nlmPublic?__nlmPublic():null,boss:window.__bossPublic?__bossPublic():null,race:window.__racePublic?__racePublic():null,jump:window.__jumpPublic?__jumpPublic():null,talk:window.__talkPublic?__talkPublic():null,fast:window.__fast?(__fast()?1:0):0,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[];o.amt=z.amt||{}}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
+  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):'',lk:window.__tourLocked&&__tourLocked(r)?1:0,lk2:c&&window.__tourLocked&&__tourLocked(c)?1:0,bd:r.buddyId||''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||'',apo:state.flame.apology||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,nlm:window.__nlmPublic?__nlmPublic():null,boss:window.__bossPublic?__bossPublic():null,race:window.__racePublic?__racePublic():null,jump:window.__jumpPublic?__jumpPublic():null,talk:window.__talkPublic?__talkPublic():null,fast:window.__fast?(__fast()?1:0):0,quiz:(()=>{const z=state.quizNow;if(!z||state.quizOff)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[];o.amt=z.amt||{}}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
  }
  function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
  let pushing=false,pushAgain=false,lastPush=0;
@@ -4386,7 +4413,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div>'+(st>=3?'<div class="kChgNote"><b>値段・タイトル・キャッチコピーは 毎回 かえて いいよ</b>かえると お客さんの 数が どう かわるか 見てみよう！</div>':'')+'<div id="kSend" class="sub"></div></div>'+f2.split('<!--A2-->')[0]+ad+(f2.split('<!--A2-->')[1]||'')+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v52</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v53</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4438,7 +4465,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  function steps(){
   const S=[];
   S.push({t:'みんなの スマホと つなごう',say:'まずは、みんなの スマホと つなごう！ 画面の QRコードを 読んで、社長の 登録を してね。',go:()=>{try{openSync();const b=document.getElementById('syStart');if(b&&!(state.sync&&state.sync.on))b.click()}catch(e){}}});
-  S.push({t:'デモを 見よう（ものがたり と ゴール）',say:'',go:()=>{try{document.getElementById('syncOv').classList.remove('on')}catch(e){};closeAll();try{openDemo()}catch(e){}},quiet:true});
+  S.push({t:'ものがたり と ゴール（デモ）',say:'',go:()=>{try{document.getElementById('syncOv').classList.remove('on')}catch(e){};closeAll();try{openDemo()}catch(e){}},quiet:true});
   S.push({t:'ゲームの せつめい',say:'みんな そろったかな？ じゃあ、ゲームの せつめいを するよ！',go:()=>{try{document.getElementById('syncOv').classList.remove('on')}catch(e){};openGuide('game')}});
   S.push({t:'AIの 使い方 べんきょう会',say:'AIの 使い方を べんきょう するよ！',go:()=>{try{document.getElementById('guideOv').classList.remove('on')}catch(e){};try{openEx('ai')}catch(e){}},quiet:true});
   S.push({t:'発表の じゅんばんを きめよう',say:'発表の じゅんばんを、ルーレットで きめよう！',go:()=>{try{openOrder()}catch(e){}}});
@@ -4495,7 +4522,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}},quiet:true});
   return S;
  }
- function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','bsOv','bnOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv','raceOv','jumpOv','mapOv','demoOv','tdOv','bdOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','bsOv','bnOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv','raceOv','jumpOv','mapOv','demoOv','tdOv','bdOv','ocOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
  function idx(){const S=steps();let i=Math.max(0,Math.min(S.length,Number(state.flowStep||0)));if(state.flowT&&i>0&&(!S[i-1]||S[i-1].t!==state.flowT)){let best=-1,bd=1e9;S.forEach((x,j)=>{if(x.t===state.flowT&&Math.abs(j-(i-1))<bd){bd=Math.abs(j-(i-1));best=j}});if(best>=0){i=best+1;state.flowStep=i;save()}}return i}
@@ -4509,7 +4536,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   document.getElementById('fbBack').onclick=()=>{state.flowStep=Math.max(0,i-1);{const P=steps()[state.flowStep-1];state.flowT=P?P.t:''}save();render();const p=steps()[state.flowStep];if(p)say('もどったよ。つぎは、'+p.t)};
   const rs=document.getElementById('fbReset');if(rs)rs.onclick=()=>{if(!confirm('進行ナビを さいしょに もどしますか？（データは けしません）'))return;state.flowStep=0;save();render()};
   document.getElementById('fbHide').onclick=()=>{state.flowHide=1;save();render()};
-  const fl=document.getElementById('fbList');if(fl)fl.onclick=()=>{let o=document.getElementById('fjOv');if(!o){o=document.createElement('div');o.id='fjOv';document.body.appendChild(o)}const L=steps();const cur=idx();o.innerHTML='<div class="fjBox"><div class="fjT">ステップの 一覧（おすと そこから はじめる）</div><div class="fjList">'+L.map((x,j)=>'<button data-j="'+j+'" class="'+(j<cur?'done':j===cur?'now':'')+'"><em>'+(j+1)+'</em>'+x.t+'</button>').join('')+'</div><div class="fjUra"><b>裏メニュー（いつでも 出せる・ながれは そのまま）</b><div>'+[['tc','ツアーコンダクター タイム'],['boss1','コロナ大魔王'],['boss2','ゾンビ神'],['race','レース'],['jump','ジャンプ'],['tour','サイコロ：ツアー しょうかい'],['learn','サイコロ：学んだ こと'],['map','日本地図'],['buddy','相棒キャラ'],['demo','デモ（ものがたり）']].map(x=>'<button data-u="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div><div class="fjBtns"><button id="fjX">とじる</button></div></div>';o.classList.add('on');o.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{o.classList.remove('on');closeAll();const u=b.dataset.u;try{({tc:()=>openTC(),boss1:()=>openBoss(1),boss2:()=>openBoss(2),race:()=>openRace(),jump:()=>openJump(),tour:()=>openTalkDice('tour'),learn:()=>openTalkDice('learn'),map:()=>openMap(),buddy:()=>openBuddy(),demo:()=>openDemo()})[u]()}catch(e){}});o.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;state.flowStep=j;state.flowT=j>0?L[j-1].t:'';save();o.classList.remove('on');render()});document.getElementById('fjX').onclick=()=>o.classList.remove('on');const n=o.querySelector('.now');if(n)n.scrollIntoView({block:'center'})};
+  const fl=document.getElementById('fbList');if(fl)fl.onclick=()=>{let o=document.getElementById('fjOv');if(!o){o=document.createElement('div');o.id='fjOv';document.body.appendChild(o)}const L=steps();const cur=idx();o.innerHTML='<div class="fjBox"><div class="fjT">ステップの 一覧（おすと そこから はじめる）</div><div class="fjList">'+L.map((x,j)=>'<button data-j="'+j+'" class="'+(j<cur?'done':j===cur?'now':'')+'"><em>'+(j+1)+'</em>'+x.t+'</button>').join('')+'</div><div class="fjUra"><b>裏メニュー（いつでも 出せる・ながれは そのまま）</b><div>'+[['tc','ツアーコンダクター タイム'],['boss1','コロナ大魔王'],['boss2','ゾンビ神'],['race','レース'],['jump','ジャンプ'],['tour','サイコロ：ツアー しょうかい'],['learn','サイコロ：学んだ こと'],['map','日本地図'],['buddy','相棒キャラ'],['calcOff','オフライン計算'],['quizOff','オフライン クイズ'],['demo','デモ（ものがたり）']].map(x=>'<button data-u="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div><div class="fjBtns"><button id="fjX">とじる</button></div></div>';o.classList.add('on');o.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{o.classList.remove('on');closeAll();const u=b.dataset.u;try{({tc:()=>openTC(),boss1:()=>openBoss(1),boss2:()=>openBoss(2),race:()=>openRace(),jump:()=>openJump(),tour:()=>openTalkDice('tour'),learn:()=>openTalkDice('learn'),map:()=>openMap(),buddy:()=>openBuddy(),calcOff:()=>openCalcOff(),quizOff:()=>{state.quizOff=true;openQuiz()},demo:()=>openDemo()})[u]()}catch(e){}});o.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;state.flowStep=j;state.flowT=j>0?L[j-1].t:'';save();o.classList.remove('on');render()});document.getElementById('fjX').onclick=()=>o.classList.remove('on');const n=o.querySelector('.now');if(n)n.scrollIntoView({block:'center'})};
  }
  function next(){
   const S=steps();const i=idx();const cur=S[i];if(!cur)return;
@@ -4784,22 +4811,23 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  function cur(){return state.quizNow}
  function render(){
   const z=cur();const A=answers;const shown=z&&z.reveal;
-  ov.innerHTML='<div class="qtBox"><div class="qtHead"><i class="sensei '+(shown?'s2':'s1')+'"></i><div><div class="qtT">はやおし クイズ！'+(state.quizN?'　第'+state.quizN+'問 / 5問':'')+'</div><div class="qtS"><b>はやおし！</b> 早く せいかい した 人ほど たくさん もらえる（1ばん +10万・2ばん +7万・3ばん +5万・ほか +3万）</div></div><div class="qtNo">'+(z?esc(z.pref):'')+'</div></div>'+
+  ov.innerHTML='<div class="qtBox"><div class="qtHead"><i class="sensei '+(shown?'s2':'s1')+'"></i><div><div class="qtT">はやおし クイズ！'+(state.quizN?'　第'+state.quizN+'問 / 5問':'')+'</div><div class="qtS">'+(state.quizOff?'<b class="qtOff">オフライン</b> わかったら 手を あげて 声で こたえよう！ 先生が せいかいした 人を 早い じゅんに おすよ（1ばん +10万・2ばん +7万・3ばん +5万・ほか +3万）':'<b>はやおし！</b> 早く せいかい した 人ほど たくさん もらえる（1ばん +10万・2ばん +7万・3ばん +5万・ほか +3万）')+'</div></div><div class="qtNo">'+(z?esc(z.pref):'')+'</div></div>'+
    (z?'<div class="qtQ">'+esc(z.q)+'</div><div class="qtCh">'+z.ch.map((c,i)=>'<div class="qtC'+(shown?(i===z.ans?' ok':' ng'):'')+'"><em>'+'ABC'[i]+'</em><span>'+esc(c)+'</span>'+(shown?'<small>'+P().filter(r=>A[r.id]===i).map(r=>esc(r.name)).join('・')+'</small>':'')+'</div>').join('')+'</div>'+
-    (shown?'<div class="qtExp">'+esc(z.exp)+'</div>':'<div class="qtTime"><i id="qtBar" style="width:'+(left/SEC*100)+'%"></i></div>')+
-    '<div class="qtWho">'+(()=>{const pr=P().filter(r=>A[r.id]!=null).sort((a,b)=>(times[a.id]??99999)-(times[b.id]??99999));return pr.concat(P().filter(r=>A[r.id]==null)).map(r=>{const k=pr.indexOf(r)+1;return '<span data-id="'+r.id+'" class="'+(A[r.id]!=null?'done':'')+(shown&&A[r.id]===z.ans?' win':'')+'">'+(k?'<i class="qtRk">'+k+'</i>':'')+playerAvatarHtml(r)+esc(r.name)+(shown?(A[r.id]===z.ans?' +'+((z.amt||{})[r.id]||PTS)+'万':''):(A[r.id]!=null?' おした！':''))+'</span>'}).join('')})()+'</div>'
+    (shown?'<div class="qtExp">'+esc(z.exp)+'</div>':state.quizOff?'':'<div class="qtTime"><i id="qtBar" style="width:'+(left/SEC*100)+'%"></i></div>')+
+    '<div class="qtWho">'+(()=>{const pr=P().filter(r=>A[r.id]!=null).sort((a,b)=>(times[a.id]??99999)-(times[b.id]??99999));return pr.concat(P().filter(r=>A[r.id]==null)).map(r=>{const k=pr.indexOf(r)+1;return '<span data-id="'+r.id+'" class="'+(A[r.id]!=null?'done':'')+(shown&&A[r.id]===z.ans?' win':'')+'">'+(k?'<i class="qtRk">'+k+'</i>':'')+playerAvatarHtml(r)+esc(r.name)+(shown?(A[r.id]===z.ans?' +'+((z.amt||{})[r.id]||PTS)+'万':''):(A[r.id]!=null?(state.quizOff?' せいかい':' おした！'):''))+'</span>'}).join('')})()+'</div>'
    :'<div class="qtQ sub">「もんだいを 出す」を おしてね</div>')+
-   '<div class="qtBtns">'+(z&&!shown?'<button id="qtShow">こたえを 見る</button>':((state.quizN||0)>=5?'<span class="qtEnd">クイズ おわり！ 5問 できたね</span><button id="qtNew" class="qtSub">おまけで もう1問</button>':'<button id="qtNew">'+(z?'つぎの もんだい（第'+((state.quizN||0)+1)+'問）':'もんだいを 出す')+'</button>'))+'<button id="qtClose" class="qtSub">とじる</button></div>'+
-   '<div class="sub" style="margin-top:6px;text-align:center">スマホが ない 人は、名前を おして こたえを えらべます</div></div>';
+   '<div class="qtBtns">'+(z&&!shown?'<button id="qtShow">こたえを 見る</button>':((state.quizN||0)>=5?'<span class="qtEnd">クイズ おわり！ 5問 できたね</span><button id="qtNew" class="qtSub">おまけで もう1問</button>':'<button id="qtNew">'+(z?'つぎの もんだい（第'+((state.quizN||0)+1)+'問）':'もんだいを 出す')+'</button>'))+'<button id="qtMode" class="qtSub">'+(state.quizOff?'スマホで こたえる に する':'手を あげて こたえる（オフライン）に する')+'</button><button id="qtClose" class="qtSub">とじる</button></div>'+
+   '<div class="sub" style="margin-top:6px;text-align:center">'+(state.quizOff?'せいかいした 人の 名前を、手を あげた じゅんに おしてね（もう一度 おすと 取りけし）':'スマホが ない 人は、名前を おして こたえを えらべます')+'</div></div>';
+  const md=document.getElementById('qtMode');if(md)md.onclick=()=>{state.quizOff=!state.quizOff;if(state.quizOff)clearInterval(timer);save();push();render()};
   const nb=document.getElementById('qtNew');if(nb)nb.onclick=ask;
   const sb=document.getElementById('qtShow');if(sb)sb.onclick=reveal;
   document.getElementById('qtClose').onclick=()=>{clearInterval(timer);if(state.quizNow&&!state.quizNow.reveal)reveal(true);state.quizNow=null;save();push();ov.classList.remove('on')};
-  ov.querySelectorAll('.qtWho span').forEach((el,k)=>el.onclick=()=>{const z=cur();if(!z||z.reveal)return;const r=P().find(x=>x.id===el.dataset.id);if(!r)return;times[r.id]=99999;const v=prompt(r.name+'社長の こたえ（A・B・C）');const i='ABC'.indexOf(String(v||'').trim().toUpperCase());if(i>=0){answers[r.id]=i;render()}});
+  ov.querySelectorAll('.qtWho span').forEach((el,k)=>el.onclick=()=>{const z=cur();if(!z||z.reveal)return;const r=P().find(x=>x.id===el.dataset.id);if(!r)return;if(state.quizOff){if(answers[r.id]!=null){delete answers[r.id];delete times[r.id]}else{answers[r.id]=z.ans;times[r.id]=Date.now()}try{SFX.coin()}catch(x){}render();return}times[r.id]=99999;const v=prompt(r.name+'社長の こたえ（A・B・C）');const i='ABC'.indexOf(String(v||'').trim().toUpperCase());if(i>=0){answers[r.id]=i;render()}});
  }
  function ask(){
   clearInterval(timer);const z=pickQ();answers={};times={};state.quizN=(state.quizN||0)+1;
   state.quizNow={seq:Date.now(),pref:z.pref,q:z.q,ch:z.ch,ans:z.ans,exp:z.exp,reveal:0};save();push();
-  left=SEC;render();try{SFX.fanfare()}catch(e){}
+  left=SEC;render();try{SFX.fanfare()}catch(e){}if(state.quizOff)return;
   window.v18speak&&v18speak('もんだい！ '+z.q+' '+z.ch.map((c,i)=>'ABC'[i]+'、'+c).join('。 ')+'。',null,{rate:1.0,pitch:1.15});
   timer=setInterval(()=>{left=Math.max(0,left-1);const b=document.getElementById('qtBar');if(b)b.style.width=(left/SEC*100)+'%';if(left<=3&&left>0)try{SFX.tick()}catch(e){};
    const all=P().length&&P().every(r=>answers[r.id]!=null);if(left<=0||all){clearInterval(timer);if(!all){const b=document.getElementById('qtBar');if(b)b.parentNode.insertAdjacentHTML('afterend','<div class="qtLast">しめきり！</div>')}setTimeout(reveal,all?600:3500)}},1000);
@@ -5056,13 +5084,14 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
   const ans=state.miniAns||{};const calc=z.type==='calc';
   mgOv.innerHTML='<div class="mgBox"><div class="mgHead"><i class="sensei s2"></i><div><div class="mgT">ミニゲーム：'+(calc?'お金の 計算　第'+(z.qn||1)+'問 / '+(z.qmax||5)+'問':'営業トーク')+'</div><div class="mgS">'+(calc?'スマホに 1人ずつ ちがう もんだいが 出るよ。せいかいで <b>+5万</b>':'スマホで、きみの ツアーを 売りこむ ことばを 書こう。いちばんの 社長に <b>+10万</b>')+'</div></div></div>'+
    (calc?'':'<div class="mgTip"><b>営業トークの コツ</b><span>① だれに（家族？友だち？）</span><span>② なにが いい？（名物・名所）</span><span>③ いくら？</span><span>④ いまだけ！</span></div>')+
-   '<div class="mgList">'+P().map(r=>{const a=ans[r.id];const q=(z.qs||{})[r.id];
+   (calc?'<div class="mgOffRow"><button id="mgOff" class="mgOffB">紙と えんぴつで やる（オフライン）に する</button></div>':'')+'<div class="mgList">'+P().map(r=>{const a=ans[r.id];const q=(z.qs||{})[r.id];
     if(calc){const okA=q&&(q.unit==='人'?Number(String(a).replace(/[^0-9]/g,''))===q.a:__yen(a)===q.a);const tl=(state.calcTally||{})[r.id]||0;const st=a==null?'<em>考え中…</em>':z.reveal?(okA?'<em class="ok">せいかい！ '+q.a+(q.unit||'万円')+'</em>':'<em class="ng">'+esc(a)+' → こたえ '+q.a+(q.unit||'万')+'</em>'):'<em>こたえた ✓</em>';
      return '<div class="mgRow">'+playerAvatarHtml(r)+'<div><b>'+esc(r.name)+(tl?'　<span class="mgSc">せいかい '+tl+'問</span>':'')+'</b><small>'+esc(q?q.q:'')+'</small></div>'+st+'</div>'}
     const sc=(z.score||{})[r.id];
     return '<div class="mgRow pitch'+(z.win===r.id?' win':'')+'" data-id="'+r.id+'">'+playerAvatarHtml(r)+'<div><b>'+esc(r.name)+(sc?'　<span class="mgSc">AI '+sc.s+'点</span>':'')+'</b><small>'+(a?esc(a):'書いている…')+'</small>'+(sc&&sc.c?'<small class="mgC">'+esc(sc.c)+'</small>':'')+'</div>'+(a?'<button class="mgB" data-say="'+r.id+'">読む</button><button class="mgB" data-win="'+r.id+'">いちばん！</button>':'')+'</div>'}).join('')+'</div>'+
    '<div class="mgBtns">'+(calc?(z.reveal?((z.qn||1)<(z.qmax||5)?'<button id="mgNext">つぎの もんだい ▶（第'+((z.qn||1)+1)+'問）</button>':'<span class="mgEnd">ぜんぶ おわり！ おつかれさま</span>'):'<button id="mgShow">こたえあわせ</button>'):((typeof aiKey==='function'&&aiKey())?'<button id="mgAi">AIに 採点してもらう</button>':''))+'<button id="mgClose" class="mgSub">おわり</button></div></div>';
   const nx=document.getElementById('mgNext');if(nx)nx.onclick=()=>window.__calcNext();
+  const mo=document.getElementById('mgOff');if(mo)mo.onclick=()=>{state.mini=null;state.miniAns={};save();push();mgOv.classList.remove('on');try{openCalcOff()}catch(e){}};
   const sh=document.getElementById('mgShow');if(sh)sh.onclick=()=>{z.reveal=1;const hits=P().filter(r=>{const q=z.qs[r.id];if(!q)return false;const a=ans[r.id];return q.unit==='人'?Number(String(a||'').replace(/[^0-9]/g,''))===q.a:__yen(a)===q.a}).map(r=>({id:r.id,amt:5}));state.calcTally=state.calcTally||{};hits.forEach(h=>state.calcTally[h.id]=(state.calcTally[h.id]||0)+1);addCoins('お金の 計算 せいかい',hits);save();push();mgRender();try{SFX.fanfare()}catch(e){};say('こたえあわせ！ '+(hits.length?hits.map(h=>state.rows.find(x=>x.id===h.id).name+'社長').join('、')+'、せいかい！ 5万 ゲット！':'こんかいは せいかい なし！'),{pitch:1.2})};
   const ai=document.getElementById('mgAi');if(ai)ai.onclick=async()=>{const list=P().filter(r=>ans[r.id]).map(r=>({id:r.id,トーク:ans[r.id],行き先:r.dest,値段:r.price+'万円'}));if(!list.length)return;ai.disabled=true;ai.textContent='AIが 読んでいます…';
    try{const txt=await callAI('あなたは 旅行会社の 営業の ベテランです。子どもたちが 書いた「ツアーの 営業トーク」を、本物の お客さんの 気持ちで 採点してください（0〜100）。だれ向けか・ツアーの いいところ・値段・いまだけ感 が あるか、ふざけていないか で 見る。小学生に わかる 一言アドバイスも つける。\n'+JSON.stringify(list)+'\n次のJSONだけを返して：{"id":{"s":点数,"c":"一言（30文字以内）"}}',1000);
@@ -5823,8 +5852,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  const phone=(inner)=>'<div class="dmPhone"><div class="dmScr">'+inner+'</div></div>';
  const mini=()=>'<div class="jpGrid dm">'+Object.keys(JP_TILES).map(p=>{const t=JP_TILES[p];return '<i class="'+(p==='高知'?'pick':p==='京都'?'kyo':'')+'" style="grid-column:'+(t[0]+1)+' / span '+(t[2]||1)+';grid-row:'+(t[1]+1)+' / span '+(t[3]||1)+'"></i>'}).join('')+'</div>';
  const S=[
-  {t:'ものがたり',b:'<div class="dmStory"><div class="dmBig">きみは きょうから<br><b>旅行会社の 社長！</b></div><p>京都の 小さな 旅行会社。お金は <b>150万円</b>。<br>日本中から やってくる <b>お客さん 100人</b>に、「行きたい！」と 思って もらえる ツアーを 作って、会社を 大きく しよう！</p></div>'},
-  {t:'ゴール',b:'<div class="dmGoal"><div class="dmTrophy"></div><div><div class="dmBig">2日目の さいごに<br><b>いちばん お金を ふやした 社長が ゆうしょう！</b></div><p>とちゅうで ボスを たおしたり、ミニゲームで かつと ボーナスも！<br>さいごは みんなの 前で ツアーを 発表するよ。</p></div></div>'},
+  {t:'ものがたり 1　にぎやかな ニッポン',b:'<div class="stS st1"><div class="stArt"><i class="stSun"></i><i class="stM m1"></i><i class="stM m2"></i><i class="stM m3"></i><span class="stP p1"></span><span class="stP p2"></span><span class="stP p3"></span><span class="stP p4"></span></div><div class="stTx"><p>ここは ニッポン。</p><p>北は 北海道から 南は 沖縄まで、<b>おいしい ものと すてきな 場所</b>で いっぱい。</p><p>たくさんの 人が 旅行を 楽しんで いました。</p></div></div>'},
+  {t:'ものがたり 2　コロナ大魔王が あらわれた！',b:'<div class="stS st2"><div class="stArt dark"><div class="stBoss">'+(window.BOSS_SVG?BOSS_SVG('b1'):'')+'</div></div><div class="stTx"><p>ところが ある日、<b class="bad">コロナ大魔王</b>が あらわれました。</p><p>「旅行なんて やめちまえ〜！」</p><p>旅行に 行く 人が へって、<b>町も 旅館も しょんぼり</b>…。そして どこかで <b class="bad">ゾンビ神</b>も 目を さまそうと しています。</p></div></div>'},
+  {t:'ものがたり 3　京都の 小さな 旅行会社',b:'<div class="stS st3"><div class="stArt"><div class="stShop"><b>旅行会社</b><i></i></div><div class="stYou">きみ</div></div><div class="stTx"><p>京都の 小さな 旅行会社に、<b>新しい 社長</b>が やって きました。</p><p>それが <b class="you">きみ</b>です！</p><p>手もとの お金は <b>150万円</b>。出発は いつも <b>京都</b>から。</p></div></div>'},
+  {t:'ものがたり 4　相棒の 県',b:'<div class="stS st4"><div class="stArt">'+mini()+'</div><div class="stTx"><p>きみには <b>相棒の 県</b>が 1つ つきます。</p><p>相棒とは さいごまで いっしょ。名物や 景色を いかして、<b>世界に 1つの ツアー</b>を 作ろう。</p><p>ChatGPTで <b>相棒キャラ</b>も 作れるよ！</p></div></div>'},
+  {t:'ミッション と ゴール',b:'<div class="dmGoal"><div class="dmTrophy"></div><div><div class="dmBig">お客さん 100人を 笑顔に して<br><b>ニッポンを 元気に しよう！</b></div><p>ボスが 出たら みんなで 力を あわせて たおそう。<br>2日目の さいごに <b>いちばん お金を ふやした 社長</b>が<br><b class="stTitle">ニッポン観光大使</b>に えらばれるよ！</p></div></div>'},
   {t:'① 日本地図で 相棒の 県を えらぶ',b:'<div class="dmRow">'+phone('<div class="dmL">行き先</div>'+mini()+'<div class="dmPick">高知 に きめた！</div>')+'<div class="dmTxt"><p>スマホの 地図を タップ。えらんだ 県は きみの <b>相棒</b>。さいごまで いっしょ！</p><p>ChatGPTで <b>相棒キャラの イラスト</b>も 作るよ。</p><p>ほかの 人と <b>おなじ 県は えらべない</b>よ。</p><p>遠い 県は 交通費が 高いけど、<b>特別な 旅</b>に なる。</p></div></div>'},
   {t:'② スマホで ツアーを 作る',b:'<div class="dmRow">'+phone('<div class="dmF"><span>宿</span><b class="ty t1">ホテル</b></div><div class="dmF"><span>値段</span><b class="ty t2">20万円</b></div><div class="dmF"><span>タイトル</span><b class="ty t3">カツオと 海の 高知旅</b></div><div class="dmF"><span>観光スポット</span><b class="ty t4">桂浜・ひろめ市場</b></div>')+'<div class="dmTxt"><p>ターンごとに すこしずつ 入力するよ。</p><p>1回目＝行き先 → 2回目＝宿と 値段 → 3回目＝タイトル …</p><p>AIで しらべる 時間も あるよ。</p></div></div>'},
   {t:'③ AIの お客さん 100人が えらぶ',b:'<div class="dmCust"><div class="dmDots">'+Array.from({length:24},(_,i)=>'<i style="--d:'+(i*0.12)+'s;--x:'+[0,1,2][i%3]+'"></i>').join('')+'</div><div class="dmTours"><span>北海道 ツアー</span><span class="hot">高知 ツアー</span><span>沖縄 ツアー</span></div></div><p class="dmC">お客さんには 1人ずつ 好みが ある。<b>好みに あう ツアー</b>に あつまるよ。</p>'},
@@ -6037,6 +6069,44 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   document.getElementById('bdX').onclick=()=>ov.classList.remove('on');
  }
  window.openBuddy=function(){ov.classList.add('on');bRender()};
+})();
+
+/* ===== v53：オフライン計算（大画面に 1問・紙と えんぴつで 計算・手を あげて こたえる） ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const push=()=>{try{window.syncPushSoon&&syncPushSoon()}catch(e){}};
+ const P=()=>persons().filter(r=>r.name);
+ const pk=a=>a[Math.floor(Math.random()*a.length)];
+ function make(qn){
+  const n=pk([8,12,15,20,24,30]),p=pk([10,15,20,25,30]);
+  const k=qn<=1?pk([0,4]):qn===2?pk([1,2]):qn===3?pk([3,5]):pk([3,6,1]);
+  if(k===0)return {q:'お客さんが '+n+'人 来たよ。値段は 1人 '+p+'万円。売上は ぜんぶで いくら？',a:n*p,u:'万円',h:'売上 ＝ 来た 人 × 値段'};
+  if(k===4){const g=pk([10,20,30]);return {q:'団体の お客さんが '+g+'人！ 値段は 1人 '+p+'万円。売上は いくら？',a:g*p,u:'万円',h:'売上 ＝ 来た 人 × 値段'}}
+  if(k===1){const c1=pk([10,20,30]),c2=pk([10,30,60]);return {q:'売上が '+(n*p)+'万円。交通費 '+c1+'万円と 宿代 '+c2+'万円が かかったよ。のこる お金（もうけ）は？',a:n*p-c1-c2,u:'万円',h:'もうけ ＝ 売上 − かかった お金'}}
+  if(k===2)return {q:'1人 '+p+'万円の ツアーを、セールで 5万円 安く したよ。'+n+'人 来たら 売上は？',a:(p-5)*n,u:'万円',h:'まず 1人ぶんの 値段を 出そう'};
+  if(k===3)return {q:'値段が 1人 '+p+'万円で、売上が '+(n*p)+'万円 だったよ。お客さんは 何人 来た？',a:n,u:'人',h:'人数 ＝ 売上 ÷ 値段'};
+  if(k===5){const a1=pk([40,60,80,120]),a2=pk([30,50,70,90]),a3=pk([20,40,60]);return {q:'1回目 '+a1+'万円、2回目 '+a2+'万円、3回目 '+a3+'万円 売れたよ。あわせて いくら？',a:a1+a2+a3,u:'万円',h:'ぜんぶ たそう'}}
+  const ad=pk([10,20]);const n2=n+pk([5,10]);return {q:'広告に '+ad+'万円 つかったら '+n2+'人 来たよ。値段は 1人 '+p+'万円。広告代を ひいた もうけは？',a:n2*p-ad,u:'万円',h:'売上を 出してから、広告代を ひこう'};
+ }
+ const ov=document.createElement('div');ov.id='ocOv';document.body.appendChild(ov);
+ let z=null;
+ function render(){const L=P();const ord=z.ord;
+  ov.innerHTML='<div class="gmBox"><div class="gmTop"><div class="gmT">お金の 計算（オフライン）　第'+z.qn+'問 / 5問</div><div class="ocTag">紙と えんぴつ</div></div>'+
+   '<div class="ocQ">'+esc(z.q.q)+'</div>'+
+   (z.hint?'<div class="ocH">ヒント：'+esc(z.q.h)+'</div>':'')+
+   (z.show?'<div class="ocA">こたえ：<b>'+z.q.a+z.q.u+'</b></div>':'<div class="ocRule">わかったら 手を あげて、声で こたえよう！ 先生が せいかいした 人を 早い じゅんに おすよ（1ばん +10万・ほか +5万）</div>')+
+   '<div class="ocWho">'+L.map(r=>{const k=ord.indexOf(r.id);return '<button data-id="'+r.id+'" class="'+(k>=0?'on':'')+'"'+(z.paid?' disabled':'')+'>'+(k>=0?'<i>'+(k+1)+'</i>':'')+playerAvatarHtml(r)+esc(r.name)+'</button>'}).join('')+'</div>'+
+   '<div class="gmBtns">'+(z.hint?'':'<button id="ocHint" class="gmSub">ヒント</button>')+(z.show?'':'<button id="ocShow">こたえを 見る</button>')+(z.paid?(z.qn<5?'<button id="ocNext">つぎの もんだい ▶</button>':'<span class="ocEnd">ぜんぶ おわり！</span>'):'<button id="ocPay"'+(ord.length?'':' disabled')+'>せいかいした 人に お金を わたす</button>')+'<button id="ocPhone" class="gmSub">スマホで やる に する</button><button id="ocX" class="gmSub">とじる</button></div></div>';
+  const g=id=>document.getElementById(id);
+  ov.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{if(z.paid)return;const id=b.dataset.id;const k=z.ord.indexOf(id);if(k>=0)z.ord.splice(k,1);else{z.ord.push(id);try{SFX.coin()}catch(e){}}render()});
+  if(g('ocHint'))g('ocHint').onclick=()=>{z.hint=1;render()};
+  if(g('ocShow'))g('ocShow').onclick=()=>{z.show=1;try{SFX.good()}catch(e){}render()};
+  if(g('ocPay'))g('ocPay').onclick=()=>{if(!z.ord.length)return;z.paid=1;z.show=1;const hits=z.ord.map((id,i)=>({id,amt:i===0?10:5}));state.events=state.events||[];state.events.push({id:'OC'+Date.now(),k:state.stage,t:'お金の 計算 せいかい',d:z.q.q,c:'good',hits,at:new Date().toLocaleString('ja-JP')});save();try{renderLedger();renderSheet();renderRankBar()}catch(e){}push();try{SFX.fanfare()}catch(e){}render()};
+  if(g('ocNext'))g('ocNext').onclick=()=>{z={qn:z.qn+1,q:make(z.qn+1),ord:[]};render()};
+  g('ocPhone').onclick=()=>{ov.classList.remove('on');try{openCalc()}catch(e){}};
+  g('ocX').onclick=()=>ov.classList.remove('on');
+ }
+ window.openCalcOff=function(){if(!P().length){alert('先に さんかしゃを とうろくしてね');return}z={qn:1,q:make(1),ord:[]};ov.classList.add('on');render()};
 })();
 </script>
 </body>
