@@ -1130,6 +1130,45 @@ html.kidMode body>#kNl.on{display:flex!important}html.kidMode body>#kBz.on{displ
 .apBtns button{font-size:1.05rem;padding:10px 18px;border-radius:12px;border:0;background:#c25e00;color:#fff;font-weight:800;cursor:pointer}.apBtns .apSub{background:#e8e8ed;color:#1d1d1f}
 .kTop1{display:block;font-size:.8rem;color:#c25e00;font-weight:800}
 .kSeeAll{margin-top:4px;border:0;border-radius:999px;padding:3px 10px;background:#0071e3;color:#fff;font-size:.75rem;font-weight:700}
+.bossSvg{width:100%;height:100%;color:#7048e8;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.bossSvg.b2{color:#2f9e44}
+.bossSvg.dead,.bsBoss.dead .bossSvg{opacity:.35;transform:rotate(25deg) scale(.8);transition:all .8s}
+@keyframes bsShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#bsOv{display:none;position:fixed;inset:0;z-index:9300;background:#1b1036;color:#fff;align-items:center;justify-content:center;padding:2vh 3vw}
+#bsOv.on{display:flex}
+.bsBox{width:min(1100px,100%);max-height:calc(100vh - 100px);overflow:auto}
+.bsTop{display:flex;justify-content:space-between;align-items:center}.bsT{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;color:#ffd43b}.bsTime{font-size:clamp(2rem,5vw,3.4rem);font-weight:900;font-variant-numeric:tabular-nums}
+.bsMain{display:flex;gap:3vw;align-items:center;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.bsBoss{width:min(320px,40vw);height:min(320px,40vw);animation:bsShake 1.2s ease-in-out infinite}
+.bsBoss.dead{animation:none}
+.bsSide{flex:1;min-width:300px}
+.bsHp{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.2rem}.bsBar{flex:1;height:26px;background:#3b2a66;border-radius:999px;overflow:hidden}.bsBar i{display:block;height:100%;background:linear-gradient(90deg,#fa5252,#ffa94d);transition:width .4s}
+.bsHow{display:flex;flex-direction:column;gap:6px;margin-top:12px;background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;font-size:clamp(1rem,1.8vw,1.25rem);line-height:1.5}.bsHow>b{color:#ffd43b}
+.bsLog{margin-top:10px;display:flex;flex-direction:column;gap:4px;font-size:1.05rem}.bsLog div{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 10px}.bsLog em{font-style:normal;color:#ffa94d;font-weight:900}
+.bsTopL{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bsTopL span{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 10px;font-weight:700}
+.bsRes{margin-top:10px;border-radius:14px;padding:12px 16px;font-size:1.3rem;font-weight:900}.bsRes.win{background:#2b8a3e}.bsRes.lose{background:#495057}
+.bsBtns{display:flex;gap:10px;justify-content:center;margin-top:12px}.bsBtns button{font-size:1.2rem;padding:12px 24px;border-radius:14px;border:0;background:#fa5252;color:#fff;font-weight:900;cursor:pointer}.bsBtns .bsSub{background:#495057}
+.kBsB{background:#1b1036!important;color:#fff!important}.kBsB .evT{color:#ffd43b}
+.kBsB .bossSvg{width:140px;height:140px;display:block;margin:0 auto}
+.kbHp{display:flex;align-items:center;gap:8px;margin:6px 0}.kbBar{flex:1;height:16px;background:#3b2a66;border-radius:999px;overflow:hidden}.kbBar i{display:block;height:100%;background:linear-gradient(90deg,#fa5252,#ffa94d);transition:width .4s}
+#kbIn{width:100%;box-sizing:border-box;font-size:1.1rem;padding:10px;border-radius:10px;border:0;margin-top:6px}
+.kbAtk{width:100%;margin-top:6px;padding:12px;border-radius:12px;border:0;background:#fa5252;color:#fff;font-size:1.2rem;font-weight:900}
+.kbA{display:block;width:110px;height:110px;margin:10px auto 0;border-radius:50%;border:0;background:#ffd43b;color:#1d1d1f;font-size:3rem;font-weight:900;box-shadow:0 6px 0 #c49000;touch-action:manipulation}
+.kbA.hit{animation:kbHit .12s}
+@keyframes kbHit{50%{transform:translateY(5px) scale(.94);box-shadow:0 1px 0 #c49000}}
+.kbMine{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.kbMine span{background:rgba(255,255,255,.15);border-radius:999px;padding:2px 8px;font-size:.85rem}
+html.kidMode body>#kBoss.on{display:flex!important}
+#kBoss{display:none;position:fixed;inset:0;z-index:9995;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:10px}
+#bnOv{display:none;position:fixed;inset:0;z-index:9300;background:radial-gradient(circle at 50% 30%,#3b2a8c,#14103a);color:#fff;align-items:center;justify-content:center;padding:2vh 3vw}
+#bnOv.on{display:flex}
+.bnBox{width:min(900px,100%);text-align:center}
+.bnNo{color:#ffd43b;font-weight:800}
+.bnT{font-size:clamp(2rem,5vw,3.6rem);font-weight:900;color:#ffd43b;margin:6px 0}
+.bnS{font-size:clamp(1rem,2vw,1.4rem)}
+.bnList{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.bnList span{background:rgba(255,255,255,.15);border-radius:999px;padding:6px 14px;font-weight:700}
+.bnWin{display:inline-flex;gap:18px;align-items:center;background:#fff;color:#1d1d1f;border-radius:20px;padding:18px 26px;margin:16px 0;text-align:left}.bnWin .pav{width:100px;height:100px}
+.bnWin b{display:block;font-size:2rem}.bnWin span{display:block;color:#424245;font-size:1.1rem}.bnWin em{font-style:normal;color:#e8590c;font-weight:900;font-size:1.8rem}
+.bnBtns{display:flex;gap:10px;justify-content:center}.bnBtns button{font-size:1.2rem;padding:12px 24px;border-radius:14px;border:0;background:#ffd43b;color:#1d1d1f;font-weight:900;cursor:pointer}.bnBtns .bnSub{background:rgba(255,255,255,.2);color:#fff}
 </style>
 </head>
 <body>
@@ -1346,6 +1385,7 @@ html.kidMode body>#kNl.on{display:flex!important}html.kidMode body>#kBz.on{displ
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 function __yen(v){if(v==null)return NaN;const hadYen=/円|えん/.test(String(v));let t=String(v).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/まん/g,'万').replace(/おく/g,'億').replace(/えん/g,'').replace(/[,，、\s円]/g,'');let neg=false;if(/^(-|−|ー|マイナス|まいなす)/.test(t)){neg=true;t=t.replace(/^(-|−|ー|マイナス|まいなす)/,'')}if(!t)return NaN;const K={'〇':0,'零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};const S={'十':10,'百':100,'千':1000};const big=/[万億]/.test(t);let total=0,sec=0,num=null;for(const ch of t){if(/[0-9.]/.test(ch)){num=(num==null?'':String(num))+ch;continue}if(ch in K){num=(num==null?0:Number(num)*10)+K[ch];continue}if(ch in S){sec+=(num==null?1:Number(num))*S[ch];num=null;continue}if(ch==='万'||ch==='億'){const u=ch==='万'?1e4:1e8;total+=(sec+(num==null?0:Number(num)))*u||u;sec=0;num=null;continue}return NaN}const yen=(neg?-1:1)*(total+sec+(num==null?0:Number(num)));if(big||hadYen)return yen/1e4;if(Math.abs(yen)>=10000&&yen%10000===0)return yen/10000;return yen}
+window.BOSS_SVG=function(cls){return '<svg class="bossSvg '+(cls||'')+'" viewBox="0 0 200 200" aria-hidden="true"><g class="bsBody"><circle cx="100" cy="108" r="62" fill="currentColor"/><g fill="currentColor">'+[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;const x=100+Math.cos(r)*70,y=108+Math.sin(r)*70,x2=100+Math.cos(r)*86,y2=108+Math.sin(r)*86;return '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="'+x2+'" cy="'+y2+'" r="9"/>'}).join('')+'</g><path d="M64 40l14 22 22-26 22 26 14-22 4 30H60z" fill="#ffd43b" stroke="#1d1d1f" stroke-width="3"/><ellipse cx="80" cy="100" rx="13" ry="15" fill="#fff"/><ellipse cx="120" cy="100" rx="13" ry="15" fill="#fff"/><circle cx="83" cy="104" r="6" fill="#1d1d1f"/><circle cx="117" cy="104" r="6" fill="#1d1d1f"/><path d="M66 84l26 8M134 84l-26 8" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round"/><path d="M76 138q24-18 48 0" stroke="#1d1d1f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M84 132l5 9 5-9M108 132l5 9 5-9" fill="#fff" stroke="#1d1d1f" stroke-width="2"/></g></svg>'};
 window.BUZZ_SVG='<svg class="bzMan" viewBox="0 0 120 120" aria-hidden="true"><g fill="#ff6b8a"><path d="M14 30c0-5 6-7 8-3 2-4 8-2 8 3 0 5-8 9-8 9s-8-4-8-9z"/><path d="M92 18c0-4 5-6 7-2 2-4 7-2 7 2 0 4-7 8-7 8s-7-4-7-8z"/></g><g fill="#ffd43b"><path d="M100 60l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M12 70l2 5 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z"/></g><rect x="34" y="14" width="52" height="88" rx="12" fill="#0071e3"/><rect x="40" y="24" width="40" height="62" rx="6" fill="#fff"/><circle cx="52" cy="46" r="4" fill="#1d1d1f"/><circle cx="68" cy="46" r="4" fill="#1d1d1f"/><path d="M50 58c5 7 15 7 20 0" stroke="#1d1d1f" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="46" cy="55" r="3.5" fill="#ffb3c1"/><circle cx="74" cy="55" r="3.5" fill="#ffb3c1"/><circle cx="60" cy="94" r="4" fill="#fff"/><path d="M34 60 18 46M86 60l16-16" stroke="#0071e3" stroke-width="7" stroke-linecap="round"/><path d="M40 102v12M80 102v12" stroke="#0071e3" stroke-width="7" stroke-linecap="round"/></svg>';
 
 function __zr(r){const z=window.__uiZ||1;return {left:r.left/z,top:r.top/z,width:r.width/z,height:r.height/z,right:r.right/z,bottom:r.bottom/z}}
@@ -3947,7 +3987,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   return out;
  }
  function hostDoc(){
-  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,nlm:window.__nlmPublic?__nlmPublic():null,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[]}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
+  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,nlm:window.__nlmPublic?__nlmPublic():null,boss:window.__bossPublic?__bossPublic():null,quiz:(()=>{const z=state.quizNow;if(!z)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[]}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
  }
  function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
  let pushing=false,pushAgain=false,lastPush=0;
@@ -4096,6 +4136,25 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
       else{o.innerHTML='<div class="evBox kMgB"><div class="evT">ミニゲーム：営業トーク</div><div class="kMgQ">きみの ツアーを お客さんに 売りこもう！<br><small>① だれに ② なにが いい？ ③ いくら？ ④ いまだけ！</small></div><textarea id="kMgIn" rows="4" maxlength="240" placeholder="れい：家族みんなで、沖縄の きれいな 海と ソーキそばを たのしもう！ 1人 25万円。夏休みだけの とくべつ ツアー！">'+(mine!=null?esc(mine):'')+'</textarea><button id="kMgGo">'+(mine!=null?'なおして おくる':'先生に おくる')+'</button>'+(mine!=null?'<div class="kMgS">おくったよ！</div>':'')+'</div>';o.classList.add('on');
        document.getElementById('kMgGo').onclick=()=>{const v=document.getElementById('kMgIn').value.trim();if(!v)return;me.mgA={seq:z.seq,v};me.mg={seq:z.seq,v};saveMe();send();window.__mgKey='';kidExtra(d)}}}
     }}
+   /* ボス戦（スマホ） */
+   {let o=document.getElementById('kBoss');if(!o){o=document.createElement('div');o.id='kBoss';document.body.appendChild(o)}
+    const b=d.boss;if(!me.name||!b){o.classList.remove('on');window.__bsKey=''}
+    else{
+     if(!me.atk||me.atk.seq!==b.seq)me.atk={seq:b.seq,list:[]};if(!me.tap||me.tap.seq!==b.seq)me.tap={seq:b.seq,n:0};
+     const key=b.seq+'|'+b.phase;
+     const hpBar='<div class="kbHp"><div class="kbBar"><i id="kbBarI" style="width:'+(b.hp/b.max*100)+'%"></i></div><span id="kbHpN">HP '+b.hp+' / '+b.max+'</span></div>';
+     if(window.__bsKey!==key){window.__bsKey=key;
+      if(b.phase==='ready')o.innerHTML='<div class="evBox kBsB"><div class="evT">'+esc(b.name)+'が おそって きた！</div>'+(window.BOSS_SVG?BOSS_SVG(b.n===2?'b2':'b1'):'')+hpBar+'<div class="kMgQ">先生の 合図で たたかい スタート！<br>自分の 県の 名物・観光スポットを 書くと 大ダメージ！</div></div>';
+      else if(b.phase==='fight'){o.innerHTML='<div class="evBox kBsB"><div class="evT">'+esc(b.name)+'を たおせ！</div>'+(window.BOSS_SVG?BOSS_SVG(b.n===2?'b2':'b1'):'')+hpBar+'<input id="kbIn" type="text" maxlength="30" placeholder="れい：'+esc((me.dest||'自分の 県')+'の 名物や 観光スポット')+'"><button id="kbAtk" class="kbAtk">こうげき！</button><button id="kbA" class="kbA">A</button><div class="kbMine" id="kbMine">'+me.atk.list.slice(-4).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>';
+       const sendSoon=()=>{clearTimeout(window.__kbT);window.__kbT=setTimeout(()=>{saveMe();send()},700)};
+       document.getElementById('kbAtk').onclick=()=>{const i=document.getElementById('kbIn');const v=i.value.trim();if(!v)return;if(me.atk.list.includes(v)){i.value='';return}me.atk.list.push(v);i.value='';const m=document.getElementById('kbMine');if(m)m.innerHTML=me.atk.list.slice(-4).map(t=>'<span>'+esc(t)+'</span>').join('');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){};saveMe();send()};
+       document.getElementById('kbIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('kbAtk').click()}});
+       document.getElementById('kbA').onclick=()=>{me.tap.n++;const a=document.getElementById('kbA');a.classList.remove('hit');void a.offsetWidth;a.classList.add('hit');sendSoon()}}
+      else o.innerHTML='<div class="evBox kBsB"><div class="evT">'+(b.phase==='win'?'たおした！ やったね！':'にげられた…')+'</div>'+(window.BOSS_SVG?BOSS_SVG((b.n===2?'b2':'b1')+(b.phase==='win'?' dead':'')):'')+hpBar+'<div class="kMgQ">'+(b.phase==='win'?'みんなの 力の かち！ 全員 +10万円！':'つぎは もっと たくさん となえよう！')+'</div><button id="kbOk">OK</button></div>';
+      const ok=document.getElementById('kbOk');if(ok)ok.onclick=()=>o.classList.remove('on');
+      o.classList.add('on')}
+     else{const bi=document.getElementById('kbBarI');if(bi)bi.style.width=(b.hp/b.max*100)+'%';const hn=document.getElementById('kbHpN');if(hn)hn.textContent='HP '+b.hp+' / '+b.max}
+    }}
    /* NotebookLM（スマホ） */
    {let o=document.getElementById('kNl');if(!o){o=document.createElement('div');o.id='kNl';document.body.appendChild(o)}
     let fb=document.getElementById('kNlBtn');if(!fb){fb=document.createElement('button');fb.id='kNlBtn';fb.textContent='NotebookLM の 資料';document.body.appendChild(fb);fb.onclick=()=>{window.__nlKey='';window.__nlForce=1;kidExtra(host||d)}}
@@ -4211,7 +4270,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div><div id="kSend" class="sub"></div></div>'+f2+ad+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v49</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v50</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4274,6 +4333,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const dice=n=>S.push({t:'サイコロ '+n+'回目',say:'サイコロ タイム！ ひとりずつ、大きな サイコロを ふるよ！',go:()=>{closeAll();try{openDiceTime()}catch(e){}},quiet:true});
   const roul=n=>S.push({t:'団体客 ルーレット '+n+'回目',say:'お客さん 団体 ルーレット！',go:()=>{closeAll();try{openRoulBig(n)}catch(e){}},quiet:true});
   const evt=()=>S.push({t:'イベント タイム！',say:'ここで… イベント タイム！ なにが おきるかな？',go:()=>{closeAll();try{openEvent()}catch(e){}},quiet:true});
+  const boss=n=>S.push({t:(n===2?'ゾンビ神':'コロナ大魔王')+'が おそって きた！（ボス戦）',say:'たいへん！',go:()=>{closeAll();try{openBoss(n)}catch(e){}},quiet:true});
   const tc=k=>S.push({t:'ツアーコンダクター タイム（'+k+'回目）',say:'ツアーコンダクター タイム！',go:()=>{closeAll();try{openTC()}catch(e){}},quiet:true});
   const buzz=()=>S.push({t:'バズりマン 出現！？',say:'あれ？ SNSが さわがしいぞ…',go:()=>{closeAll();try{openBuzz()}catch(e){}},quiet:true});
   const voice=()=>S.push({t:'お客さんの 声タイム',say:'お客さんの 声を 聞いてみよう！',go:()=>{closeAll();try{openVoiceTime()}catch(e){}},quiet:true});
@@ -4291,7 +4351,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   rs(4);turn(4);tc(4);buzz();show(4);
   talk('地域しらべ：自分の 行き先を しらべよう','今から、じっさいに 自分たちが 行く ところを しらべて みよう！ しらべたら、ご当地 クイズ 大会だよ！');
   rs(5);
-  S.push({t:'ご当地 クイズ 大会！',say:'しらべた かな？ それじゃあ、ご当地 クイズ 大会！ みんなの 行き先から 出るよ！',go:()=>{closeAll();window.__quizMine=true;try{openQuiz()}catch(e){}},quiet:true});
+  S.push({t:'ご当地 クイズ 大会！',say:'しらべた かな？ それじゃあ、ご当地 クイズ 大会！ みんなの 行き先から 出るよ！',go:()=>{closeAll();window.__quizMine=true;try{openQuiz()}catch(e){}},quiet:true});boss(1);
   ex('せつめい：広告で なぜ 売れる？','ad','広告の せつめいだよ。');ex('広告ポスターの 作り方 べんきょう会','poster','広告ポスターの 作り方を べんきょう するよ。');turn(5);tc(5);S.push({t:'広告ポスターを 作って えらぶ 時間',say:'広告ポスターを 作って えらぶ 時間！',go:()=>{closeAll();try{openAdPick()}catch(e){}},quiet:true});
   S.push({t:'ミニ発表：営業トーク たいけつ',say:'ミニ発表の 時間！ 営業トーク たいけつ だよ！',go:()=>{closeAll();try{openPitch()}catch(e){}},quiet:true});
   show(5);
@@ -4301,19 +4361,20 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   talk('2日目 スタート','おはよう！ 2日目 スタート！ きのうの ランキングを 見てみよう。');
   dice(3);
   ex('学び：広告・タイトル・伝え方の コツ','ad','広告と 伝え方の コツを おさらい するよ。');
-  turn(6);roul(2);roul(3);evt();buzz();
+  turn(6);roul(2);roul(3);evt();boss(2);buzz();
   S.push({t:'NotebookLMで ピッチの じゅんび',say:'さいごの ピッチの じゅんびを、AIで するよ！',go:()=>{closeAll();try{openNlm()}catch(e){}},quiet:true});
   S.push({t:'最終ピッチ（1人 2〜3分）',say:'最終ピッチ！',go:()=>{closeAll();try{openFinalPitch()}catch(e){}},quiet:true});
   show(6);
   S.push({t:'購入：お客さんコインで 友だちの ツアーを 買おう',say:'さいごは 購入タイム！',go:()=>{closeAll();try{openBuy()}catch(e){}},quiet:true});
   roul(4);
   S.push({t:'広告大賞の 発表',say:'つぎは、広告大賞の 発表だよ！ お客さんを いちばん 連れてきた 広告は どれかな？',go:()=>{closeAll();showTab('ads');setTimeout(()=>{const b=document.getElementById('adAwardShow');if(b)b.click();else v18speak('まだ 広告の 記録が ないよ。',null,{})},500)},quiet:true});
+  S.push({t:'さいごの ボーナス賞',say:'さいごの ボーナス賞！',go:()=>{closeAll();try{openBonus()}catch(e){}},quiet:true});
   S.push({t:'ぜんたいの ランキング発表',say:'いよいよ、さいごの 発表だよ！ ゆうしょうは だれかな？',go:()=>{closeAll();showTab('rank');setTimeout(()=>rankShow('all'),300)},quiet:true});
   S.push({t:'社長の 名刺を つくろう',say:'社長の 名刺を つくるよ！',go:()=>{closeAll();try{openCards()}catch(e){}},quiet:true});
   S.push({t:'社長の 通知表を くばろう',say:'みんな、おつかれさま！ さいごに、社長の 通知表を くばるよ。',go:()=>{closeAll();showTab('rank');try{openReport()}catch(e){}},quiet:true});
   return S;
  }
- function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','bsOv','bnOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
  function idx(){const S=steps();let i=Math.max(0,Math.min(S.length,Number(state.flowStep||0)));if(state.flowT&&i>0&&(!S[i-1]||S[i-1].t!==state.flowT)){let best=-1,bd=1e9;S.forEach((x,j)=>{if(x.t===state.flowT&&Math.abs(j-(i-1))<bd){bd=Math.abs(j-(i-1));best=j}});if(best>=0){i=best+1;state.flowStep=i;save()}}return i}
@@ -5415,6 +5476,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   {t:'ボーナスコイン ゲット！',d:'ボーナスコインが ふってきた！',c:'good',amt:15,todo:'もらった コインで、広告を 出すのも アリ！'},
   {t:'口コミが ひろがった！',d:'「たのしかった！」の 口コミが SNSで 話題に！',c:'good',amt:10,todo:'口コミで ほめられた ところを、タイトルや 広告に 入れて みよう'},
   {t:'おうえん コイン！',d:'みんなから おうえんの コインが とどいた！',c:'good',amt:30,todo:'ここから ぎゃくてんを ねらおう！'},
+  {t:'近くの 県と 協力プレイ！',d:'となりの 県の 社長と いっしょに、2つの 県を まわる ツアーを 作った！ 2人とも お客さんが ふえた！',c:'good',amt:15,coop:1,todo:'となりの 県の 社長と、2つの 県を まわる プランを 話しあって みよう'},
   {t:'台風が きちゃった…',d:'ツアーが 1日 おやすみに なって、お金が かかった…',c:'bad',amt:-10,todo:'天気が わるい 日でも たのしめる 場所（水族館・博物館など）を 入れると 安心'},
   {t:'バスが こしょう…',d:'代わりの バスを 用意したので、お金が かかった…',c:'bad',amt:-10,todo:'ざんねん！ でも つぎの お客さんで とりかえそう'},
   {t:'予約の まちがい…',d:'予約を まちがえて、おわびの お金が かかった…',c:'bad',amt:-15,todo:'お客さんの ことは ていねいに 確認しよう'}
@@ -5426,7 +5488,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   ov.innerHTML='<div class="evBox ev2"><div class="evHead"><i class="sensei s1"></i><div class="evT">イベント タイム！</div></div>'+
    (done?'':'<div class="ev2Step'+(who?' ok':'')+'"><div class="ev2H">① だれに？'+(who?'　<b>'+esc(who.name)+' 社長</b>':'')+'</div><div class="ev2Who" id="ev2Who">'+L.map(r=>'<button data-w="'+r.id+'" class="'+(who&&who.id===r.id?'on':'')+'"'+(done?' disabled':'')+'>'+playerAvatarHtml(r)+'<span>'+esc(r.name)+'</span></button>').join('')+'</div>'+(done?'':'<button class="ev2Spin" id="ev2SpinW">ルーレットで きめる</button>')+'</div>'+
    '<div class="ev2Step'+(ev?' ok':'')+(who?'':' off')+'"><div class="ev2H">② どんな イベント？'+(ev?'　<b>'+esc(ev.t)+'</b>':'')+'</div><div class="ev2Ev" id="ev2Ev">'+EV.map((e,i)=>'<button data-e="'+i+'" class="'+e.c+(ev===e?' on':'')+'"'+(!who||done?' disabled':'')+'><b>'+e.t+'</b><small>'+(e.amt>0?'+':'')+e.amt+'万</small></button>').join('')+'</div>'+(done||!who?'':'<button class="ev2Spin" id="ev2SpinE">ルーレットで きめる</button>')+'</div>')+
-   (done&&who&&ev?'<div class="ev2Res '+ev.c+'">'+playerAvatarHtml(who)+'<div><b>'+esc(who.name)+' 社長に「'+esc(ev.t)+'」</b><span>'+esc(ev.d)+'</span><em>'+(ev.amt>0?'+':'')+ev.amt+'万円</em><div class="ev2Todo">どうする？ → '+esc(ev.todo)+'</div></div></div>':'')+
+   (done&&who&&ev?'<div class="ev2Res '+ev.c+'">'+playerAvatarHtml(who)+'<div><b>'+esc(who.name)+' 社長'+(window.__ev2Partner?'と '+esc(window.__ev2Partner.name)+' 社長':'')+'に「'+esc(ev.t)+'」</b><span>'+esc(ev.d)+'</span><em>'+(ev.amt>0?'+':'')+ev.amt+'万円</em><div class="ev2Todo">どうする？ → '+esc(ev.todo)+'</div></div></div>':'')+
    '<div class="evBtns">'+(who&&ev&&!done?'<button id="ev2Go">けってい！</button>':'')+(done?'<button id="ev2Again" class="evSub">もう一回（先生だけ）</button>':'')+'<button id="evClose" class="evSub">とじる</button></div></div>';
   ov.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{if(busy||done)return;who=P().find(r=>r.id===b.dataset.w);render()});
   ov.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{if(busy||done||!who)return;ev=EV[+b.dataset.e];render()});
@@ -5446,13 +5508,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  }
  function apply(){
   if(!who||!ev||done)return;done=true;
-  const hits=[{id:who.id,amt:ev.amt}];const id='E'+Date.now();
+  let partner=null;if(ev.coop){const rg=d=>(typeof REGION_OF!=='undefined'&&REGION_OF[d])||'';const ri=d=>(typeof REGIONS!=='undefined')?REGIONS.indexOf(rg(d)):-1;const wd=(toursOf(who).find(t=>t.dest)||{}).dest;const C=P().filter(r=>r.id!==who.id).map(r=>({r,d:(toursOf(r).find(t=>t.dest)||{}).dest})).filter(x=>x.d&&wd).map(x=>({r:x.r,k:Math.abs(ri(x.d)-ri(wd))})).sort((a,b)=>a.k-b.k);if(C.length)partner=C.filter(x=>x.k===C[0].k)[Math.floor(Math.random()*C.filter(x=>x.k===C[0].k).length)].r}
+  window.__ev2Partner=partner;
+  const hits=[{id:who.id,amt:ev.amt}].concat(partner?[{id:partner.id,amt:ev.amt}]:[]);const id='E'+Date.now();
   state.events=state.events||[];state.events.push({id,k:state.stage,t:ev.t,d:who.name+'社長：'+ev.d,c:ev.c,hits,at:new Date().toLocaleString('ja-JP')});
   state.lastEvent={id,t:ev.t,d:who.name+'社長：'+ev.d,c:ev.c,hits};save();try{renderLedger();renderSheet();renderRankBar()}catch(x){}
   try{(ev.c==='bad'?(SFX.bad||SFX.tick):SFX.fanfare)()}catch(x){}
   try{window.syncPushSoon&&syncPushSoon()}catch(x){}
   render();
-  say(who.name+'社長に、'+ev.t+' '+ev.d.replace(/[！？]/g,'。')+' '+(ev.amt>0?ev.amt+'万円 ゲット！ おめでとう！':-ev.amt+'万円 へっちゃった… どんまい！')+' '+ev.todo);
+  if(partner){window.__ev2Partner=partner}else window.__ev2Partner=null;
+  say(who.name+'社長に、'+ev.t+' '+(partner?'あいては、となりの 県の '+partner.name+'社長！ ':'')+ev.d.replace(/[！？]/g,'。')+' '+(ev.amt>0?ev.amt+'万円 ゲット！ おめでとう！':-ev.amt+'万円 へっちゃった… どんまい！')+' '+ev.todo);
  }
  window.openEvent=function(){if(!P().length){alert('先に さんかしゃを とうろくしてね');return}who=null;ev=null;done=false;busy=false;ov.classList.add('on');render();say('イベント タイム！ まずは、だれに イベントが おきるかな？ ルーレットで きめよう！')};
 })();
@@ -5480,6 +5545,110 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  }
  function tick(){if(!ov.classList.contains('on')){stop();return}left--;if(left===60)say('あと 1分！ いちばん いい ポスターを 入れてね');if(left<=0){stop();render();say('しゅうりょう！');return}const e=document.getElementById('apTime');if(e)e.textContent=fmt(left);if(left%5===0)render()}
  window.openAdPick=function(){left=600;stop();ov.classList.add('on');render();say('広告ポスターを 作って えらぶ 時間だよ。チャットジーピーティーで ポスターを 2〜3まい 作って、いちばん いい 1まいを えらんで、スマホから 入れよう！');};
+})();
+
+/* ===== v50：ボス戦（コロナ大魔王・ゾンビ神）＝ みんなで 自分の 県の ことを となえて HPを けずる／A連打 ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const say=(t,o)=>{try{window.v18speak&&v18speak(t,null,Object.assign({rate:1.05,pitch:1.1},o||{}))}catch(e){}};
+ const push=()=>{try{window.syncPushSoon&&syncPushSoon()}catch(e){}};
+ const P=()=>persons().filter(r=>r.name);
+ const BOSS={1:{name:'コロナ大魔王',cls:'b1'},2:{name:'ゾンビ神',cls:'b2'}};
+ const SEC=90;
+ const ov=document.createElement('div');ov.id='bsOv';document.body.appendChild(ov);
+ let tm=null;
+ function cur(){return state.boss||null}
+ function dmgOf(text,pid){
+  const t=String(text||'').trim();if(t.length<2)return 0;
+  try{if(typeof ngWords==='function'&&ngWords({title:t,copy:'',sp1:'',sp2:'',sp3:''}).length)return 0}catch(e){}
+  const r=state.rows.find(x=>x.id===pid);const dests=r?toursOf(r).map(x=>x.dest).filter(Boolean):[];
+  let mine=false,any=false;
+  const hz=x=>String(x).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/\s/g,'');const th=hz(t);
+  try{(window.SPOT_IDX||SPOT_IDX).forEach(s=>{if(th.includes(hz(s.name))){any=true;if(dests.includes(s.pref))mine=true}})}catch(e){}
+  if(dests.some(d=>t.includes(d)))mine=true;
+  return mine?10:any?5:2;
+ }
+ function hit(z,amt,who,text){
+  if(z.phase!=='fight'||amt<=0)return;z.hp=Math.max(0,z.hp-amt);z.score=z.score||{};z.score[who]=(z.score[who]||0)+amt;
+  if(text){z.log=z.log||[];z.log.unshift({who,text:String(text).slice(0,30),amt});z.log=z.log.slice(0,8)}
+  if(z.hp<=0)end(true);
+ }
+ function end(win){
+  const z=cur();if(!z||z.phase!=='fight')return;clearInterval(tm);z.phase=win?'win':'lose';
+  const L=P();const sc=z.score||{};const mvp=Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];
+  if(win){const hits=L.map(r=>({id:r.id,amt:10+(r.id===mvp?10:0)}));state.events=state.events||[];state.events.push({id:'BOSS'+z.seq,k:state.stage,t:BOSS[z.n].name+'を たおした！',d:'みんなで 力を あわせて たおした！ 全員 +10万（MVPは +20万）',c:'good',hits,at:new Date().toLocaleString('ja-JP')});try{renderLedger();renderSheet();renderRankBar()}catch(e){}}
+  z.mvp=mvp||'';save();push();render();
+  const mn=mvp?(state.rows.find(x=>x.id===mvp)||{}).name:'';
+  try{(win?SFX.fanfare:SFX.bad)()}catch(e){}
+  say(win?BOSS[z.n].name+'を たおした！ みんなの 力の かち！ 全員に 10万円！'+(mn?' MVPは '+mn+'社長！ もう 10万円！':''):'じかん ぎれ… '+BOSS[z.n].name+'は にげて いった。つぎは もっと たくさん となえよう！');
+ }
+ function render(){
+  const z=cur();if(!z){ov.classList.remove('on');return}const B=BOSS[z.n];const L=P();const left=Math.max(0,Math.ceil((z.end-Date.now())/1000));
+  const sc=z.score||{};const top=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]).slice(0,5);
+  ov.innerHTML='<div class="bsBox"><div class="bsTop"><div class="bsT">'+B.name+'が おそって きた！</div><div class="bsTime" id="bsTime">'+(z.phase==='fight'?left+'びょう':z.phase==='ready'?SEC+'びょう':'')+'</div></div>'+
+   '<div class="bsMain"><div class="bsBoss '+B.cls+(z.phase==='win'?' dead':'')+'">'+(window.BOSS_SVG?BOSS_SVG(B.cls):'')+'</div><div class="bsSide">'+
+   '<div class="bsHp"><b>HP</b><div class="bsBar"><i style="width:'+(z.hp/z.max*100)+'%"></i></div><span id="bsHpN">'+z.hp+' / '+z.max+'</span></div>'+
+   (z.phase==='ready'?'<div class="bsHow"><b>たおしかた</b><span>① スマホに 自分の 県の こと（名物・観光スポット・歴史）を 書いて「こうげき！」</span><span>自分の 県の 名物 → <b>10ダメージ</b>／ほかの 県の 名物 → 5／それ以外 → 2</span><span>② 「A」ボタンを 連打して こうげき！（1回 1ダメージ）</span><span>'+SEC+'びょう いないに みんなで たおそう！</span></div>':'')+
+   (z.phase!=='ready'?'<div class="bsLog">'+(z.log||[]).map(x=>'<div><b>'+esc((state.rows.find(r=>r.id===x.who)||{}).name||'')+'</b>「'+esc(x.text)+'」 <em>'+x.amt+'ダメージ！</em></div>').join('')+'</div>':'')+
+   (top.length?'<div class="bsTopL">'+top.map((id,i)=>'<span>'+(i+1)+'. '+esc((state.rows.find(r=>r.id===id)||{}).name||'')+' '+sc[id]+'</span>').join('')+'</div>':'')+
+   (z.phase==='win'?'<div class="bsRes win">たおした！ 全員 +10万円'+(z.mvp?'　MVP：'+esc((state.rows.find(r=>r.id===z.mvp)||{}).name||'')+' 社長 +10万円':'')+'</div>':z.phase==='lose'?'<div class="bsRes lose">にげられた… つぎは もっと たくさん となえよう</div>':'')+
+   '</div></div><div class="bsBtns">'+(z.phase==='ready'?'<button id="bsGo">たたかい スタート！</button>':z.phase==='fight'?'<button id="bsEnd" class="bsSub">おわりに する</button>':'')+'<button id="bsX" class="bsSub">とじる</button></div></div>';
+  const go=document.getElementById('bsGo');if(go)go.onclick=start;
+  const en=document.getElementById('bsEnd');if(en)en.onclick=()=>end(false);
+  document.getElementById('bsX').onclick=()=>{if(z.phase==='fight'&&!confirm('たたかいの とちゅうです。とじますか？'))return;clearInterval(tm);if(z.phase==='fight')z.phase='lose';z.open=0;save();push();ov.classList.remove('on')};
+ }
+ function start(){const z=cur();if(!z)return;z.phase='fight';z.end=Date.now()+SEC*1000;save();push();render();try{SFX.bad()}catch(e){}say('たたかい スタート！ スマホで 自分の 県の ことを となえて、Aボタンを 連打して こうげきだ！');
+  clearInterval(tm);tm=setInterval(()=>{const z2=cur();if(!z2||z2.phase!=='fight'){clearInterval(tm);return}const left=Math.max(0,Math.ceil((z2.end-Date.now())/1000));const e=document.getElementById('bsTime');if(e)e.textContent=left+'びょう';if(left===30)say('あと 30びょう！');if(left<=0)end(false)},1000)}
+ window.openBoss=function(n){const L=P();if(!L.length){alert('先に さんかしゃを とうろくしてね');return}n=n||1;const max=Math.max(60,L.length*25);state.boss={seq:Date.now(),n,hp:max,max,phase:'ready',open:1,log:[],score:{},seen:{},taps:{}};save();push();ov.classList.add('on');render();try{SFX.bad()}catch(e){};say('たいへん！ '+BOSS[n].name+'が おそって きた！ みんなで 力を あわせて たおそう！ スマホに 自分の 県の 名物や 観光スポットを 書いて こうげき！ Aボタンの 連打でも こうげき できるよ！',{pitch:.9})};
+ window.__bossPublic=function(){const z=cur();if(!z||!z.open)return null;return {seq:z.seq,n:z.n,name:BOSS[z.n].name,hp:z.hp,max:z.max,phase:z.phase,end:z.end||0}};
+ const prevKid=window.__onKidDoc;
+ window.__onKidDoc=function(id,d){
+  try{prevKid&&prevKid(id,d)}catch(e){}
+  const z=cur();if(!z||z.phase!=='fight'||!d)return;let ch=false;
+  if(d.atk&&d.atk.seq===z.seq&&Array.isArray(d.atk.list)){z.seen=z.seen||{};const done=z.seen[id]||0;const used={};(z.log||[]);
+   d.atk.list.slice(done,done+10).forEach(t=>{const key=id+'|'+t;if(z.used&&z.used[key])return;z.used=z.used||{};z.used[key]=1;hit(z,dmgOf(t,id),id,t);ch=true});z.seen[id]=d.atk.list.length}
+  if(d.tap&&d.tap.seq===z.seq){z.taps=z.taps||{};const prev=z.taps[id]||0;const add=Math.min(40,Math.max(0,(d.tap.n||0)-prev));if(add){z.taps[id]=d.tap.n;hit(z,add,id,'');ch=true}}
+  if(ch){save();push();if(ov.classList.contains('on'))render();try{SFX.tick()}catch(e){}}
+ };
+})();
+
+/* ===== v50：さいごの ボーナス賞（マリオパーティー風） ===== */
+(function(){
+ if(document.documentElement.classList.contains('kidMode'))return;
+ const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.2})}catch(e){}};
+ const push=()=>{try{window.syncPushSoon&&syncPushSoon()}catch(e){}};
+ const P=()=>persons().filter(r=>r.name);
+ const AMT=20;
+ const ov=document.createElement('div');ov.id='bnOv';document.body.appendChild(ov);
+ let awards=[],i=-1;
+ function tot(r,key){let s=0;Object.keys(state.cycles||{}).forEach(k=>{const c=state.cycles[k];toursOf(r).forEach(t=>{const x=c&&c.results&&c.results[t.id];if(x)s+=Number(x[key]||0)})});return Math.round(s*10)/10}
+ function best(L,f){let b=null,bv=-1;L.forEach(r=>{const v=f(r);if(v>bv){bv=v;b=r}});return b&&bv>0?{r:b,v:bv}:null}
+ async function build(){
+  const L=P();const A=[];
+  const c1=best(L,r=>tot(r,'count'));if(c1)A.push({t:'お客さん たくさん 賞',d:'ぜんぶで いちばん 多くの お客さんが 来た！',r:c1.r,v:c1.v+'人'});
+  const c2=best(L,r=>tot(r,'revenue'));if(c2)A.push({t:'売上 キング 賞',d:'ぜんぶの 売上が いちばん 多かった！',r:c2.r,v:c2.v+'万円'});
+  const q=best(L,r=>(state.events||[]).filter(e=>/^Q/.test(e.id)&&(e.hits||[]).some(h=>h.id===r.id)).length);if(q)A.push({t:'クイズ 王',d:'ご当地クイズで いちばん 正解した！',r:q.r,v:q.v+'問'});
+  const ct=state.calcTally||{};const k=best(L,r=>ct[r.id]||0);if(k)A.push({t:'計算 名人',d:'お金の 計算で いちばん 正解した！',r:k.r,v:k.v+'問'});
+  let ai=null;
+  try{if(typeof aiKey==='function'&&aiKey()&&typeof callAI==='function'){const list=L.map(r=>{const t=toursOf(r).find(x=>x.dest)||r;return {id:r.id,行き先:t.dest,タイトル:t.title||'',キャッチコピー:t.copy||'',観光スポット:[t.sp1,t.sp2,t.sp3].filter(Boolean).join('・'),値段:(t.price||'')+'万円'}});
+   const txt=await callAI('あなたは 旅行が 大好きな お客さんです。子どもたちが 作った ツアーの 中から「いちばん 行きたい！」と 思う ツアーを 1つ えらんで、小学生に わかる 理由を 40文字以内で 書いて。\n'+JSON.stringify(list)+'\n次のJSONだけを返して：{"id":"えらんだid","why":"理由"}',400);
+   const m=String(txt).match(/\{[\s\S]*\}/);const j=m?JSON.parse(m[0]):null;const r=j&&L.find(x=>x.id===j.id);if(r)ai={t:'AIが 行きたい ツアー 賞',d:'AIの お客さんが「いちばん 行きたい！」と えらんだ',r,v:String(j.why||'').slice(0,50)}}}catch(e){}
+  if(!ai){const K=Math.max(maxRun(),state.stage);const c=state.cycles&&state.cycles[K];const a=best(L,r=>toursOf(r).reduce((s,t)=>s+((c&&c.results[t.id]||{}).count||0),0));if(a)ai={t:'お客さんが 行きたい ツアー 賞',d:'さいごの 回で いちばん えらばれた ツアー',r:a.r,v:a.v+'人'}}
+  if(ai)A.push(ai);
+  return A;
+ }
+ function render(){
+  if(i<0){ov.innerHTML='<div class="bnBox"><div class="bnT">さいごの ボーナス賞！</div><div class="bnS">マリオパーティーの さいごみたいに、とくべつな 賞を とった 社長に <b>'+AMT+'万円</b> プレゼント！ 順位が かわるかも…！？</div><div class="bnList">'+awards.map(a=>'<span>'+esc(a.t)+'</span>').join('')+'</div><div class="bnBtns"><button id="bnNext">はっぴょう スタート！</button><button id="bnX" class="bnSub">とじる</button></div></div>'}
+  else{const a=awards[i];ov.innerHTML='<div class="bnBox"><div class="bnNo">'+(i+1)+' / '+awards.length+'</div><div class="bnT">'+esc(a.t)+'</div><div class="bnS">'+esc(a.d)+'</div><div class="bnWin">'+playerAvatarHtml(a.r)+'<div><b>'+esc(a.r.name)+' 社長</b><span>'+esc(a.v)+'</span><em>+'+AMT+'万円</em></div></div><div class="bnBtns"><button id="bnNext">'+(i<awards.length-1?'つぎの 賞 ▶':'おわり（ランキングへ）')+'</button><button id="bnX" class="bnSub">とじる</button></div></div>'}
+  document.getElementById('bnNext').onclick=next;document.getElementById('bnX').onclick=()=>ov.classList.remove('on');
+ }
+ function next(){
+  if(i>=awards.length-1){ov.classList.remove('on');return}
+  i++;const a=awards[i];state.events=state.events||[];const id='AW'+i+'_'+Date.now();
+  state.events.push({id,k:state.stage,t:a.t,d:a.d,c:'good',hits:[{id:a.r.id,amt:AMT}],at:new Date().toLocaleString('ja-JP')});save();try{renderLedger();renderSheet();renderRankBar()}catch(e){}push();
+  render();try{SFX.fanfare()}catch(e){};say(a.t+'は… '+a.r.name+'社長！ '+a.d.replace(/[！]/g,'。')+' '+AMT+'万円 プレゼント！');
+ }
+ window.openBonus=async function(){if(!P().length){alert('先に さんかしゃを とうろくしてね');return}ov.classList.add('on');ov.innerHTML='<div class="bnBox"><div class="bnT">ボーナス賞を しらべています…</div></div>';awards=await build();i=-1;render();say('さいごの ボーナス賞！ とくべつな 賞を とった 社長に '+AMT+'万円！ 順位が かわるかも…！？')};
 })();
 </script>
 </body>
