@@ -437,13 +437,14 @@ function renderWhyTexts(){
 function hostReveal(){
   clearInterval(tmr);
   const q=QUESTIONS.find(x=>x.id===H.qs[H.qi]);
-  // 採点：正解100点＋早押しボーナス（1位+50/2位+30/3位+10）＋なぜ×？正解+50
+  // 採点：正解100点＋早押しボーナス（1位+50/2位+30/3位+10）＋なぜ×？正解+50／お手つき（不正解）-20
   const ans=Object.entries(H.players).map(([k,p])=>({k,p,a:p.a&&p.a[H.qi]})).filter(x=>x.a);
   const correct=ans.filter(x=>x.a[0]===q.a).sort((a,b)=>a.a[1]-b.a[1]);
   const bonus=[50,30,10];const gain={};
   correct.forEach((x,i)=>{gain[x.k]=(gain[x.k]||0)+100+(bonus[i]||0)});
+  ans.filter(x=>x.a[0]!==q.a).forEach(x=>{gain[x.k]=(gain[x.k]||0)-20});
   if(H.whyQ)Object.entries(H.players).forEach(([k,p])=>{const w=p.w&&p.w[H.qi];if(w&&w[0]===H.whyQ.ans)gain[k]=(gain[k]||0)+50});
-  H.prevScores=H.qi>0?{...H.scores}:null;for(const k in gain){gain[k]*=(H.mult||1);H.scores[k]=(H.scores[k]||0)+gain[k]}
+  H.prevScores=H.qi>0?{...H.scores}:null;for(const k in gain){gain[k]*=(H.mult||1);const before=H.scores[k]||0;H.scores[k]=Math.max(0,before+gain[k]);gain[k]=H.scores[k]-before}
   H.res={gain,fast:correct.slice(0,3).map(x=>[x.k,x.a[1]]),pick:Object.fromEntries(ans.map(x=>[x.k,x.a[0]]))};
   H.phase='reveal';hostPush();
   const okRate=ans.length?Math.round(correct.length/ans.length*100):0;
@@ -468,7 +469,7 @@ function rankList(){return Object.entries(H.scores).filter(([k])=>H.players[k]).
 function hostRank(){
   H.phase='rank';hostPush();
   const list=rankList();const last=H.qi===H.qs.length-1;
-  app.innerHTML=`<div class="card"><div class="eyebrow">第${H.qi+1}問まで</div><h2>ランキング</h2><div class="rank">${list.map(([k,s],i)=>`<div class="rk"><span class="no">${rankNo(Object.fromEntries(list),k)}</span>${av(H.players[k].chara)}${esc(H.players[k].name)}${(()=>{if(!H.prevScores)return'';const sc={};for(const x of list)sc[x[0]]=x[1];const pv={};for(const x of list)pv[x[0]]=H.prevScores[x[0]]||0;const a=rankNo(pv,k),b=rankNo(sc,k);if(a===b)return'';return a>b?`<span class="up">▲${a-b}</span>`:`<span class="down">▼${b-a}</span>`})()}<span class="sc">${s}点</span>${H.res.gain[k]?`<span class="plus">+${H.res.gain[k]}</span>`:''}</div>`).join('')}</div>
+  app.innerHTML=`<div class="card"><div class="eyebrow">第${H.qi+1}問まで</div><h2>ランキング</h2><div class="rank">${list.map(([k,s],i)=>`<div class="rk"><span class="no">${rankNo(Object.fromEntries(list),k)}</span>${av(H.players[k].chara)}${esc(H.players[k].name)}${(()=>{if(!H.prevScores)return'';const sc={};for(const x of list)sc[x[0]]=x[1];const pv={};for(const x of list)pv[x[0]]=H.prevScores[x[0]]||0;const a=rankNo(pv,k),b=rankNo(sc,k);if(a===b)return'';return a>b?`<span class="up">▲${a-b}</span>`:`<span class="down">▼${b-a}</span>`})()}<span class="sc">${s}点</span>${H.res.gain[k]>0?`<span class="plus">+${H.res.gain[k]}</span>`:H.res.gain[k]<0?`<span class="plus" style="color:#d70015">${H.res.gain[k]}</span>`:''}</div>`).join('')}</div>
    <div class="row" style="margin-top:28px;justify-content:flex-end"><button class="btn coral big" id="nx">${last?'結果発表':'次の問題'}</button></div></div>`;
   $('#nx').onclick=()=>hostNext();
 }
@@ -547,7 +548,7 @@ function playerQuestion(q,qi,total,t,onAnswer,onTimeout){
   app.innerHTML=`<div class="card"><div class="qhead"><span class="tag">${esc(q.c)}</span><span>第${qi+1}問 / ${total}</span>${(P.hs&&P.hs.mult===2)||(P.solo&&qi===total-1&&total>=3)?'<span class="x2" style="margin-left:auto">点数2倍</span>':''}</div>
    ${qHTML(q.q,P.under[qi],true)}
    <div class="choices" id="chs">${q.ch.map((c,i)=>`<button class="choice" data-i="${i}"><span class="n">${NUM[i]}</span>${esc(c)}</button>`).join('')}</div>
-   <div class="timer" style="margin-top:12px"><i id="tbar" style="width:100%"></i></div><p class="center status" id="st" style="margin-top:12px">速く正解するほどボーナス</p></div>`;
+   <div class="timer" style="margin-top:12px"><i id="tbar" style="width:100%"></i></div><p class="center status" id="st" style="margin-top:12px">速く正解するほどボーナス・間違えると −20</p></div>`;
   bindPen(u=>P.under[qi]=u);
   const end=Date.now()+t*1000;clearInterval(P.tm);P.tm=setInterval(()=>{const l=Math.max(0,end-Date.now());$('#tbar')&&($('#tbar').style.width=(l/t/10)+'%');if(l<=0){clearInterval(P.tm);if(!done){done=true;document.querySelectorAll('#chs .choice').forEach(x=>x.disabled=true);$('#st')&&($('#st').textContent='時間切れ…');onTimeout&&onTimeout()}}},200);
   document.querySelectorAll('#chs .choice').forEach(b=>b.onclick=()=>{
@@ -575,7 +576,7 @@ function playerReveal(s){
   ok?SE.ok():SE.ng();
   app.innerHTML=`<div class="card"><div class="result-big ${ok?'ok':'ng'}">${mine?(ok?'正解':'不正解'):'時間切れ'}</div>
    ${(()=>{const l=Object.entries(s.scores);if(P.solo||l.length<2||!(P.id in s.scores))return'';const me=s.scores[P.id]||0;const r=rankNo(s.scores,P.id);const above=l.map(x=>x[1]).filter(v=>v>me);const same=l.filter(x=>x[1]===me).length>1;return `<div class="myrank">いま <b>${r}位</b>${same?'（同点あり）':''} / ${l.length}人${above.length?`　ひとつ上まで あと${Math.min(...above)-me}点`:'　トップ'}</div>`})()}
-   <p class="center muted">+${gain} ・ 合計 ${s.scores[P.id]||0}${s.why?` ／ なぜ×？ ${w&&w[0]!=null?(wok?'正解 +50':'ハズレ'):'—'}`:''}</p>
+   <p class="center muted">${gain>=0?'+'+gain:gain}${mine&&!ok?'（お手つき −20）':''} ・ 合計 ${s.scores[P.id]||0}${s.why?` ／ なぜ×？ ${w&&w[0]!=null?(wok?'正解 +50':'ハズレ'):'—'}`:''}</p>
    <div class="row" style="justify-content:center"><img src="${ok?IMG.kazu.good:IMG.kazu.sad}" style="width:120px"></div>
    ${qHTML(q.q,P.under[qi],false)}
    <div class="choices">${q.ch.map((c,i)=>`<div class="choice ${i===q.a?'ok':(mine&&mine[0]===i?'ng':'')}"><span class="n">${NUM[i]}</span>${esc(c)}</div>`).join('')}</div>
@@ -603,7 +604,7 @@ function soloStep(){
     const why=makeWhy(q,i!==q.a?i:null);
     setTimeout(()=>playerWhy(pub,why,S.i,(pick,text)=>{
       P.me.w[S.i]=[pick,text];if(pick==null)return;
-      let g=0;if(i===q.a){g+=100+(ms<5000?50:ms<10000?30:10);S.right++}if(pick===why.ans)g+=50;if(S.qs.length>=3&&S.i===S.qs.length-1)g*=2;S.score+=g;
+      let g=0;if(i===q.a){g+=100+(ms<5000?50:ms<10000?30:10);S.right++}else g-=20;if(pick===why.ans)g+=50;if(S.qs.length>=3&&S.i===S.qs.length-1)g*=2;const b0=S.score;S.score=Math.max(0,S.score+g);g=S.score-b0;
       setTimeout(()=>playerReveal({q:{...pub,a:q.a,r:q.r,m:q.m,v:q.v},qi:S.i,total:S.qs.length,why:{...why},scores:{me:S.score},res:{gain:{me:g}}}),500);
     }),500);
   };
