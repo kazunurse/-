@@ -1396,6 +1396,24 @@ html.kidMode,html.kidMode body{overflow-x:hidden}#kid input[type=file]{max-width
 #x2Ov{display:none;position:fixed;inset:0;z-index:9300;background:radial-gradient(circle,#e03131,#5c0a0a);align-items:center;justify-content:center}#x2Ov.on{display:flex}
 .x2Box{color:#fff;text-align:center;padding:20px}.x2Big{font-size:clamp(2rem,5vw,4rem);font-weight:900;line-height:1.3}.x2Big b{color:#ffd43b;font-size:1.4em;display:inline-block;animation:dmPop 1s ease-in-out infinite}.x2Box p{font-size:clamp(1.1rem,2vw,1.5rem)}.x2Box p b{color:#ffd43b}
 .x2Top{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.x2Top span{background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-weight:800}.x2Box button{border:0;border-radius:14px;padding:12px 26px;font-size:1.2rem;font-weight:900;background:#ffd43b;color:#1d1d1f;cursor:pointer}
+/* v57 えらんで つくる */
+#kid .gParts{background:#fff8e6;border:2px dashed #f0b43c;border-radius:14px;padding:8px 10px;margin:10px 0 14px;clear:both;position:relative;font-size:.85rem;color:#4a3a10}
+#kid .gParts .gpTop{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+#kid .gParts .gpTop span{flex:1;font-weight:700;min-width:140px}
+#kid .gParts .gpRow{margin:4px 0}
+#kid .gParts .gpRow small{display:block;color:#8a6a20;font-weight:700;margin-bottom:2px}
+#kid .gParts .gpChips{display:flex;flex-wrap:wrap;gap:6px}
+#kid .gParts button{all:unset;cursor:pointer;background:#fff!important;color:#3b2a00!important;border:1.5px solid #f0b43c;border-radius:999px;padding:6px 11px;font-size:.88rem;font-weight:700;line-height:1.2;box-shadow:0 2px 0 #e3a21f;transition:transform .08s}
+#kid .gParts button:active{transform:translateY(2px);box-shadow:none}
+#kid .gParts .gpDice{background:#ffcf4a!important}
+#kid .gParts .gpClr{background:#eee!important;border-color:#bbb;box-shadow:0 2px 0 #aaa}
+#kid .gParts .gpDice.roll{animation:gpRoll .5s}
+@keyframes gpRoll{0%{transform:rotate(0)}50%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg)}}
+#kid .gParts .gpNote{color:#8a6a20;font-size:.78rem;margin-top:4px}
+#kid textarea.pop,#kid input.pop{animation:gpPop .25s}
+@keyframes gpPop{0%{transform:scale(1)}50%{transform:scale(1.03);background:#fff3c4}100%{transform:scale(1)}}
+#kArr .arUp{display:inline-block;margin:6px 4px 0;padding:4px 12px;border-radius:999px;background:#ff5a5a;color:#fff;font-weight:800;animation:gpPop .5s 2}
+#kArr .arUp.best{background:#ffb400;color:#3b2a00}
 </style>
 </head>
 <body>
@@ -4498,7 +4516,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div>'+(st>=3?'<div class="kChgNote"><b>値段・タイトル・キャッチコピーは 毎回 かえて いいよ</b>かえると お客さんの 数が どう かわるか 見てみよう！</div>':'')+'<div id="kSend" class="sub"></div></div>'+f2.split('<!--A2-->')[0]+ad+(f2.split('<!--A2-->')[1]||'')+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v56</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v57</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -6434,14 +6452,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   const first=me.arrSeen===undefined;me.arrSeen=key;K.saveMe();if(first&&window.__arrInit)return;
   let o=document.getElementById('kArr');if(!o){o=document.createElement('div');o.id='kArr';document.body.appendChild(o)}
   const n=r.count||0,per=n?Math.round(r.rev/n*10)/10:0,lv=lvOf(r.coin),show=Math.min(n,14);
-  const vs=(r.voices||[]);
+  const vs=(r.voices||[]);const upN=(me.prevRk&&r.rank<me.prevRk)?me.prevRk-r.rank:0,isBest=me.bestRev!==undefined&&r.rev>me.bestRev;me.prevRk=r.rank;me.bestRev=Math.max(me.bestRev||0,r.rev||0);K.saveMe();
   o.innerHTML='<div class="arBox"><div class="arT">'+r.k+'回目の けっか！</div><div class="arStage"><div class="arRoad"></div>'+shop(lv)+'<div class="arPeople" id="arP"></div><div class="arBub" id="arBub"></div></div>'+
    '<div class="arNums"><div><small>来た お客さん</small><b id="arN">0</b>人</div><div><small>売上</small><b id="arR">0</b>万円</div></div><div class="arEnd" id="arEnd"></div><button id="arOk" class="arOk">スキップ</button></div>';
   o.classList.add('on');
   let i=0,stop=false;const P=document.getElementById('arP'),N=document.getElementById('arN'),R=document.getElementById('arR'),B=document.getElementById('arBub');
   const fin=()=>{stop=true;N.textContent=n;R.textContent=r.rev;const ok=document.getElementById('arOk');ok.textContent='OK';
-   document.getElementById('arEnd').innerHTML=(n?'<div class="arBig">'+(r.crank===1?'今回 1位！ ':'')+'+'+r.rev+'万円！</div>':'<div class="arBig sad">今回は 0人… つぎで とりかえそう！</div>')+'<div class="arRk">今回 '+(r.crank||'-')+'位 ／ ぜんたい '+r.rank+'位（'+r.of+'人中）</div>'+(r.hints&&r.hints[0]?'<div class="arHint">ヒント：'+esc(r.hints[0])+'</div>':'');
-   try{n?SFX.fanfare():SFX.bad()}catch(e){}};
+   document.getElementById('arEnd').innerHTML=(n?'<div class="arBig">'+(r.crank===1?'今回 1位！ ':'')+'+'+r.rev+'万円！</div>':'<div class="arBig sad">今回は 0人… つぎで とりかえそう！</div>')+(upN?'<span class="arUp">ぜんたい '+upN+'位 アップ！↑</span>':'')+(isBest?'<span class="arUp best">自己ベスト！</span>':'')+'<div class="arRk">今回 '+(r.crank||'-')+'位 ／ ぜんたい '+r.rank+'位（'+r.of+'人中）</div>'+(r.hints&&r.hints[0]?'<div class="arHint">ヒント：'+esc(r.hints[0])+'</div>':'');
+   try{n?SFX.fanfare():SFX.bad()}catch(e){}try{upN&&navigator.vibrate&&navigator.vibrate([80,60,80,60,160])}catch(e){}};
   document.getElementById('arOk').onclick=()=>{if(!stop){fin();return}o.classList.remove('on')};
   if(!n){setTimeout(fin,900);return}
   const step=()=>{if(stop)return;if(i>=show){N.textContent=n;R.textContent=r.rev;setTimeout(fin,500);return}
@@ -6492,6 +6510,46 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  window.openX2=function(){const L=persons().filter(r=>r.name);const K=maxRun();const fin=L.map(r=>({r,f:ledgerPerson(r,K).final})).sort((a,b)=>b.f-a.f);const gap=fin.length>1?Math.round((fin[0].f-fin[fin.length-1].f)*10)/10:0;
   ov.innerHTML='<div class="x2Box"><div class="x2Big">さいごの ターンは<br><b>得点 2倍！</b></div><p>来た お客さんも 売上も 2倍。いまの 1位と さいごの 差は <b>'+gap+'万円</b>。<br>まだ だれにでも ぎゃくてんの チャンスが あるよ！</p><div class="x2Top">'+fin.slice(0,3).map((x,i)=>'<span>'+(i+1)+'位 '+esc(x.r.name)+' '+Math.round(x.f*10)/10+'万</span>').join('')+'</div><button id="x2X">よし、さいごの ターンへ！</button></div>';
   ov.classList.add('on');try{SFX.fanfare()}catch(e){}document.getElementById('x2X').onclick=()=>ov.classList.remove('on')};
+})();
+
+/* ===== v57：えらんで つくる（ことばパーツ・サイコロ・観光スポット候補） ===== */
+(function(){
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const famOf=p=>{try{const F=FAMOUS[p];if(!F)return {s:[],f:[]};return {s:F.s.map(x=>x[0]),f:F.f.slice()}}catch(e){return {s:[],f:[]}}};
+ const P={
+  title:[
+   {h:'① 県・名物',w:t=>[t.dest].concat(famOf(t.dest).f.slice(0,4),famOf(t.dest).s.slice(0,3)).filter(Boolean)},
+   {h:'② わくわく ことば',w:()=>['わくわく','ひみつの','大ぼうけん','まんぷく','のんびり','ぜっけい','食べつくし','ごほうび','キラキラ','はじめての']},
+   {h:'③ さいごに',w:()=>['旅','ツアー','の 2日間','たんけん隊','めぐり','スペシャル']}],
+  copy:[
+   {h:'① だれと？',w:()=>['家族で','友だちと','ひとりでも','おじいちゃんと','みんなで']},
+   {h:'② 名物・スポット',w:t=>famOf(t.dest).f.slice(0,4).concat(famOf(t.dest).s.slice(0,4)).concat(t.dest?[t.dest]:[])},
+   {h:'③ しめの ことば',w:()=>['が まってるよ！','に 会いに 行こう！','で 一生の 思い出！','を いまだけ 楽しもう！','で ぜったい 笑顔！']},
+   {h:'＋ かざり（すきに）',w:()=>['おいしい','きれいな','はじめての','ひみつの','キラキラ'],x:1}]
+ };
+ const tourOf=el=>{const K=window.__kid;if(!K)return {};return el.dataset.k2?(K.me.t2||{}):K.me};
+ const put=(ta,txt,add)=>{const max=+ta.getAttribute('maxlength')||30;let v=add?(ta.value+txt):txt;v=v.slice(0,max);ta.value=v;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.classList.remove('pop');void ta.offsetWidth;ta.classList.add('pop');try{SFX.tap&&SFX.tap()}catch(e){}try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}};
+ function partsFor(ta){const k=ta.dataset.k||ta.dataset.k2;const t=tourOf(ta);const G=P[k];
+  const d=document.createElement('div');d.className='gParts';
+  d.innerHTML='<div class="gpTop"><span>ことばを タップして くみたてよう</span><button type="button" class="gpDice">🎲 サイコロ</button><button type="button" class="gpClr">けす</button></div>'+
+   G.map((g,i)=>'<div class="gpRow"><small>'+g.h+'</small><div class="gpChips">'+g.w(t).map(w=>'<button type="button" data-w="'+esc(w)+'">'+esc(w)+'</button>').join('')+'</div></div>').join('')+
+   '<div class="gpNote">じぶんで 書きかえても OK！</div>';
+  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();
+   if(b.dataset.w!==undefined){put(ta,b.dataset.w,true);return}
+   if(b.classList.contains('gpClr')){put(ta,'',false);return}
+   if(b.classList.contains('gpDice')){const D=G.filter(g=>!g.x).map(g=>pick(g.w(t)));const txt=k==='copy'?D[0]+' '+D[1]+D[2]:D.join('');put(ta,txt,false);b.classList.remove('roll');void b.offsetWidth;b.classList.add('roll')}});
+  return d}
+ function spotsFor(inp){const t=tourOf(inp);const F=famOf(t.dest);const L=F.s.concat(F.f).filter((x,i,a)=>a.indexOf(x)===i).slice(0,12);if(!L.length)return null;
+  const d=document.createElement('div');d.className='gParts gSpot';
+  d.innerHTML='<div class="gpTop"><span>'+esc(t.dest||'')+'の 人気スポット・名物（タップで 入る）</span></div><div class="gpChips">'+L.map(w=>'<button type="button" data-w="'+esc(w)+'">'+esc(w)+'</button>').join('')+'</div>';
+  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const box=d.parentNode;const two=!!inp.dataset.k2;const sel=k=>box.querySelector(two?'[data-k2="'+k+'"]':'[data-k="'+k+'"]');
+   const ins=['sp1','sp2','sp3'].map(sel).filter(Boolean);if(ins.some(x=>x.value===b.dataset.w))return;const tgt=ins.find(x=>!x.value)||ins[2];if(tgt)put(tgt,b.dataset.w,false)});
+  return d}
+ function enhance(){const root=document.getElementById('kid');if(!root||!document.documentElement.classList.contains('kidMode'))return;
+  root.querySelectorAll('textarea[data-k="title"],textarea[data-k="copy"],textarea[data-k2="title"],textarea[data-k2="copy"]').forEach(ta=>{const lab=ta.closest('label')||ta;if(lab.nextElementSibling&&lab.nextElementSibling.classList.contains('gParts'))return;lab.insertAdjacentElement('afterend',partsFor(ta))});
+  ['[data-k="sp1"]','[data-k2="sp1"]'].forEach(q=>{const inp=root.querySelector(q);if(!inp)return;const lab=inp.closest('label')||inp;if(lab.previousElementSibling&&lab.previousElementSibling.classList.contains('gSpot'))return;const d=spotsFor(inp);if(d)lab.insertAdjacentElement('beforebegin',d)})}
+ let tm=null;try{new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(enhance,60)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ window.__kidHooks=window.__kidHooks||[];window.__kidHooks.push(()=>enhance());
 })();
 </script>
 </body>
