@@ -903,6 +903,7 @@ html.kidMode #viewBtns{display:none}
 .kByList{display:grid;gap:8px;text-align:left}.kByRow{display:flex;gap:8px;align-items:center;background:#f5f5f7;border-radius:12px;padding:8px 10px}.kByRow.on{background:#e8f2ff}
 .kByRow>div{flex:1;min-width:0}.kByRow b{display:block;font-size:15px}.kByRow span{font-size:13px;color:#555}
 .kByRow button{min-width:84px;padding:8px;border-radius:12px;border:0;background:#0071e3;color:#fff;font-weight:800;font-size:15px;line-height:1.2}.kByRow.on button{background:#1d1d1f}.kByRow button:disabled{background:#c7c7cc}
+.dcAllList{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;text-align:left;margin:6px 0}.dcAllList span{background:#f5f5f7;border-radius:10px;padding:6px 10px;font-size:15px}.dcAllList b{font-size:20px;margin:0 4px}
 </style>
 </head>
 <body>
@@ -4191,14 +4192,14 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  const ROT={1:'rotateX(0deg) rotateY(0deg)',2:'rotateX(0deg) rotateY(-90deg)',3:'rotateX(-90deg) rotateY(0deg)',4:'rotateX(90deg) rotateY(0deg)',5:'rotateX(0deg) rotateY(90deg)',6:'rotateX(180deg) rotateY(0deg)'};
  const MEAN={1:'問い合わせ さっとう！ +20万',2:'台風で キャンセル… -10万',3:'チャンスカード！',4:'リピーターが きた！ +10万',5:'SNSで バズった！ +30万',6:'ダブルブッキング… -20万'};
  const ov=document.createElement('div');ov.id='dcOv';document.body.appendChild(ov);
- let order=[],idx=0,rolling=false,tapSeen={};
+ let order=[],idx=0,rolling=false,tapSeen={},rolled=new Set();
  const P=()=>persons().filter(r=>r.name);
  function cur(){return state.rows.find(r=>r.id===order[idx])}
  function setTurn(extra){const r=cur();state.diceTurn=r?Object.assign({pid:r.id,name:r.name,seq:Date.now()},extra||{}):null;save();try{window.syncPushSoon&&syncPushSoon()}catch(e){}}
  window.openDiceTime=function(){
   const pl=P();if(!pl.length){alert('先に さんかしゃを とうろくしてね');return}
   const po=(state.presentOrder||[]).filter(id=>pl.some(r=>r.id===id));
-  order=po.concat(pl.map(r=>r.id).filter(id=>!po.includes(id)));idx=0;
+  order=po.concat(pl.map(r=>r.id).filter(id=>!po.includes(id)));idx=0;rolled=new Set();
   ov.classList.add('on');render();setTurn();
   window.v18speak&&v18speak('サイコロ タイム！ ひとりずつ、サイコロを ふるよ！ さいしょは、'+cur().name+'社長！',null,{rate:1.05,pitch:1.2});
  };
@@ -4208,17 +4209,31 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    (r?'<div class="dcWho">'+playerAvatarHtml(r,'big')+'<div><b>'+esc(r.name)+' 社長</b><span>の ばん！（'+diceCount(r.id)+'回 ふった）</span></div></div>':'<div class="dcWho"><b>みんな ふり おわったよ！</b></div>')+
    '<div class="dScene"><div class="dCube" id="dCube">'+[1,2,3,4,5,6].map(face).join('')+'</div><div class="dShadow"></div></div>'+
    '<div class="dcRes" id="dcRes"><span class="sub">スマホの「たたく！」か、下の ボタンで ふってね</span></div><div class="dcAct" id="dcAct"></div>'+
-   '<div class="dcBtns">'+(r?'<button id="dcRoll">サイコロを ふる！</button>':'')+'<button id="dcNext" class="dcSub">'+(idx<order.length-1?'つぎの 社長へ ▶':'おわり')+'</button><button id="dcClose" class="dcSub">とじる</button></div>'+
+   '<div class="dcBtns">'+(r?'<button id="dcRoll">サイコロを ふる！</button>':'')+(r&&order.slice(idx).filter(id=>!rolled.has(id)).length>1?'<button id="dcAll" class="dcSub">のこりを まとめて ふる</button>':'')+'<button id="dcNext" class="dcSub">'+(idx<order.length-1?'つぎの 社長へ ▶':'おわり')+'</button><button id="dcClose" class="dcSub">とじる</button></div>'+
    '<div class="dcMean">'+[1,2,3,4,5,6].map(n=>'<span><b>'+n+'</b> '+MEAN[n]+'</span>').join('')+'</div></div>';
-  const rb=document.getElementById('dcRoll');if(rb)rb.onclick=roll;
+  const rb=document.getElementById('dcRoll');if(rb)rb.onclick=()=>roll();
+  const ab=document.getElementById('dcAll');if(ab)ab.onclick=rollAll;
   document.getElementById('dcNext').onclick=()=>{if(rolling)return;if(idx<order.length-1){idx++;render();setTurn();const n=cur();window.v18speak&&v18speak('つぎは、'+n.name+'社長！',null,{pitch:1.2})}else{state.diceTurn=null;save();try{syncPushSoon()}catch(e){};ov.classList.remove('on')}};
   document.getElementById('dcClose').onclick=()=>{if(rolling)return;state.diceTurn=null;save();try{syncPushSoon()}catch(e){};ov.classList.remove('on')};
  }
- function roll(){
+ function rollAll(){
+  if(rolling)return;const lines=[];let stop=-1;
+  for(let i=idx;i<order.length;i++){const r=state.rows.find(x=>x.id===order[i]);if(!r||rolled.has(r.id))continue;const n=randInt(6)+1;
+   if(n===3){stop=i;break}
+   try{diceResolve(r,n)}catch(e){console.error(e)}rolled.add(r.id);lines.push({r,n})}
+  try{renderRankBar();renderLedger()}catch(e){}
+  const list='<div class="dcAllList">'+lines.map(x=>'<span>'+esc(x.r.name)+' <b>'+x.n+'</b> '+MEAN[x.n]+'</span>').join('')+'</div>';
+  try{SFX.fanfare()}catch(e){}
+  if(stop>=0){idx=stop;render();setTurn();const out=document.getElementById('dcRes');if(out)out.innerHTML=list+'<div class="sub">'+esc(cur().name)+'社長は チャンスカード！</div>';window.v18speak&&v18speak('まとめて ふったよ！ '+cur().name+'社長は、3！ チャンスカード！',null,{pitch:1.2});setTimeout(()=>roll(3),1200);return}
+  idx=order.length-1;render();state.diceTurn=null;save();try{syncPushSoon()}catch(e){}
+  const out=document.getElementById('dcRes');if(out)out.innerHTML=list;const w=document.querySelector('.dcWho');if(w)w.innerHTML='<b>みんな ふり おわったよ！</b>';
+  window.v18speak&&v18speak('のこりの 社長を まとめて ふったよ！ 画面で けっかを 見てね。',null,{pitch:1.2});
+ }
+ function roll(force){
   const r=cur();if(!r||rolling)return;
   if(diceCount(r.id)>=3&&!confirm(r.name+'社長は もう 3回 ふっています。もう一度 ふりますか？'))return;
   rolling=true;const rb=document.getElementById('dcRoll');if(rb){rb.disabled=true;rb.textContent='ころころ…'}
-  const n=randInt(6)+1;const cube=document.getElementById('dCube');
+  const n=force||randInt(6)+1;const cube=document.getElementById('dCube');
   const sx=360*(3+randInt(3)),sy=360*(3+randInt(3));
   cube.style.transition='none';cube.style.transform='rotateX(0deg) rotateY(0deg)';void cube.offsetWidth;
   cube.classList.add('jump');let t=0;const tick=setInterval(()=>{try{SFX.rattle()}catch(e){};if(++t>10)clearInterval(tick)},120);
@@ -4227,7 +4242,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    cube.classList.remove('jump');cube.classList.add('land');
    const res=document.getElementById('diceResult'),act=document.getElementById('diceAction');
    if(res)res.innerHTML='';if(act)act.innerHTML='';
-   try{diceResolve(r,n)}catch(e){console.error(e)}
+   try{diceResolve(r,n)}catch(e){console.error(e)}rolled.add(r.id);
    const h0=diceState().history.slice(-1)[0];const card=(n===3&&h0&&/：/.test(h0.note||''))?String(h0.note).split('：').slice(1).join('：'):'';
    const out=document.getElementById('dcRes');out.innerHTML='<div class="dcNum">'+n+'</div><div class="dcMsg">'+MEAN[n]+'</div>'+(card?'<div class="dcCard"><small>チャンスカードの おだい</small><b>'+esc(card)+'</b><span>できたら「クリア」、できなかったら「失敗」を 先生が おしてね</span></div>':'');
    const a2=document.getElementById('dcAct');if(act&&a2){[...act.children].forEach(ch=>a2.appendChild(ch));a2.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>{a2.innerHTML='';const last=diceState().history.slice(-1)[0];setTurn({roll:n,msg:MEAN[n],card,delta:last?last.delta:0,done:1});out.insertAdjacentHTML('beforeend','<div class="dcMsg">'+(last&&last.delta>0?'+'+last.delta+'万！':'0円')+'</div>')},50)}))}
