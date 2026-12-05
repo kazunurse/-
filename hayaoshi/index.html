@@ -378,6 +378,16 @@ details.more summary,.vlink .arrow{color:var(--P)}
 @media(max-width:500px){.top{padding:8px 12px;gap:8px}.top .ttl{font-size:14px}.snd{padding:4px 8px;font-size:12px;margin-left:auto}.top img.logo{height:26px}.top .room{font-size:12px}}
 @media(max-width:760px){.hero .kzbig{max-width:130px}.hero{padding:22px 18px}.gtitle{font-size:38px}}
 .hero>div{min-width:0}.modes .mode{min-width:0}
+/* v1.0.1 選択肢は全部同じ色（白いカード・番号だけ深緑） */
+.choices .choice:nth-child(n){--t:#fff;--td:var(--LN);--tt:var(--INK)}
+.choice{background:#fff;color:var(--INK);border:1px solid var(--LN);box-shadow:0 2px 0 var(--LN)}
+.choice .n{background:var(--P);color:#fff}
+.choice.picked{background:var(--P);color:#fff;border-color:var(--P);outline:none;box-shadow:0 2px 0 var(--Pd)}.choice.picked .n{background:#fff;color:var(--P)}
+.choices.reveal .choice:not(.ok):not(.ng){background:#f4f1ea;color:#9a9488;box-shadow:none;border-color:var(--LN)}
+.choices.reveal .choice:not(.ok):not(.ng) .n{background:#ddd7cb;color:#fff}
+.choice.ok{border-color:var(--OK)!important}.choice.ng{border-color:var(--NG)!important}
+.dist .choice:not(.ok){background-image:linear-gradient(90deg,rgba(31,95,74,.10) var(--p),transparent var(--p))}
+.choice.gone{background:#f4f1ea!important;color:#bdb6a8!important;border-color:var(--LN)!important}.choice.gone .n{background:#ddd7cb}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
