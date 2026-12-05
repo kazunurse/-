@@ -396,6 +396,15 @@ details.more summary,.vlink .arrow{color:var(--P)}
 .seg button.on{background:var(--P);border-color:var(--P);color:#fff;box-shadow:0 2px 0 var(--Pd)}
 .settings{grid-template-columns:150px 1fr;row-gap:6px}.settings>*{padding:10px 0;border-bottom:none!important}
 .settings select{border:1px solid var(--LN);border-radius:10px;padding:9px 12px;background:#fff;color:var(--INK)}
+.joinurl{margin-top:10px;background:#fff;border:1px solid var(--LN);border-radius:10px;padding:10px 12px;font-size:13px;word-break:break-all;color:var(--INK);font-weight:600;user-select:all}
+details.qrbox{margin-top:14px}details.qrbox summary{cursor:pointer;color:var(--P);font-size:13px;font-weight:700;list-style:none}details.qrbox #qr{margin-top:10px}
+.modal{position:fixed;inset:0;z-index:95;background:rgba(20,24,22,.45);display:grid;place-items:center;padding:16px}
+.mbox{background:var(--CARD);border-radius:18px;padding:24px;max-width:620px;width:100%;max-height:88vh;overflow:auto}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--LN);font-size:15px;line-height:1.7}
+.steps li:before{content:counter(st);grid-row:span 2;width:28px;height:28px;border-radius:8px;background:var(--P);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps li b{font-size:16px}.steps li span{color:var(--SUB)}
+@media(max-width:500px){.snd{font-size:0;padding:4px 10px}.snd:before{content:'♪';font-size:15px}.snd.off:before{content:'♪ 切';font-size:12px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -548,6 +557,23 @@ function floatStamp(p,text){const el=document.createElement('div');el.className=
 function flashBg(ok){const el=document.createElement('div');el.className='flashbg '+(ok?'ok':'ng');document.body.appendChild(el);setTimeout(()=>el.remove(),1300)}
 function sndBtn(){const b=$('#snd');if(!b)return;b.textContent=BGM.on?'♪ BGM ON':'♪ BGM OFF';b.classList.toggle('off',!BGM.on);b.onclick=()=>{const was=BGM.mode;BGM.toggle();sndBtn();if(BGM.on&&H&&was==null)BGM.start(H.phase==='q'?'q':'lobby');else if(BGM.on&&P&&P.solo)BGM.start('q')}}
 
+
+// 使い方
+function showHelp(){
+  const el=document.createElement('div');el.className='modal';
+  el.innerHTML=`<div class="mbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">使い方</h2><button class="btn" id="mClose">閉じる</button></div>
+   <div class="tabs" id="hTabs"><button class="tab on" data-k="host">司会する人</button><button class="tab" data-k="join">参加する人</button><button class="tab" data-k="solo">ひとりで練習</button></div>
+   <div id="hBody"></div></div>`;
+  document.body.appendChild(el);
+  const T={
+   host:[['部屋をつくる','トップの「対戦をはじめる」→ 問題の数・答える時間を選んで「部屋をつくる」。'],['URLを送る','出てきたURLを「URLをコピー」か「LINEで送る」でみんなに送る。同じ部屋にいる人はQRコードでもOK。'],['スタート','参加者の名前がそろったら「スタート」。Zoomなら司会の画面を共有すると盛り上がります。'],['進める','問題 →「なぜ×？」→ 正解発表 → ランキングの順。全員が答えると自動で次へ。待たずに進めるときは「締め切る」。'],['結果発表','最後は表彰台と称号。下の「ふりかえり」で、正解率の低い問題の解説と動画が見られます。']],
+   join:[['URLを開く','送られてきたURLをスマホで開く（またはトップで部屋番号を入れて「参加」）。'],['名前とアイコン','ニックネーム（本名は避ける）とアイコンを選んで「参加する」。'],['早押し','問題が出たら、正しいと思う番号をすぐ押す。速く正解するほど点が高い。間違えると −20。'],['アイテム','50:50（×を2つ消す）・ダブル（点数2倍、外すと −40）・シールド（減点なし）。各1回、答える前に押す。'],['なぜ×？','「その選択肢がなぜ違うのか」を選ぶと +50。スタンプで盛り上げることもできます。']],
+   solo:[['はじめる','トップの「ひとりで練習」→ 名前と問題数を選んで「スタート」。'],['遊び方','対戦と同じルールで、連続正解や称号をねらえます。'],['ふりかえり','正解発表の「詳しい解説とおすすめ動画」から、かず学長の動画で復習できます。']]};
+  const show=k=>{el.querySelectorAll('#hTabs .tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));
+    el.querySelector('#hBody').innerHTML=`<ol class="steps">${T[k].map(([h,d])=>`<li><b>${h}</b><span>${d}</span></li>`).join('')}</ol>`};
+  el.querySelectorAll('#hTabs .tab').forEach(t=>t.onclick=()=>show(t.dataset.k));show('host');
+  el.onclick=e=>{if(e.target===el)el.remove()};el.querySelector('#mClose').onclick=()=>el.remove();
+}
 // ====== 通信（GAS / ブラウザ内） ======
 function makeNet(room,token){
   const mode=params.get('net')==='local'?'local':'gas';
@@ -590,9 +616,10 @@ function title(){
     <div class="mode"><h3>部屋に参加</h3><div class="row" style="flex-wrap:nowrap;gap:8px"><input id="inRoom" placeholder="部屋番号" inputmode="numeric" style="flex:1;min-width:0"><button class="btn np" id="bJoin">参加</button></div></div>
    </div>
    ${RULES}
-   <p class="muted" style="margin-top:14px">監修　かず学長 ・ 収録 ${QUESTIONS.length}問</p>
+   <div class="row" style="margin-top:14px;gap:14px"><button class="btn" id="bHelp">使い方</button><span class="muted">監修　かず学長 ・ 収録 ${QUESTIONS.length}問</span></div>
   </div><img class="kzbig" src="${IMG.kazu.point}" alt="かず学長"></div>`;
   $('#bHost').onclick=()=>hostSetup();
+  $('#bHelp').onclick=showHelp;
   $('#bSolo').onclick=()=>playerJoin(null);
   $('#bJoin').onclick=()=>{const r=$('#inRoom').value.replace(/\D/g,'');if(r.length<4)return toast('部屋番号を入力してください');location.search='?room='+r+(params.get('net')?'&net='+params.get('net'):'')};
 }
@@ -722,14 +749,21 @@ function renderHost(){
     const ps=Object.entries(H.players);
     const sig=ps.map(([k,p])=>k+p.name+p.chara).join('|');if(H._lobbySig===sig&&$('#qr'))return;H._lobbySig=sig;H._seen=H._seen||{};
     app.innerHTML=`<div class="card"><div class="lgrid">
-      <div class="joinbox"><span class="kicker">参加受付</span><br><div id="qr"></div><div class="muted" style="margin-top:14px">部屋番号</div><div class="roomno">${H.room}</div><p class="muted url">${esc(joinURL())}</p></div>
+      <div class="joinbox"><span class="kicker">参加受付</span><div class="muted" style="margin-top:8px">部屋番号</div><div class="roomno">${H.room}</div>
+        <div class="joinurl">${esc(joinURL())}</div>
+        <div class="row" style="justify-content:center;gap:8px;margin-top:10px"><button class="btn np" id="cpURL">URLをコピー</button><button class="btn" id="lnURL">LINEで送る</button></div>
+        <p class="muted" style="margin:12px 0 0;line-height:1.6">このURLをLINEなどで送ると、スマホから参加できます</p>
+        <details class="qrbox"><summary>同じ場所にいる人はQRコードで</summary><div id="qr"></div></details></div>
       <div><div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="margin:0">参加者 <span class="cnt">${ps.length}</span> 人</h2><span class="muted">${H.qs.length}問 ・ 制限時間 ${H.t}秒 ・ なぜ×？ ${H.why?'あり':'なし'}</span></div>
-        <div class="pgrid">${ps.map(([k,p])=>{const n=!H._seen[k];H._seen[k]=1;return `<div class="ptile" style="${n?'':'animation:none'}">${av(p.chara)}<div>${esc(p.name)}</div></div>`}).join('')||'<div class="empty">QRコードを読み取ると、ここに並びます</div>'}</div>
+        <div class="pgrid">${ps.map(([k,p])=>{const n=!H._seen[k];H._seen[k]=1;return `<div class="ptile" style="${n?'':'animation:none'}">${av(p.chara)}<div>${esc(p.name)}</div></div>`}).join('')||'<div class="empty">URLを開いて参加した人が、ここに並びます</div>'}</div>
         <div style="margin-top:18px">${RULES.replace('class="rules"','class="rules" style="justify-content:flex-start"')}</div>
         <div class="row" style="margin-top:26px"><button class="btn coral big" id="start" ${ps.length?'':'disabled'}>スタート</button><button class="btn" id="cancel">やめる</button></div></div>
       </div></div>`;
     BGM.start('lobby');
-    try{new QRCode($('#qr'),{text:joinURL(),width:220,height:220})}catch(e){$('#qr').textContent='(QRを作れませんでした。URLを伝えてね)'}
+    try{new QRCode($('#qr'),{text:joinURL(),width:200,height:200})}catch(e){$('#qr').textContent='(QRを作れませんでした。URLを伝えてね)'}
+    const msg=`国試 早押しバトルに参加してね（部屋 ${H.room}）\n${joinURL()}`;
+    $('#cpURL').onclick=async()=>{try{if(navigator.share&&/iPhone|Android/i.test(navigator.userAgent)){await navigator.share({title:'国試 早押しバトル',text:msg});return}await navigator.clipboard.writeText(joinURL());toast('URLをコピーしました')}catch(e){const t=document.createElement('textarea');t.value=joinURL();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('URLをコピーしました')}};
+    $('#lnURL').onclick=()=>window.open('https://line.me/R/share?text='+encodeURIComponent(msg),'_blank','noopener');
     $('#start').onclick=e=>{e.currentTarget.disabled=true;SE.start();hostNext()};
     $('#cancel').onclick=()=>{H.net.clear();H=null;title()};
   }
