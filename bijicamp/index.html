@@ -4580,7 +4580,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div>'+(st>=3?'<div class="kChgNote"><b>値段・タイトル・キャッチコピーは 毎回 かえて いいよ</b>かえると お客さんの 数が どう かわるか 見てみよう！</div>':'')+'<div id="kSend" class="sub"></div></div>'+f2.split('<!--A2-->')[0]+ad+(f2.split('<!--A2-->')[1]||'')+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v58</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v59</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4633,10 +4633,10 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const S=[];
   S.push({t:'みんなの スマホと つなごう',say:'まずは、みんなの スマホと つなごう！ 画面の QRコードを 読んで、社長の 登録を してね。',go:()=>{try{openSync();const b=document.getElementById('syStart');if(b&&!(state.sync&&state.sync.on))b.click()}catch(e){}}});
   S.push({t:'ものがたり と ゴール（デモ）',say:'',go:()=>{try{document.getElementById('syncOv').classList.remove('on')}catch(e){};closeAll();try{openDemo()}catch(e){}},quiet:true});
-  S.push({t:'ゲームの せつめい',say:'みんな そろったかな？ じゃあ、ゲームの せつめいを するよ！',go:()=>{try{document.getElementById('syncOv').classList.remove('on')}catch(e){};openGuide('game')}});
-  S.push({t:'AIの 使い方 べんきょう会',say:'AIの 使い方を べんきょう するよ！',go:()=>{try{document.getElementById('guideOv').classList.remove('on')}catch(e){};try{openEx('ai')}catch(e){}},quiet:true});
+  S.push({t:'ゲームの せつめい',say:'みんな そろったかな？ じゃあ、ゲームの せつめいを するよ！',go:()=>{closeAll();openGuide('game')}});
+  S.push({t:'AIの 使い方 べんきょう会',say:'AIの 使い方を べんきょう するよ！',go:()=>{closeAll();try{openEx('ai')}catch(e){}},quiet:true});
   S.push({t:'AIラボ：AIの やくそく ○×クイズ',say:'',go:()=>{closeAll();try{openLab('rule')}catch(e){}},quiet:true});
-  S.push({t:'発表の じゅんばんを きめよう',say:'発表の じゅんばんを、ルーレットで きめよう！',go:()=>{try{openOrder()}catch(e){}}});
+  S.push({t:'発表の じゅんばんを きめよう',say:'発表の じゅんばんを、ルーレットで きめよう！',go:()=>{closeAll();try{openOrder()}catch(e){}}});
   /* v36：アプリ内の スケジュール（予定タブ）の 順番どおり */
   const RSN=['','どんな 県が あるかな？','宿の ちがい','タイトルの アイデア','グルメと 観光スポット','名物と 歴史'];
   const rs=k=>S.push({t:'AIで しらべよう：'+RSN[k],say:'AIで しらべよう タイム！',go:()=>{closeAll();try{openResearch(k)}catch(e){}},quiet:true});
@@ -4693,7 +4693,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   S.push({t:'社長カード（名刺・通知表）',say:'',go:()=>{closeAll();try{openCeoCard()}catch(e){}},quiet:true});
   return S;
  }
- function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['hpOv','ambOv','ckOv','syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','bsOv','bnOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv','raceOv','jumpOv','mapOv','demoOv','tdOv','bdOv','ocOv','pwOv','labOv','x2Ov'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['turnOv','hpOv','ambOv','ckOv','syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','bsOv','bnOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv','raceOv','jumpOv','mapOv','demoOv','tdOv','bdOv','ocOv','pwOv','labOv','x2Ov'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
  function idx(){const S=steps();let i=Math.max(0,Math.min(S.length,Number(state.flowStep||0)));if(state.flowT&&i>0&&(!S[i-1]||S[i-1].t!==state.flowT)){let best=-1,bd=1e9;S.forEach((x,j)=>{if(x.t===state.flowT&&Math.abs(j-(i-1))<bd){bd=Math.abs(j-(i-1));best=j}});if(best>=0){i=best+1;state.flowStep=i;save()}}return i}
@@ -5663,12 +5663,12 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
  document.body.appendChild(ov);
  const moved=[];
  function take(id,dest){const el=document.getElementById(id);if(!el)return;const box=id==='rlN'?el.closest('.row'):el.id==='rlSpin'?el.parentElement:el;moved.push({el:box,parent:box.parentElement,next:box.nextSibling});dest.appendChild(box)}
- function back(){while(moved.length){const m=moved.pop();m.parent.insertBefore(m.el,m.next)}}
+ function back(){while(moved.length){const m=moved.pop();try{if(m.next&&m.next.parentNode===m.parent)m.parent.insertBefore(m.el,m.next);else m.parent.appendChild(m.el)}catch(e){}}}
  function close(){back();ov.classList.remove('on');try{drawWheel(rlState().angle||0)}catch(e){}}
  document.getElementById('rbX').onclick=close;
  new MutationObserver(()=>{if(!ov.classList.contains('on')&&moved.length){back();try{drawWheel(rlState().angle||0)}catch(e){}}}).observe(ov,{attributes:true,attributeFilter:['class']});
  document.addEventListener('keydown',e=>{if(ov.classList.contains('on')&&e.key==='Escape')close()});
- window.openRoulBig=function(n){
+ window.openRoulBig=function(n){back();
   if(ov.classList.contains('on'))back();
   const W=document.getElementById('rbWheel'),S=document.getElementById('rbSide');
   take('wheel',W);take('rlN',S);take('rlSpin',S);take('rlResult',S);
