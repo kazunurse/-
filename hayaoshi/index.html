@@ -233,7 +233,7 @@ details.more summary{cursor:pointer;color:var(--blue);font-size:15px;font-weight
 .stp:active,.stp.sent{transform:translateY(2px);border-bottom-width:2px;border-color:var(--blue);color:var(--blue)}
 .stamp{position:fixed;bottom:-60px;z-index:80;display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:980px;padding:5px 16px 5px 5px;font-size:20px;font-weight:800;pointer-events:none;animation:stampup 3.4s cubic-bezier(.2,.7,.3,1) forwards;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .stamp .av{width:38px;height:38px}
-@keyframes stampup{0%{transform:translateY(0) scale(.7);opacity:0}12%{opacity:1;transform:translateY(-120px)}80%{opacity:1}100%{transform:translateY(-34vh);opacity:0}}
+@keyframes stampup{0%{transform:translateY(0) scale(.7);opacity:0}12%{opacity:1;transform:translateY(-120px)}80%{opacity:1}100%{transform:translateY(-22vh);opacity:0}}
 .snd{margin-left:10px;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:800;background:#fff;color:var(--ink)}
 .snd.off{color:var(--sub)}
 
@@ -388,6 +388,7 @@ details.more summary,.vlink .arrow{color:var(--P)}
 .choice.ok{border-color:var(--OK)!important}.choice.ng{border-color:var(--NG)!important}
 .dist .choice:not(.ok){background-image:linear-gradient(90deg,rgba(31,95,74,.10) var(--p),transparent var(--p))}
 .choice.gone{background:#f4f1ea!important;color:#bdb6a8!important;border-color:var(--LN)!important}.choice.gone .n{background:#ddd7cb}
+.hostq .choices.reveal{grid-template-columns:1fr;gap:8px}.hostq .choices.reveal .choice{min-height:0;padding:12px 18px;font-size:19px}.hostq .choices.reveal .choice .n{width:36px;height:36px;font-size:17px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -529,14 +530,14 @@ const ITEMS={
   double:{n:'ダブル',d:'この問題の点数2倍（間違えると −40）',c:'#ffd60a'},
   shield:{n:'シールド',d:'間違えても減点なし・連続正解が切れない',c:'#30d158'}
 };
-function itemTag(it){const S={fifty:'50:50',double:'×2',shield:'盾'};return it&&ITEMS[it]?`<span class="itm" title="${ITEMS[it].n}">${S[it]}</span>`:''}
+function itemTag(it){const S={fifty:'50:50',double:'倍',shield:'盾'};return it&&ITEMS[it]?`<span class="itm" title="${ITEMS[it].n}">${S[it]}</span>`:''}
 // 50:50で消す×の選択肢（問題ごとに全員同じ）
 function fiftyOf(q){const w=q.ch.map((_,i)=>i).filter(i=>i!==q.a);let h=0;for(const ch of String(q.id))h=(h*31+ch.charCodeAt(0))>>>0;const out=[];const n=Math.min(2,w.length-1);while(out.length<n){out.push(w.splice(h%w.length,1)[0]);h=(h*7+3)>>>0}return out}
 // スタンプ
 const STAMPS=['ナイス！','おしい！','くやしい','天才','まじか','がんばれ'];
 function stampBar(){return P&&P.room?`<div class="stamps">${STAMPS.map(t=>`<button class="stp" data-t="${t}">${t}</button>`).join('')}</div>`:''}
 function bindStamps(){document.querySelectorAll('.stp').forEach(b=>b.onclick=()=>{const now=Date.now();if(P._stT&&now-P._stT<1500)return toast('少し待ってね');P._stT=now;P.me.st=[now,b.dataset.t];SE.tap();b.classList.add('sent');setTimeout(()=>b.classList.remove('sent'),600);playerSend()})}
-function floatStamp(p,text){const el=document.createElement('div');el.className='stamp';el.style.left=(64+Math.random()*24)+'vw';el.innerHTML=`${av(p.chara)}<span>${esc(text)}</span>`;document.body.appendChild(el);beep(1320,.05,'sine',.05);setTimeout(()=>el.remove(),3600)}
+function floatStamp(p,text){const el=document.createElement('div');el.className='stamp';el.style.left=(66+Math.random()*18)+'vw';el.style.bottom='20vh';el.innerHTML=`${av(p.chara)}<span>${esc(text)}</span>`;document.body.appendChild(el);beep(1320,.05,'sine',.05);setTimeout(()=>el.remove(),3600)}
 function flashBg(ok){const el=document.createElement('div');el.className='flashbg '+(ok?'ok':'ng');document.body.appendChild(el);setTimeout(()=>el.remove(),1300)}
 function sndBtn(){const b=$('#snd');if(!b)return;b.textContent=BGM.on?'♪ BGM ON':'♪ BGM OFF';b.classList.toggle('off',!BGM.on);b.onclick=()=>{const was=BGM.mode;BGM.toggle();sndBtn();if(BGM.on&&H&&was==null)BGM.start(H.phase==='q'?'q':'lobby');else if(BGM.on&&P&&P.solo)BGM.start('q')}}
 
@@ -611,7 +612,9 @@ function makeWhy(q,preferIdx){
   if(others.length<2){const pool=shuffle(QUESTIONS.filter(x=>x.c===q.c&&x.id!==q.id));for(const p of pool){if(others.length>=2)break;others.push(...uniq([p.r[(p.a+1)%p.r.length]]))}}
   others=shuffle(others).slice(0,2);
   const opts=shuffle([{t:q.r[target],ok:1},...others.map(t=>({t,ok:0}))]);
-  return {target,opts:opts.map(o=>o.t),ans:opts.findIndex(o=>o.ok)};
+  // 正しい理由に選択肢の言葉そのものが入っていると答えがばれるので、全部の文で「〇〇」に伏せる
+  const word=String(q.ch[target]).replace(/[。、\s]/g,'');const hide=t=>word.length>=2?String(t).split(word).join('〇〇'):t;
+  return {target,opts:opts.map(o=>hide(o.t)),ans:opts.findIndex(o=>o.ok)};
 }
 function explainTabs(q,id){
   return `<div class="tabs" id="${id}">${q.ch.map((c,i)=>`<button class="tab ${i===q.a?'on':''}" data-i="${i}">${NUM[i]} ${i===q.a?'○':'×'}<span class="tlong"> ${esc(c.length>8?c.slice(0,8)+'…':c)}</span></button>`).join('')}</div>
@@ -843,7 +846,7 @@ function renderHostEnd(){
    <div class="row" style="margin-top:26px;justify-content:center"><img src="${IMG.kazu.good}" style="width:130px" alt=""><div class="bubble" style="text-align:left">おつかれさまでした。<br>間違えた問題は、おすすめ動画で復習を。</div></div>
    <div class="sec" style="text-align:left;max-width:760px;margin:30px auto 0">ふりかえり（正解率の低い順）</div><div style="max-width:760px;margin:0 auto">${reviewList()}</div>
    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn np" id="again">同じメンバーでもう一度</button><button class="btn" id="home">終了</button></div></div>`;
-  BGM.stop();SE.drum();setTimeout(()=>{SE.fanfare();confetti(140)},2300);setTimeout(()=>BGM.start('lobby'),5000);bindReview();
+  BGM.stop();SE.drum();setTimeout(()=>{SE.fanfare();confetti(60)},2300);setTimeout(()=>BGM.start('lobby'),5000);bindReview();
   $('#again').onclick=()=>{H._lobbySig=null;H.stage=null;H.mult=1;H.streak={};H.stat={};H.titles=null;H.prevScores=null;H.qs=shuffle(QUESTIONS).slice(0,H.qs.length).map(q=>q.id);H.qi=-1;H.phase='lobby';for(const k in H.scores)H.scores[k]=0;hostPush();renderHost()};
   $('#home').onclick=()=>{H=null;BGM.stop();title()};
 }
@@ -950,7 +953,7 @@ function playerReveal(s){
   const tot=s.scores[P.id]||0;P._rv=qi;
   app.innerHTML=`<div class="card" id="prc"><div class="result-big ${ok?'ok':'ng'}">${answered?(ok?'正解！':'不正解'):'時間切れ'}</div>
    ${ok&&combo>=2?`<div class="center" style="margin-top:6px">${comboHTML(combo,true)}</div>`:''}
-   <div class="gainbig ${gain<0?'m':''}" id="gainN">0</div>
+   <div class="gainbig ${gain<0?'m':''}" id="gainN">0</div>${gain===0&&bd.some(x=>typeof x[1]==='number'&&x[1]<0)?'<div class="center muted">0点より下がりません</div>':''}
    ${bdHTML(bd,mult)}
    <div class="total">合計 <b id="totN">${tot-gain}</b> 点</div>
    ${(()=>{const l=Object.entries(s.scores);if(P.solo||l.length<2||!(P.id in s.scores))return'';const me=s.scores[P.id]||0;const r=rankNo(s.scores,P.id);const above=l.map(x=>x[1]).filter(v=>v>me);const same=l.filter(x=>x[1]===me).length>1;return `<div class="myrank">いま <b>${r}位</b>${same?'（同点あり）':''} / ${l.length}人${above.length?`　ひとつ上まで あと${Math.min(...above)-me}点`:'　トップ'}</div>`})()}
@@ -967,7 +970,7 @@ function playerReveal(s){
    ${videoLinks(q)}</details>
    ${P.solo?`<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn coral big" id="soloNext">${qi+1>=s.total?'結果を見る':'次の問題'}</button></div>`:''}</div>`;
   bindTabs(q,'tabP');
-  countUp($('#gainN'),0,gain,800,v=>(v>0?'+':'')+v);countUp($('#totN'),tot-gain,tot,900);
+  countUp($('#gainN'),0,gain,800,v=>v>0?'+'+v:v<0?String(v):'±0');countUp($('#totN'),tot-gain,tot,900);
   flashBg(ok);bindStamps();
   if(ok){SE.ok();confetti(45);if(combo>=2)setTimeout(SE.combo,350)}else{SE.ng();shake($('#prc'))}
   if(P.solo)$('#soloNext').onclick=e=>{e.currentTarget.disabled=true;soloStep()};
