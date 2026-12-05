@@ -971,7 +971,7 @@ function playerQuestion(q,qi,total,t,onAnswer,onTimeout){
   const end=Date.now()+t*1000;clearInterval(P.tm);
   P.tm=setInterval(()=>{const l=Math.max(0,end-Date.now());setRing(l,t*1000);if(l<=0){clearInterval(P.tm);if(!done){done=true;document.querySelectorAll('#chs .choice').forEach(x=>x.disabled=true);$('#chs')&&$('#chs').classList.add('locked');$('#st')&&($('#st').textContent='時間切れ…');onTimeout&&onTimeout()}}},200);
   document.querySelectorAll('#chs .choice').forEach(b=>b.onclick=()=>{
-    if(done||b.disabled)return;done=true;clearInterval(P.tm);document.querySelectorAll('#items .ib').forEach(x=>x.disabled=true);const ms=Math.round(performance.now()-t0);SE.tap();
+    if(done||b.disabled)return;done=true;if(!P.room)clearInterval(P.tm);document.querySelectorAll('#items .ib').forEach(x=>x.disabled=true);const ms=Math.round(performance.now()-t0);SE.tap();
     b.classList.add('picked');$('#chs').classList.add('locked');document.querySelectorAll('#chs .choice').forEach(x=>x.disabled=true);
     $('#st').innerHTML=`<span class="lock">回答しました　<b>${(ms/1000).toFixed(2)}</b>秒</span>`;onAnswer(+b.dataset.i,ms)});
 }
