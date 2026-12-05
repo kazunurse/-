@@ -389,6 +389,13 @@ details.more summary,.vlink .arrow{color:var(--P)}
 .dist .choice:not(.ok){background-image:linear-gradient(90deg,rgba(31,95,74,.10) var(--p),transparent var(--p))}
 .choice.gone{background:#f4f1ea!important;color:#bdb6a8!important;border-color:var(--LN)!important}.choice.gone .n{background:#ddd7cb}
 .hostq .choices.reveal{grid-template-columns:1fr;gap:8px}.hostq .choices.reveal .choice{min-height:0;padding:12px 18px;font-size:19px}.hostq .choices.reveal .choice .n{width:36px;height:36px;font-size:17px}
+.cd .lab{font-size:34px;color:#fff;top:20%;letter-spacing:.04em}.cd .lab:first-line{color:var(--A)}
+.phone .cd .lab{font-size:22px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--LN);background:#fff;border-radius:10px;padding:9px 16px;font-size:16px;font-weight:700;color:var(--INK);box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.seg button.on{background:var(--P);border-color:var(--P);color:#fff;box-shadow:0 2px 0 var(--Pd)}
+.settings{grid-template-columns:150px 1fr;row-gap:6px}.settings>*{padding:10px 0;border-bottom:none!important}
+.settings select{border:1px solid var(--LN);border-radius:10px;padding:9px 12px;background:#fff;color:var(--INK)}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -483,7 +490,7 @@ function progHTML(qi,total){if(total>20)return '';let s='';for(let i=0;i<total;i
 function comboHTML(n,big){return n>=2?`<span class="combo ${big?'big':''}">${n}連続正解</span>`:''}
 function comboBonus(n){return n>=2?Math.min(50,(n-1)*10):0}
 function bdHTML(bd,mult){if(!bd||!bd.length)return '';return `<div class="bd">${bd.map(([l,v],i)=>`<span class="${typeof v==='string'||v===0?'x':v<0?'m':'p'}" style="animation-delay:${.15+i*.12}s">${esc(l)}${v===0?'':' '+(typeof v==='number'&&v>0?'+':'')+v}</span>`).join('')}${mult===2?`<span class="x" style="animation-delay:${.15+bd.length*.12}s">ラスト ×2</span>`:''}</div>`}
-const RULES=`<div class="rules"><span>正解<b>+100</b></span><span>早押し<b>最大+50</b></span><span>連続正解<b>+10〜50</b></span><span>なぜ×？<b>+50</b></span><span>ラスト問題<b class="y">×2</b></span><span>お手つき<b class="m">−20</b></span></div>`;
+const RULES=`<div class="rules"><span>正解<b>+100</b></span><span>早押し<b>最大+50</b></span><span>連続正解<b>+10〜50</b></span><span>なぜ×？<b>+50</b></span><span>ラスト問題<b class="y">×2</b></span><span>お手つき<b class="m">−20</b></span><span>アイテム<b>50:50・ダブル・シールド 各1回</b></span></div>`;
 // 称号（対戦の最後に配る）
 function calcTitles(){
   const st=H.stat||{};const ks=Object.keys(H.players);const out={};const give=(k,t,d)=>{(out[k]=out[k]||[]).push([t,d])};
@@ -645,6 +652,9 @@ function hostSetup(){
    </div>
    <div class="row" style="margin-top:28px"><button class="btn np big" id="go">部屋をつくる</button><button class="btn" id="back">もどる</button></div>
    <p class="muted" style="margin-top:16px">接続：${params.get('net')==='local'?'このブラウザ内（テスト用）':'インターネット（ビジキャンと同じ連動サーバー）'}</p></div>`;
+  ['sN','sT','sW'].forEach(id=>{const sel=$('#'+id);sel.classList.add('hide');const box=document.createElement('div');box.className='seg';
+    [...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent.replace('（おためし）','');if(o.selected)b.classList.add('on');b.onclick=()=>{sel.value=o.value;box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));SE.tap()};box.appendChild(b)});
+    sel.after(box)});
   $('#back').onclick=title;
   $('#go').onclick=()=>{
     const n=Math.max(1,+$('#sN').value||10),c=$('#sC').value;
@@ -686,7 +696,7 @@ async function hostPoll(){
     for(const it of r.items){if(!it.key.startsWith('p_'))continue;let p;try{p=JSON.parse(it.json)}catch(e){continue}
       const id=it.key.slice(2);const old=H.players[id];
       if(!old||JSON.stringify(old)!==it.json){
-        if(p.st&&(!old||!old.st||old.st[0]!==p.st[0])&&Date.now()-p.st[0]<15000&&H.phase!=='lobby')floatStamp(p,p.st[1]);
+        if(p.st&&(!old||!old.st||old.st[0]!==p.st[0])&&Date.now()-p.st[0]<15000)floatStamp(p,p.st[1]);
         H.players[id]=p;changed=true;if(!(id in H.scores))H.scores[id]=0;if(!old&&H.phase==='lobby'){SE.tap()}}}
     if(changed){onPlayers();if(H.phase==='q'||H.phase==='why'||H.phase==='lobby')hostPush()}
   }
@@ -729,7 +739,7 @@ function hostNext(){
   if(nq>=H.qs.length){H.qi=nq;H.titles=calcTitles();H.phase='end';hostPush();return renderHostEnd()}
   const mult=(H.qs.length>=3&&nq===H.qs.length-1)?2:1;
   if(mult===2&&!H.stage){BGM.stop();H.stage='last';H.phase='last';H.nq=nq;hostPush();lastCall();setTimeout(()=>hostNext(),2800);return}
-  if(H.stage!=='count'){BGM.stop();H.stage='count';H.phase='count';H.nq=nq;hostPush();countdown(`第${nq+1}問`,()=>hostNext());return}
+  if(H.stage!=='count'){BGM.stop();H.stage='count';H.phase='count';H.nq=nq;hostPush();const nqq=QUESTIONS.find(x=>x.id===H.qs[nq]);countdown(`第${nq+1}問　${nqq?nqq.c:''}`,()=>hostNext());return}
   H.stage=null;clearOverlays();
   H.qi=nq;H._allIn=false;H._allWhy=false;H.whyQ=null;H.res=null;H._buzzN=0;H.mult=mult;
   H.phase='q';H.qStart=Date.now();hostPush();BGM.start('q');
