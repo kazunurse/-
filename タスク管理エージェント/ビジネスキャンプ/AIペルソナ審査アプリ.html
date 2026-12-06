@@ -1509,6 +1509,13 @@ html.kidMode body>#kPres.on{display:flex!important}
 
 /* v61 */
 #kid .gSpot.shut .gpTop,#kid .gSpot.shut .gpChips{display:none}#kid .gSpot .gpOpen{display:none}#kid .gSpot.shut .gpOpen{display:inline-block;background:#fff!important}
+
+/* v62 */
+#kid .jpPick{min-width:0;max-width:100%;overflow:hidden}#kid .jpScroll{width:100%;max-width:calc(100vw - 48px);box-sizing:border-box;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:2px 4px 8px}
+#kid .jpScroll .jpGrid{width:560px;max-width:none}
+#kid .jpScroll .jpGrid .jpT{font-size:12px!important;min-height:36px!important}
+#kid .jpScroll .jpGrid .jpT.l3{font-size:10.5px!important}
+#kArr .arNote{font-size:.72rem;color:#86868b;margin:-4px 0 6px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -2015,10 +2022,10 @@ function hint(t,info,stage,rows){
  // rows: 全ペルソナ×このツアーのスコア
  const out=[];
  const fit=rows.filter(x=>x.sc.interest>=0.55);
- if(rows.length&&fit.length<20)out.push('好みが合う人が少なめ。タイトルや観光スポットに「自然」「グルメ」「温泉」などの言葉を入れてみよう');
- if(stage>=2){const hi=rows.filter(x=>x.sc.interest>=0.5&&x.sc.price<0.4).length;if(hi>=10)out.push('気に入ったのに値段が高いと感じた人が'+hi+'人。値段を下げるのも手');}
- if(stage>=5&&!t.ad){const un=rows.filter(x=>!x.sc.aware&&x.sc.interest>=0.5).length;if(un>=10)out.push('好みが合うのに知らなかった人が'+un+'人。広告を出すと届く人が増える');}
- if(!out.length)out.push('バランスがよい。このまま磨こう');
+ if(rows.length&&fit.length<20)out.push('すきな ものが あう 人が すくなめ。タイトルや 観光スポットに「自然」「グルメ」「温泉」などの ことばを 入れて みよう');
+ if(stage>=2){const hi=rows.filter(x=>x.sc.interest>=0.5&&x.sc.price<0.4).length;if(hi>=10)out.push('いいなと 思ったのに「高い」と 思った 人が '+hi+'人。値段を 下げるのも 作戦だよ');}
+ if(stage>=5&&!t.ad){const un=rows.filter(x=>!x.sc.aware&&x.sc.interest>=0.5).length;if(un>=10)out.push('すきなのに ツアーを 知らなかった 人が '+un+'人。広告を 出すと 知って もらえるよ');}
+ if(!out.length)out.push('バランス ばっちり！ このまま みがこう');
  return out;
 }
 
@@ -4611,7 +4618,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div>'+(st>=3?'<div class="kChgNote"><b>値段・タイトル・キャッチコピーは 毎回 かえて いいよ</b>かえると お客さんの 数が どう かわるか 見てみよう！</div>':'')+'<div id="kSend" class="sub"></div></div>'+f2.split('<!--A2-->')[0]+ad+(f2.split('<!--A2-->')[1]||'')+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v61</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v62</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4632,8 +4639,8 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const box=document.getElementById('kRes');
    const allRk=(function(){const R=host.res||{};const nm=id=>{const p=(host.players||[]).find(x=>x.id===id);return p?p.name:''};const L=Object.keys(R).filter(id=>R[id]&&R[id].rank).sort((a,b)=>R[a].rank-R[b].rank);return L.length?'<div class="kQ">みんなの 順位（ぜんたい＝いまの お金）</div><div class="kAll">'+L.map(id=>'<div class="'+(id===me.id?'me':'')+'"><b>'+R[id].rank+'位</b><span>'+esc(nm(id))+' 社長</span><em>'+R[id].coin+'万'+(R[id].crank?'<small> 今回'+R[id].crank+'位</small>':'')+'</em></div>').join('')+'</div>':''})();
    if(box){if(!r||!r.k)box.innerHTML='<h3>けっか</h3><div class="sub">先生が「お客さん 100人に 見せる」を 押すと、ここに けっかが 出るよ。</div>'+allRk;
-    else box.innerHTML='<h3>'+r.k+'回目の けっか</h3><div class="kNums"><div>来てくれた お客さん<b>'+r.count+'</b>人</div><div>売上<b>'+r.rev+'</b>万円</div><div>今回の 順位<b>'+(r.crank||'-')+'</b>位</div><div>ぜんたいの 順位<b>'+r.rank+'</b>位</div></div>'+allRk+
-     ((r.voices||[]).length?'<div class="kQ">お客さんの 声（タップすると しゃべるよ）</div>'+r.voices.map((v,i)=>'<div class="kVoice" data-v="'+i+'"><i class="gIcon av fi '+v.ic+'"></i><div><div class="sub">'+esc(v.who)+'</div>'+esc(v.t)+'</div></div>').join(''):'')+
+    else box.innerHTML='<h3>'+r.k+'回目の けっか</h3><div class="kNums"><div>来てくれた お客さん<b>'+r.count+'</b>人</div><div>もらえた お金<b>'+r.rev+'</b>万円</div><div>今回の 順位<b>'+(r.crank||'-')+'</b>位</div><div>ぜんたいの 順位<b>'+r.rank+'</b>位</div></div>'+allRk+
+     ((r.voices||[]).length?'<div class="kQ">お客さんの 声</div>'+r.voices.map((v,i)=>'<div class="kVoice" data-v="'+i+'"><i class="gIcon av fi '+v.ic+'"></i><div><div class="sub">'+esc(v.who)+'</div>「'+esc((String(v.t||'').split('。')[0]||'').slice(0,40))+'」</div></div>').join(''):'')+
      ((r.hints||[]).length?'<div class="kQ">つぎは こうしたら もっと 売れる！</div><ul>'+r.hints.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>':'');
     box.querySelectorAll('.kVoice').forEach(el=>el.onclick=()=>{const v=r.voices[+el.dataset.v];window.v18speak&&v18speak(v.t,{id:v.who,age:v.a,gender:v.g})})}
    const ro=document.getElementById('kRevOut');const rvw=r&&r.reviews&&me.adId&&r.reviews[me.adId];
@@ -6031,7 +6038,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  function tiles(cell){return Object.keys(T).map(p=>{const t=T[p];const reg=(typeof REGION_OF!=='undefined'&&REGION_OF[p])||'';return cell(p,'grid-column:'+(t[0]+1)+' / span '+(t[2]||1)+';grid-row:'+(t[1]+1)+' / span '+(t[3]||1)+';background:'+(RC[reg]||'#eee'))}).join('')}
  /* スマホ：えらぶ 地図 */
  window.__jpMap=function(sel,used,w){used=used||[];
-  return '<div class="jpPick"><div class="jpHint">地図を タップして えらべるよ'+(sel?'　→ <b>'+esc(sel)+'</b>':'')+'</div><div class="jpGrid">'+tiles((p,st)=>{const u=used.includes(p)&&p!==sel;return '<button type="button" class="jpT'+(p===sel?' on':'')+(u?' used':'')+(p.length>=3?' l3':'')+(p==='京都'?' kyo':'')+'" data-p="'+p+'" data-w="'+w+'" style="'+st+'"'+(u?' disabled':'')+'>'+p+'</button>'})+'</div><div class="jpLeg"><span class="kyo">★</span>京都＝出発　<span class="u">■</span>もう えらばれた</div></div>'};
+  return '<div class="jpPick"><div class="jpHint">地図を タップして えらべるよ（よこに うごかせる）'+(sel?'　→ <b>'+esc(sel)+'</b>':'')+'</div><div class="jpScroll"><div class="jpGrid">'+tiles((p,st)=>{const u=used.includes(p)&&p!==sel;return '<button type="button" class="jpT'+(p===sel?' on':'')+(u?' used':'')+(p.length>=3?' l3':'')+(p==='京都'?' kyo':'')+'" data-p="'+p+'" data-w="'+w+'" style="'+st+'"'+(u?' disabled':'')+'>'+p+'</button>'})+'</div></div><div class="jpLeg"><span class="kyo">★</span>京都＝出発　<span class="u">■</span>もう えらばれた</div></div>'};
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#kid .jpT[data-p]');if(!b||b.disabled)return;const K=window.__kid;if(!K)return;const me=K.me;const p=b.dataset.p;
   if(b.dataset.w==='2'){me.t2=me.t2||{};if(me.t2.dest===p)return;me.t2.dest=p}else{if(me.dest===p)return;me.dest=p}
   try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}K.saveMe();K.send();K.draw()});
@@ -6553,7 +6560,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   const n=r.count||0,per=n?Math.round(r.rev/n*10)/10:0,lv=lvOf(r.coin),show=Math.min(n,14);
   const vs=(r.voices||[]);const upN=(me.prevRk&&r.rank<me.prevRk)?me.prevRk-r.rank:0,isBest=me.bestRev!==undefined&&r.rev>me.bestRev;me.prevRk=r.rank;me.bestRev=Math.max(me.bestRev||0,r.rev||0);K.saveMe();
   o.innerHTML='<div class="arBox"><div class="arT">'+r.k+'回目の けっか！'+(r.k<=2?'<small style="display:block;font-size:.8rem;color:#86868b">（れんしゅう ラウンド：順位は 気に しなくて OK）</small>':'')+'</div><div class="arStage"><div class="arRoad"></div>'+shop(lv)+'<div class="arPeople" id="arP"></div><div class="arBub" id="arBub"></div></div>'+
-   '<div class="arNums"><div><small>来た お客さん</small><b id="arN">0</b>人</div><div><small>売上</small><b id="arR">0</b>万円</div></div><div class="arEnd" id="arEnd"></div><button id="arOk" class="arOk">スキップ</button></div>';
+   '<div class="arNums"><div><small>来た お客さん</small><b id="arN">0</b>人</div><div><small>もらえた お金</small><b id="arR">0</b>万円</div></div><div class="arNote">お客さん × 値段 を、ゲームでは 小さく して お金に しているよ（たくさん 来るほど、高いほど ふえる）</div><div class="arEnd" id="arEnd"></div><button id="arOk" class="arOk">スキップ</button></div>';
   o.classList.add('on');
   let i=0,stop=false;const P=document.getElementById('arP'),N=document.getElementById('arN'),R=document.getElementById('arR'),B=document.getElementById('arBub');
   const fin=()=>{stop=true;N.textContent=n;R.textContent=r.rev;const ok=document.getElementById('arOk');ok.textContent='OK';
@@ -6838,6 +6845,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   const z=d.pres;if(!z){o.classList.remove('on');return}
   const mine=z.id===me.id;const h=mine?'<div class="kpB"><div class="kpT">きみの ばん！</div><div class="kpQ">ツアーを しょうかいしよう<br><small>① だれに？ ② なにが いい？ ③ いくら？ ④ いまだけ！</small></div><div class="kpTour">'+esc(me.dest||'')+(me.title?'「'+esc(me.title)+'」':'')+'<br>'+esc(me.copy||'')+'</div><div class="kpN">'+(z.run?z.left+' びょう':'先生の 合図で スタート')+'</div></div>':'<div class="kpB small">ツアー 発表タイム！ 前を 見て、しっかり 聞こう</div>';
   if(o.dataset.h!==h){o.dataset.h=h;o.innerHTML=h}o.classList.add('on');o.classList.toggle('mine',mine)});
+})();
+
+/* ===== v62：スマホの 地図は えらんだ 県（なければ まんなか）が 見える 位置から ===== */
+(function(){
+ const fix=()=>{document.querySelectorAll('#kid .jpScroll').forEach(sc=>{if(sc.dataset.sc)return;sc.dataset.sc=1;const on=sc.querySelector('.jpT.on');if(on){sc.scrollLeft=Math.max(0,on.offsetLeft-sc.clientWidth/2+on.offsetWidth/2)}else sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2})};
+ let t=null;try{new MutationObserver(()=>{clearTimeout(t);t=setTimeout(fix,50)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();
 </script>
 </body>
