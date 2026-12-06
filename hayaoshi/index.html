@@ -429,6 +429,41 @@ details.qrbox{margin-top:14px}details.qrbox summary{cursor:pointer;color:var(--P
 .bossinfo{flex:1;min-width:0}.bossinfo .bn{font-weight:800;font-size:18px}.bossinfo .bn b{color:var(--A)}
 .hp{height:16px;border-radius:9px;background:var(--SIDE);overflow:hidden;margin:8px 0 6px}.hp i{display:block;height:100%;background:#b5543c;border-radius:9px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .hpn{font-size:14px;color:var(--SUB);font-variant-numeric:tabular-nums}.hpn b{color:var(--INK)}.hpn .dm{color:#b5543c;font-weight:800}
+/* v1.5 ボスの動き（昔のアニメ風：いつもはずむ・コマ送り・ため→ドン→はね返り） */
+.bossbox .boss,.bmimg{transform-origin:50% 100%;animation:bBounce .9s steps(6) infinite}
+.boss.hurt{animation:bBounce .9s steps(6) infinite}
+@keyframes bBounce{0%,100%{transform:translateY(0) scale(1.07,.92) rotate(-2deg)}30%{transform:translateY(-12px) scale(.94,1.08) rotate(2deg)}55%{transform:translateY(-16px) scale(.96,1.05) rotate(3deg)}80%{transform:translateY(-4px) scale(1.02,.98) rotate(-1deg)}}
+.bossbox .boss.b-wind{animation:bWind .25s ease-out forwards}
+@keyframes bWind{to{transform:scale(1.15,.82) rotate(-6deg)}}
+.bossbox .boss.b-hit{animation:bHit .8s cubic-bezier(.2,.9,.3,1.4) forwards}
+@keyframes bHit{0%{transform:scale(1.15,.82)}8%{transform:translateX(22px) rotate(12deg) scale(.8,1.2);filter:brightness(2.6) saturate(0)}22%{transform:translateX(-12px) rotate(-8deg) scale(1.1,.92);filter:brightness(1.3)}40%{transform:translateX(7px) rotate(4deg) scale(.96,1.05);filter:none}60%{transform:translateX(-3px) rotate(-1deg)}100%{transform:none}}
+.bossbox .boss.b-down{animation:bDown 1.1s cubic-bezier(.5,0,.5,1) forwards}
+@keyframes bDown{0%{transform:none}20%{transform:scale(1.3,.65)}45%{transform:translateY(-14px) scale(.88,1.15)}100%{transform:translateY(18px) rotate(-16deg) scale(1.05,.8);opacity:.55;filter:grayscale(1)}}
+.bossbox .boss.b-heal{animation:bHeal .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bHeal{0%{transform:none}25%{transform:scale(1.15,.85)}50%{transform:translateY(-26px) scale(.9,1.14) rotate(6deg)}75%{transform:scale(1.08,.92)}100%{transform:none}}
+.bmimg.b-charge{animation:bCharge .4s steps(4) forwards}
+@keyframes bCharge{to{transform:translateX(12px) rotate(12deg) scale(1.15,.8)}}
+.bmimg.b-strike{animation:bStrike .7s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes bStrike{0%{transform:translateX(12px) rotate(12deg) scale(1.15,.8)}18%{transform:translateX(-50px) rotate(-14deg) scale(1.6,1.45)}45%{transform:translateX(-30px) rotate(-6deg) scale(1.3,1.25)}100%{transform:none}}
+.bmimg.b-taunt{animation:bTaunt .8s steps(8)}
+@keyframes bTaunt{0%,100%{transform:none}25%{transform:rotate(-10deg) scale(1.1,.9)}50%{transform:rotate(10deg) scale(.92,1.1) translateY(-8px)}75%{transform:rotate(-6deg)}}
+.fx{position:fixed;pointer-events:none;z-index:60}
+.fx-slash{height:8px;border-radius:8px;background:linear-gradient(90deg,transparent,#fff 30%,var(--A) 70%,transparent);box-shadow:0 0 14px rgba(255,255,255,.9);animation:fxSlash .38s ease-out forwards}
+@keyframes fxSlash{0%{clip-path:inset(0 100% 0 0)}55%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 70%);opacity:0}}
+.fx-ring{border:4px solid var(--A);border-radius:50%;animation:fxRing .5s ease-out forwards}
+@keyframes fxRing{from{transform:translate(-50%,-50%) scale(.2);opacity:1}to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+.fx-spark{width:9px;height:9px;border-radius:50%;background:var(--A);animation:fxSpark .6s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes fxSpark{from{transform:translate(-50%,-50%);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.3);opacity:0}}
+.fx-num{font-weight:900;font-size:44px;color:#b5543c;-webkit-text-stroke:2px #fff;paint-order:stroke;font-variant-numeric:tabular-nums;white-space:nowrap;animation:fxNum 1.5s cubic-bezier(.2,1.4,.4,1) forwards}
+.fx-num.heal{color:var(--OK)}
+@keyframes fxNum{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}18%{transform:translate(-50%,-70%) scale(1.35);opacity:1}32%{transform:translate(-50%,-62%) scale(1)}75%{transform:translate(-50%,-110%);opacity:1}100%{transform:translate(-50%,-140%);opacity:0}}
+.fx-claw{height:10px;border-radius:10px;background:#b5543c;transform-origin:0 50%;animation:fxClaw .6s ease-out forwards}
+@keyframes fxClaw{0%{clip-path:inset(0 100% 0 0);opacity:.85}40%{clip-path:inset(0 0 0 0);opacity:.85}100%{clip-path:inset(0 0 0 0);opacity:0}}
+.fx-say{background:var(--INK);color:#fff;font-weight:800;font-size:15px;padding:6px 14px;border-radius:999px;white-space:nowrap;animation:fxSay 1.3s steps(10) forwards}
+@keyframes fxSay{0%{transform:translate(-50%,0) scale(.6);opacity:0}15%{transform:translate(-50%,-6px) scale(1.05);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-16px);opacity:0}}
+.hit-shake{animation:hitShake .35s}
+@keyframes hitShake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}.bossbox .boss,.bmimg{animation:none!important}}
 .itemhelp{margin-top:16px;text-align:left;background:#fff;border:1px solid var(--LN);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.7}
 .itemhelp ul{margin:6px 0;padding-left:18px}.itemhelp p{margin:4px 0 0;color:var(--SUB)}
 @media (prefers-reduced-motion:reduce){.boss.hurt{animation:none}.hp i{transition:none}}
@@ -610,7 +645,7 @@ function sndBtn(){const b=$('#snd');if(!b)return;b.textContent=BGM.on?'♪ BGM O
 // 使い方
 // ====== v1.4.2 ご意見・不具合（早押しバトル専用のGoogleフォーム→スプレッドシート「国試早押しバトル ご意見・不具合（回答）」） ======
 const BUG_URL='https://docs.google.com/forms/d/e/1FAIpQLScHN_k_Pzl2g-BrWz_oLloiIk6u5ZJAbwayfbWna_f5l9ETBQ/formResponse';
-const APP_VER='v1.4.2';
+const APP_VER='v1.5';
 function bugWhere(){try{if(H){const q=H.qi>=0&&H.qs[H.qi]?QUESTIONS.find(x=>x.id===H.qs[H.qi]):null;return `司会・${H.phase}・部屋${H.room}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}if(P){const S=P.solo,q=S&&S.qs&&S.qs[S.i];return `${S?'ひとり練習':'参加'}${P.room?'・部屋'+P.room:''}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}}catch(e){}return 'タイトル'}
 function bugForm(){
   const el=document.createElement('div');el.className='modal';
@@ -842,6 +877,26 @@ function bossSVG(hurt,down){if(BOSS_IMG.n.startsWith('data:'))return `<img class
 function bossHTML(b,dmg){if(!b||!b.max)return'';const pc=Math.max(0,b.hp)/b.max*100,pp=Math.max(0,b.prev)/b.max*100;
   return `<div class="bossbox">${bossSVG(dmg>0||b.hp<=0,b.hp<=0)}<div class="bossinfo"><div class="bn">${BOSS_NAME}${b.hp<=0?'　<b>撃破！</b>':''}</div><div class="hp"><i class="hpfill" style="width:${pp}%" data-w="${pc}"></i></div><div class="hpn">HP <b>${Math.max(0,b.hp)}</b> / ${b.max}${dmg?`　<span class="dm">${dmg>0?'みんなで −'+dmg+' ダメージ':'ボスが '+(-dmg)+' 回復'}</span>`:''}</div></div></div>`}
 function bossMini(b){if(!b||!b.max)return'';const bi=BOSS_IMG.n.startsWith('data:')?`<img class="bmimg" src="${b.hp<=0?BOSS_IMG.d:b.hp<b.max/2?BOSS_IMG.h:BOSS_IMG.n}" alt="">`:'';return `<div class="bmini">${bi}<div class="bmt"><b>${BOSS_NAME}</b><span>HP ${Math.max(0,b.hp)} / ${b.max}</span></div><div class="hp"><i style="width:${Math.max(0,b.hp)/b.max*100}%"></i></div></div>`}
+function fxAt(cls,x,y,css,txt){const d=document.createElement('div');d.className='fx '+cls;d.style.left=x+'px';d.style.top=y+'px';if(css)for(const k in css)d.style.setProperty(k,css[k]);if(txt)d.textContent=txt;document.body.appendChild(d);setTimeout(()=>d.remove(),1700);return d}
+function bossCls(el,c,ms){if(!el)return;el.classList.remove('b-wind','b-hit','b-down','b-heal','b-charge','b-strike','b-taunt','hurt');void el.offsetWidth;el.classList.add(c);if(ms)setTimeout(()=>el.classList.remove(c),ms)}
+function cardShake(el){const c=el&&el.closest('.card');if(!c)return;c.classList.remove('hit-shake');void c.offsetWidth;c.classList.add('hit-shake')}
+function thud(){beep(110,.18,'square',.07);setTimeout(()=>beep(70,.22,'sine',.09),40)}
+// こちらの攻撃が当たる：ため→斬撃3本＋衝撃の輪＋火花→ボスがのけぞってはね返る→ダメージ数字が跳ねる
+function bossHitFX(dmg,down){const el=document.querySelector('.bossbox .boss');if(!el||!dmg)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  if(dmg<0){bossCls(el,'b-heal',900);fxAt('fx-num heal',cx,r.top+10,null,'+'+(-dmg));beep(660,.08);setTimeout(()=>beep(880,.1),90);return}
+  bossCls(el,'b-wind');
+  setTimeout(()=>{const w=r.width*1.5;[[-38,-.22],[-30,0],[-22,.22]].forEach(([deg,o],i)=>setTimeout(()=>fxAt('fx-slash',cx-w/2,cy+o*r.height,{width:w+'px',transform:`rotate(${deg}deg)`}),i*70));
+    fxAt('fx-ring',cx,cy,{width:r.width+'px',height:r.width+'px'});
+    for(let i=0;i<12;i++){const a=i/12*Math.PI*2,d=60+Math.random()*50;fxAt('fx-spark',cx,cy,{'--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d+'px'})}
+    bossCls(el,'b-hit',down?0:820);fxAt('fx-num',cx,r.top+r.height*.3,null,'−'+dmg);thud();cardShake(el);
+    if(down)setTimeout(()=>bossCls(el,'b-down'),850)},260)}
+// ボスの攻撃：問題が出たとき、ためてから問題に爪あとを入れる。そのあとは時々ちょうはつ
+const TAUNTS=['まだまだ！','かかってこい！','その答えでいいの？','ふふん'];
+function bossAttack(){const el=document.querySelector('.bmimg');if(!el)return;const tgt=document.querySelector('.qgrid > div');const r0=el.getBoundingClientRect();const qi=H.qi;
+  bossCls(el,'b-charge');fxAt('fx-say',r0.left+r0.width/2,r0.top-34,null,BOSS_NAME+'のこうげき！');
+  setTimeout(()=>{bossCls(el,'b-strike',720);thud();cardShake(el);if(!tgt)return;const r=tgt.getBoundingClientRect(),x=r.left+r.width*.5,y=r.top+30,w=Math.min(260,r.width*.4);
+    [0,1,2].forEach(i=>setTimeout(()=>fxAt('fx-claw',x+i*26,y+i*22,{width:w+'px',transform:'rotate(28deg)'}),i*60))},420);
+  clearInterval(bossAttack._t);bossAttack._t=setInterval(()=>{const e=document.querySelector('.bmimg');if(!e||H.phase!=='q'||H.qi!==qi)return clearInterval(bossAttack._t);const r=e.getBoundingClientRect();bossCls(e,'b-taunt',820);fxAt('fx-say',r.left+r.width/2,r.top-34,null,TAUNTS[rnd(TAUNTS.length)])},6500)}
 function bossAnim(){setTimeout(()=>document.querySelectorAll('.hpfill').forEach(f=>f.style.width=f.dataset.w+'%'),350)}
 function assignTeam(id){if(!H.nTeams||id in H.team)return;const c=Array(H.nTeams).fill(0);Object.keys(H.team).forEach(k=>{if(H.players[k])c[H.team[k]]++});const min=Math.min(...c);const pick=c.map((v,i)=>v===min?i:-1).filter(i=>i>=0);H.team[id]=pick[rnd(pick.length)]}
 function shuffleTeams(){H.team={};shuffle(Object.keys(H.players)).forEach((k,i)=>H.team[k]=i%H.nTeams)}
@@ -892,6 +947,7 @@ function hostNext(){
     <aside class="side">${ringHTML(H.t)}${bossMini(H.boss)}<div class="sec">押した順</div><div class="buzz" id="buzz"><div class="muted">まだ誰も押していません</div></div><button class="btn" id="skip" style="margin-top:auto">締め切る</button></aside></div></div>`;
   $('#skip').onclick=e=>{e.currentTarget.disabled=true;hostWhy()};
   runTimer(H.t,()=>H.phase==='q'&&hostWhy());
+  if(H.boss&&H.boss.max&&H.boss.hp>0)setTimeout(bossAttack,600);
 }
 let tmr=null;
 function runTimer(sec,done){clearInterval(tmr);const end=Date.now()+sec*1000;runTimer._l=null;
@@ -957,7 +1013,7 @@ function hostReveal(){
     ${hot.length?`<div class="sec">コンボ中</div><div class="fast">${hot.slice(0,4).map(([k,n])=>`<span class="f">${av(H.players[k].chara)}${esc(H.players[k].name)}<em>${comboHTML(n)}</em></span>`).join('')}</div>`:''}
     ${H.boss&&H.boss.max?'':`<img class="kz" src="${kz}" alt="かず学長">`}</aside></div>
    <div class="row" style="margin-top:22px;justify-content:flex-end"><button class="btn np big" id="toRank">ランキングへ</button></div></div>`;
-  countUp($('#rateN'),0,okRate,900,v=>v+'%');BGM.stop();if(H.boss&&H.boss.max){bossAnim();if(H.boss.last>0)setTimeout(()=>shake(document.querySelector('.boss')),400);if(H.boss.hp<=0&&H.boss.win===H.qi+1)setTimeout(()=>{SE.fanfare();confetti(120)},900)}
+  countUp($('#rateN'),0,okRate,900,v=>v+'%');BGM.stop();if(H.boss&&H.boss.max){bossAnim();if(H._fxq!==H.qi){H._fxq=H.qi;setTimeout(()=>bossHitFX(H.boss.last,H.boss.hp<=0&&H.boss.win===H.qi+1),350)}if(H.boss.hp<=0&&H.boss.win===H.qi+1)setTimeout(()=>{SE.fanfare();confetti(120)},900)}
   setTimeout(()=>document.querySelectorAll('.dist .choice').forEach(e=>e.style.setProperty('--p',e.dataset.p+'%')),80);
   if(correct.length){SE.ok();confetti(60)}else SE.ng();
   if(hot.length)setTimeout(SE.combo,500);
@@ -1138,7 +1194,7 @@ function playerReveal(s){
    ${q.m?`<div class="memo" style="margin-top:18px"><b>かず学長のメモ</b>${esc(q.m)}</div>`:''}
    ${videoLinks(q)}</details>
    ${P.solo?`<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn coral big" id="soloNext">${qi+1>=s.total?'結果を見る':'次の問題'}</button></div>`:''}</div>`;
-  bindTabs(q,'tabP');if(s.boss)bossAnim();
+  bindTabs(q,'tabP');if(s.boss)bossAnim();if(!P.solo&&s.boss&&s.boss.max&&P._fxq!==s.qi){P._fxq=s.qi;setTimeout(()=>bossHitFX(s.boss.prev-s.boss.hp,s.boss.hp<=0),350)}
   countUp($('#gainN'),0,gain,800,v=>v>0?'+'+v:v<0?String(v):'±0');countUp($('#totN'),tot-gain,tot,900);
   flashBg(ok);bindStamps();
   if(ok){SE.ok();confetti(45);if(combo>=2)setTimeout(SE.combo,350)}else{SE.ng();shake($('#prc'))}
