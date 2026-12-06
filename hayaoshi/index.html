@@ -610,21 +610,21 @@ function sndBtn(){const b=$('#snd');if(!b)return;b.textContent=BGM.on?'♪ BGM O
 // 使い方
 // ====== v1.4 不具合の書き込み（quiz-app のご意見と同じスプレッドシートに「早押しバトル」として記録） ======
 const BUG_URL='https://script.google.com/macros/s/AKfycbxXjDieULh5i5sLAeY1xIDtBj1HDoYykZAvx_DGUahhPu-kvrrShlCtAoyPFZJPTcN5JA/exec';
-const APP_VER='v1.4';
+const APP_VER='v1.4.1';
 function bugWhere(){try{if(H){const q=H.qi>=0&&H.qs[H.qi]?QUESTIONS.find(x=>x.id===H.qs[H.qi]):null;return `司会・${H.phase}・部屋${H.room}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}if(P){const S=P.solo,q=S&&S.qs&&S.qs[S.i];return `${S?'ひとり練習':'参加'}${P.room?'・部屋'+P.room:''}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}}catch(e){}return 'タイトル'}
 function bugForm(){
   const el=document.createElement('div');el.className='modal';
-  el.innerHTML=`<div class="mbox" style="max-width:520px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">不具合を知らせる</h2><button class="btn" id="bgClose">閉じる</button></div>
-   <p class="muted" style="margin:10px 0 14px">うまく動かない・表示がおかしい・答えがちがう、など気づいたことを書いてください。</p>
-   <div class="seg" id="bgK"><button type="button" class="on">動かない</button><button type="button">表示がおかしい</button><button type="button">問題・答え</button><button type="button">その他</button></div>
-   <textarea id="bgT" rows="5" maxlength="1000" style="width:100%;margin-top:12px;padding:12px;font-size:16px" placeholder="例：3問目でボタンを押しても反応しなかった"></textarea>
+  el.innerHTML=`<div class="mbox" style="max-width:520px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">ご意見・不具合</h2><button class="btn" id="bgClose">閉じる</button></div>
+   <p class="muted" style="margin:10px 0 14px">「こうしてほしい」「ここが楽しかった」、うまく動かない・答えがちがう、など何でも書いてください。</p>
+   <div class="seg" id="bgK"><button type="button" class="on">ご意見・要望</button><button type="button">感想</button><button type="button">動かない</button><button type="button">表示がおかしい</button><button type="button">問題・答え</button></div>
+   <textarea id="bgT" rows="5" maxlength="1000" style="width:100%;margin-top:12px;padding:12px;font-size:16px" placeholder="例：チーム戦で4チームも選べるとうれしい／3問目でボタンが反応しなかった"></textarea>
    <div class="row" style="margin-top:14px"><button class="btn np" id="bgSend">送る</button></div></div>`;
   document.body.appendChild(el);
-  let kind='動かない';el.querySelectorAll('#bgK button').forEach(b=>b.onclick=()=>{kind=b.textContent;el.querySelectorAll('#bgK button').forEach(x=>x.classList.toggle('on',x===b))});
+  let kind='ご意見・要望';el.querySelectorAll('#bgK button').forEach(b=>b.onclick=()=>{kind=b.textContent;el.querySelectorAll('#bgK button').forEach(x=>x.classList.toggle('on',x===b))});
   el.querySelector('#bgClose').onclick=()=>el.remove();
   el.querySelector('#bgSend').onclick=async()=>{const t=el.querySelector('#bgT').value.trim();if(!t)return toast('内容を書いてください');const btn=el.querySelector('#bgSend');btn.disabled=true;btn.textContent='送信中…';
     const msg=`【${kind}】${t}\n――\n場所：${bugWhere()}\n版：${APP_VER}\n端末：${navigator.userAgent.slice(0,140)}`;
-    const qs=new URLSearchParams({action:'addFeedback',uid:(store('me')||{}).id||'guest',type:'不具合',category:'早押しバトル',message:msg});
+    const qs=new URLSearchParams({action:'addFeedback',uid:(store('me')||{}).id||'guest',type:['ご意見・要望','感想'].includes(kind)?'要望':'不具合',category:'早押しバトル',message:msg});
     try{const r=await fetch(BUG_URL+'?'+qs.toString()).then(r=>r.json());if(!r.ok)throw 0;el.remove();toast('送りました。ありがとうございます')}catch(e){btn.disabled=false;btn.textContent='送る';toast('送れませんでした。時間をおいてもう一度')}};
 }
 document.addEventListener('click',e=>{if(e.target.closest('.bugbtn'))bugForm()});
@@ -687,7 +687,7 @@ function title(){
     <div class="mode"><h3>部屋に参加</h3><div class="row" style="flex-wrap:nowrap;gap:8px"><input id="inRoom" placeholder="部屋番号" inputmode="numeric" style="flex:1;min-width:0"><button class="btn np" id="bJoin">参加</button></div></div>
    </div>
    ${RULES}
-   <div class="row" style="margin-top:14px;gap:14px"><button class="btn" id="bHelp">使い方</button><button class="btn bugbtn">不具合を知らせる</button><span class="muted">監修　かず学長 ・ 収録 ${QUESTIONS.length}問</span></div>
+   <div class="row" style="margin-top:14px;gap:14px"><button class="btn" id="bHelp">使い方</button><button class="btn bugbtn">ご意見・不具合</button><span class="muted">監修　かず学長 ・ 収録 ${QUESTIONS.length}問</span></div>
   </div><img class="kzbig" src="${IMG.kazu.point}" alt="かず学長"></div>`;
   $('#bHost').onclick=()=>hostSetup();
   $('#bHelp').onclick=showHelp;
@@ -1002,7 +1002,7 @@ function renderHostEnd(){
    ${list.length>3?`<div class="rank" style="margin:28px auto 0;text-align:left;max-width:640px">${list.slice(3).map(([k,s])=>`<div class="rk"><span class="no">${rankNo(sc,k)}</span>${av(H.players[k].chara)}<span>${esc(H.players[k].name)}${mcTag(H.players[k])}</span>${H.nTeams?teamTag(teamOf(k)):''}<span class="sc">${s}</span></div>`).join('')}</div>`:''}
    <div class="row" style="margin-top:26px;justify-content:center"><img src="${IMG.kazu.good}" style="width:130px" alt=""><div class="bubble" style="text-align:left">おつかれさまでした。<br>間違えた問題は、おすすめ動画で復習を。</div></div>
    <div class="sec" style="text-align:left;max-width:760px;margin:30px auto 0">ふりかえり（正解率の低い順）</div><div style="max-width:760px;margin:0 auto">${reviewList()}</div>
-   <div class="row" style="justify-content:center;margin-top:16px"><button class="btn np" id="again">同じメンバーでもう一度</button><button class="btn" id="home">終了</button><button class="btn bugbtn">不具合を知らせる</button></div></div>`;
+   <div class="row" style="justify-content:center;margin-top:16px"><button class="btn np" id="again">同じメンバーでもう一度</button><button class="btn" id="home">終了</button><button class="btn bugbtn">ご意見・不具合</button></div></div>`;
   BGM.stop();SE.drum();setTimeout(()=>{SE.fanfare();confetti(60)},2300);setTimeout(()=>BGM.start('lobby'),5000);bindReview();
   $('#again').onclick=()=>{H._lobbySig=null;H.stage=null;H.mult=1;H.streak={};H.stat={};H.titles=null;H.prevScores=null;H.qs=shuffle(qPool(H.mode||'k',H.cat,H.rate)).slice(0,H.qs.length).map(q=>q.id);H.qi=-1;H.phase='lobby';if(H.boss)H.boss={on:1,hp:0,max:0,prev:0};for(const k in H.scores)H.scores[k]=0;hostPush();renderHost()};
   $('#home').onclick=()=>{H=null;BGM.stop();title()};
@@ -1067,7 +1067,7 @@ function renderPlayer(){
     app.innerHTML=`<div class="card center"><span class="kicker">最終結果</span><div class="rankbig">${my}<small>位</small></div><div class="muted">${s.boss&&s.boss.max?'ダメージ順・':''}${n}人中</div>${s.boss&&s.boss.max?`<div class="myteam">${s.boss.hp<=0?'みんなで国試の壁を撃破！':'国試の壁 あと '+s.boss.hp+'…'}</div>`:''}${s.nTeams&&teamOf(P.id,s)>=0?(()=>{const ts=teamScores(s.scores,s.team,s.nTeams).sort((a,b)=>b.avg-a.avg);const my=teamOf(P.id,s);const tie=ts.length>1&&ts[0].avg===ts[1].avg;return `<div class="myteam">${teamTag(my)}　${tie&&ts[0].avg===ts.find(t=>t.i===my).avg?'引き分け':ts[0].i===my?'チーム優勝！':'チーム '+(ts.findIndex(t=>t.i===my)+1)+'位'}</div>`})():''}<div class="score-big" id="scN" style="margin-top:12px">0</div><div class="muted">点</div>
      ${tl.length?`<div class="sec">獲得した称号</div><div class="titles">${tl.map(([t,d],i)=>`<div class="tt" style="animation-delay:${1+i*.25}s"><div><b>${esc(t)}</b><small>${esc(d)}</small></div></div>`).join('')}</div>`:''}
      <img src="${IMG.kazu.good}" style="width:130px;margin-top:16px" alt=""><p class="muted">おつかれさまでした。</p>${missList()}
-     <a class="vlink" href="${INSTAGRAM}" target="_blank" rel="noopener"><span class="ig">IG</span><span>かず学長のInstagram</span><span class="arrow">›</span></a><div class="row" style="justify-content:center;margin-top:12px"><button class="btn bugbtn">不具合を知らせる</button></div></div>`;
+     <a class="vlink" href="${INSTAGRAM}" target="_blank" rel="noopener"><span class="ig">IG</span><span>かず学長のInstagram</span><span class="arrow">›</span></a><div class="row" style="justify-content:center;margin-top:12px"><button class="btn bugbtn">ご意見・不具合</button></div></div>`;
     countUp($('#scN'),0,sc,1200);if(my<=3)setTimeout(()=>{SE.fanfare();confetti(90)},300)}
 }
 function missList(){const l=Object.entries(P.log||{}).filter(([i,x])=>x.mine!==x.q.a).sort((a,b)=>a[0]-b[0]);
@@ -1158,7 +1158,7 @@ function soloStep(){
     app.innerHTML=`<div class="card center"><span class="kicker">練習の結果${S.cat?'　'+esc(S.cat):''}${S.mode==='r'?'　正答率 '+esc(RATES.find(x=>x[0]===S.rate)[1]):''}</span><div class="score-big" id="scN" style="margin-top:18px">0</div><div class="muted">点</div>
      <div class="stats"><div class="stat"><b>${S.right}<small style="font-size:15px;color:var(--sub)"> / ${S.qs.length}</small></b><span>正解</span></div><div class="stat"><b>${S.maxc}</b><span>最大コンボ</span></div><div class="stat"><b>${avg}${avg==='—'?'':'<small style="font-size:15px;color:var(--sub)"> 秒</small>'}</b><span>正解までの平均</span></div><div class="stat"><b>${S.why}</b><span>なぜ×？ 正解</span></div></div>
      ${tl.length?`<div class="sec">獲得した称号</div><div class="titles">${tl.map(([t,d],i)=>`<div class="tt" style="animation-delay:${1+i*.25}s"><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>`:''}
-     <img src="${IMG.kazu.good}" style="width:130px;margin-top:14px" alt=""><div class="row" style="justify-content:center;margin-top:10px"><button class="btn np big" id="again">もう一度</button><button class="btn" id="home">終了</button><button class="btn bugbtn">不具合を知らせる</button></div></div>`;
+     <img src="${IMG.kazu.good}" style="width:130px;margin-top:14px" alt=""><div class="row" style="justify-content:center;margin-top:10px"><button class="btn np big" id="again">もう一度</button><button class="btn" id="home">終了</button><button class="btn bugbtn">ご意見・不具合</button></div></div>`;
     countUp($('#scN'),0,S.score,1200);if(tl.length)setTimeout(()=>{SE.fanfare();confetti(80)},500);
     $('#again').onclick=()=>soloStart(S.qs.length,S.cat,S.rate,S.mode);$('#home').onclick=()=>{document.body.classList.remove('phone');P=null;BGM.stop();title()};return}
   const q=S.qs[S.i];const pub={id:q.id,c:q.c,rt:q.rt,src:q.src,q:q.q,ch:q.ch,fx:fiftyOf(q)};const last=S.qs.length>=3&&S.i===S.qs.length-1;
