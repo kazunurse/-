@@ -745,6 +745,7 @@ function hostSetup(){
   $('#go').onclick=()=>{
     const n=Math.max(1,+$('#sN').value||10),c=$('#sC').value,r=$('#sR').value;
     let pool=qPool(c,r);if(!pool.length)return toast('その分野と正答率の問題がありません');
+    if(pool.length<n)toast(`この条件の問題は${pool.length}問なので、${pool.length}問で始めます`);
     const qs=shuffle(pool).slice(0,Math.min(n,pool.length)).map(q=>q.id);
     const room=String(10000+rnd(90000));
     H={room,token:uid(32),cat:c,rate:r,qs,t:+$('#sT').value,why:$('#sW').value==='1',nTeams:(+$('#sTm').value===9?0:+$('#sTm').value||0),boss:(+$('#sTm').value===9?{on:1,hp:0,max:0,prev:0}:null),team:{},phase:'lobby',qi:-1,players:{},scores:{},log:[],seq:0,whyQ:null};
@@ -1002,7 +1003,7 @@ function playerJoin(room){
     store('me',{name,chara:sel,id,room});
     P={room,id,me:{name,chara:sel,a:{},w:{},it:{},...(room&&params.get('mc')==='1'?{mc:1}:{})},hs:null,lastSeq:-1,under:{},view:'',inv:{fifty:1,double:1,shield:1}};if(room)$('#snd').classList.add('hide');
     if(room){P.net=makeNet(room,'');playerSend();playerPoll();renderPlayerWait('まもなく始まります')}
-    else{const c=$('#soloC').value,r=$('#soloR').value;if(!qPool(c,r).length)return toast('その分野と正答率の問題がありません');store('me',{name,chara:sel,id,room,soloC:c,soloR:r});soloStart(+$('#soloN').value,c,r)}
+    else{const c=$('#soloC').value,r=$('#soloR').value;if(!qPool(c,r).length)return toast('その分野と正答率の問題がありません');{const m=qPool(c,r).length,n=+$('#soloN').value;if(m<n)toast(`この条件の問題は${m}問なので、${m}問で始めます`)}store('me',{name,chara:sel,id,room,soloC:c,soloR:r});soloStart(+$('#soloN').value,c,r)}
   };
 }
 let pSendT=null,pBusy=false,pDirty=false;
