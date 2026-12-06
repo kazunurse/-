@@ -608,9 +608,9 @@ function sndBtn(){const b=$('#snd');if(!b)return;b.textContent=BGM.on?'♪ BGM O
 
 
 // 使い方
-// ====== v1.4 不具合の書き込み（quiz-app のご意見と同じスプレッドシートに「早押しバトル」として記録） ======
-const BUG_URL='https://script.google.com/macros/s/AKfycbxXjDieULh5i5sLAeY1xIDtBj1HDoYykZAvx_DGUahhPu-kvrrShlCtAoyPFZJPTcN5JA/exec';
-const APP_VER='v1.4.1';
+// ====== v1.4.2 ご意見・不具合（早押しバトル専用のGoogleフォーム→スプレッドシート「国試早押しバトル ご意見・不具合（回答）」） ======
+const BUG_URL='https://docs.google.com/forms/d/e/1FAIpQLScHN_k_Pzl2g-BrWz_oLloiIk6u5ZJAbwayfbWna_f5l9ETBQ/formResponse';
+const APP_VER='v1.4.2';
 function bugWhere(){try{if(H){const q=H.qi>=0&&H.qs[H.qi]?QUESTIONS.find(x=>x.id===H.qs[H.qi]):null;return `司会・${H.phase}・部屋${H.room}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}if(P){const S=P.solo,q=S&&S.qs&&S.qs[S.i];return `${S?'ひとり練習':'参加'}${P.room?'・部屋'+P.room:''}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}}catch(e){}return 'タイトル'}
 function bugForm(){
   const el=document.createElement('div');el.className='modal';
@@ -624,8 +624,8 @@ function bugForm(){
   el.querySelector('#bgClose').onclick=()=>el.remove();
   el.querySelector('#bgSend').onclick=async()=>{const t=el.querySelector('#bgT').value.trim();if(!t)return toast('内容を書いてください');const btn=el.querySelector('#bgSend');btn.disabled=true;btn.textContent='送信中…';
     const msg=`【${kind}】${t}\n――\n場所：${bugWhere()}\n版：${APP_VER}\n端末：${navigator.userAgent.slice(0,140)}`;
-    const qs=new URLSearchParams({action:'addFeedback',uid:(store('me')||{}).id||'guest',type:['ご意見・要望','感想'].includes(kind)?'要望':'不具合',category:'早押しバトル',message:msg});
-    try{const r=await fetch(BUG_URL+'?'+qs.toString()).then(r=>r.json());if(!r.ok)throw 0;el.remove();toast('送りました。ありがとうございます')}catch(e){btn.disabled=false;btn.textContent='送る';toast('送れませんでした。時間をおいてもう一度')}};
+    const body=new URLSearchParams({'entry.1322868733':kind,'entry.1872649657':msg});
+    try{await fetch(BUG_URL,{method:'POST',mode:'no-cors',body});el.remove();toast('送りました。ありがとうございます')}catch(e){btn.disabled=false;btn.textContent='送る';toast('送れませんでした。時間をおいてもう一度')}};
 }
 document.addEventListener('click',e=>{if(e.target.closest('.bugbtn'))bugForm()});
 function showHelp(){
