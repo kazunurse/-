@@ -208,6 +208,40 @@ h3 .tile{width:28px;height:28px;border-radius:8px}
 .lk.pri .tile{background:rgba(255,255,255,.18);color:#fff}
 .lk .tile{width:36px;height:36px;border-radius:10px}
 #who small{display:block;font-size:11px;color:#aeaeb2;text-align:right}
+
+/* v0.5 色を足す（ロゴの青と水色だけ） */
+html,body{background:#eef3fb}
+header{background:rgba(255,255,255,.95)}
+.hero{background:linear-gradient(135deg,#4f86f0 0%,#5f9ff3 55%,#69c5df 100%);color:#fff}
+.hero .hi,.hero .ms{color:rgba(255,255,255,.92)}
+.hero .nm{color:#fff}
+.hero .cd{box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.seg{background:#dbe6fb}
+.seg button{color:#3a4a6b}
+.seg button.on{background:var(--b);color:#fff;box-shadow:0 2px 6px rgba(63,116,224,.3)}
+nav button.on .pill{background:var(--b);color:#fff}
+h2{color:#1f3f8f}
+h3{color:#1f3f8f}
+.card,.qt,.stat>div,.sumrow>div,.lbtn,.notice,.banner{box-shadow:0 1px 3px rgba(31,63,143,.08)}
+.tile{background:#dfe9fd}
+.tile.c{background:#d6f0f7}
+.taskhead,.dc .hd{color:#1f3f8f}
+.steps .st.ok .num{background:#38b3d4;border-color:#38b3d4}
+.bar i{background:linear-gradient(90deg,#3f74e0,#69c5df)}
+.meter i{background:#a9c3f5}
+.meter i.ok{background:linear-gradient(90deg,#3f74e0,#5f9ff3)}
+.tbl th{background:#e6eefc;color:#3a4a6b}
+.tbl th.st{background:#e6eefc}
+.tbl tr.av td,.tbl tr.av .st{background:#e4f5fa}
+.qt{border-top:3px solid #69c5df}
+.qt:nth-child(odd){border-top-color:#3f74e0}
+.last{border-left-color:#38b3d4}
+.nextbox{background:#e4f5fa}
+.nextbox .ic{color:#38b3d4}
+.days .n b,.big{color:#1f3f8f}
+.an{border-color:#9fc0f8;background:linear-gradient(180deg,#f3f7ff 0%,#fff 60%)}
+.lk.pri,.lbtn.main{background:linear-gradient(135deg,#3f74e0,#5f9ff3)}
+.add{background:linear-gradient(135deg,#3f74e0,#38b3d4)}
 </style>
 </head>
 <body>
@@ -292,9 +326,9 @@ function inAppBanner() {
 }
 
 /* 通信（ログイン情報を付けずに送る＝Googleアカウントがいくつあっても大丈夫） */
-function api(body, done) {
+function api(body, done, retried) {
   body.name = S.name; body.no = S.no;
-  var fin = false, t = setTimeout(function () { if (!fin) { fin = true; done({ ok: false, error: 'TIMEOUT' }); } }, 25000);
+  var fin = false, t = setTimeout(function () { if (!fin) { fin = true; if (body.a === 'get' && !retried) api(body, done, true); else done({ ok: false, error: 'TIMEOUT' }); } }, 45000); // 混んでいるときのため45秒・読むだけなら1回だけ自動でやり直す
   fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
     .then(function (r) { return r.json(); })
     .then(function (j) { if (!fin) { fin = true; clearTimeout(t); done(j); } })
@@ -332,7 +366,7 @@ $('logout').onclick = function () { store('npName', null); store('npNo', null); 
 
 /* アプリの骨組み */
 var TABS = [['home', 'ホーム', 'home'], ['score', '成績', 'score'], ['goal', '目標', 'goal'], ['meet', '面談', 'meet'], ['more', 'その他', 'more']];
-var NEXT = { home: ['score', '成績を見る'], score: ['goal', '目標・夢シートへ'], goal: ['meet', '面談の記録へ'], meet: ['more', 'スケジュール・リンクへ'], more: ['home', 'ホームにもどる'], guide: ['home', 'ホームへ進む'] };
+var NEXT = { home: ['score', '成績を見る'], score: ['goal', '目標・夢シート・スケジュールへ'], goal: ['meet', '面談の記録へ'], meet: ['more', 'リンク・使い方へ'], more: ['home', 'ホームにもどる'], guide: ['home', 'ホームへ進む'] };
 function openApp() {
   $('login').className = 'hidden'; $('app').className = '';
   $('who').innerHTML = esc(S.d.name) + ' さん<small>No. ' + esc(S.d.no) + '</small>';
@@ -409,6 +443,9 @@ function analysisCard() {
 }
 function bookLinks() { return lk(LINKS.book, 'cal', '面談を予約する', 'LINEで予約画面が開きます（Zoomは月1回）', true); }
 
+function myFile() { var m = null; (S.d.links || []).forEach(function (l) { if (!m && /個人/.test(l.title + l.cat) && l.url) m = l; }); return m; }
+function myFileBtn() { var m = myFile(); return m ? '<a class="lbtn main" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + tile('folder') + '<span class="lt">個人ファイルを開く<small>あなた専用のGoogleドライブ（模試分析レポートなど）</small></span><span class="arw" style="color:#fff">›</span></a>' : ''; }
+
 /* はじめにやること（チェックできる） */
 function taskCard(full) {
   var ts = S.d.tasks || [], done = ts.filter(function (t) { return t.done; }).length;
@@ -439,6 +476,7 @@ function home() {
   var ok = last && last.hissu != null && last.ij != null && last.hissu >= LINE_H && last.ij >= LINE_IJ;
   var h = '<div class="hero"><img src="img/kazu4.png" alt=""><div class="hi">おかえり！</div><div class="nm">' + esc(S.d.name) + ' さん</div><div class="ms">' + (ok ? 'いい調子！このまま続けよう' : last ? 'あと少し。ひとつずつ積み上げよう' : 'まずは成績を記録してみよう') + '</div>' +
     (dl !== null ? '<div class="cd"><span>本試験（' + EXAM.label + '）まで</span><b>' + dl + '</b><span>日</span></div>' : '') + '</div>';
+  h += myFileBtn();
   if ((S.d.tasks || []).some(function (t) { return !t.done; })) h += taskCard(false);
   // 今月やること（順番にタブを進める）
   var g = thisMonthGoal(), mo = recs('moshi').concat(recs('kango')).filter(function (r) { return r.m === m; });
@@ -448,12 +486,12 @@ function home() {
     [mo.length > 0, 'score', '今月の模試・カンゴルーを記録', mo.length ? mo.length + '件 記録ずみ' : '模試を受けたら必ず点数を入れてね（そのあと模試分析を申し込めます）'],
     [!!(g && g.goal), 'goal', m + '月の目標を書く', g && g.goal ? g.goal : '目標タブで書けます'],
     [dr >= 3, 'goal', '看護師の夢シートを書く', dr + ' / ' + (S.d.dream || []).length + ' 項目'],
-    [!!sc, 'more', '1日のスケジュールを作る', sc ? '作成ずみ' : 'その他タブの「スケジュール」から'],
+    [!!sc, 'goal', '1日のスケジュールを作る', sc ? '作成ずみ' : '目標タブの「スケジュール」から'],
     [ld !== null && ld < 30, 'meet', '面談を予約して受ける（月1回）', ld === null ? 'まだ記録がありません' : '前の面談から' + ld + '日']
   ];
   var nd = steps.filter(function (s) { return s[0]; }).length;
   h += '<h3>' + tile('check', false, 28) + '今月やること' + ring(nd, steps.length) + '</h3><div class="card steps">' + steps.map(function (s, i) {
-    return '<button type="button" class="st' + (s[0] ? ' ok' : '') + '" data-go="' + s[1] + '"' + (s[1] === 'goal' ? ' data-gt="' + (i === 2 ? 'dream' : 'month') + '"' : '') + (s[1] === 'more' ? ' data-mt="sched"' : '') + '><span class="num">' + (s[0] ? ic('check', 14, 3) : i + 1) + '</span><span class="tx">' + esc(s[2]) + '<small>' + esc(s[3]) + '</small></span><span class="arw">›</span></button>';
+    return '<button type="button" class="st' + (s[0] ? ' ok' : '') + '" data-go="' + s[1] + '"' + (s[1] === 'goal' ? ' data-gt="' + (i === 2 ? 'dream' : i === 3 ? 'sched' : 'month') + '"' : '') + '><span class="num">' + (s[0] ? ic('check', 14, 3) : i + 1) + '</span><span class="tx">' + esc(s[2]) + '<small>' + esc(s[3]) + '</small></span><span class="arw">›</span></button>';
   }).join('') + '</div>';
   // 最新の成績
   h += '<h3>' + tile('score', false, 28) + '最新の成績</h3><div class="seg"><button type="button" data-kind="moshi"' + (S.kind === 'moshi' ? ' class="on"' : '') + '>模試</button><button type="button" data-kind="kango"' + (S.kind === 'kango' ? ' class="on"' : '') + '>カンゴルー</button></div>';
@@ -469,8 +507,8 @@ function home() {
   if (lm) h += '<h3>' + tile('meet', false, 28) + '次にやること</h3><div class="card"><div class="lab">' + esc(lm.date) + 'の面談より</div><div style="font-size:16px;line-height:1.7;margin-top:4px">' + esc(lm.next) + '</div></div>';
   // すぐ開く
   h += '<h3>' + tile('more', false, 28) + 'すぐ開く</h3><div class="grid">' +
-    [['score', 'score', '成績', 0], ['goal', 'goal', '目標', 0], ['goal', 'heart', '夢シート', 1], ['more', 'clock', 'スケジュール', 1], ['meet', 'meet', '面談', 0], ['more', 'book', '使い方', 1]].map(function (q) {
-      return '<button type="button" class="qt" data-go="' + q[0] + '"' + (q[2] === '夢シート' ? ' data-gt="dream"' : q[2] === '目標' ? ' data-gt="month"' : q[2] === 'スケジュール' ? ' data-mt="sched"' : q[2] === '使い方' ? ' data-mt="guide"' : '') + '>' + tile(q[1], q[3]) + q[2] + '</button>';
+    [['score', 'score', '成績', 0], ['goal', 'goal', '目標', 0], ['goal', 'heart', '夢シート', 1], ['goal', 'clock', 'スケジュール', 1], ['meet', 'meet', '面談', 0], ['more', 'book', '使い方', 1]].map(function (q) {
+      return '<button type="button" class="qt" data-go="' + q[0] + '"' + (q[2] === '夢シート' ? ' data-gt="dream"' : q[2] === '目標' ? ' data-gt="month"' : q[2] === 'スケジュール' ? ' data-gt="sched"' : q[2] === '使い方' ? ' data-mt="guide"' : '') + '>' + tile(q[1], q[3]) + q[2] + '</button>';
     }).join('') + '</div>';
   return h;
 }
@@ -610,7 +648,8 @@ function saveText(btn) {
 
 /* 目標（月目標・夢シート） */
 function goal() {
-  var h = '<h2>目標</h2><div class="seg"><button type="button" data-gtab="month"' + (S.gtab === 'month' ? ' class="on"' : '') + '>月目標</button><button type="button" data-gtab="dream"' + (S.gtab === 'dream' ? ' class="on"' : '') + '>看護師の夢シート</button></div>';
+  var h = '<h2>目標</h2><div class="seg"><button type="button" data-gtab="month"' + (S.gtab === 'month' ? ' class="on"' : '') + '>月目標</button><button type="button" data-gtab="dream"' + (S.gtab === 'dream' ? ' class="on"' : '') + '>夢シート</button><button type="button" data-gtab="sched"' + (S.gtab === 'sched' ? ' class="on"' : '') + '>スケジュール</button></div>';
+  if (S.gtab === 'sched') return h + (schedCard().replace(/^<h3>.*?<\/h3>/, '') || '<div class="card empty">スケジュール表が見つかりません。運営に知らせてね。</div>');
   if (S.gtab === 'dream') {
     var ds = S.d.dream || [];
     if (!ds.length) return h + '<div class="card empty">夢シートが見つかりません。運営に知らせてね。</div>';
@@ -682,13 +721,11 @@ function openSched(i) {
 /* その他 */
 function more() {
   var ls = S.d.links || [], mine = null, ts = S.d.tasks || [], left = ts.filter(function (t) { return !t.done; }).length;
-  var T = [['link', 'リンク'], ['sched', '予定表'], ['task', 'やること'], ['guide', '使い方']];
+  var T = [['link', 'リンク'], ['task', 'やること'], ['guide', '使い方']];
   var h = '<h2>その他</h2><div class="seg">' + T.map(function (t) { return '<button type="button" data-mtab="' + t[0] + '"' + (S.mtab === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div>';
-  if (S.mtab === 'sched') return h + (schedCard().replace(/^<h3>.*?<\/h3>/, '') || '<div class="card empty">スケジュール表が見つかりません。</div>');
   if (S.mtab === 'task') return h + (taskCard(true) || '<div class="card empty">はじめにやることはありません。</div>');
   if (S.mtab === 'guide') return h + guide().replace(/^<h2>.*?<\/h2>/, '');
-  ls.forEach(function (l) { if (!mine && /個人/.test(l.title + l.cat) && l.url) mine = l; });
-  if (mine) h += '<a class="lbtn main" href="' + esc(mine.url) + '" target="_blank" rel="noopener">' + tile('folder') + '<span class="lt">個人ファイルを開く<small>あなた専用のGoogleドライブ</small></span><span class="arw" style="color:#fff">›</span></a>';
+  mine = myFile();
   h += bookLinks().replace('class="lk pri"', 'class="lk" style="margin:0 0 10px"') + lk(LINKS.line, 'send', 'サポートLINE', '質問・相談はこちらから');
   var rest = ls.filter(function (l) { return l !== mine && l.url; });
   if (rest.length) { h += '<h3>' + tile('link', false, 28) + 'そのほかのリンク</h3>'; rest.forEach(function (l) { h += '<a class="lbtn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + tile('ext') + '<span class="lt">' + esc(l.title) + '<small>' + esc([l.cat, l.date].filter(Boolean).join('・')) + '</small></span><span class="arw">›</span></a>'; }); }
@@ -701,9 +738,9 @@ function guide() {
     ['home', 0, 'ホーム', '本試験までの日数、「はじめにやること」「今月やること」、最新の成績、面談で決めた「次にやること」が見られます。'],
     ['list', 0, 'はじめにやること', '終わったら左の丸を押してチェック。全部終わるとホームから消えます。'],
     ['score', 0, '成績', '模試とカンゴルーの点数が表とグラフで見られます。右下の「＋記録する」で点数を入れると、スプレッドシートにも入ります。同じ月に2回受けても大丈夫。'],
-    ['goal', 0, '目標', '毎月の目標と、看護師の夢シートが書けます。面談までに書いておいてね。'],
+    ['goal', 0, '目標', '毎月の目標・看護師の夢シート・1日のスケジュール（仕事の日・休日・学校の日）が書けます。面談までに書いておいてね。'],
     ['meet', 0, '面談', '前回の面談の内容と「次にやること」、これまでの面談の流れが見られます。'],
-    ['clock', 1, 'その他', '1日のスケジュール（仕事の日・休日・学校の日）、個人ファイル、リンクがあります。'],
+    ['more', 1, 'その他', '面談の予約・サポートLINE・はじめにやること・この使い方があります。個人ファイルはホームの上から開けます。'],
     ['info', 1, 'ホーム画面に追加すると便利', 'iPhone：Safariの共有ボタン →「ホーム画面に追加」。Android：Chromeの右上「︙」→「ホーム画面に追加」。'],
     ['ext', 1, 'LINEからひらいたとき', '個人ファイルなどが開けないときは、「ブラウザでひらく」を押して、SafariかChromeで開いてね。']
   ];
@@ -717,7 +754,7 @@ function guide() {
   if (!n || !no) { showLogin(''); return; }
   S.name = n; S.no = no;
   $('login').className = 'hidden'; $('app').className = '';
-  $('main').innerHTML = '<div class="loading">読みこんでいます…</div>';
+  $('main').innerHTML = '<div class="loading">読みこんでいます…<br><span style="font-size:13px">（混んでいると30秒ほどかかることがあります）</span></div>';
   api({ a: 'get' }, function (j) {
     if (!j.ok) { if (j.error === 'NOT_FOUND' || j.error === 'STOPPED') { store('npName', null); store('npNo', null); } showLogin(errText(j.error)); $('inName').value = n; $('inNo').value = no; return; }
     S.d = j.data; openApp();
