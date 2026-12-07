@@ -239,7 +239,8 @@ var LINKS = {
   line: 'https://lin.ee/NhhFjUb',                                                                  // 公式LINE（リッチメニューの「模試分析」から申し込み）
   formG: 'https://docs.google.com/forms/d/e/1FAIpQLSdr3maC7MgAGn47evgIboJOOg07QCKObJskx-Bf5cyAJRlptA/viewform', // 模試分析フォーム（Googleアカウントあり）
   formN: 'https://kazunurse.github.io/kazu-form-box/mogi-form.html',                                 // 模試分析フォーム（アカウント不要版）
-  book: 'https://liff.line.me/1661464295-gq06np84?calendar_salon_id=6486'                            // 面談予約（LINEで開く）
+  book: 'https://liff.line.me/1661464295-gq06np84?calendar_salon_id=2787',                           // 面談予約（LINEで開く・2026-12-07 かずさん指定）
+  moshiBook: 'https://liff.line.me/1661464295-gq06np84?calendar_salon_id=2787'                       // 模試の面談予約（2026-12-07 かずさん指定・tsは付けない）
 };
 var MOSHI_FREE = 3;        // 模試分析：1年（4月〜3月）に3回まで無料
 var MOSHI_PRICE = '';      // 4回目からの料金（例：'1回 3,000円'）※かずさんに確認中
@@ -393,9 +394,9 @@ function analysisCard() {
   h += '<div class="lab" style="line-height:1.6">' + (left > 0 ? 'あと<b style="color:#3f74e0">' + left + '回</b>無料で分析できます。' : '今年度の無料分は使いました。') + ' 4回目からは' + (MOSHI_PRICE ? MOSHI_PRICE : '有料') + 'です。</div>';
   if (a.list && a.list.length) h += '<div class="lab" style="margin-top:6px">これまで：' + a.list.map(function (x) { return esc(x.date); }).join('・') + '</div>';
   h += '<div style="margin-top:10px;font-weight:700;font-size:14px">模試を受けたら、成績表を送って申し込んでね</div>';
-  h += lk(LINKS.line, 'send', '公式LINEから申し込む', 'リッチメニューの「模試分析」を押す', true);
-  h += lk(LINKS.formG, 'doc', 'フォームから申し込む', 'Googleアカウントがある人');
-  h += lk(LINKS.formN, 'doc', 'フォームから申し込む（アカウント不要）', 'Googleアカウントがない人はこちら');
+  h += lk(LINKS.formN, 'doc', 'フォームから申し込む', '成績表の写真を送るだけ（Googleアカウントはいりません）', true);
+  h += '<div style="margin-top:12px;font-weight:700;font-size:14px">点数を入れたら、模試の面談も申し込んでね</div>';
+  h += lk(LINKS.moshiBook, 'cal', '模試の面談を予約する', 'LINEで予約画面が開きます');
   return h + '</div>';
 }
 function bookLinks() { return lk(LINKS.book, 'cal', '面談を予約する', 'LINEで予約画面が開きます（Zoomは月1回）', true); }
@@ -579,7 +580,7 @@ function openAdd() {
   };
 }
 function askAnalysis() {
-  $('sheet').innerHTML = '<div class="box"><h2>模試分析を申し込もう</h2><div class="lab" style="margin:-6px 0 6px;line-height:1.6">成績表を送ると、かず学長が分析レポートを作ります。</div>' + analysisCard().replace('<div class="card an">', '<div>') +
+  $('sheet').innerHTML = '<div class="box"><h2>記録できたよ！次は2つ</h2><div class="lab" style="margin:-6px 0 6px;line-height:1.6">①成績表を送って模試分析を申し込む　②模試の面談を予約する</div>' + analysisCard().replace('<div class="card an">', '<div>') +
     '<div style="height:12px"></div><button type="button" class="btn sub" id="aClose" style="max-width:none">あとで</button></div>';
   $('sheet').className = '';
   $('aClose').onclick = closeSheet;
@@ -677,7 +678,7 @@ function more() {
   h += taskCard(true);
   h += schedCard();
   ls.forEach(function (l) { if (!mine && /個人/.test(l.title + l.cat) && l.url) mine = l; });
-  h += '<h3>' + tile('link', false, 28) + 'リンク</h3>' + bookLinks().replace('class="lk pri"', 'class="lk pri" style="margin:0 0 10px"') + lk(LINKS.line, 'send', '公式LINE', '質問・模試分析の申し込み');
+  h += '<h3>' + tile('link', false, 28) + 'リンク</h3>' + bookLinks().replace('class="lk pri"', 'class="lk pri" style="margin:0 0 10px"') + lk(LINKS.line, 'send', '公式LINE', '質問はこちらから');
   if (mine) h += '<a class="lbtn main" href="' + esc(mine.url) + '" target="_blank" rel="noopener">' + tile('folder') + '<span class="lt">個人ファイルを開く<small>あなた専用のGoogleドライブ</small></span><span class="arw" style="color:#fff">›</span></a>';
   ls.forEach(function (l) { if (l === mine || !l.url) return; h += '<a class="lbtn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + tile('ext') + '<span class="lt">' + esc(l.title) + '<small>' + esc([l.cat, l.date].filter(Boolean).join('・')) + '</small></span><span class="arw">›</span></a>'; });
   if (!ls.length) h += '<div class="card empty">リンクはまだありません。</div>';
