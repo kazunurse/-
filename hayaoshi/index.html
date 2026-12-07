@@ -817,7 +817,12 @@ let H=null;
 function hostSetup(){
   const cats=[...new Set(QUESTIONS.map(q=>q.c))];
   app.innerHTML=`<div class="card">
-   <div class="eyebrow">新しい対戦</div><h2>設定</h2>
+   <div class="eyebrow">新しい対戦</div><h2>あなた（司会）</h2>
+   <p class="muted" style="margin:4px 0 0">部屋をつくった人が司会です。司会もそのまま参加者として一緒に答えます。</p>
+   <div class="sec" style="margin-top:12px">ニックネーム（本名は避けてください）</div><input id="sNm" maxlength="10" placeholder="例：かず" value="${esc((store('me')||{}).name||'')}" style="width:100%">
+   <div class="sec">アイコン</div>
+   <div class="charas" id="sCh">${CHARAS.map(c=>`<button type="button" class="chara ${c.id===((store('me')||{}).chara||CHARAS[0].id)?'sel':''}" data-id="${c.id}">${charaSVG(c.id)}${c.name}</button>`).join('')}</div>
+   <h2 style="margin-top:28px">設定</h2>
    <div class="settings">
      <span>問題の数</span><select id="sN"><option value="3">3（おためし）</option><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
      <span class="${SHOW_RATE?'':'hide'}">出題</span><select id="sM"><option value="k" selected>分野別</option>${SHOW_RATE?'<option value="r">正答率別</option>':''}</select>
@@ -825,8 +830,6 @@ function hostSetup(){
      <span id="lR">正答率</span><select id="sR">${rateOpts('')}</select>
      <span>答える時間</span><select id="sT"><option value="15">15秒</option><option value="20" selected>20秒</option><option value="30">30秒</option></select>
      <span>なぜ×？</span><select id="sW"><option value="1" selected>あり（+50点）</option><option value="0">なし</option></select>
-     <span>あなたも答える</span><select id="sSelf"><option value="1" ${innerWidth<760?'selected':''}>答える</option><option value="0" ${innerWidth<760?'':'selected'}>司会だけ</option></select>
-     <span id="lNm">ニックネーム</span><input id="sNm" maxlength="10" placeholder="例：かず" value="${esc((store('me')||{}).name||'')}">
      <span>対戦の形</span><select id="sTm"><option value="0" selected>個人戦</option><option value="2">2チーム</option><option value="3">3チーム</option><option value="9">協力ボス戦</option></select>
    </div>
    <div class="row" style="margin-top:28px"><button class="btn np big" id="go">部屋をつくる</button><button class="btn" id="back">もどる</button></div>
@@ -834,17 +837,19 @@ function hostSetup(){
   ['sN','sT','sW','sTm'].forEach(id=>{const sel=$('#'+id);sel.classList.add('hide');const box=document.createElement('div');box.className='seg';
     [...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent.replace('（おためし）','');if(o.selected)b.classList.add('on');b.onclick=()=>{sel.value=o.value;box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));SE.tap()};box.appendChild(b)});
     sel.after(box)});
-  segify($('#sSelf'),v=>{['lNm','sNm'].forEach(i=>$('#'+i).classList.toggle('hide',v!=='1'))});
+  let hChara=(store('me')||{}).chara||CHARAS[0].id;
+  document.querySelectorAll('#sCh .chara').forEach(b=>b.onclick=()=>{hChara=b.dataset.id;SE.tap();document.querySelectorAll('#sCh .chara').forEach(x=>x.classList.toggle('sel',x===b))});
   {const f=m=>{['lC','sC'].forEach(i=>$('#'+i).classList.toggle('hide',m!=='k'));['lR','sR'].forEach(i=>$('#'+i).classList.toggle('hide',m!=='r'))};if(SHOW_RATE)segify($('#sM'),f);else{$('#sM').classList.add('hide');f('k')}}
   $('#back').onclick=title;
   $('#go').onclick=()=>{
+    if(!$('#sNm').value.trim()){$('#sNm').focus();return toast('ニックネームを入れてください')}
     const n=Math.max(1,+$('#sN').value||10),m=$('#sM').value,c=m==='k'?$('#sC').value:'',r=m==='r'?$('#sR').value:'';
     let pool=qPool(m,c,r);if(!pool.length)return toast('その条件の問題がありません');
     if(pool.length<n)toast(`この条件の問題は${pool.length}問なので、${pool.length}問で始めます`);
     const qs=shuffle(pool).slice(0,Math.min(n,pool.length)).map(q=>q.id);
     const room=String(10000+rnd(90000));
     H={room,token:uid(32),mode:m,cat:c,rate:r,qs,t:+$('#sT').value,why:$('#sW').value==='1',nTeams:(+$('#sTm').value===9?0:+$('#sTm').value||0),boss:(+$('#sTm').value===9?{on:1,hp:0,max:0,prev:0}:null),team:{},phase:'lobby',qi:-1,players:{},scores:{},log:[],seq:0,whyQ:null};
-    if($('#sSelf').value==='1'){const name=$('#sNm').value.trim();if(!name){H=null;return toast('ニックネームを入れてください')}const me=store('me')||{};const chara=me.chara||CHARAS[rnd(CHARAS.length)].id;store('me',{...me,name,chara});const id='mc'+uid(8);H.self=id;H.players[id]={name,chara,a:{},w:{},it:{},mc:1};H.scores[id]=0;if(H.nTeams)assignTeam(id)}
+    {const name=$('#sNm').value.trim();const me=store('me')||{};store('me',{...me,name,chara:hChara});const id='mc'+uid(8);H.self=id;H.players[id]={name,chara:hChara,a:{},w:{},it:{},mc:1};H.scores[id]=0;if(H.nTeams)assignTeam(id)}
     H.net=makeNet(room,H.token);
     hostStart();
   };
@@ -902,6 +907,7 @@ async function hostPoll(r0,once){
       const id=it.key.slice(2);const old=H.players[id];
       if(!old||JSON.stringify(old)!==it.json){
         if(p.st&&(!old||!old.st||old.st[0]!==p.st[0])&&Date.now()-p.st[0]<15000){floatStamp(p,p.st[1]);H.stl=(H.stl||[]).filter(x=>Date.now()-x[3]<15000).concat([[p.st[0],id,p.st[1],Date.now()]]).slice(-8);H._stNew=1}
+        if(p.mc&&H.self&&H.self!==id&&H.players[H.self]&&H.phase==='lobby'){delete H.players[H.self];delete H.scores[H.self];if(H.team)delete H.team[H.self];H.self=null;H._lobbySig=null;toast('司会は別のスマホで参加します（この画面の回答は外しました）')}
         H.players[id]=p;changed=true;if(!(id in H.scores))H.scores[id]=0;if(H.nTeams)assignTeam(id);if(!old&&H.phase==='lobby'){SE.tap()}}}
     if(changed){onPlayers();if(H.phase==='q'||H.phase==='why'||H.phase==='lobby'||H._stNew){H._stNew=0;hostPush()}}
   }
@@ -971,8 +977,8 @@ function renderHost(){
         <div class="row" style="justify-content:center;gap:8px;margin-top:10px"><button class="btn np" id="cpURL">URLをコピー</button><button class="btn" id="lnURL">LINEで送る</button></div>
         <p class="muted" style="margin:12px 0 0;line-height:1.6">このURLをLINEなどで送ると、スマホから参加できます</p>
         <details class="qrbox"><summary>同じ場所にいる人はQRコードで</summary><div id="qr"></div></details>
-        <div class="selfbox">${H.self&&H.players[H.self]?`<div class="selfon">${av(H.players[H.self].chara)}<span><b>${esc(H.players[H.self].name)}</b>${mcTag(H.players[H.self])}　この画面で答えます</span><button class="btn" id="selfOff">やめる</button></div>`:`<div class="sec" style="margin-top:0">司会のあなたも答える</div><div class="row" style="flex-wrap:nowrap;gap:8px"><input id="selfNm" maxlength="10" placeholder="ニックネーム" value="${esc((store('me')||{}).name||'')}" style="flex:1;min-width:0"><button class="btn np" id="selfOn">この画面で答える</button></div><p class="muted" style="margin:6px 0 0;font-size:13px;line-height:1.6">司会の画面の番号を押して答えられます。スマホ1台でOK。</p>`}
-        <details class="mcbox"><summary>別のスマホで答える場合</summary><p>自分のもう1台でこのQRコードを読むか、下のURLを開きます。名前の横に「司会」と付きます。</p><div id="qrmc"></div><div class="row" style="gap:8px;margin-top:8px"><button class="btn" id="cpMC">司会用URLをコピー</button></div></details></div></div>
+        <div class="selfbox">${H.self&&H.players[H.self]?`<div class="selfon">${av(H.players[H.self].chara)}<span><b>${esc(H.players[H.self].name)}</b>${mcTag(H.players[H.self])}　あなたも参加者です（司会の画面で番号を押して答えます）</span></div>`:`<div class="selfon"><span class="muted">司会は別のスマホで参加しています</span></div>`}
+        <details class="mcbox"><summary>司会は別のスマホで答えたい場合</summary><p>もう1台でこのQRコードを読むか、下のURLを開きます。入ると、この画面の司会の回答は外れます（二重に入りません）。</p><div id="qrmc"></div><div class="row" style="gap:8px;margin-top:8px"><button class="btn" id="cpMC">司会用URLをコピー</button></div></details></div></div>
       <div><div class="expect"><span class="muted">来る予定の人数</span><div class="stepper"><button type="button" id="exM" aria-label="減らす">−</button><b id="exN">${H.expect?H.expect+'人':'決めない'}</b><button type="button" id="exP" aria-label="増やす">＋</button></div></div>
         ${H.expect?`<div class="full ${ps.length>=H.expect?'on':''}">${ps.length>=H.expect?'全員そろいました。スタートできます':`あと <b>${H.expect-ps.length}</b> 人`}</div>`:''}
         <div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="margin:0">参加者 <span class="cnt">${ps.length}${H.expect?'<small> / '+H.expect+'</small>':''}</span> 人</h2><span class="muted">${H.qs.length}問 ・ 制限時間 ${H.t}秒 ・ なぜ×？ ${H.why?'あり':'なし'}${H.nTeams?` ・ ${H.nTeams}チーム戦（平均点で勝負）`:''}${H.boss?' ・ 協力ボス戦（みんなで国試の壁を倒す）':''}</span></div>
@@ -995,9 +1001,7 @@ function renderHost(){
     const EX=[0,2,3,4,5,6,7,8,10,12,15,20,25,30,40,50];
     $('#exM').onclick=()=>{const i=EX.indexOf(H.expect||0);H.expect=EX[Math.max(0,i-1)];H._lobbySig=null;SE.tap();hostPush();renderHost()};
     $('#exP').onclick=()=>{const i=EX.indexOf(H.expect||0);H.expect=EX[Math.min(EX.length-1,i+1)];H._lobbySig=null;SE.tap();hostPush();renderHost()};
-    if($('#selfOn'))$('#selfOn').onclick=()=>{const name=$('#selfNm').value.trim();if(!name)return toast('ニックネームを入れてください');const me=store('me')||{};const id='mc'+uid(8);const chara=me.chara||CHARAS[rnd(CHARAS.length)].id;store('me',{...me,name,chara});
-      H.self=id;H.players[id]={name,chara,a:{},w:{},it:{},mc:1};if(!(id in H.scores))H.scores[id]=0;if(H.nTeams)assignTeam(id);H._lobbySig=null;SE.tap();hostPush();renderHost()};
-    if($('#selfOff'))$('#selfOff').onclick=()=>{delete H.players[H.self];delete H.scores[H.self];if(H.team)delete H.team[H.self];H.self=null;H._lobbySig=null;hostPush();renderHost()};
+
   }
 }
 function hostNext(){
