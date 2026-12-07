@@ -646,7 +646,7 @@ function sndBtn(){const b=$('#snd');if(!b)return;b.textContent=BGM.on?'♪ BGM O
 // 使い方
 // ====== v1.4.2 ご意見・不具合（早押しバトル専用のGoogleフォーム→スプレッドシート「国試早押しバトル ご意見・不具合（回答）」） ======
 const BUG_URL='https://docs.google.com/forms/d/e/1FAIpQLScHN_k_Pzl2g-BrWz_oLloiIk6u5ZJAbwayfbWna_f5l9ETBQ/formResponse';
-const APP_VER='v1.5.1';
+const APP_VER='v1.6';
 function bugWhere(){try{if(H){const q=H.qi>=0&&H.qs[H.qi]?QUESTIONS.find(x=>x.id===H.qs[H.qi]):null;return `司会・${H.phase}・部屋${H.room}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}if(P){const S=P.solo,q=S&&S.qs&&S.qs[S.i];return `${S?'ひとり練習':'参加'}${P.room?'・部屋'+P.room:''}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}}catch(e){}return 'タイトル'}
 function bugForm(){
   const el=document.createElement('div');el.className='modal';
@@ -690,7 +690,8 @@ function makeNet(room,token){
     return {mode,
       async put(key,json){const all=load();all[key]={json:JSON.stringify(json),t:Date.now()};localStorage.setItem('hynet_'+room,JSON.stringify(all));ch.postMessage(1);return {ok:true}},
       async get(since,key){const all=load();const items=[];for(const k in all){if(key&&k!==key)continue;if(all[k].t>since)items.push({key:k,json:all[k].json,t:all[k].t})}return {ok:true,t:Date.now(),items}},
-      async clear(){localStorage.removeItem('hynet_'+room)}};
+      async clear(){localStorage.removeItem('hynet_'+room)},
+      sub(){return {ok:false,stop(){}}}};
   }
   let busy=false, queue=[];
   async function post(body){
@@ -708,7 +709,17 @@ function makeNet(room,token){
       const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),6000);
       try{const r=await fetch(SERVER+'?a=get&room='+room+'&since='+(since||0)+(key?'&key='+key:''),{signal:ctl.signal});return await r.json()}catch(e){return {ok:false}}finally{clearTimeout(tm)}
     },
-    async clear(){return post({a:'clear',room,token})}};
+    async clear(){return post({a:'clear',room,token})},
+    // 2026-12-07 v1.6 変化を一斉に受け取る（WebSocket）。つながっている間は聞きに行く回数を減らす。
+    // 15秒ごとに ping→pong を確かめ、返事が25秒なければ「切れた」として つなぎ直す（その間は今までどおり1.5秒ごとに聞きに行く）
+    sub(key,on,onOpen){let ws=null,alive=0,tm=null,retry=0,dead=false;
+      const open=()=>{if(dead)return;try{ws=new WebSocket(SERVER.replace(/^http/,'ws')+'ws?room='+room+(key?'&key='+key:''))}catch(e){return setTimeout(open,3000)}
+        ws.onopen=()=>{alive=Date.now();retry=0;clearInterval(tm);tm=setInterval(()=>{if(Date.now()-alive>25000){alive=0;try{ws.close()}catch(e){}return}try{ws.send('ping')}catch(e){}},15000);onOpen&&onOpen()};
+        ws.onmessage=e=>{alive=Date.now();if(e.data==='pong')return;try{on(JSON.parse(e.data))}catch(x){}};
+        ws.onclose=()=>{alive=0;clearInterval(tm);if(!dead)setTimeout(open,Math.min(10000,1000*(++retry)))};
+        ws.onerror=()=>{try{ws.close()}catch(x){}}};
+      open();
+      return {get ok(){return alive>0&&Date.now()-alive<25000},stop(){dead=true;clearInterval(tm);try{ws.close()}catch(e){}}}}};
 }
 
 // ====== タイトル ======
@@ -821,6 +832,7 @@ async function hostStart(){
   $('#roomBadge').textContent='部屋 '+H.room;$('#roomBadge').classList.remove('hide');
   await hostPush();
   hostPoll();
+  const myH=H;H.ws=H.net.sub('',r=>{if(H===myH)hostPoll(r)},()=>{if(H===myH)hostPoll(null,true)});
   renderHost();
 }
 function hostState(){
@@ -838,10 +850,12 @@ async function hostPush(){if(!H)return;if(hBusy){hDirty=true;return}hBusy=true;c
   do{hDirty=false;H.seq++;const r=await H.net.put('host',hostState());if(!r||!r.ok)toast('送信を やりなおし中…')}while(hDirty&&H);
   hBusy=false;pushTimer=setTimeout(hostPush,10000);}
 let hostSince=0;
-async function hostPoll(){
-  if(!H)return;
-  const r=await H.net.get(Math.max(0,hostSince-20000));
-  if(r&&r.ok){hostSince=r.t;let changed=false;
+// r0＝WebSocketで届いた分（そのときは次の予約をしない）／once＝つながった直後の取りこぼし確認
+async function hostPoll(r0,once){
+  if(!H)return;const myH=H;
+  const r=r0||await H.net.get(Math.max(0,hostSince-20000));
+  if(H!==myH)return;
+  if(r&&r.ok){if(!r0)hostSince=r.t;let changed=false;
     for(const it of r.items){if(!it.key.startsWith('p_'))continue;let p;try{p=JSON.parse(it.json)}catch(e){continue}
       const id=it.key.slice(2);const old=H.players[id];
       if(!old||JSON.stringify(old)!==it.json){
@@ -849,7 +863,7 @@ async function hostPoll(){
         H.players[id]=p;changed=true;if(!(id in H.scores))H.scores[id]=0;if(H.nTeams)assignTeam(id);if(!old&&H.phase==='lobby'){SE.tap()}}}
     if(changed){onPlayers();if(H.phase==='q'||H.phase==='why'||H.phase==='lobby')hostPush()}
   }
-  setTimeout(hostPoll,params.get('net')==='local'?400:1500);
+  if(!r0&&!once)setTimeout(hostPoll,params.get('net')==='local'?400:(H.ws&&H.ws.ok?10000:1500));
 }
 function onPlayers(){
   if(H.phase==='lobby')renderHost();
@@ -931,7 +945,7 @@ function renderHost(){
     $('#cpURL').onclick=async()=>{try{if(navigator.share&&/iPhone|Android/i.test(navigator.userAgent)){await navigator.share({title:'国試 早押しバトル',text:msg});return}await navigator.clipboard.writeText(joinURL());toast('URLをコピーしました')}catch(e){const t=document.createElement('textarea');t.value=joinURL();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('URLをコピーしました')}};
     $('#lnURL').onclick=()=>window.open('https://line.me/R/share?text='+encodeURIComponent(msg),'_blank','noopener');
     $('#start').onclick=e=>{e.currentTarget.disabled=true;if(H.nTeams)Object.keys(H.players).forEach(assignTeam);if(H.boss){const n=Math.max(1,Object.keys(H.players).length);H.boss.max=H.boss.hp=H.boss.prev=Math.round(n*H.qs.length*85/10)*10;H.boss.win=0}SE.start();hostNext()};
-    $('#cancel').onclick=()=>{H.net.clear();H=null;title()};
+    $('#cancel').onclick=()=>{H.ws&&H.ws.stop();H.net.clear();H=null;title()};
   }
 }
 function hostNext(){
@@ -1064,7 +1078,7 @@ function renderHostEnd(){
    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn np" id="again">同じメンバーでもう一度</button><button class="btn" id="home">終了</button><button class="btn bugbtn">ご意見・不具合</button></div></div>`;
   BGM.stop();SE.drum();setTimeout(()=>{SE.fanfare();confetti(60)},2300);setTimeout(()=>BGM.start('lobby'),5000);bindReview();
   $('#again').onclick=()=>{H._lobbySig=null;H.stage=null;H.mult=1;H.streak={};H.stat={};H.titles=null;H.prevScores=null;H.qs=shuffle(qPool(H.mode||'k',H.cat,H.rate)).slice(0,H.qs.length).map(q=>q.id);H.qi=-1;H.phase='lobby';if(H.boss)H.boss={on:1,hp:0,max:0,prev:0};for(const k in H.scores)H.scores[k]=0;hostPush();renderHost()};
-  $('#home').onclick=()=>{H=null;BGM.stop();title()};
+  $('#home').onclick=()=>{H.ws&&H.ws.stop();H=null;BGM.stop();title()};
 }
 // ====== 参加者（スマホ）／ひとり練習 ======
 let P=null;
@@ -1087,7 +1101,7 @@ function playerJoin(room){
     const id=(saved.id&&saved.room===room)?saved.id:uid(10);
     store('me',{name,chara:sel,id,room});
     P={room,id,me:{name,chara:sel,a:{},w:{},it:{},...(room&&params.get('mc')==='1'?{mc:1}:{})},hs:null,lastSeq:-1,under:{},view:'',inv:{fifty:1,double:1,shield:1}};if(room)$('#snd').classList.add('hide');
-    if(room){P.net=makeNet(room,'');playerSend();playerPoll();renderPlayerWait('まもなく始まります')}
+    if(room){P.net=makeNet(room,'');playerSend();playerPoll();const myP=P;P.ws=P.net.sub('host',r=>{if(P===myP)playerPoll(r)},()=>{if(P===myP)playerPoll(null,true)});renderPlayerWait('まもなく始まります')}
     else{const sm=$('#soloM').value,c=sm==='k'?$('#soloC').value:'',r=sm==='r'?$('#soloR').value:'';if(!qPool(sm,c,r).length)return toast('その条件の問題がありません');{const m=qPool(sm,c,r).length,n=+$('#soloN').value;if(m<n)toast(`この条件の問題は${m}問なので、${m}問で始めます`)}store('me',{name,chara:sel,id,room,soloM:sm,soloC:c,soloR:r});soloStart(+$('#soloN').value,c,r,sm)}
   };
 }
@@ -1095,16 +1109,19 @@ let pSendT=null,pBusy=false,pDirty=false;
 // 送信は1本ずつ（同時に送ると古い方が新しい回答を上書きするため）
 async function playerSend(){if(pBusy){pDirty=true;return}pBusy=true;clearTimeout(pSendT);
   do{pDirty=false;const r=await P.net.put('p_'+P.id,P.me);if(r&&r.error==='no_room'){toast('部屋が見つかりません')}}while(pDirty);
-  pBusy=false;pSendT=setTimeout(playerSend,15000)}
-async function playerPoll(){
-  const r=await P.net.get(0,'host');
+  pBusy=false;pSendT=setTimeout(playerSend,P&&P.ws&&P.ws.ok?45000:15000)}
+async function playerPoll(r0,once){
+  if(!P||!P.net)return;const myP=P;
+  const r=r0||await P.net.get(0,'host');
+  if(P!==myP)return;
   // つながらない時間が続いたら知らせる（黙って「待機中」のままにしない）
   if(r&&r.ok)P._okAt=Date.now();else if(Date.now()-(P._okAt||Date.now())>8000&&Date.now()-(P._warnAt||0)>8000){P._warnAt=Date.now();toast('通信をつなぎ直しています…')}
   if(r&&r.ok&&r.items.length){let s;try{s=JSON.parse(r.items[0].json)}catch(e){}
-    if(s&&s.seq!==P.lastSeq){P.lastSeq=s.seq;P.hs=s;renderPlayer()}
+    // WebSocketと聞きに行く分が前後しても、古い状態に戻らないよう 新しい番号だけ使う
+    if(s&&(s.seq>P.lastSeq||P.lastSeq-s.seq>50)){P.lastSeq=s.seq;P.hs=s;renderPlayer()}
     if(s){const mine=s.phase==='q'?P.me.a[s.qi]:s.phase==='why'?P.me.w[s.qi]:null;const inLobby=s.phase==='lobby'&&!(s.names||{})[P.id];
       if((mine&&!(s.got||[]).includes(P.id))||inLobby){P._miss=(P._miss||0)+1;if(P._miss>=2){P._miss=0;playerSend()}}else P._miss=0}}
-  setTimeout(playerPoll,params.get('net')==='local'?400:1800);
+  if(!r0&&!once)setTimeout(playerPoll,params.get('net')==='local'?400:(P.ws&&P.ws.ok?15000:1800));
 }
 function renderPlayerWait(msg){
   clearOverlays();
