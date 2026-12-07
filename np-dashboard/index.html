@@ -104,6 +104,42 @@ h3{font-size:15px;color:var(--g);font-weight:600;margin:24px 0 8px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:rgba(29,29,31,.92);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:20;display:flex;gap:10px;align-items:center}
 .toast img{width:36px;height:36px}
 .ver{color:#aeaeb2;font-size:11px;text-align:center;margin:28px 0 0}
+
+.ic{display:block}
+nav button .ic{margin:0 auto 3px}
+nav button span{display:block}
+.hello{display:flex;align-items:center;gap:12px;padding:4px 2px 8px}
+.hello img{width:92px;height:92px;flex:none}
+.notice .ni,.banner .bi{width:40px;height:40px;border-radius:12px;background:#eef3fe;color:var(--b);display:flex;align-items:center;justify-content:center;flex:none}
+.notice .arw{margin-left:auto;color:#c7c7cc;font-size:20px}
+.taskhead{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:16px}
+.taskhead span{display:flex;align-items:center;gap:8px;color:var(--t)}
+.taskhead span .ic{color:var(--b)}
+.taskhead b{color:var(--b);font-size:15px}
+.bar{height:6px;background:#e8e8ed;border-radius:3px;margin:10px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--b)}
+.task .ck{display:flex;align-items:center;justify-content:center;color:#fff}
+.task .d{color:var(--g);font-size:13px}
+.more{display:block;width:100%;border:0;background:none;color:var(--b);font-size:15px;padding:12px 0 2px;cursor:pointer;border-top:1px solid var(--line)}
+.lbtn{gap:12px}
+.lbtn .li{flex:none;color:var(--b);display:flex}
+.lbtn.main .li{color:#fff}
+.lbtn .lt{flex:1}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.tbl table{border-collapse:collapse;min-width:640px;width:100%;font-size:15px}
+.tbl th,.tbl td{padding:10px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{font-size:12px;color:var(--g);font-weight:600;background:#fafafa;text-align:right;vertical-align:bottom}
+.tbl th small{display:block;font-weight:400;color:#aeaeb2}
+.tbl .st{position:sticky;left:0;background:#fff;text-align:left;font-weight:600;z-index:1;border-right:1px solid var(--line)}
+.tbl th.st{background:#fafafa}
+.tbl .st small{display:block;font-size:10px;color:var(--g);font-weight:400}
+.tbl .lb{text-align:left;color:var(--g);font-size:13px}
+.tbl .ok{color:var(--b);font-weight:700}
+.tbl .nil{color:#c7c7cc}
+.tbl .jd{font-size:12px;color:var(--g);text-align:center}
+.tbl tr.av td{background:#f8f9fb;font-weight:600}
+.tbl tr.av .st{background:#f8f9fb;font-size:13px}
+.toast .ic{color:#fff}
 </style>
 </head>
 <body>
@@ -144,10 +180,25 @@ function load(k) { try { return localStorage.getItem(k) || ''; } catch (e) { ret
 
 /* ---- LINE・Instagramの中のブラウザ ---- */
 function inApp() { var u = navigator.userAgent || ''; return /Line\//i.test(u) ? 'LINE' : /Instagram/i.test(u) ? 'Instagram' : /FBAN|FBAV/i.test(u) ? 'Facebook' : ''; }
+var IC = {
+  home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  score: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+  goal: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+  meet: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+  ext: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+  folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+  list: '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'
+};
+function ic(n, size) { return '<svg class="ic" width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
 function inAppBanner() {
   var a = inApp(); if (!a) return '';
   var ext = location.href.indexOf('openExternalBrowser') < 0 ? location.href + (location.search ? '&' : '?') + 'openExternalBrowser=1' : location.href;
-  return '<div class="banner"><img src="img/kazu3.png" alt=""><div>' + a + 'の中でひらいています。個人ファイルなどが開けないことがあるので、<br>' +
+  return '<div class="banner"><span class="bi">' + ic('info') + '</span><div>' + a + 'の中でひらいています。個人ファイルなどが開けないことがあるので、<br>' +
     (a === 'LINE' ? '<a href="' + esc(ext) + '">ブラウザ（Safari/Chrome）でひらく</a>' : '右上の「…」から「ブラウザで開く」を押してね') + '</div></div>';
 }
 
@@ -191,7 +242,7 @@ var TABS = [['home', 'ホーム'], ['score', '成績'], ['goal', '目標'], ['me
 function openApp() {
   $('login').className = 'hidden'; $('app').className = '';
   $('who').textContent = S.d.name + ' さん';
-  $('tabs').innerHTML = TABS.map(function (t) { return '<button type="button" data-t="' + t[0] + '"' + (S.tab === t[0] ? ' class="on"' : '') + '><i></i>' + t[1] + '</button>'; }).join('');
+  $('tabs').innerHTML = TABS.map(function (t) { return '<button type="button" data-t="' + t[0] + '"' + (S.tab === t[0] ? ' class="on"' : '') + '>' + ic(t[0], 24) + '<span>' + t[1] + '</span></button>'; }).join('');
   var bs = $('tabs').getElementsByTagName('button');
   for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { go(this.getAttribute('data-t')); };
   render();
@@ -236,23 +287,36 @@ function lastMeetingDays() {
 function notices() {
   var out = [], m = nowMonth();
   var g = S.d.goals.filter(function (x) { return x.m === m && x.goal; });
-  if (S.d.goals.length && !g.length) out.push(['goal', 'kazu3', '今月（' + m + '月）の目標を記入してください']);
+  if (S.d.goals.length && !g.length) out.push(['goal', 'edit', '今月（' + m + '月）の目標を記入してください']);
   var mo = recs('moshi').concat(recs('kango')).filter(function (r) { return r.m === m; });
-  if (!mo.length) out.push(['score', 'kazu3', '今月の模試・カンゴルーを記録しよう']);
+  if (!mo.length) out.push(['score', 'score', '今月の模試・カンゴルーを記録しよう']);
   var ld = lastMeetingDays();
-  if (ld === null || ld >= 30) out.push(['meet', 'kazu6', ld === null ? '面談を予約しよう' : '前の面談から' + ld + '日たちました。面談を予約しよう']);
+  if (ld === null || ld >= 30) out.push(['meet', 'cal', ld === null ? '面談を予約しよう' : '前の面談から' + ld + '日たちました。面談を予約しよう']);
   return out;
+}
+function taskCard(full) {
+  var ts = S.d.tasks || [], done = ts.filter(function (t) { return t.done; }).length;
+  if (!ts.length) return '';
+  var h = '<div class="card"><div class="taskhead"><span>' + ic('list', 20) + 'はじめにやること</span><b>' + done + ' / ' + ts.length + '</b></div><div class="bar"><i style="width:' + Math.round(done / ts.length * 100) + '%"></i></div>';
+  var list = full ? ts : ts.filter(function (t) { return !t.done; }).slice(0, 4);
+  h += list.map(function (t) {
+    return '<div class="task' + (t.done ? ' done' : '') + '"><div class="ck">' + (t.done ? ic('check', 14) : '') + '</div><div class="tt">' + esc(t.title) + (t.desc ? '<div class="d">' + esc(t.desc) + '</div>' : '') + (t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.linkText || 'ひらく') + ' ›</a>' : '') + '</div></div>';
+  }).join('');
+  if (!full && ts.length > list.length) h += '<button type="button" class="more" data-go="more">すべて見る（' + ts.length + '件）</button>';
+  return h + '</div>';
 }
 
 /* ホーム */
 function home() {
   var dl = daysLeft(), list = recs(S.kind), last = list[list.length - 1], r3 = list.slice(-3);
   var ok = last && last.hissu != null && last.ij != null && last.hissu >= LINE_H && last.ij >= LINE_IJ;
-  var h = '<div class="card hello"><img src="img/' + (ok ? 'kazu4' : last ? 'kazu5' : 'kazu6') + '.png" alt=""><div class="t"><b>' + esc(S.d.name) + ' さん</b>' +
+  var h = '<div class="hello"><img src="img/kazu4.png" alt=""><div class="t"><b>' + esc(S.d.name) + ' さん</b>' +
     (ok ? 'いい調子！このまま続けよう' : last ? 'あと少し。ひとつずつ積み上げよう' : 'まずは成績を記録してみよう') + '</div></div>';
+  var ts = S.d.tasks || [];
+  if (ts.some(function (t) { return !t.done; })) h += taskCard(false);
   if (dl !== null) h += '<div class="card days">本試験（' + EXAM.label + '）まで あと<b>' + dl + '</b>日</div>';
   var ns = notices();
-  if (ns.length) { h += '<h3>お知らせ</h3>'; ns.forEach(function (n) { h += '<button type="button" class="notice" data-go="' + n[0] + '"><img src="img/' + n[1] + '.png" alt=""><span>' + esc(n[2]) + '</span></button>'; }); }
+  if (ns.length) { h += '<h3>お知らせ</h3>'; ns.forEach(function (n) { h += '<button type="button" class="notice" data-go="' + n[0] + '"><span class="ni">' + ic(n[1]) + '</span><span>' + esc(n[2]) + '</span><span class="arw">›</span></button>'; }); }
   h += '<h3>最新の成績</h3><div class="seg"><button type="button" data-kind="moshi"' + (S.kind === 'moshi' ? ' class="on"' : '') + '>模試</button><button type="button" data-kind="kango"' + (S.kind === 'kango' ? ' class="on"' : '') + '>カンゴルー</button></div>';
   if (!last) h += '<div class="card empty">まだ記録がありません。「成績」から記録できます。</div>';
   else {
@@ -283,18 +347,30 @@ function chart(list) {
   g += '</svg><div class="lab" style="margin-top:6px"><span style="color:#3f74e0">━</span> 必修（点線＝40点）　<span style="color:#69c5df">━</span> 一般＋状況（点線＝170点）</div>';
   return '<div class="card">' + g + '</div>';
 }
+function cell(v, line) { if (v == null) return '<td class="nil">—</td>'; return '<td' + (line != null && v >= line ? ' class="ok"' : '') + '>' + v + '</td>'; }
+function judge(ok) { return '<td class="jd">' + (ok == null ? '' : ok ? '合格' : '—') + '</td>'; }
 function score() {
-  var list = recs(S.kind);
+  var list = recs(S.kind), kango = S.kind === 'kango';
   var h = '<h2>成績</h2><div class="seg"><button type="button" data-kind="moshi"' + (S.kind === 'moshi' ? ' class="on"' : '') + '>模試</button><button type="button" data-kind="kango"' + (S.kind === 'kango' ? ' class="on"' : '') + '>カンゴルー</button></div>';
-  h += chart(list);
-  if (!list.length) h += '<div class="card empty">まだ記録がありません。右下の「＋記録する」から入れてね。</div>';
-  else h += '<div class="card list">' + list.slice().reverse().map(function (r) {
-    return '<div class="row score"><div class="m">' + r.m + '月' + (r.round > 1 ? '<span style="font-size:11px;color:#6e6e73">（翌年）</span>' : '') + '</div><span>必修 <b>' + (r.hissu == null ? '—' : r.hissu) + '</b></span><span>一般＋状況 <b>' + (r.ij == null ? '—' : r.ij) + '</b></span><span>合計 <b>' + (r.total == null ? '—' : r.total) + '</b></span>' +
-      (r.label ? '<div class="d" style="width:100%">' + esc(S.kind === 'kango' && /^\d+$/.test(r.label) ? '第' + r.label + '回' : r.label) + (r.border ? '　ボーダー ' + esc(r.border) : '') + '</div>' : '') + '</div>';
-  }).join('') + '</div>';
+  if (!list.length) { h += '<div class="card empty">まだ記録がありません。右下の「＋記録する」から入れてね。</div>'; }
+  else {
+    h += '<div class="tbl"><table><thead><tr><th class="st">月</th><th>' + (kango ? '回' : '種類') + '</th><th>必修<small>50</small></th><th>判定</th><th>一般<small>130</small></th><th>状況<small>120</small></th><th>一般＋状況<small>250</small></th><th>判定</th><th>合計<small>300</small></th>' + (kango ? '<th>ボーダー</th>' : '') + '</tr></thead><tbody>';
+    list.forEach(function (r) {
+      var lab = kango && /^\d+$/.test(r.label) ? '第' + r.label + '回' : r.label;
+      h += '<tr><td class="st">' + r.m + '月' + (r.round > 1 ? '<small>翌年</small>' : '') + '</td><td class="lb">' + esc(lab || '') + '</td>' + cell(r.hissu, LINE_H) + judge(r.hissu == null ? null : r.hissu >= LINE_H) + cell(r.ippan) + cell(r.jokyo) + cell(r.ij, LINE_IJ) + judge(r.ij == null ? null : r.ij >= LINE_IJ) + cell(r.total, 210) + (kango ? '<td class="lb">' + esc(r.border || '') + '</td>' : '') + '</tr>';
+    });
+    var r3 = list.slice(-3);
+    [['全期間平均', list], ['直近3回平均', r3]].forEach(function (a) {
+      var hs = avg(a[1], 'hissu'), ij = avg(a[1], 'ij');
+      h += '<tr class="av"><td class="st">' + a[0] + '</td><td></td>' + cell(hs, LINE_H) + judge(hs == null ? null : hs >= LINE_H) + cell(avg(a[1], 'ippan')) + cell(avg(a[1], 'jokyo')) + cell(ij, LINE_IJ) + judge(ij == null ? null : ij >= LINE_IJ) + cell(avg(a[1], 'total'), 210) + (kango ? '<td></td>' : '') + '</tr>';
+    });
+    h += '</tbody></table></div><div class="lab" style="margin:8px 2px 0">青い数字＝合格ライン以上（必修40・一般＋状況170）。表は横にスクロールできます。</div>';
+    h += '<h3>グラフ</h3>' + chart(list);
+  }
   h += '<button type="button" class="add" id="addBtn">＋ 記録する</button>';
   return h;
 }
+
 
 /* 記録する */
 function slotName(s) { return s.m + '月' + (s.round > 1 ? '（翌年）' : ''); }
@@ -333,13 +409,13 @@ function openAdd() {
   };
 }
 function closeAdd() { $('sheet').className = 'hidden'; $('sheet').innerHTML = ''; }
-function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.innerHTML = '<img src="img/kazu4.png" alt="">' + esc(t); document.body.appendChild(d); setTimeout(function () { d.parentNode && d.parentNode.removeChild(d); }, 2600); }
+function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.innerHTML = ic('check', 20) + esc(t); document.body.appendChild(d); setTimeout(function () { d.parentNode && d.parentNode.removeChild(d); }, 2600); }
 
 /* 目標 */
 function goal() {
   var gs = S.d.goals.filter(function (g) { return g.goal || g.howto || g.next; }), m = nowMonth();
   var h = '<h2>目標</h2>';
-  if (!S.d.goals.some(function (g) { return g.m === m && g.goal; })) h += '<div class="banner"><img src="img/kazu3.png" alt=""><div>今月（' + m + '月）の目標がまだです。面談までに記入してね。<br><span style="color:#6e6e73;font-size:12px">（いまはスプレッドシートの「月目標の記入」に書きます。アプリから書けるのは次の版です）</span></div></div>';
+  if (!S.d.goals.some(function (g) { return g.m === m && g.goal; })) h += '<div class="banner"><span class="bi">' + ic('edit') + '</span><div>今月（' + m + '月）の目標がまだです。面談までに記入してね。<br><span style="color:#6e6e73;font-size:12px">（いまはスプレッドシートの「月目標の記入」に書きます。アプリから書けるのは次の版です）</span></div></div>';
   if (!gs.length) h += '<div class="card empty">まだ目標が書かれていません。</div>';
   else h += '<div class="card list">' + gs.slice().reverse().map(function (g) {
     return '<div class="row"><div class="d">' + g.m + '月' + (g.round > 1 ? '（翌年）' : '') + '</div><div class="s">' + esc(g.goal || '（目標なし）') + '</div>' + (g.howto ? '<div class="d" style="margin-top:4px">評価：' + esc(g.howto) + '</div>' : '') + (g.next ? '<div class="n">次の課題：' + esc(g.next) + '</div>' : '') + '</div>';
@@ -362,15 +438,12 @@ function meet() {
 /* その他 */
 function more() {
   var h = '<h2>その他</h2>', ls = S.d.links || [], mine = null;
+  h += taskCard(true);
   ls.forEach(function (l) { if (!mine && /個人/.test(l.title + l.cat) && l.url) mine = l; });
   h += '<h3>リンク</h3>';
-  if (mine) h += '<a class="lbtn main" href="' + esc(mine.url) + '" target="_blank" rel="noopener"><span>個人ファイルを開く<small>あなた専用のGoogleドライブ</small></span><span class="arw">›</span></a>';
-  ls.forEach(function (l) { if (l === mine || !l.url) return; h += '<a class="lbtn" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span>' + esc(l.title) + '<small>' + esc([l.cat, l.date].filter(Boolean).join('・')) + '</small></span><span class="arw">›</span></a>'; });
+  if (mine) h += '<a class="lbtn main" href="' + esc(mine.url) + '" target="_blank" rel="noopener"><span class="li">' + ic('folder') + '</span><span class="lt">個人ファイルを開く<small>あなた専用のGoogleドライブ</small></span><span class="arw">›</span></a>';
+  ls.forEach(function (l) { if (l === mine || !l.url) return; h += '<a class="lbtn" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="li">' + ic('ext', 20) + '</span><span class="lt">' + esc(l.title) + '<small>' + esc([l.cat, l.date].filter(Boolean).join('・')) + '</small></span><span class="arw">›</span></a>'; });
   if (!ls.length) h += '<div class="card empty">リンクはまだありません。</div>';
-  var ts = S.d.tasks || [];
-  h += '<h3>はじめにやること</h3><div class="card">' + (ts.length ? ts.map(function (t) {
-    return '<div class="task' + (t.done ? ' done' : '') + '"><div class="ck"></div><div class="tt">' + esc(t.title) + (t.desc ? '<div class="d" style="color:#6e6e73;font-size:13px">' + esc(t.desc) + '</div>' : '') + (t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.linkText || 'ひらく') + ' ›</a>' : '') + '</div></div>';
-  }).join('') : '<div class="empty">タスクはありません。</div>') + '</div>';
   h += '<div class="note" style="max-width:none">スケジュール表・看護師の夢シートは次の版で入ります。</div>';
   return h;
 }
@@ -381,7 +454,7 @@ function more() {
   if (!n || !no) { showLogin(''); return; }
   S.name = n; S.no = no;
   $('login').className = 'hidden'; $('app').className = '';
-  $('main').innerHTML = '<div class="loading"><img src="img/kazu6.png" alt="">読みこんでいます…</div>';
+  $('main').innerHTML = '<div class="loading">読みこんでいます…</div>';
   api({ a: 'get' }, function (j) {
     if (!j.ok) { if (j.error === 'NOT_FOUND' || j.error === 'STOPPED') { store('npName', null); store('npNo', null); } showLogin(errText(j.error)); $('inName').value = n; $('inNo').value = no; return; }
     S.d = j.data; openApp();
