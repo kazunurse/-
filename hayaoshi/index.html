@@ -107,10 +107,10 @@ button.mode:active{transform:translateY(3px);border-bottom-width:2px}
 .qtext{font-size:27px;font-weight:800;line-height:1.65;margin:20px 0 22px;white-space:pre-wrap}
 .qtext.sm{font-size:18px;color:var(--ink);margin:14px 0 16px}
 .choices{display:grid;gap:10px}
-.hostq .choices{grid-template-columns:1fr 1fr}
+.hostq .choices{grid-template-columns:1fr} /* v1.7 かずさん：2×2の箱は見にくい→横長の1列 */
 .choice{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:#fff;padding:14px 16px;font-size:18px;font-weight:700;width:100%;color:var(--ink);transition:transform .06s,opacity .2s;line-height:1.45}
 .choice .n{flex:none;width:34px;height:34px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;font-size:16px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
-.hostq .choice{font-size:21px;padding:20px;min-height:88px}
+.hostq .choice{font-size:21px;padding:14px 20px;min-height:0}
 .hostq .choice .n{width:42px;height:42px;font-size:20px}
 button.choice:active{transform:translateY(3px);border-bottom-width:2px}
 .choice:disabled{cursor:default}
@@ -472,6 +472,18 @@ details.qrbox{margin-top:14px}details.qrbox summary{cursor:pointer;color:var(--P
 .tm{display:inline-block;padding:1px 8px;border-radius:999px;color:#fff;font-size:11px;font-weight:800;line-height:1.6;vertical-align:middle}
 .tm.t0{background:var(--P)}.tm.t1{background:var(--A)}.tm.t2{background:#b5543c}
 .ptile .tm{margin-top:4px}
+/* v1.7 iPhone：グリッドの中身が縮まず右にはみ出していた（参加受付で+15px）→ 縮めてよいことにする・スマホは余白を詰める */
+.lgrid>*,.qgrid>*,.hero>*{min-width:0}
+@media(max-width:520px){#app{padding-left:12px;padding-right:12px}.card{padding:22px 16px}.roomno{font-size:52px}.stepper b{min-width:70px}.hostq .choices{grid-template-columns:1fr;gap:8px}.hostq .choice{font-size:17px;padding:12px 14px;min-height:0;border-bottom-width:4px}.hostq .choice .n{width:34px;height:34px;font-size:16px}.hostq .qbar{flex-wrap:wrap;gap:6px}.hostq .choices.reveal .choice{font-size:16px;padding:10px 14px}}
+.selfbox{margin-top:16px;text-align:left;border-top:1px solid var(--LN);padding-top:14px}
+.selfon{display:flex;align-items:center;gap:10px;font-size:15px}.selfon .av{width:40px;height:40px;flex:none}.selfon span{flex:1;min-width:0}
+.expect{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.stepper{display:flex;align-items:center;gap:6px}.stepper button{width:40px;height:40px;border-radius:12px;border:1px solid var(--LN);background:#fff;font-size:20px;font-weight:700;color:var(--INK)}.stepper b{min-width:84px;text-align:center;font-size:17px}
+.full{margin:6px 0 12px;padding:10px 14px;border-radius:12px;background:var(--bg);font-weight:700;font-size:15px;color:var(--SUB);text-align:center}.full b{color:var(--P)}.full.on{color:var(--P);background:#fff;border:2px solid var(--P)}
+.cnt small{font-size:.6em;color:var(--SUB)}
+.selfres{background:#fff;border:1px solid var(--LN)}
+.resume{width:100%;margin:0 0 14px;display:flex;flex-direction:column;align-items:center;gap:2px}.resume small{font-size:12px;font-weight:600;opacity:.85}
+.prank{margin-top:12px}.prank .rk{font-size:16px;padding:10px 14px;gap:10px}.prank .rk .av{width:34px;height:34px;flex:none}.prank .rk .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prank .rk .nm small{margin-left:6px;font-size:11px;color:var(--P)}.prank .rk.me{border:2px solid var(--P)}.prank .rk .sc{margin-left:auto;font-size:22px}.prank{text-align:left}.prank .rk .plus{font-size:14px;min-width:0}
 .mcbox{margin-top:14px;text-align:left;border-top:1px solid var(--LN);padding-top:12px}
 .mcbox summary{cursor:pointer;font-weight:800;color:var(--P)}
 .mcbox p{margin:8px 0;font-size:14px;line-height:1.7;color:var(--SUB)}
@@ -739,6 +751,7 @@ function title(){
    <div class="row" style="margin-top:14px;gap:14px"><button class="btn" id="bHelp">使い方</button><button class="btn bugbtn">ご意見・不具合</button><span class="muted">監修　かず学長 ・ 収録 ${QUESTIONS.length}問</span></div>
   </div><img class="kzbig" src="${IMG.kazu.point}" alt="かず学長"></div>`;
   $('#bHost').onclick=()=>hostSetup();
+  {const o=hostSaved();if(o){const b=document.createElement('button');b.className='btn np resume';b.innerHTML=`つくった部屋 ${esc(o.room)} にもどる<small>${Object.keys(o.players||{}).length}人参加中</small>`;b.onclick=()=>hostResume(o);$('.modes').before(b)}}
   $('#bHelp').onclick=showHelp;
   $('#bSolo').onclick=()=>playerJoin(null);
   $('#bJoin').onclick=()=>{const r=$('#inRoom').value.replace(/\D/g,'');if(r.length<4)return toast('部屋番号を入力してください');location.search='?room='+r+(params.get('net')?'&net='+params.get('net'):'')};
@@ -788,6 +801,7 @@ function videoLinks(q){
 // ====== v1.3 正答率で選ぶ ======
 const RATES=[['','ランダム（すべて）'],['90','90%（やさしい）'],['80','80%'],['70','70%'],['50-60','50〜60%'],['0-40','40%以下（むずかしい）']];
 function rateOk(q,r){if(!r)return true;if(!q.rt)return false;const [a,b]=r.includes('-')?r.split('-').map(Number):[+r,+r];return q.rt>=a&&q.rt<=b}
+const SHOW_RATE=false; // 2026-12-07 かずさん：正答率系はいったん外す（戻すときは true）
 function qPool(m,c,r){return QUESTIONS.filter(q=>m==='r'?(q.db==='r'&&rateOk(q,r)):(q.db!=='r'&&(!c||q.c===c)))}
 function catOpts(sel){return `<option value="">すべて（ランダム・${qPool('k','','').length}問）</option>`+Object.entries(qPool('k','','').reduce((m,q)=>(m[q.c]=(m[q.c]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<option value="${esc(c)}" ${sel===c?'selected':''}>${esc(c)}（${n}問）</option>`).join('')}
 function segify(sel,onch){sel.classList.add('hide');const box=document.createElement('div');box.className='seg';[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent.replace('（おためし）','');if(o.selected)b.classList.add('on');b.onclick=()=>{sel.value=o.value;box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));SE.tap();onch&&onch(o.value)};box.appendChild(b)});sel.after(box);onch&&onch(sel.value)}
@@ -801,7 +815,7 @@ function hostSetup(){
    <div class="eyebrow">新しい対戦</div><h2>設定</h2>
    <div class="settings">
      <span>問題の数</span><select id="sN"><option value="3">3（おためし）</option><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
-     <span>出題</span><select id="sM"><option value="k" selected>分野別</option><option value="r">正答率別</option></select>
+     <span class="${SHOW_RATE?'':'hide'}">出題</span><select id="sM"><option value="k" selected>分野別</option>${SHOW_RATE?'<option value="r">正答率別</option>':''}</select>
      <span id="lC">分野</span><select id="sC">${catOpts('')}</select>
      <span id="lR">正答率</span><select id="sR">${rateOpts('')}</select>
      <span>答える時間</span><select id="sT"><option value="15">15秒</option><option value="20" selected>20秒</option><option value="30">30秒</option></select>
@@ -813,7 +827,7 @@ function hostSetup(){
   ['sN','sT','sW','sTm'].forEach(id=>{const sel=$('#'+id);sel.classList.add('hide');const box=document.createElement('div');box.className='seg';
     [...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent.replace('（おためし）','');if(o.selected)b.classList.add('on');b.onclick=()=>{sel.value=o.value;box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));SE.tap()};box.appendChild(b)});
     sel.after(box)});
-  segify($('#sM'),m=>{['lC','sC'].forEach(i=>$('#'+i).classList.toggle('hide',m!=='k'));['lR','sR'].forEach(i=>$('#'+i).classList.toggle('hide',m!=='r'))});
+  {const f=m=>{['lC','sC'].forEach(i=>$('#'+i).classList.toggle('hide',m!=='k'));['lR','sR'].forEach(i=>$('#'+i).classList.toggle('hide',m!=='r'))};if(SHOW_RATE)segify($('#sM'),f);else{$('#sM').classList.add('hide');f('k')}}
   $('#back').onclick=title;
   $('#go').onclick=()=>{
     const n=Math.max(1,+$('#sN').value||10),m=$('#sM').value,c=m==='k'?$('#sC').value:'',r=m==='r'?$('#sR').value:'';
@@ -830,6 +844,7 @@ async function hostStart(){
   // 部屋番号が昔の部屋とかぶったら作りなおす
   for(let i=0;i<4;i++){const r=await H.net.put('host',hostState());if(r&&r.error==='not_host'){H.room=String(10000+rnd(90000));H.net=makeNet(H.room,H.token);continue}break}
   $('#roomBadge').textContent='部屋 '+H.room;$('#roomBadge').classList.remove('hide');
+  try{history.replaceState(null,'','?host='+H.room+(params.get('net')?'&net='+params.get('net'):''))}catch(e){}
   await hostPush();
   hostPoll();
   const myH=H;H.ws=H.net.sub('',r=>{if(H===myH)hostPoll(r)},()=>{if(H===myH)hostPoll(null,true)});
@@ -843,10 +858,28 @@ function hostState(){
     if(H.phase==='why'||H.phase==='reveal'||H.phase==='rank'){s.why=H.whyQ?{target:H.whyQ.target,opts:H.whyQ.opts}:null}
     if(H.phase==='reveal'||H.phase==='rank'){s.q.a=q.a;s.q.r=q.r;s.q.w=q.w;s.q.m=q.m;s.q.v=q.v;s.why&&(s.why.ans=H.whyQ.ans);s.res=H.res}}
   if(H.phase==='end')s.titles=H.titles||{};
+  s.st=(H.stl||[]).filter(x=>Date.now()-x[3]<15000).map(x=>[x[0],x[1],x[2]]);s.expect=H.expect||0;
   return s;
 }
 let pushTimer=null,hBusy=false,hDirty=false;
-async function hostPush(){if(!H)return;if(hBusy){hDirty=true;return}hBusy=true;clearTimeout(pushTimer);
+// 司会の状態を保存（iPhoneはLINEなどに切り替えるとページが読み込み直されることがある→続きから戻れるように）
+function hostSave(){if(!H)return;try{const o={};for(const k in H){if(k==='net'||k==='ws'||k[0]==='_')continue;o[k]=H[k]}o.savedAt=Date.now();store('host',o)}catch(e){}}
+function hostSaved(any){const o=store('host');return o&&o.room&&(any||o.phase!=='end')&&Date.now()-(o.savedAt||0)<6*3600e3?o:null}
+function hostForget(){try{localStorage.removeItem('hy_host')}catch(e){}try{history.replaceState(null,'',location.pathname+(params.get('net')?'?net='+params.get('net'):''))}catch(e){}}
+async function hostResume(o){
+  H=o;H.net=makeNet(H.room,H.token);H._lobbySig=null;
+  $('#roomBadge').textContent='部屋 '+H.room;$('#roomBadge').classList.remove('hide');
+  try{history.replaceState(null,'','?host='+H.room+(params.get('net')?'&net='+params.get('net'):''))}catch(e){}
+  await hostPush();hostPoll();const myH=H;H.ws=H.net.sub('',r=>{if(H===myH)hostPoll(r)},()=>{if(H===myH)hostPoll(null,true)});
+  toast('部屋 '+H.room+' にもどりました');
+  if(H.phase==='lobby')return renderHost();
+  if(H.phase==='count'||H.phase==='last'){H.stage='count';return hostNext()}
+  if(H.phase==='q'){const left=Math.round(H.t-(Date.now()-(H.qStart||0))/1000);return left>2?hostQScreen(left):hostWhy()}
+  if(H.phase==='why')return hostWhy();
+  if(H.phase==='reveal'||H.phase==='rank')return hostRank();
+  return renderHostEnd();
+}
+async function hostPush(){if(!H)return;hostSave();if(hBusy){hDirty=true;return}hBusy=true;clearTimeout(pushTimer);
   do{hDirty=false;H.seq++;const r=await H.net.put('host',hostState());if(!r||!r.ok)toast('送信を やりなおし中…')}while(hDirty&&H);
   hBusy=false;pushTimer=setTimeout(hostPush,10000);}
 let hostSince=0;
@@ -859,9 +892,9 @@ async function hostPoll(r0,once){
     for(const it of r.items){if(!it.key.startsWith('p_'))continue;let p;try{p=JSON.parse(it.json)}catch(e){continue}
       const id=it.key.slice(2);const old=H.players[id];
       if(!old||JSON.stringify(old)!==it.json){
-        if(p.st&&(!old||!old.st||old.st[0]!==p.st[0])&&Date.now()-p.st[0]<15000)floatStamp(p,p.st[1]);
+        if(p.st&&(!old||!old.st||old.st[0]!==p.st[0])&&Date.now()-p.st[0]<15000){floatStamp(p,p.st[1]);H.stl=(H.stl||[]).filter(x=>Date.now()-x[3]<15000).concat([[p.st[0],id,p.st[1],Date.now()]]).slice(-8);H._stNew=1}
         H.players[id]=p;changed=true;if(!(id in H.scores))H.scores[id]=0;if(H.nTeams)assignTeam(id);if(!old&&H.phase==='lobby'){SE.tap()}}}
-    if(changed){onPlayers();if(H.phase==='q'||H.phase==='why'||H.phase==='lobby')hostPush()}
+    if(changed){onPlayers();if(H.phase==='q'||H.phase==='why'||H.phase==='lobby'||H._stNew){H._stNew=0;hostPush()}}
   }
   if(!r0&&!once)setTimeout(hostPoll,params.get('net')==='local'?400:(H.ws&&H.ws.ok?10000:1500));
 }
@@ -921,15 +954,19 @@ function joinURL(){return location.origin+location.pathname+'?room='+H.room+(par
 function renderHost(){
   if(H.phase==='lobby'){
     const ps=Object.entries(H.players);
-    const sig=ps.map(([k,p])=>k+p.name+p.chara+(p.mc?1:0)+teamOf(k)).join('|');if(H._lobbySig===sig&&$('#qr'))return;H._lobbySig=sig;H._seen=H._seen||{};
+    const sig=ps.map(([k,p])=>k+p.name+p.chara+(p.mc?1:0)+teamOf(k)).join('|')+'#'+(H.expect||0)+(H.self||'');
+    if(H.expect&&ps.length>=H.expect&&!H._fullOnce){H._fullOnce=1;SE.fanfare&&SE.fanfare()}else if(!H.expect||ps.length<H.expect)H._fullOnce=0;if(H._lobbySig===sig&&$('#qr'))return;H._lobbySig=sig;H._seen=H._seen||{};
     app.innerHTML=`<div class="card"><div class="lgrid">
       <div class="joinbox"><span class="kicker">参加受付</span><div class="muted" style="margin-top:8px">部屋番号</div><div class="roomno">${H.room}</div>
         <div class="joinurl">${esc(joinURL())}</div>
         <div class="row" style="justify-content:center;gap:8px;margin-top:10px"><button class="btn np" id="cpURL">URLをコピー</button><button class="btn" id="lnURL">LINEで送る</button></div>
         <p class="muted" style="margin:12px 0 0;line-height:1.6">このURLをLINEなどで送ると、スマホから参加できます</p>
         <details class="qrbox"><summary>同じ場所にいる人はQRコードで</summary><div id="qr"></div></details>
-        <details class="mcbox"><summary>司会のあなたも参加する</summary><p>自分のスマホでこのQRコードを読むか、下のURLを開くと、司会をしながら一緒に答えられます。名前の横に「司会」と付きます。この画面には、だれがどの番号を選んだかは答え合わせまで出ません。</p><div id="qrmc"></div><div class="row" style="gap:8px;margin-top:8px"><button class="btn" id="cpMC">司会用URLをコピー</button></div></details></div>
-      <div><div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="margin:0">参加者 <span class="cnt">${ps.length}</span> 人</h2><span class="muted">${H.qs.length}問 ・ 制限時間 ${H.t}秒 ・ なぜ×？ ${H.why?'あり':'なし'}${H.nTeams?` ・ ${H.nTeams}チーム戦（平均点で勝負）`:''}${H.boss?' ・ 協力ボス戦（みんなで国試の壁を倒す）':''}</span></div>
+        <div class="selfbox">${H.self&&H.players[H.self]?`<div class="selfon">${av(H.players[H.self].chara)}<span><b>${esc(H.players[H.self].name)}</b>${mcTag(H.players[H.self])}　この画面で答えます</span><button class="btn" id="selfOff">やめる</button></div>`:`<div class="sec" style="margin-top:0">司会のあなたも答える</div><div class="row" style="flex-wrap:nowrap;gap:8px"><input id="selfNm" maxlength="10" placeholder="ニックネーム" value="${esc((store('me')||{}).name||'')}" style="flex:1;min-width:0"><button class="btn np" id="selfOn">この画面で答える</button></div><p class="muted" style="margin:6px 0 0;font-size:13px;line-height:1.6">司会の画面の番号を押して答えられます。スマホ1台でOK。</p>`}
+        <details class="mcbox"><summary>別のスマホで答える場合</summary><p>自分のもう1台でこのQRコードを読むか、下のURLを開きます。名前の横に「司会」と付きます。</p><div id="qrmc"></div><div class="row" style="gap:8px;margin-top:8px"><button class="btn" id="cpMC">司会用URLをコピー</button></div></details></div></div>
+      <div><div class="expect"><span class="muted">来る予定の人数</span><div class="stepper"><button type="button" id="exM" aria-label="減らす">−</button><b id="exN">${H.expect?H.expect+'人':'決めない'}</b><button type="button" id="exP" aria-label="増やす">＋</button></div></div>
+        ${H.expect?`<div class="full ${ps.length>=H.expect?'on':''}">${ps.length>=H.expect?'全員そろいました。スタートできます':`あと <b>${H.expect-ps.length}</b> 人`}</div>`:''}
+        <div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="margin:0">参加者 <span class="cnt">${ps.length}${H.expect?'<small> / '+H.expect+'</small>':''}</span> 人</h2><span class="muted">${H.qs.length}問 ・ 制限時間 ${H.t}秒 ・ なぜ×？ ${H.why?'あり':'なし'}${H.nTeams?` ・ ${H.nTeams}チーム戦（平均点で勝負）`:''}${H.boss?' ・ 協力ボス戦（みんなで国試の壁を倒す）':''}</span></div>
         <div class="pgrid">${ps.map(([k,p])=>{const n=!H._seen[k];H._seen[k]=1;return `<div class="ptile" style="${n?'':'animation:none'}">${av(p.chara)}<div>${esc(p.name)}${mcTag(p)}</div>${H.nTeams?teamTag(teamOf(k)):''}</div>`}).join('')||'<div class="empty">URLを開いて参加した人が、ここに並びます</div>'}</div>
         <div style="margin-top:18px">${RULES.replace('class="rules"','class="rules" style="justify-content:flex-start"')}</div>
         <div class="lmode"><span class="muted">対戦の形</span><div class="seg" id="lmode">${[[0,'個人戦'],[2,'2チーム'],[3,'3チーム'],[9,'協力ボス戦']].map(([v,l])=>`<button type="button" data-v="${v}" class="${(H.boss?9:(H.nTeams||0))===v?'on':''}">${l}</button>`).join('')}</div></div>
@@ -945,7 +982,13 @@ function renderHost(){
     $('#cpURL').onclick=async()=>{try{if(navigator.share&&/iPhone|Android/i.test(navigator.userAgent)){await navigator.share({title:'国試 早押しバトル',text:msg});return}await navigator.clipboard.writeText(joinURL());toast('URLをコピーしました')}catch(e){const t=document.createElement('textarea');t.value=joinURL();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('URLをコピーしました')}};
     $('#lnURL').onclick=()=>window.open('https://line.me/R/share?text='+encodeURIComponent(msg),'_blank','noopener');
     $('#start').onclick=e=>{e.currentTarget.disabled=true;if(H.nTeams)Object.keys(H.players).forEach(assignTeam);if(H.boss){const n=Math.max(1,Object.keys(H.players).length);H.boss.max=H.boss.hp=H.boss.prev=Math.round(n*H.qs.length*85/10)*10;H.boss.win=0}SE.start();hostNext()};
-    $('#cancel').onclick=()=>{H.ws&&H.ws.stop();H.net.clear();H=null;title()};
+    $('#cancel').onclick=()=>{H.ws&&H.ws.stop();H.net.clear();H=null;hostForget();title()};
+    const EX=[0,2,3,4,5,6,7,8,10,12,15,20,25,30,40,50];
+    $('#exM').onclick=()=>{const i=EX.indexOf(H.expect||0);H.expect=EX[Math.max(0,i-1)];H._lobbySig=null;SE.tap();hostPush();renderHost()};
+    $('#exP').onclick=()=>{const i=EX.indexOf(H.expect||0);H.expect=EX[Math.min(EX.length-1,i+1)];H._lobbySig=null;SE.tap();hostPush();renderHost()};
+    if($('#selfOn'))$('#selfOn').onclick=()=>{const name=$('#selfNm').value.trim();if(!name)return toast('ニックネームを入れてください');const me=store('me')||{};const id='mc'+uid(8);const chara=me.chara||CHARAS[rnd(CHARAS.length)].id;store('me',{...me,name,chara});
+      H.self=id;H.players[id]={name,chara,a:{},w:{},it:{},mc:1};if(!(id in H.scores))H.scores[id]=0;if(H.nTeams)assignTeam(id);H._lobbySig=null;SE.tap();hostPush();renderHost()};
+    if($('#selfOff'))$('#selfOff').onclick=()=>{delete H.players[H.self];delete H.scores[H.self];if(H.team)delete H.team[H.self];H.self=null;H._lobbySig=null;hostPush();renderHost()};
   }
 }
 function hostNext(){
@@ -956,14 +999,25 @@ function hostNext(){
   if(H.stage!=='count'){BGM.stop();H.stage='count';H.phase='count';H.nq=nq;hostPush();const nqq=QUESTIONS.find(x=>x.id===H.qs[nq]);countdown(`第${nq+1}問　${nqq?nqq.c:''}`,()=>hostNext());return}
   H.stage=null;clearOverlays();
   H.qi=nq;H._allIn=false;H._allWhy=false;H.whyQ=null;H.res=null;H._buzzN=0;H.mult=mult;
-  H.phase='q';H.qStart=Date.now();hostPush();BGM.start('q');
-  const q=QUESTIONS.find(x=>x.id===H.qs[H.qi]);
-  app.innerHTML=`<div class="card hostq"><div class="qbar"><span class="chip">${qLabel(q)}</span>${progHTML(H.qi,H.qs.length)}<span class="qn">第${H.qi+1}問<small>/${H.qs.length}</small></span>${H.mult===2?'<span class="x2">×2</span>':''}<span class="chip" style="margin-left:auto" id="ansCount">回答 0 / ${Object.keys(H.players).length}</span></div>
+  H.phase='q';H.qStart=Date.now();hostPush();
+  hostQScreen(H.t);
+}
+// 司会が自分も答えるとき（H.self）：司会の画面の番号を押すと回答になる
+function selfAnswer(kind,i){const me=H.self&&H.players[H.self];if(!me)return;
+  if(kind==='a'){if(me.a[H.qi])return;me.a[H.qi]=[i,Date.now()-H.qStart]}else{if(me.w[H.qi])return;me.w[H.qi]=[i,'']}
+  SE.tap();onPlayers();hostPush()}
+function hostQScreen(left){
+  BGM.start('q');
+  const q=QUESTIONS.find(x=>x.id===H.qs[H.qi]);const me=H.self&&H.players[H.self];const mine=me&&me.a[H.qi];
+  app.innerHTML=`<div class="card hostq"><div class="qbar"><span class="chip">${qLabel(q)}</span>${progHTML(H.qi,H.qs.length)}<span class="qn">第${H.qi+1}問<small>/${H.qs.length}</small></span>${H.mult===2?'<span class="x2">×2</span>':''}<span class="chip" style="margin-left:auto" id="ansCount">回答 ${answeredCount()} / ${Object.keys(H.players).length}</span></div>
    <div class="qgrid ${q.q.length>120?'longq':''}"><div>${qHTML(q.q,[],false)}
-    <div class="choices">${q.ch.map((c,i)=>`<div class="choice"><span class="n">${NUM[i]}</span>${esc(c)}</div>`).join('')}</div></div>
+    <div class="choices ${me?'selfq':''} ${mine?'locked':''}" id="hch">${q.ch.map((c,i)=>me?`<button class="choice ${mine&&mine[0]===i?'picked':''}" data-i="${i}" ${mine?'disabled':''}><span class="n">${NUM[i]}</span>${esc(c)}</button>`:`<div class="choice"><span class="n">${NUM[i]}</span>${esc(c)}</div>`).join('')}</div>
+    ${me?`<p class="center status" id="selfSt">${mine?'回答しました':'あなたも番号を押して答えられます'}</p>`:''}</div>
     <aside class="side">${ringHTML(H.t)}${bossMini(H.boss)}<div class="sec">押した順</div><div class="buzz" id="buzz"><div class="muted">まだ誰も押していません</div></div><button class="btn" id="skip" style="margin-top:auto">締め切る</button></aside></div></div>`;
+  if(me)document.querySelectorAll('#hch .choice').forEach(b=>b.onclick=()=>{if(me.a[H.qi])return;b.classList.add('picked');$('#hch').classList.add('locked');document.querySelectorAll('#hch .choice').forEach(x=>x.disabled=true);$('#selfSt').innerHTML=`<span class="lock">回答しました　<b>${((Date.now()-H.qStart)/1000).toFixed(2)}</b>秒</span>`;selfAnswer('a',+b.dataset.i)});
+  H._buzzN=0;renderBuzz();
   $('#skip').onclick=e=>{e.currentTarget.disabled=true;hostWhy()};
-  runTimer(H.t,()=>H.phase==='q'&&hostWhy());
+  runTimer(left,()=>H.phase==='q'&&hostWhy());
   if(H.boss&&H.boss.max&&H.boss.hp>0)setTimeout(bossAttack,600);
 }
 let tmr=null;
@@ -981,9 +1035,10 @@ function hostWhy(){
   H.phase='why';hostPush();BGM.start('q');
   app.innerHTML=`<div class="card hostq"><div class="qbar"><span class="chip">なぜ×？</span>${progHTML(H.qi,H.qs.length)}<span class="qn">第${H.qi+1}問</span><span class="chip" style="margin-left:auto" id="whyCount">回答 0 / ${Object.keys(H.players).length}</span></div>
    <div class="qgrid"><div><div class="why-q" style="margin-top:22px"><small>正しい理由を選ぶと +50（スマホで文章の回答もできます）</small>「${esc(q.ch[H.whyQ.target])}」は、なぜ違うのか。</div>
-    <div class="choices" style="margin-top:18px;grid-template-columns:1fr">${H.whyQ.opts.map((t,i)=>`<div class="choice"><span class="n">${'ABC'[i]}</span>${esc(t)}</div>`).join('')}</div></div>
+    <div class="choices" id="hwh" style="margin-top:18px;grid-template-columns:1fr">${H.whyQ.opts.map((t,i)=>H.self&&H.players[H.self]?`<button class="choice" data-i="${i}" style="font-size:16px"><span class="n">${'ABC'[i]}</span>${esc(t)}</button>`:`<div class="choice"><span class="n">${'ABC'[i]}</span>${esc(t)}</div>`).join('')}</div>${H.self&&H.players[H.self]?'<p class="center status" id="selfSt">あなたも理由を選べます</p>':''}</div>
     <aside class="side">${ringHTML(T_WHY)}<div class="sec">寄せられた理由</div><div class="buzz" id="whyTexts"><div class="muted">文章の回答がここに出ます</div></div><button class="btn" id="skip" style="margin-top:auto">締め切る</button></aside></div></div>`;
   $('#skip').onclick=e=>{e.currentTarget.disabled=true;hostReveal()};
+  document.querySelectorAll('#hwh button.choice').forEach(b=>b.onclick=()=>{if(H.players[H.self].w[H.qi])return;b.classList.add('picked');$('#hwh').classList.add('locked');document.querySelectorAll('#hwh button').forEach(x=>x.disabled=true);$('#selfSt').textContent='回答しました';selfAnswer('w',+b.dataset.i)});
   runTimer(T_WHY,()=>H.phase==='why'&&hostReveal());
 }
 function renderWhyTexts(){
@@ -1019,7 +1074,7 @@ function hostReveal(){
   const okRate=N?Math.round(correct.length/N*100):0;
   const kz=okRate>=70?IMG.kazu.good:okRate>=40?IMG.kazu.point:IMG.kazu.wow;
   const hot=Object.entries(H.streak).filter(([k,n])=>n>=2&&H.players[k]).sort((a,b)=>b[1]-a[1]);
-  app.innerHTML=`<div class="card hostq"><div class="qbar"><span class="chip">${qLabel(q)}</span>${progHTML(H.qi,H.qs.length)}<span class="qn">第${H.qi+1}問　正解発表</span>${H.mult===2?'<span class="x2">×2</span>':''}<span class="chip" style="margin-left:auto">正解 ${correct.length} / ${N}</span></div>
+  app.innerHTML=`<div class="card hostq"><div class="qbar"><span class="chip">${qLabel(q)}</span>${progHTML(H.qi,H.qs.length)}<span class="qn">第${H.qi+1}問　正解発表</span>${H.mult===2?'<span class="x2">×2</span>':''}${H.self&&H.players[H.self]?(()=>{const a=H.players[H.self].a[H.qi];const g=gain[H.self]||0;return `<span class="chip selfres">あなた ${a&&a[0]===q.a?'正解':a?'不正解':'未回答'} ${g>0?'+'+g:g<0?g:''}</span>`})():''}<span class="chip" style="margin-left:auto">正解 ${correct.length} / ${N}</span></div>
    <div class="qgrid"><div><div class="qtext sm">${esc(q.q)}</div>
     <div class="choices reveal dist">${q.ch.map((c,i)=>{const n=ans.filter(x=>x.a[0]===i).length;return `<div class="choice ${i===q.a?'ok':''}" data-p="${N?Math.round(n/N*100):0}"><span class="n">${NUM[i]}</span>${esc(c)}<span class="who">${ans.filter(x=>x.a[0]===i).slice(0,6).map(x=>av(x.p.chara)).join('')}<b class="pc">${n}人</b></span></div>`}).join('')}</div>
     <div class="oneline"><b>${NUM[q.a]}が正解。</b>${esc(oneLine((q.w||q.r)[q.a]))}</div>
@@ -1078,7 +1133,7 @@ function renderHostEnd(){
    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn np" id="again">同じメンバーでもう一度</button><button class="btn" id="home">終了</button><button class="btn bugbtn">ご意見・不具合</button></div></div>`;
   BGM.stop();SE.drum();setTimeout(()=>{SE.fanfare();confetti(60)},2300);setTimeout(()=>BGM.start('lobby'),5000);bindReview();
   $('#again').onclick=()=>{H._lobbySig=null;H.stage=null;H.mult=1;H.streak={};H.stat={};H.titles=null;H.prevScores=null;H.qs=shuffle(qPool(H.mode||'k',H.cat,H.rate)).slice(0,H.qs.length).map(q=>q.id);H.qi=-1;H.phase='lobby';if(H.boss)H.boss={on:1,hp:0,max:0,prev:0};for(const k in H.scores)H.scores[k]=0;hostPush();renderHost()};
-  $('#home').onclick=()=>{H.ws&&H.ws.stop();H=null;BGM.stop();title()};
+  $('#home').onclick=()=>{H.ws&&H.ws.stop();H=null;hostForget();BGM.stop();title()};
 }
 // ====== 参加者（スマホ）／ひとり練習 ======
 let P=null;
@@ -1091,11 +1146,11 @@ function playerJoin(room){
    <div class="sec" style="margin-top:8px">ニックネーム（本名は避けてください）</div><input id="nm" maxlength="10" value="${esc(saved.name||'')}" placeholder="例：Kanako" style="width:100%">
    <div class="sec">アイコン</div>
    <div class="charas">${CHARAS.map(c=>`<button class="chara ${c.id===sel?'sel':''}" data-id="${c.id}">${charaSVG(c.id)}${c.name}</button>`).join('')}</div>
-   ${room?'':`<div class="sec">出題</div><select id="soloM"><option value="k" ${saved.soloM!=='r'?'selected':''}>分野別</option><option value="r" ${saved.soloM==='r'?'selected':''}>正答率別</option></select><div id="soloCw"><div class="sec">分野</div><select id="soloC" style="width:100%">${catOpts(saved.soloC||'')}</select></div><div id="soloRw"><div class="sec">正答率</div><select id="soloR" style="width:100%">${rateOpts(saved.soloR||'')}</select></div><div class="sec">問題数</div><select id="soloN"><option>5</option><option selected>10</option><option>20</option></select>`}
+   ${room?'':`<div class="sec ${SHOW_RATE?'':'hide'}">出題</div><select id="soloM"><option value="k" ${saved.soloM!=='r'||!SHOW_RATE?'selected':''}>分野別</option>${SHOW_RATE?`<option value="r" ${saved.soloM==='r'?'selected':''}>正答率別</option>`:''}</select><div id="soloCw"><div class="sec">分野</div><select id="soloC" style="width:100%">${catOpts(saved.soloC||'')}</select></div><div id="soloRw"><div class="sec">正答率</div><select id="soloR" style="width:100%">${rateOpts(saved.soloR||'')}</select></div><div class="sec">問題数</div><select id="soloN"><option>5</option><option selected>10</option><option>20</option></select>`}
    <div class="row" style="margin-top:24px"><button class="btn np big" id="ok">${room?'参加する':'スタート'}</button>${room?'':'<button class="btn" id="back">もどる</button>'}</div></div>`;
   document.querySelectorAll('.chara').forEach(b=>b.onclick=()=>{sel=b.dataset.id;SE.tap();document.querySelectorAll('.chara').forEach(x=>x.classList.toggle('sel',x===b))});
   if(!room)$('#back').onclick=()=>{document.body.classList.remove('phone');title()};
-  if(!room)segify($('#soloM'),m=>{$('#soloCw').classList.toggle('hide',m!=='k');$('#soloRw').classList.toggle('hide',m!=='r')});
+  if(!room){const f=m=>{$('#soloCw').classList.toggle('hide',m!=='k');$('#soloRw').classList.toggle('hide',m!=='r')};if(SHOW_RATE)segify($('#soloM'),f);else{$('#soloM').classList.add('hide');f('k')}}
   $('#ok').onclick=()=>{
     const name=$('#nm').value.trim();if(!name)return toast('ニックネームを入力してください');
     const id=(saved.id&&saved.room===room)?saved.id:uid(10);
@@ -1118,7 +1173,9 @@ async function playerPoll(r0,once){
   if(r&&r.ok)P._okAt=Date.now();else if(Date.now()-(P._okAt||Date.now())>8000&&Date.now()-(P._warnAt||0)>8000){P._warnAt=Date.now();toast('通信をつなぎ直しています…')}
   if(r&&r.ok&&r.items.length){let s;try{s=JSON.parse(r.items[0].json)}catch(e){}
     // WebSocketと聞きに行く分が前後しても、古い状態に戻らないよう 新しい番号だけ使う
-    if(s&&(s.seq>P.lastSeq||P.lastSeq-s.seq>50)){P.lastSeq=s.seq;P.hs=s;renderPlayer()}
+    if(s&&(s.seq>P.lastSeq||P.lastSeq-s.seq>50)){P.lastSeq=s.seq;P.hs=s;renderPlayer();
+      // ほかの人のスタンプ（「まじか」など）を、全員の画面にも出す
+      const st=s.st||[];if(P._stSeen==null)P._stSeen=st.reduce((m,x)=>Math.max(m,x[0]),0);else{st.filter(x=>x[0]>P._stSeen).forEach(x=>{if(x[1]!==P.id){const nm=(s.names||{})[x[1]];floatStamp({chara:nm?nm.c:'',name:nm?nm.n:''},x[2])}});P._stSeen=st.reduce((m,x)=>Math.max(m,x[0]),P._stSeen)}}
     if(s){const mine=s.phase==='q'?P.me.a[s.qi]:s.phase==='why'?P.me.w[s.qi]:null;const inLobby=s.phase==='lobby'&&!(s.names||{})[P.id];
       if((mine&&!(s.got||[]).includes(P.id))||inLobby){P._miss=(P._miss||0)+1;if(P._miss>=2){P._miss=0;playerSend()}}else P._miss=0}}
   if(!r0&&!once)setTimeout(playerPoll,params.get('net')==='local'?400:(P.ws&&P.ws.ok?15000:1800));
@@ -1128,8 +1185,9 @@ function renderPlayerWait(msg){
   app.innerHTML=`<div class="card center pwait"><div class="spot">${av(P.me.chara)}</div><h2 style="margin-top:6px">${esc(P.me.name)}${mcTag(P.me)}</h2><div class="ready">準備OK</div>${P.hs&&P.hs.boss?'<div class="myteam">協力ボス戦：みんなの正解でボスにダメージ</div>':''}${P.hs&&P.hs.nTeams&&teamOf(P.id,P.hs)>=0?`<div class="myteam">あなたは ${teamTag(teamOf(P.id,P.hs))}</div>`:''}<p class="muted">${esc(msg)}</p><div class="dots"><i></i><i></i><i></i></div><div class="mates" id="mates"></div>${stampBar()}${RULES}${ITEMHELP}</div>`;bindStamps();matesHTML();
 }
 function matesHTML(){const el=$('#mates');const s=P&&P.hs;if(!el||!s||!s.names)return;const l=Object.entries(s.names);const one=([k,v])=>`<span class="${k===P.id?'me':''}">${av(v.c)}<i>${esc(v.n)}</i></span>`;
-  if(s.nTeams){el.innerHTML=`<div class="mt">いま <b>${l.length}</b> 人</div>`+[...Array(s.nTeams).keys()].map(i=>{const m=l.filter(([k])=>teamOf(k,s)===i);return `<div class="mtm">${teamTag(i)}<div class="ml">${m.map(one).join('')||'<i class="muted">まだいません</i>'}</div></div>`}).join('');return}
-  el.innerHTML=`<div class="mt">いま <b>${l.length}</b> 人</div><div class="ml">${l.map(one).join('')}</div>`}
+  if(s.nTeams){const ex=s.expect||0;el.innerHTML=(ex?`<div class="full ${l.length>=ex?'on':''}">${l.length>=ex?'全員そろいました。まもなく始まります':`あと <b>${ex-l.length}</b> 人で そろいます`}</div>`:'')+`<div class="mt">いま <b>${l.length}</b>${ex?' / '+ex:''} 人</div>`+[...Array(s.nTeams).keys()].map(i=>{const m=l.filter(([k])=>teamOf(k,s)===i);return `<div class="mtm">${teamTag(i)}<div class="ml">${m.map(one).join('')||'<i class="muted">まだいません</i>'}</div></div>`}).join('');return}
+  const ex=s.expect||0;const full=ex&&l.length>=ex;if(full&&!P._fullOnce){P._fullOnce=1;beep(880,.08,'triangle',.06);setTimeout(()=>beep(1175,.12,'triangle',.06),110)}else if(!full)P._fullOnce=0;
+  el.innerHTML=`${ex?`<div class="full ${full?'on':''}">${full?'全員そろいました。まもなく始まります':`あと <b>${ex-l.length}</b> 人で そろいます`}</div>`:''}<div class="mt">いま <b>${l.length}</b>${ex?' / '+ex:''} 人</div><div class="ml">${l.map(one).join('')}</div>`}
 function renderPlayer(){
   const s=P.hs;if(s.phase==='lobby')matesHTML();const view=s.phase+':'+((s.phase==='count'||s.phase==='last')?s.nq:s.qi)+(s.phase==='lobby'?':'+teamOf(P.id,s):'');
   if(s.phase==='q'&&P.me.a[s.qi]&&$('#st')){const k=(s.order||[]).indexOf(P.id);if(k>=0)$('#st').innerHTML=`<span class="lock">${(P.me.a[s.qi][1]/1000).toFixed(2)}秒 ・ <b>${k+1}番目</b>に回答</span>`}
@@ -1139,14 +1197,31 @@ function renderPlayer(){
   if(s.phase==='count')return countdown(`第${s.nq+1}問`,null);
   if(s.phase==='q')return playerQuestion(s.q,s.qi,s.total,s.t,(i,ms)=>{P.me.a[s.qi]=[i,ms];playerSend()});
   if(s.phase==='why')return playerWhy(s.q,s.why,s.qi,(pick,text)=>{P.me.w[s.qi]=[pick,text];playerSend()});
-  if(s.phase==='reveal'||s.phase==='rank'){if(s.phase==='rank'&&P._rv===s.qi)return;return playerReveal(s)}
+  if(s.phase==='reveal')return playerReveal(s);
+  if(s.phase==='rank')return playerRank(s);
   if(s.phase==='end'){const my=rankNo(s.scores,P.id);const tl=(s.titles||{})[P.id]||[];const n=Object.keys(s.scores).length;const sc=s.scores[P.id]||0;
     clearOverlays();
     app.innerHTML=`<div class="card center"><span class="kicker">最終結果</span><div class="rankbig">${my}<small>位</small></div><div class="muted">${s.boss&&s.boss.max?'ダメージ順・':''}${n}人中</div>${s.boss&&s.boss.max?`<div class="myteam">${s.boss.hp<=0?'みんなで国試の壁を撃破！':'国試の壁 あと '+s.boss.hp+'…'}</div>`:''}${s.nTeams&&teamOf(P.id,s)>=0?(()=>{const ts=teamScores(s.scores,s.team,s.nTeams).sort((a,b)=>b.avg-a.avg);const my=teamOf(P.id,s);const tie=ts.length>1&&ts[0].avg===ts[1].avg;return `<div class="myteam">${teamTag(my)}　${tie&&ts[0].avg===ts.find(t=>t.i===my).avg?'引き分け':ts[0].i===my?'チーム優勝！':'チーム '+(ts.findIndex(t=>t.i===my)+1)+'位'}</div>`})():''}<div class="score-big" id="scN" style="margin-top:12px">0</div><div class="muted">点</div>
      ${tl.length?`<div class="sec">獲得した称号</div><div class="titles">${tl.map(([t,d],i)=>`<div class="tt" style="animation-delay:${1+i*.25}s"><div><b>${esc(t)}</b><small>${esc(d)}</small></div></div>`).join('')}</div>`:''}
+     <div class="sec" style="text-align:left">みんなの順位</div>${rankRows(s,false)}
      <img src="${IMG.kazu.good}" style="width:130px;margin-top:16px" alt=""><p class="muted">おつかれさまでした。</p>${missList()}
      <a class="vlink" href="${INSTAGRAM}" target="_blank" rel="noopener"><span class="ig">IG</span><span>かず学長のInstagram</span><span class="arrow">›</span></a><div class="row" style="justify-content:center;margin-top:12px"><button class="btn bugbtn">ご意見・不具合</button></div></div>`;
     countUp($('#scN'),0,sc,1200);if(my<=3)setTimeout(()=>{SE.fanfare();confetti(90)},300)}
+}
+// みんなのランキング（司会の画面と同じ順位を、全員のスマホに）
+function rankRows(s,withGain){const sc=s.scores||{};const nm=s.names||{};const l=Object.entries(sc).filter(([k])=>nm[k]).sort((a,b)=>b[1]-a[1]);
+  return `<div class="rank prank">${l.map(([k,v])=>{const g=withGain&&s.res&&s.res.gain?(s.res.gain[k]||0):0;return `<div class="rk ${k===P.id?'me':''}"><span class="no">${rankNo(sc,k)}</span>${av(nm[k].c)}<span class="nm">${esc(nm[k].n)}${k===P.id?'<small>あなた</small>':''}</span>${s.nTeams?teamTag(teamOf(k,s)):''}<span class="sc">${v}</span>${g?`<span class="plus ${g<0?'m':''}">${g>0?'+'+g:g}</span>`:''}</div>`}).join('')}</div>`}
+function playerRank(s){
+  clearOverlays();if(P._rv!==s.qi&&s.q){P._rv=s.qi;P.log=P.log||{};const m=P.me.a[s.qi];P.log[s.qi]={q:s.q,mine:m?m[0]:null}}
+  const boss=s.boss&&s.boss.max;
+  app.innerHTML=`<div class="card"><div class="qbar"><span class="chip">第${s.qi+1}問 / ${s.total} まで</span></div><h2 class="center" style="margin:10px 0 4px">${boss?'ダメージランキング':'ランキング'}</h2>
+   ${boss?bossMini(s.boss):''}${s.nTeams?teamRowsHTML(s.scores,s.team,s.nTeams):''}
+   ${rankRows(s,true)}
+   ${stampBar()}
+   <p class="center muted" style="margin-top:12px">司会が次へ進めるまでお待ちください</p>
+   ${s.q?'<div class="row" style="justify-content:center"><button class="btn" id="reRv">この問題の解説をもう一度見る</button></div>':''}</div>`;
+  bindStamps();if($('#reRv'))$('#reRv').onclick=()=>{P._quiet=s.qi;playerReveal(s);const b=document.createElement('button');b.className='btn';b.textContent='ランキングにもどる';b.style.marginTop='14px';b.onclick=()=>playerRank(P.hs.phase==='rank'?P.hs:s);$('#prc').appendChild(b)};
+  const el=$('.prank .rk.me');if(el)setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),300);
 }
 function missList(){const l=Object.entries(P.log||{}).filter(([i,x])=>x.mine!==x.q.a).sort((a,b)=>a[0]-b[0]);
   if(!Object.keys(P.log||{}).length)return'';
@@ -1218,8 +1293,8 @@ function playerReveal(s){
    ${P.solo?`<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn coral big" id="soloNext">${qi+1>=s.total?'結果を見る':'次の問題'}</button></div>`:''}</div>`;
   bindTabs(q,'tabP');if(s.boss)bossAnim();if(!P.solo&&s.boss&&s.boss.max&&P._fxq!==s.qi){P._fxq=s.qi;setTimeout(()=>bossHitFX(s.boss.prev-s.boss.hp,s.boss.hp<=0),350)}
   countUp($('#gainN'),0,gain,800,v=>v>0?'+'+v:v<0?String(v):'±0');countUp($('#totN'),tot-gain,tot,900);
-  flashBg(ok);bindStamps();
-  if(ok){SE.ok();confetti(45);if(combo>=2)setTimeout(SE.combo,350)}else{SE.ng();shake($('#prc'))}
+  bindStamps();
+  if(P._quiet===qi){P._quiet=null}else{flashBg(ok);if(ok){SE.ok();confetti(45);if(combo>=2)setTimeout(SE.combo,350)}else{SE.ng();shake($('#prc'))}}
   if(P.solo)$('#soloNext').onclick=e=>{e.currentTarget.disabled=true;soloStep()};
 }
 function soloStart(n,cat,rate,mode){
@@ -1259,7 +1334,9 @@ function soloStep(){
 }
 // ====== はじまり ======
 sndBtn();
-if(params.get('room'))playerJoin(params.get('room').replace(/\D/g,'').slice(0,8));else title();
+if(params.get('room'))playerJoin(params.get('room').replace(/\D/g,'').slice(0,8));
+else if(params.get('host')){const o=hostSaved(1);if(o&&o.room===params.get('host'))hostResume(o);else{title();toast('この端末に その部屋の司会の記録がありません')}}
+else title();
 </script>
 </body>
 </html>
