@@ -4292,14 +4292,14 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
 
 /* ===== v25：連動モード（先生のPC＝親／子どもの端末＝子）。データは GAS（スプレッドシート）で 受けわたし。AIのキーは 先生のPCだけ ===== */
 (function(){
- const GAS='https://script.google.com/macros/s/AKfycbz2WtinhA5ixdCZCA7knWN0aQ6yvq5gsTBfZtKYcPCzkHiki0ba7aYGx09q3KRso6HkZA/exec';
+ /* 2026-12-07 v62.1 中継をGAS→Cloudflare（GASは時々1分以上固まり、子どもの画面が待機中のまま止まった） */const GAS='https://game-relay.kanngogakuseikazu.workers.dev/';
  const qs=new URLSearchParams(location.search);
  const KID_ROOM=(qs.get('room')||'').replace(/[^0-9A-Za-z]/g,'').slice(0,8);
  const tf=(u,o,ms)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(u,Object.assign({},o,{signal:c.signal})).then(r=>r.json()).finally(()=>clearTimeout(t))};
  const api={
-  async get(room,extra){const u=GAS+'?a=get&room='+encodeURIComponent(room)+(extra||'');return tf(u,{cache:'no-store'},12000)},
-  async put(room,key,obj){return tf(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'put',room,key,v:Date.now(),token:key==='host'?window.__hostToken:undefined,json:JSON.stringify(obj)})},20000)},
-  async clear(room){const r=await fetch(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'clear',room,token:window.__hostToken})});return r.json()}
+  async get(room,extra){const u=GAS+'?a=get&room='+encodeURIComponent(room)+(extra||'');return tf(u,{cache:'no-store'},6000)},
+  async put(room,key,obj){return tf(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'put',room,key,v:Date.now(),token:key==='host'?window.__hostToken:undefined,json:JSON.stringify(obj)})},10000)},
+  async clear(room){return tf(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'clear',room,token:window.__hostToken})},8000)}
  };
  window.__syncApi=api;
  const PRICE_STEP=5;
@@ -4338,7 +4338,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  }
  function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
  let pushing=false,pushAgain=false,lastPush=0;
- async function pushNow(){const s=S();if(!s.on||!s.room)return;if(pushing){pushAgain=true;return}pushing=true;pushAgain=false;try{const j=await api.put(s.room,'host',hostDoc());lastPush=Date.now();setStatus(j&&j.ok?'':'送れませんでした')}catch(e){setStatus('送れませんでした')}pushing=false;if(pushAgain)pushNow()}
+ async function pushNow(){const s=S();if(!s.on||!s.room)return;if(pushing){pushAgain=true;return}pushing=true;pushAgain=false;let ok=false;try{const j=await api.put(s.room,'host',hostDoc());ok=!!(j&&j.ok);lastPush=Date.now();setStatus(ok?'':'送りなおしています…')}catch(e){setStatus('送りなおしています…')}pushing=false;if(pushAgain)pushNow();else if(!ok)setTimeout(pushNow,1500)}
  setInterval(()=>{if(S().on&&Date.now()-lastPush>10000)pushNow()},5000);
  window.syncPushSoon=pushSoon;
  async function poll(){
@@ -4618,7 +4618,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div>'+(st>=3?'<div class="kChgNote"><b>値段・タイトル・キャッチコピーは 毎回 かえて いいよ</b>かえると お客さんの 数が どう かわるか 見てみよう！</div>':'')+'<div id="kSend" class="sub"></div></div>'+f2.split('<!--A2-->')[0]+ad+(f2.split('<!--A2-->')[1]||'')+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v62</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v62.1</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
