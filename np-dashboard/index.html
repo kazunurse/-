@@ -295,7 +295,7 @@ h3{color:#1f3f8f}
 </section>
 
 <section id="app" class="hidden">
-  <header><div class="in"><img src="img/logo.png" alt="Nurse Path+"><span class="who" id="who"></span><button id="logout" type="button">ログアウト</button></div></header>
+  <header><div class="in"><img src="img/logo.png" alt="Nurse Path+"><span class="who" id="who"></span><button id="reload" type="button">更新</button><button id="logout" type="button">ログアウト</button></div></header>
   <div class="wrap" id="main"></div>
   <nav><div class="in" id="tabs"></div></nav>
 </section>
@@ -304,7 +304,7 @@ h3{color:#1f3f8f}
 
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbzCcfJ6RtLHx05CJtU9_3izInx4LLXQWLWDifBksO3e-MsbGqVEBy2gpm73yTS3qxZ9oA/exec';
-var VER = '0.6（テスト）';
+var VER = '0.7（テスト）';
 var LINKS = {
   line: 'https://lin.ee/seT1pdW',  // サポートLINE（2026-12-07 かずさん指定）                                                                  // 公式LINE（リッチメニューの「模試分析」から申し込み）
   formG: 'https://docs.google.com/forms/d/e/1FAIpQLSdr3maC7MgAGn47evgIboJOOg07QCKObJskx-Bf5cyAJRlptA/viewform', // 模試分析フォーム（Googleアカウントあり）
@@ -399,6 +399,15 @@ $('loginBtn').onclick = function () {
   });
 };
 $('inNo').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) $('loginBtn').onclick(); });
+function refresh(quiet) {
+  if (!S.d || S.busy) return; S.busy = true;
+  if (!quiet) { $('reload').textContent = '更新中…'; }
+  api({ a: 'get' }, function (j) { S.busy = false; $('reload').textContent = '更新'; if (j.ok) { S.d = j.data; render(); if (!quiet) toast('最新にしました'); } else if (!quiet) alert(errText(j.error)); });
+}
+$('reload').onclick = function () { refresh(false); };
+// ほかのアプリから戻ってきたとき（2分以上たっていたら）自動で読み直す＝スプレッドシートを直した内容がすぐ出る
+var lastLoad = Date.now();
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && Date.now() - lastLoad > 120000) { lastLoad = Date.now(); refresh(true); } });
 $('logout').onclick = function () { store('npName', null); store('npNo', null); S.d = null; $('inName').value = ''; $('inNo').value = ''; showLogin(''); };
 
 /* アプリの骨組み */
