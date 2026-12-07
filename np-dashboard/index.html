@@ -302,7 +302,7 @@ function api(body, done) {
 function errText(e) {
   var m = { NOT_FOUND: '名前か生徒番号がちがうみたい。もう一度たしかめてね', LOCKED: '何回かまちがえたので、15分ほど待ってからもう一度ためしてね', STOPPED: 'いまは使えない状態です。サポートLINEで聞いてね',
     TIMEOUT: '時間がかかっています。電波のよいところで、もう一度ためしてね', NETWORK: 'つながりませんでした。Wi-Fiを切って携帯の電波でためしてみてね', BUSY: '混みあっています。少し待ってもう一度押してね',
-    SHEET_SHAPE: 'シートの形がいつもとちがうので、書きこみを止めました。運営に知らせてね', 'INPUT:label': '模試の種類は、リストの中からえらんでね' };
+    SHEET_SHAPE: 'シートの形がいつもとちがうので、書きこみを止めました。運営に知らせてね', NO_SHEET: 'あなたのページはまだ準備中です。サポートLINEで聞いてね', 'INPUT:label': '模試の種類は、リストの中からえらんでね' };
   return m[e] || (String(e).indexOf('INPUT:') === 0 ? '入力をたしかめてね（必修は50点、一般は130点、状況設定は120点まで）' : 'うまくいきませんでした。少し待ってもう一度ためしてね');
 }
 function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.innerHTML = ic('check', 18) + esc(t); document.body.appendChild(d); setTimeout(function () { d.parentNode && d.parentNode.removeChild(d); }, 2400); }
@@ -436,7 +436,7 @@ function home() {
   var dr = (S.d.dream || []).filter(function (x) { return x.goal; }).length, sc = S.d.sched && S.d.sched.rows.some(function (r) { return r.work[0] || r.off[0] || r.school[0]; });
   var ld = lastMeetingDays();
   var steps = [
-    [mo.length > 0, 'score', '今月の模試・カンゴルーを記録', mo.length ? mo.length + '件 記録ずみ' : '成績タブの「＋記録する」から'],
+    [mo.length > 0, 'score', '今月の模試・カンゴルーを記録', mo.length ? mo.length + '件 記録ずみ' : '模試を受けたら必ず点数を入れてね（そのあと模試分析を申し込めます）'],
     [!!(g && g.goal), 'goal', m + '月の目標を書く', g && g.goal ? g.goal : '目標タブで書けます'],
     [dr >= 3, 'goal', '看護師の夢シートを書く', dr + ' / ' + (S.d.dream || []).length + ' 項目'],
     [!!sc, 'more', '1日のスケジュールを作る', sc ? '作成ずみ' : 'その他タブのスケジュールから'],
@@ -645,7 +645,9 @@ function meet() {
 var STYPE = { work: '仕事の日', off: '休日', school: '学校の日' }, SIDX = { work: 0, off: 1, school: 2 };
 function schedCard() {
   var sc = S.d.sched; if (!sc) return '';
-  var t = S.stype, h = '<h3>' + tile('clock', true, 28) + '1日のスケジュール</h3><div class="seg">' + ['work', 'off', 'school'].map(function (k) { return '<button type="button" data-stype="' + k + '"' + (t === k ? ' class="on"' : '') + '>' + STYPE[k] + '</button>'; }).join('') + '</div>';
+  var t = S.stype, lb = sc.labels || [];
+  ['work', 'off', 'school'].forEach(function (k, i) { if (lb[i]) STYPE[k] = lb[i]; });
+  var h = '<h3>' + tile('clock', true, 28) + '1日のスケジュール</h3><div class="seg">' + ['work', 'off', 'school'].map(function (k) { return '<button type="button" data-stype="' + k + '"' + (t === k ? ' class="on"' : '') + '>' + esc(STYPE[k]) + '</button>'; }).join('') + '</div>';
   h += '<div class="card"><div class="lab">この日の勉強時間：<b style="color:#3f74e0;font-size:16px">' + esc(sc.study[SIDX[t]] || '0時間') + '</b>（目安：社会人90分・現役120分）。「勉強」と書くと勉強時間に数えます。押すと書きかえられます。</div><div class="sc" style="margin-top:8px">' +
     sc.rows.map(function (r, i) { var v = r[t]; return '<button type="button" class="r' + (/勉強/.test(v[0]) ? ' study' : '') + '" data-sched="' + i + '"><span class="tm">' + esc(r.t) + '</span><span class="ac' + (v[0] ? '' : ' no') + '">' + esc(v[0] || '＋ 予定を入れる') + (v[1] ? '<small>' + esc(v[1]) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div>';
   return h;
