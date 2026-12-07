@@ -474,7 +474,12 @@ details.qrbox{margin-top:14px}details.qrbox summary{cursor:pointer;color:var(--P
 .ptile .tm{margin-top:4px}
 /* v1.7 iPhone：グリッドの中身が縮まず右にはみ出していた（参加受付で+15px）→ 縮めてよいことにする・スマホは余白を詰める */
 .lgrid>*,.qgrid>*,.hero>*{min-width:0}
-@media(max-width:520px){#app{padding-left:12px;padding-right:12px}.card{padding:22px 16px}.roomno{font-size:52px}.stepper b{min-width:70px}.hostq .choices{grid-template-columns:1fr;gap:8px}.hostq .choice{font-size:17px;padding:12px 14px;min-height:0;border-bottom-width:4px}.hostq .choice .n{width:34px;height:34px;font-size:16px}.hostq .qbar{flex-wrap:wrap;gap:6px}.hostq .choices.reveal .choice{font-size:16px;padding:10px 14px}}
+@media(max-width:520px){#app{padding-left:12px;padding-right:12px}.settings{grid-template-columns:1fr;row-gap:0}.settings>span{padding:12px 0 4px}.settings>.seg,.settings>select,.settings>input{padding:0 0 4px}.settings>*{min-width:0}.settings select,.settings input{max-width:100%;width:100%}.seg button{padding:8px 12px;font-size:15px}.card{padding:22px 16px}.roomno{font-size:52px}.stepper b{min-width:70px}.hostq .choices{grid-template-columns:1fr;gap:8px}.hostq .choice{font-size:17px;padding:12px 14px;min-height:0;border-bottom-width:4px}.hostq .choice .n{width:34px;height:34px;font-size:16px}.hostq .qbar{flex-wrap:wrap;gap:6px}.hostq .choices.reveal .choice{font-size:16px;padding:10px 14px}
+  .hostq .qgrid>aside.side:has(#skip){order:-1;position:sticky;top:8px;z-index:5;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .hostq .qgrid>aside.side:has(#skip) .ring{width:52px;height:52px;align-self:center}.hostq .qgrid>aside.side:has(#skip) .ring .num{font-size:20px}
+  .hostq .qgrid>aside.side:has(#skip) .sec,.hostq .qgrid>aside.side:has(#skip) .buzz{display:none}
+  .hostq .qgrid>aside.side:has(#skip) #skip{margin:0 0 0 auto!important;padding:10px 16px}
+  .hostq .qgrid>aside.side:has(#skip) .bmini{flex:1 1 auto;min-width:0;margin:0}.hostq .qgrid>aside.side:has(#skip) .bmimg{display:none}}
 .selfbox{margin-top:16px;text-align:left;border-top:1px solid var(--LN);padding-top:14px}
 .selfon{display:flex;align-items:center;gap:10px;font-size:15px}.selfon .av{width:40px;height:40px;flex:none}.selfon span{flex:1;min-width:0}
 .expect{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
@@ -743,7 +748,7 @@ function title(){
    <p class="lead">スマホで参加して、みんなで早押し。<br>速さと正確さ、そして「なぜ違うのか」で勝負。</p>
    <div class="lineup">${CHARAS.map((c,i)=>`<span class="av" style="animation-delay:${i*.16}s">${charaSVG(c.id)}</span>`).join('')}</div>
    <div class="modes">
-    <button class="mode main" id="bHost"><h3>対戦をはじめる</h3><p>大きな画面で司会。参加者はURLから入る</p></button>
+    <button class="mode main" id="bHost"><h3>対戦をはじめる</h3><p>スマホ1台でもOK。司会しながら自分も答えられる</p></button>
     <button class="mode" id="bSolo"><h3>ひとりで練習</h3><p>5〜20問。連続正解と称号をねらう</p></button>
     <div class="mode"><h3>部屋に参加</h3><div class="row" style="flex-wrap:nowrap;gap:8px"><input id="inRoom" placeholder="部屋番号" inputmode="numeric" style="flex:1;min-width:0"><button class="btn np" id="bJoin">参加</button></div></div>
    </div>
@@ -820,6 +825,8 @@ function hostSetup(){
      <span id="lR">正答率</span><select id="sR">${rateOpts('')}</select>
      <span>答える時間</span><select id="sT"><option value="15">15秒</option><option value="20" selected>20秒</option><option value="30">30秒</option></select>
      <span>なぜ×？</span><select id="sW"><option value="1" selected>あり（+50点）</option><option value="0">なし</option></select>
+     <span>あなたも答える</span><select id="sSelf"><option value="1" ${innerWidth<760?'selected':''}>答える</option><option value="0" ${innerWidth<760?'':'selected'}>司会だけ</option></select>
+     <span id="lNm">ニックネーム</span><input id="sNm" maxlength="10" placeholder="例：かず" value="${esc((store('me')||{}).name||'')}">
      <span>対戦の形</span><select id="sTm"><option value="0" selected>個人戦</option><option value="2">2チーム</option><option value="3">3チーム</option><option value="9">協力ボス戦</option></select>
    </div>
    <div class="row" style="margin-top:28px"><button class="btn np big" id="go">部屋をつくる</button><button class="btn" id="back">もどる</button></div>
@@ -827,6 +834,7 @@ function hostSetup(){
   ['sN','sT','sW','sTm'].forEach(id=>{const sel=$('#'+id);sel.classList.add('hide');const box=document.createElement('div');box.className='seg';
     [...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent.replace('（おためし）','');if(o.selected)b.classList.add('on');b.onclick=()=>{sel.value=o.value;box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));SE.tap()};box.appendChild(b)});
     sel.after(box)});
+  segify($('#sSelf'),v=>{['lNm','sNm'].forEach(i=>$('#'+i).classList.toggle('hide',v!=='1'))});
   {const f=m=>{['lC','sC'].forEach(i=>$('#'+i).classList.toggle('hide',m!=='k'));['lR','sR'].forEach(i=>$('#'+i).classList.toggle('hide',m!=='r'))};if(SHOW_RATE)segify($('#sM'),f);else{$('#sM').classList.add('hide');f('k')}}
   $('#back').onclick=title;
   $('#go').onclick=()=>{
@@ -836,6 +844,7 @@ function hostSetup(){
     const qs=shuffle(pool).slice(0,Math.min(n,pool.length)).map(q=>q.id);
     const room=String(10000+rnd(90000));
     H={room,token:uid(32),mode:m,cat:c,rate:r,qs,t:+$('#sT').value,why:$('#sW').value==='1',nTeams:(+$('#sTm').value===9?0:+$('#sTm').value||0),boss:(+$('#sTm').value===9?{on:1,hp:0,max:0,prev:0}:null),team:{},phase:'lobby',qi:-1,players:{},scores:{},log:[],seq:0,whyQ:null};
+    if($('#sSelf').value==='1'){const name=$('#sNm').value.trim();if(!name){H=null;return toast('ニックネームを入れてください')}const me=store('me')||{};const chara=me.chara||CHARAS[rnd(CHARAS.length)].id;store('me',{...me,name,chara});const id='mc'+uid(8);H.self=id;H.players[id]={name,chara,a:{},w:{},it:{},mc:1};H.scores[id]=0;if(H.nTeams)assignTeam(id)}
     H.net=makeNet(room,H.token);
     hostStart();
   };
@@ -1132,7 +1141,7 @@ function renderHostEnd(){
    <div class="sec" style="text-align:left;max-width:760px;margin:30px auto 0">ふりかえり（正解率の低い順）</div><div style="max-width:760px;margin:0 auto">${reviewList()}</div>
    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn np" id="again">同じメンバーでもう一度</button><button class="btn" id="home">終了</button><button class="btn bugbtn">ご意見・不具合</button></div></div>`;
   BGM.stop();SE.drum();setTimeout(()=>{SE.fanfare();confetti(60)},2300);setTimeout(()=>BGM.start('lobby'),5000);bindReview();
-  $('#again').onclick=()=>{H._lobbySig=null;H.stage=null;H.mult=1;H.streak={};H.stat={};H.titles=null;H.prevScores=null;H.qs=shuffle(qPool(H.mode||'k',H.cat,H.rate)).slice(0,H.qs.length).map(q=>q.id);H.qi=-1;H.phase='lobby';if(H.boss)H.boss={on:1,hp:0,max:0,prev:0};for(const k in H.scores)H.scores[k]=0;hostPush();renderHost()};
+  $('#again').onclick=()=>{H._lobbySig=null;H.stage=null;H.mult=1;H.streak={};H.stat={};H.titles=null;H.prevScores=null;H.qs=shuffle(qPool(H.mode||'k',H.cat,H.rate)).slice(0,H.qs.length).map(q=>q.id);H.qi=-1;H.phase='lobby';if(H.boss)H.boss={on:1,hp:0,max:0,prev:0};for(const k in H.scores)H.scores[k]=0;if(H.self&&H.players[H.self])Object.assign(H.players[H.self],{a:{},w:{},it:{}});hostPush();renderHost()};
   $('#home').onclick=()=>{H.ws&&H.ws.stop();H=null;hostForget();BGM.stop();title()};
 }
 // ====== 参加者（スマホ）／ひとり練習 ======
