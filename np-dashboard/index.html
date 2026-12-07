@@ -174,6 +174,40 @@ h3 .tile{width:28px;height:28px;border-radius:8px}
 .banner a{color:var(--b);font-weight:600}
 .loading{text-align:center;color:var(--g);padding:80px 0}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(29,29,31,.92);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:20;display:flex;gap:8px;align-items:center;white-space:nowrap}
+
+/* v0.4 デザイン */
+.hero{position:relative;background:linear-gradient(180deg,#eaf1fe 0%,#f3f7ff 100%);border-radius:22px;padding:20px 18px 18px;margin-bottom:14px;overflow:hidden}
+.hero img{position:absolute;right:-6px;bottom:-4px;width:118px;height:118px}
+.hero .hi{font-size:14px;color:var(--g)}
+.hero .nm{font-size:22px;font-weight:800;margin:2px 0 4px}
+.hero .ms{font-size:14px;color:var(--t);max-width:62%;line-height:1.6}
+.hero .cd{display:inline-flex;align-items:baseline;gap:4px;margin-top:14px;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.hero .cd span{font-size:13px;color:var(--g)}
+.hero .cd b{font-size:34px;color:var(--b);line-height:1;letter-spacing:-.5px}
+.ring{margin-left:auto;flex:none}
+.meter{height:8px;background:#eef0f4;border-radius:4px;margin-top:8px;position:relative;overflow:visible}
+.meter i{display:block;height:100%;border-radius:4px;background:var(--b2)}
+.meter i.ok{background:var(--b)}
+.meter u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--c);border-radius:1px}
+.sumrow{display:flex;gap:10px;margin-bottom:12px}
+.sumrow>div{flex:1;background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.sumrow b{font-size:26px;letter-spacing:-.3px}
+.sumrow b.ok{color:var(--b)}
+.sumrow small{font-size:12px;color:var(--g);margin-left:2px}
+.an{border:1.5px solid #d6e3fd}
+.an .cnt{display:flex;align-items:baseline;gap:6px;margin:6px 0 2px}
+.an .cnt b{font-size:30px;color:var(--b)}
+.dots{display:flex;gap:6px;margin:8px 0 4px}
+.dots i{width:22px;height:8px;border-radius:4px;background:#e3e8f2}
+.dots i.on{background:var(--b)}
+.lk{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-top:8px;text-decoration:none;color:var(--t);font-size:15px;background:#fff}
+.lk small{display:block;font-size:12px;color:var(--g)}
+.lk .lt{flex:1}
+.lk.pri{background:var(--b);color:#fff;border-color:var(--b);font-weight:600}
+.lk.pri small{color:rgba(255,255,255,.85)}
+.lk.pri .tile{background:rgba(255,255,255,.18);color:#fff}
+.lk .tile{width:36px;height:36px;border-radius:10px}
+#who small{display:block;font-size:11px;color:#aeaeb2;text-align:right}
 </style>
 </head>
 <body>
@@ -200,7 +234,15 @@ h3 .tile{width:28px;height:28px;border-radius:8px}
 
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbzCcfJ6RtLHx05CJtU9_3izInx4LLXQWLWDifBksO3e-MsbGqVEBy2gpm73yTS3qxZ9oA/exec';
-var VER = '0.3（テスト）';
+var VER = '0.4（テスト）';
+var LINKS = {
+  line: 'https://lin.ee/NhhFjUb',                                                                  // 公式LINE（リッチメニューの「模試分析」から申し込み）
+  formG: 'https://docs.google.com/forms/d/e/1FAIpQLSdr3maC7MgAGn47evgIboJOOg07QCKObJskx-Bf5cyAJRlptA/viewform', // 模試分析フォーム（Googleアカウントあり）
+  formN: 'https://kazunurse.github.io/kazu-form-box/mogi-form.html',                                 // 模試分析フォーム（アカウント不要版）
+  book: 'https://liff.line.me/1661464295-gq06np84?calendar_salon_id=6486'                            // 面談予約（LINEで開く）
+};
+var MOSHI_FREE = 3;        // 模試分析：1年（4月〜3月）に3回まで無料
+var MOSHI_PRICE = '';      // 4回目からの料金（例：'1回 3,000円'）※かずさんに確認中
 var EXAM = { date: '2027/02/14', label: '2/14' };
 var LINE_H = 40, LINE_IJ = 170, LINE_T = 210;
 /* 看護師国家試験の合格基準（必修／一般・状況設定／満点）出典：東京アカデミー・看ゼミ（106〜115回は両方一致、104・105回は東京アカデミーのみ） */
@@ -232,7 +274,9 @@ var IC = {
   trend: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
   flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
-  right: '<polyline points="9 18 15 12 9 6"/>'
+  right: '<polyline points="9 18 15 12 9 6"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+  send: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'
 };
 function ic(n, size, sw) { return '<svg class="ic" width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
 function tile(n, c, size) { return '<span class="tile' + (c ? ' c' : '') + '"' + (size ? ' style="width:' + size + 'px;height:' + size + 'px;border-radius:' + Math.round(size * .3) + 'px"' : '') + '>' + ic(n, size ? Math.round(size * .5) : 22) + '</span>'; }
@@ -290,7 +334,7 @@ var TABS = [['home', 'ホーム', 'home'], ['score', '成績', 'score'], ['goal'
 var NEXT = { home: ['score', '成績を見る'], score: ['goal', '目標・夢シートへ'], goal: ['meet', '面談の記録へ'], meet: ['more', 'スケジュール・リンクへ'], more: ['home', 'ホームにもどる'], guide: ['home', 'ホームへ進む'] };
 function openApp() {
   $('login').className = 'hidden'; $('app').className = '';
-  $('who').textContent = S.d.name + ' さん';
+  $('who').innerHTML = esc(S.d.name) + ' さん<small>No. ' + esc(S.d.no) + '</small>';
   $('tabs').innerHTML = TABS.map(function (t) { return '<button type="button" data-t="' + t[0] + '"><span class="pill">' + ic(t[2], 22) + '</span>' + t[1] + '</button>'; }).join('');
   var bs = $('tabs').getElementsByTagName('button');
   for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { go(this.getAttribute('data-t')); };
@@ -336,6 +380,26 @@ function lastMeetingDays() {
 function lines(r, kind) { var b = kind === 'kango' && BORDER[+r.label]; return b ? { h: b[0], ij: b[1], full: b[2] } : { h: LINE_H, ij: LINE_IJ, full: 250 }; }
 function thisMonthGoal() { var m = nowMonth(), g = null; S.d.goals.forEach(function (x) { if (x.m === m && !g) g = x; }); S.d.goals.forEach(function (x) { if (x.m === m && x.goal) g = x; }); return g; }
 
+function ring(done, total) {
+  var r = 15, c = 2 * Math.PI * r, f = total ? done / total : 0;
+  return '<svg class="ring" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="' + r + '" fill="none" stroke="#e3e8f2" stroke-width="5"/><circle cx="20" cy="20" r="' + r + '" fill="none" stroke="#3f74e0" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (c * f).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 20 20)"/><text x="20" y="24.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1d1d1f">' + done + '/' + total + '</text></svg>';
+}
+function lk(url, icon, title, sub, pri) { return '<a class="lk' + (pri ? ' pri' : '') + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + tile(icon) + '<span class="lt">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="arw"' + (pri ? ' style="color:#fff"' : '') + '>›</span></a>'; }
+function analysisCard() {
+  var a = S.d.analyses || { year: 0, list: [] }, used = a.year || 0, left = Math.max(0, MOSHI_FREE - used);
+  var h = '<div class="card an"><div class="taskhead">' + tile('doc', false, 36) + '模試分析（かず学長が分析します）</div>';
+  h += '<div class="cnt"><span class="lab">今年度（' + esc(a.from || '4/1') + '〜）</span><b>' + used + '回</b><span class="lab">/ 無料' + MOSHI_FREE + '回</span></div>';
+  h += '<div class="dots">' + [0, 1, 2].map(function (i) { return '<i' + (i < used ? ' class="on"' : '') + '></i>'; }).join('') + '</div>';
+  h += '<div class="lab" style="line-height:1.6">' + (left > 0 ? 'あと<b style="color:#3f74e0">' + left + '回</b>無料で分析できます。' : '今年度の無料分は使いました。') + ' 4回目からは' + (MOSHI_PRICE ? MOSHI_PRICE : '有料') + 'です。</div>';
+  if (a.list && a.list.length) h += '<div class="lab" style="margin-top:6px">これまで：' + a.list.map(function (x) { return esc(x.date); }).join('・') + '</div>';
+  h += '<div style="margin-top:10px;font-weight:700;font-size:14px">模試を受けたら、成績表を送って申し込んでね</div>';
+  h += lk(LINKS.line, 'send', '公式LINEから申し込む', 'リッチメニューの「模試分析」を押す', true);
+  h += lk(LINKS.formG, 'doc', 'フォームから申し込む', 'Googleアカウントがある人');
+  h += lk(LINKS.formN, 'doc', 'フォームから申し込む（アカウント不要）', 'Googleアカウントがない人はこちら');
+  return h + '</div>';
+}
+function bookLinks() { return lk(LINKS.book, 'cal', '面談を予約する', 'LINEで予約画面が開きます（Zoomは月1回）', true); }
+
 /* はじめにやること（チェックできる） */
 function taskCard(full) {
   var ts = S.d.tasks || [], done = ts.filter(function (t) { return t.done; }).length;
@@ -364,9 +428,9 @@ function toggleTask(i) {
 function home() {
   var dl = daysLeft(), list = recs(S.kind), last = list[list.length - 1], m = nowMonth();
   var ok = last && last.hissu != null && last.ij != null && last.hissu >= LINE_H && last.ij >= LINE_IJ;
-  var h = '<div class="hello"><img src="img/kazu4.png" alt=""><div class="t"><b>' + esc(S.d.name) + ' さん</b>' + (ok ? 'いい調子！このまま続けよう' : last ? 'あと少し。ひとつずつ積み上げよう' : 'まずは成績を記録してみよう') + '</div></div>';
+  var h = '<div class="hero"><img src="img/kazu4.png" alt=""><div class="hi">おかえり！</div><div class="nm">' + esc(S.d.name) + ' さん</div><div class="ms">' + (ok ? 'いい調子！このまま続けよう' : last ? 'あと少し。ひとつずつ積み上げよう' : 'まずは成績を記録してみよう') + '</div>' +
+    (dl !== null ? '<div class="cd"><span>本試験（' + EXAM.label + '）まで</span><b>' + dl + '</b><span>日</span></div>' : '') + '</div>';
   if ((S.d.tasks || []).some(function (t) { return !t.done; })) h += taskCard(false);
-  if (dl !== null) h += '<div class="card days">' + tile('flag', false, 48) + '<div class="n">本試験（' + EXAM.label + '）まで あと<b>' + dl + '</b>日</div></div>';
   // 今月やること（順番にタブを進める）
   var g = thisMonthGoal(), mo = recs('moshi').concat(recs('kango')).filter(function (r) { return r.m === m; });
   var dr = (S.d.dream || []).filter(function (x) { return x.goal; }).length, sc = S.d.sched && S.d.sched.rows.some(function (r) { return r.work[0] || r.off[0] || r.school[0]; });
@@ -376,10 +440,10 @@ function home() {
     [!!(g && g.goal), 'goal', m + '月の目標を書く', g && g.goal ? g.goal : '目標タブで書けます'],
     [dr >= 3, 'goal', '看護師の夢シートを書く', dr + ' / ' + (S.d.dream || []).length + ' 項目'],
     [!!sc, 'more', '1日のスケジュールを作る', sc ? '作成ずみ' : 'その他タブのスケジュールから'],
-    [ld !== null && ld < 30, 'meet', '面談を受ける（月1回）', ld === null ? 'まだ記録がありません' : '前の面談から' + ld + '日']
+    [ld !== null && ld < 30, 'meet', '面談を予約して受ける（月1回）', ld === null ? 'まだ記録がありません' : '前の面談から' + ld + '日']
   ];
   var nd = steps.filter(function (s) { return s[0]; }).length;
-  h += '<h3>' + tile('check', false, 28) + '今月やること<span class="lab" style="margin-left:auto;font-weight:600">' + nd + ' / ' + steps.length + '</span></h3><div class="card steps">' + steps.map(function (s, i) {
+  h += '<h3>' + tile('check', false, 28) + '今月やること' + ring(nd, steps.length) + '</h3><div class="card steps">' + steps.map(function (s, i) {
     return '<button type="button" class="st' + (s[0] ? ' ok' : '') + '" data-go="' + s[1] + '"' + (s[1] === 'goal' ? ' data-gt="' + (i === 2 ? 'dream' : 'month') + '"' : '') + '><span class="num">' + (s[0] ? ic('check', 14, 3) : i + 1) + '</span><span class="tx">' + esc(s[2]) + '<small>' + esc(s[3]) + '</small></span><span class="arw">›</span></button>';
   }).join('') + '</div>';
   // 最新の成績
@@ -389,8 +453,8 @@ function home() {
     var L = lines(last, S.kind);
     function df(v, line) { if (v == null) return ''; var d = Math.round((v - line) * 10) / 10; return d >= 0 ? '<div class="diff up">合格ライン（' + line + '）＋' + d + '点</div>' : '<div class="diff">合格ライン（' + line + '）まで あと' + (-d) + '点</div>'; }
     h += '<div class="card"><div class="lab">' + last.m + '月' + (last.label ? '・' + esc(S.kind === 'kango' && /^\d+$/.test(last.label) ? '第' + last.label + '回' : last.label) : '') + '</div><div class="two" style="margin-top:8px">' +
-      '<div><div class="lab">必修</div><div class="big">' + (last.hissu == null ? '—' : last.hissu) + '<small>/50</small></div>' + df(last.hissu, L.h) + '</div>' +
-      '<div><div class="lab">一般＋状況</div><div class="big">' + (last.ij == null ? '—' : last.ij) + '<small>/' + L.full + '</small></div>' + df(last.ij, L.ij) + '</div></div></div>';
+      '<div><div class="lab">必修</div><div class="big">' + (last.hissu == null ? '—' : last.hissu) + '<small>/50</small></div>' + meter(last.hissu, 50, L.h) + df(last.hissu, L.h) + '</div>' +
+      '<div><div class="lab">一般＋状況</div><div class="big">' + (last.ij == null ? '—' : last.ij) + '<small>/' + L.full + '</small></div>' + meter(last.ij, L.full, L.ij) + df(last.ij, L.ij) + '</div></div></div>';
   }
   var mt = S.d.meetings.filter(function (x) { return x.next; }), lm = mt[mt.length - 1];
   if (lm) h += '<h3>' + tile('meet', false, 28) + '次にやること</h3><div class="card"><div class="lab">' + esc(lm.date) + 'の面談より</div><div style="font-size:16px;line-height:1.7;margin-top:4px">' + esc(lm.next) + '</div></div>';
@@ -401,6 +465,8 @@ function home() {
     }).join('') + '</div>';
   return h;
 }
+
+function meter(v, max, line) { if (v == null) return ''; return '<div class="meter"><i class="' + (v >= line ? 'ok' : '') + '" style="width:' + Math.min(100, v / max * 100).toFixed(1) + '%"></i><u style="left:' + (line / max * 100).toFixed(1) + '%"></u></div>'; }
 
 /* 成績（スプレッドシートと同じ表） */
 function cell(v, line, cls) { if (v == null) return '<td class="nil">—</td>'; return '<td class="' + (cls || '') + (line != null && v >= line ? ' ok' : '') + '">' + v + '</td>'; }
@@ -453,6 +519,8 @@ function score() {
   var h = '<h2>成績</h2><div class="seg"><button type="button" data-kind="moshi"' + (!kango ? ' class="on"' : '') + '>模試</button><button type="button" data-kind="kango"' + (kango ? ' class="on"' : '') + '>カンゴルー</button></div>';
   if (!list.length) { h += '<div class="card empty">まだ記録がありません。右下の「＋記録する」から入れてね。</div>'; }
   else {
+    var ah = avg(list, 'hissu'), aij = avg(list, 'ij');
+    h += '<div class="sumrow"><div><div class="lab">全期間平均・必修</div><b class="' + (ah >= LINE_H ? 'ok' : '') + '">' + (ah == null ? '—' : ah) + '</b><small>/50</small>' + meter(ah, 50, LINE_H) + '</div><div><div class="lab">全期間平均・一般＋状況</div><b class="' + (aij >= LINE_IJ ? 'ok' : '') + '">' + (aij == null ? '—' : aij) + '</b><small>/250</small>' + meter(aij, 250, LINE_IJ) + '</div></div>';
     h += '<div class="tbl"><table><thead><tr><th class="st">月</th><th>' + (kango ? '回' : '種類') + '</th><th>必修<small>/50</small></th><th>判定</th><th>一般<small>/130</small></th><th>状況<small>/120</small></th><th>一般＋状況<small>/250</small></th><th>判定</th><th>合計<small>/300</small></th><th>判定</th>' + (kango ? '<th>その回の<br>合格ライン</th>' : '') + '</tr></thead><tbody>';
     var r3 = list.slice(-3);
     [['全期間平均', list], ['直近3回平均', r3]].forEach(function (a) {
@@ -468,6 +536,7 @@ function score() {
     h += '</tbody></table></div><div class="lab" style="margin:8px 2px 0;line-height:1.6">○＝合格ライン以上（模試は必修40・一般＋状況170）。' + (kango ? 'カンゴルーは、その回の本番の合格ラインで判定しています。' : '') + '表は横にスクロールできます。</div>';
     h += '<h3>' + tile('trend', false, 28) + 'グラフ</h3>' + chartBars(list, S.kind) + chartLine(list, S.kind);
   }
+  if (!kango) h += '<h3>' + tile('doc', false, 28) + '模試分析</h3>' + analysisCard();
   h += '<button type="button" class="add" id="addBtn">＋ 記録する</button>';
   return h;
 }
@@ -505,8 +574,16 @@ function openAdd() {
     api({ a: 'add', kind: S.kind, slot: $('fM').value, label: String($('fL').value).trim(), hissu: hs, ippan: ip, jokyo: jk }, function (j) {
       if (!j.ok) { b.disabled = false; b.textContent = '保存する'; $('fMsg').textContent = errText(j.error); return; }
       S.d = j.data; closeSheet(); render(); toast('記録できたよ');
+      if (S.kind === 'moshi') setTimeout(askAnalysis, 900);
     });
   };
+}
+function askAnalysis() {
+  $('sheet').innerHTML = '<div class="box"><h2>模試分析を申し込もう</h2><div class="lab" style="margin:-6px 0 6px;line-height:1.6">成績表を送ると、かず学長が分析レポートを作ります。</div>' + analysisCard().replace('<div class="card an">', '<div>') +
+    '<div style="height:12px"></div><button type="button" class="btn sub" id="aClose" style="max-width:none">あとで</button></div>';
+  $('sheet').className = '';
+  $('aClose').onclick = closeSheet;
+  $('sheet').onclick = function (e) { if (e.target === $('sheet')) closeSheet(); };
 }
 function closeSheet() { $('sheet').className = 'hidden'; $('sheet').innerHTML = ''; }
 
@@ -554,7 +631,7 @@ function goal() {
 function meet() {
   var ms = S.d.meetings, h = '<h2>面談</h2>', ld = lastMeetingDays(), last = ms[ms.length - 1];
   h += '<div class="stat"><div><div class="lab">前の面談から</div><b>' + (ld === null ? '—' : ld + '日') + '</b></div><div><div class="lab">これまでの面談</div><b>' + ms.length + '回</b></div></div>';
-  h += '<div class="banner" style="margin-top:12px">' + tile('cal') + '<div>Zoomの面談は月に1回です。枠が埋まる前に、早めに予約してね。</div></div>';
+  h += '<div class="card" style="margin-top:12px"><div class="lab" style="line-height:1.6">Zoomの面談は月に1回です。枠が埋まる前に、早めに予約してね。</div>' + bookLinks() + '</div>';
   if (!last) return h + '<div class="card empty">まだ面談の記録がありません。</div>';
   h += '<h3>' + tile('meet', false, 28) + '前回の面談</h3><div class="card last"><div class="lab">' + esc(last.staff ? '担当：' + last.staff : '') + '</div><div class="date">' + esc(last.date) + '</div><div class="what">' + esc(last.content) + '</div>' +
     (last.next ? '<div class="nextbox">' + ic('right', 18) + '<div><b>次にやること</b><br>' + esc(last.next) + '</div></div>' : '') + '</div>';
@@ -598,7 +675,7 @@ function more() {
   h += taskCard(true);
   h += schedCard();
   ls.forEach(function (l) { if (!mine && /個人/.test(l.title + l.cat) && l.url) mine = l; });
-  h += '<h3>' + tile('link', false, 28) + 'リンク</h3>';
+  h += '<h3>' + tile('link', false, 28) + 'リンク</h3>' + bookLinks().replace('class="lk pri"', 'class="lk pri" style="margin:0 0 10px"') + lk(LINKS.line, 'send', '公式LINE', '質問・模試分析の申し込み');
   if (mine) h += '<a class="lbtn main" href="' + esc(mine.url) + '" target="_blank" rel="noopener">' + tile('folder') + '<span class="lt">個人ファイルを開く<small>あなた専用のGoogleドライブ</small></span><span class="arw" style="color:#fff">›</span></a>';
   ls.forEach(function (l) { if (l === mine || !l.url) return; h += '<a class="lbtn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + tile('ext') + '<span class="lt">' + esc(l.title) + '<small>' + esc([l.cat, l.date].filter(Boolean).join('・')) + '</small></span><span class="arw">›</span></a>'; });
   if (!ls.length) h += '<div class="card empty">リンクはまだありません。</div>';
