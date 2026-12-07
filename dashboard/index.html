@@ -281,10 +281,11 @@ function askKey(msg) {
   try { localStorage.removeItem('dashKey'); } catch (e) {}
   $('reload').disabled = false;
   $('upd').textContent = '合言葉を入れてください';
-  var inp = h('input', { type: 'password', autocomplete: 'current-password', placeholder: '合言葉' });
+  var inp = h('input', { type: 'text', autocomplete: 'off', placeholder: '合言葉' }); // passwordだと日本語が打てない（2026-12-07）
+  inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('spellcheck', 'false');
   inp.style.cssText = 'font-size:16px;padding:10px 12px;border:1px solid #d2d2d7;border-radius:10px;width:100%;max-width:280px;box-sizing:border-box';
   var go = function () { var k = inp.value.trim(); if (!k) return; dashKey = k; try { localStorage.setItem('dashKey', k); } catch (e) {} load(false); };
-  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) go(); }); // 日本語の変換確定のEnterでは送らない
   var btn = h('button', { type: 'button', textContent: 'ひらく', on: { click: go } });
   btn.style.cssText = 'font-size:16px;padding:10px 20px;margin-left:8px;border:0;border-radius:10px;background:#1f4d40;color:#fff;cursor:pointer';
   var box = h('div', { cls: 'loading' });
