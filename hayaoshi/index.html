@@ -532,9 +532,12 @@ details.qrbox{margin-top:14px}details.qrbox summary{cursor:pointer;color:var(--P
 .ppod .pd.me .nm{color:var(--P)}
 .sharebox{margin:22px auto 0;max-width:520px;padding:16px;border-radius:18px;background:var(--SIDE);text-align:center}
 .sharebox p{margin:0 0 10px;font-weight:800}.sharebox small{display:block;color:var(--SUB);font-weight:600;margin-top:8px;line-height:1.6}
+.sharebox img[hidden]{display:none!important}
 .sharebox img{width:200px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.12);margin:10px auto 4px;display:block}
 .setopt{font-weight:800}
 .qcase{display:block;font-size:.62em;font-weight:600;line-height:1.75;color:var(--INK);background:var(--SIDE);border-radius:12px;padding:10px 14px;margin:0 0 12px;white-space:pre-wrap}
+
+.btn.wide{display:block;width:100%;max-width:420px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -698,7 +701,7 @@ function sndBtn(){const b=$('#snd');if(!b)return;b.textContent=BGM.on?'♪ BGM O
 // 使い方
 // ====== v1.4.2 ご意見・不具合（早押しバトル専用のGoogleフォーム→スプレッドシート「国試早押しバトル ご意見・不具合（回答）」） ======
 const BUG_URL='https://docs.google.com/forms/d/e/1FAIpQLScHN_k_Pzl2g-BrWz_oLloiIk6u5ZJAbwayfbWna_f5l9ETBQ/formResponse';
-const APP_VER='v1.9';
+const APP_VER='v1.10';
 function bugWhere(){try{if(H){const q=H.qi>=0&&H.qs[H.qi]?QUESTIONS.find(x=>x.id===H.qs[H.qi]):null;return `司会・${H.phase}・部屋${H.room}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}if(P){const S=P.solo,q=S&&S.qs&&S.qs[S.i];return `${S?'ひとり練習':'参加'}${P.room?'・部屋'+P.room:''}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}}catch(e){}return 'タイトル'}
 function bugForm(){
   const el=document.createElement('div');el.className='modal';
@@ -848,8 +851,13 @@ function rateOk(q,r){if(!r)return true;if(!q.rt)return false;const [a,b]=r.inclu
 const SHOW_RATE=false; // 2026-12-07 かずさん：正答率系はいったん外す（戻すときは true）
 // 問題セット（授業で使った過去問をまとめて出す）。値は 'set:キー'
 const QSETS=[['j1208','城北高校 12/8 社会保障'],['j1209','城北高校 12/9 精神看護']];
-function qPool(m,c,r){return QUESTIONS.filter(q=>m==='r'?(q.db==='r'&&rateOk(q,r)):(q.db!=='r'&&(!c||(c.startsWith('set:')?(q.sets||[]).includes(c.slice(4)):q.c===c))))}
-function catOpts(sel){return `<option value="">すべて（ランダム・${qPool('k','','').length}問）</option>`+QSETS.map(([k,t])=>{const n=qPool('k','set:'+k,'').length;return n?`<option class="setopt" value="set:${k}" ${sel==='set:'+k?'selected':''}>${esc(t)}（${n}問）</option>`:''}).join('')+Object.entries(qPool('k','','').reduce((m,q)=>(m[q.c]=(m[q.c]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<option value="${esc(c)}" ${sel===c?'selected':''}>${esc(c)}（${n}問）</option>`).join('')}
+// v1.10：まちがえた問題をこの端末に覚えておく（最大200問）。正解したら外す
+// 問題の番号は作り直すたびに変わるので、出典＋問題文の終わりで覚える
+function qKey(q){return (q.src||'')+'|'+String(q.q||'').slice(-40)}
+function missIds(){const a=store('miss');return Array.isArray(a)?a:[]}
+function missMark(id,wrong){if(!id)return;let a=missIds().filter(x=>x!==id);if(wrong)a.unshift(id);store('miss',a.slice(0,200))}
+function qPool(m,c,r){if(c==='miss'){const s=new Set(missIds());return QUESTIONS.filter(q=>s.has(qKey(q)))}return QUESTIONS.filter(q=>m==='r'?(q.db==='r'&&rateOk(q,r)):(q.db!=='r'&&(!c||(c.startsWith('set:')?(q.sets||[]).includes(c.slice(4)):q.c===c))))}
+function catOpts(sel){const mn=qPool('k','miss','').length;return (mn?`<option class="setopt" value="miss" ${sel==='miss'?'selected':''}>まちがえた問題（${mn}問）</option>`:'')+`<option value="">すべて（ランダム・${qPool('k','','').length}問）</option>`+QSETS.map(([k,t])=>{const n=qPool('k','set:'+k,'').length;return n?`<option class="setopt" value="set:${k}" ${sel==='set:'+k?'selected':''}>${esc(t)}（${n}問）</option>`:''}).join('')+Object.entries(qPool('k','','').reduce((m,q)=>(m[q.c]=(m[q.c]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<option value="${esc(c)}" ${sel===c?'selected':''}>${esc(c)}（${n}問）</option>`).join('')}
 function segify(sel,onch){sel.classList.add('hide');const box=document.createElement('div');box.className='seg';[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent.replace('（おためし）','');if(o.selected)b.classList.add('on');b.onclick=()=>{sel.value=o.value;box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));SE.tap();onch&&onch(o.value)};box.appendChild(b)});sel.after(box);onch&&onch(sel.value)}
 function rateOpts(sel){return RATES.map(([v,t])=>`<option value="${v}" ${sel===v?'selected':''}>${t}（${qPool('r','',v).length}問）</option>`).join('')}
 function qLabel(q){return esc([q.c,q.src,q.rt?'正答率'+q.rt+'%':''].filter(Boolean).join('・'))}
@@ -1265,10 +1273,10 @@ function renderPlayer(){
     app.innerHTML=`<div class="card center">${pod}<span class="kicker" style="margin-top:${pod?'26px':'0'}">あなたの最終結果</span><div class="rankbig">${my}<small>位</small></div><div class="muted">${s.boss&&s.boss.max?'ダメージ順・':''}${n}人中</div>${s.boss&&s.boss.max?`<div class="myteam">${s.boss.hp<=0?'みんなで国試の壁を撃破！':'国試の壁 あと '+s.boss.hp+'…'}</div>`:''}${s.nTeams&&teamOf(P.id,s)>=0?(()=>{const ts=teamScores(s.scores,s.team,s.nTeams).sort((a,b)=>b.avg-a.avg);const my=teamOf(P.id,s);const tie=ts.length>1&&ts[0].avg===ts[1].avg;return `<div class="myteam">${teamTag(my)}　${tie&&ts[0].avg===ts.find(t=>t.i===my).avg?'引き分け':ts[0].i===my?'チーム優勝！':'チーム '+(ts.findIndex(t=>t.i===my)+1)+'位'}</div>`})():''}<div class="score-big" id="scN" style="margin-top:12px">0</div><div class="muted">点</div>
      ${tl.length?`<div class="sec">獲得した称号</div><div class="titles">${tl.map(([t,d],i)=>`<div class="tt" style="animation-delay:${1+i*.25}s"><div><b>${esc(t)}</b><small>${esc(d)}</small></div></div>`).join('')}</div>`:''}
      <div class="sec" style="text-align:left">みんなの順位</div>${rankRows(s,false)}
-     <img src="${IMG.kazu.good}" style="width:130px;margin-top:16px" alt=""><p class="muted">おつかれさまでした。</p>${missList()}
+     <img src="${IMG.kazu.good}" style="width:130px;margin-top:16px" alt=""><p class="muted">おつかれさまでした。</p>${missList()}${(()=>{const w=Object.values(P.log||{}).filter(x=>x.mine!==x.q.a).length;return w?`<button class="btn np big wide" id="redoB" style="margin-top:12px">まちがえた${w}問をひとりで解きなおす</button><p class="muted" style="font-size:13px;margin-top:6px">終わったら「部屋にもどる」で次の対戦に参加できます</p>`:''})()}
  ${shareBoxHTML()}
      <a class="vlink" href="${INSTAGRAM}" target="_blank" rel="noopener"><span class="ig">IG</span><span>かず学長のInstagram</span><span class="arrow">›</span></a><div class="row" style="justify-content:center;margin-top:12px"><button class="btn bugbtn">ご意見・不具合</button></div></div>`;
-    countUp($('#scN'),0,sc,1200);bindShare(s,my,n,sc,tl);
+    countUp($('#scN'),0,sc,1200);bindShare(s,my,n,sc,tl);if($('#redoB'))$('#redoB').onclick=()=>{const ids=[...new Set(Object.values(P.log||{}).filter(x=>x.mine!==x.q.a).map(x=>x.q.id))];const back=P.room;P.ws&&P.ws.stop&&P.ws.stop();clearTimeout(pSendT);P={room:null,back,id:'me',me:{name:P.me.name,chara:P.me.chara,a:{},w:{},it:{}},hs:null,lastSeq:-1,under:{},view:'',inv:{fifty:1,double:1,shield:1}};BGM.stop();soloStart(0,'','','k',ids)};
     if(pod){SE.drum();setTimeout(()=>{SE.fanfare();confetti(my<=3?100:60)},2300)}else if(my<=3)setTimeout(()=>{SE.fanfare();confetti(90)},300)}
 }
 // 結果をインスタのストーリーズでシェア（画像を作って共有。共有できない端末は画像を保存）
@@ -1360,7 +1368,7 @@ function playerReveal(s){
   clearOverlays();
   const q=s.q,qi=s.qi;const mine=P.me.a[qi];const answered=!!(mine&&mine[0]>=0);const ok=answered&&mine[0]===q.a;
   const gain=(s.res&&s.res.gain[P.id])||0;const bd=(s.res&&s.res.bd&&s.res.bd[P.id])||[];const combo=(s.res&&s.res.combo&&s.res.combo[P.id])||0;const mult=(s.res&&s.res.mult)||1;
-  const tot=s.scores[P.id]||0;P._rv=qi;if(!P.solo){P.log=P.log||{};P.log[qi]={q,mine:mine?mine[0]:null}}
+  const tot=s.scores[P.id]||0;if(P._mk!==q.id+':'+(s.game||0)){P._mk=q.id+':'+(s.game||0);missMark(qKey(q),!ok);if(P.solo&&!ok)(P.solo.wrong=P.solo.wrong||[]).push(q.id)}P._rv=qi;if(!P.solo){P.log=P.log||{};P.log[qi]={q,mine:mine?mine[0]:null}}
   app.innerHTML=`<div class="card" id="prc"><div class="result-big ${ok?'ok':'ng'}">${answered?(ok?'正解！':'不正解'):'時間切れ'}</div>
    ${(()=>{if(P.solo||!ok||!s.res||!s.res.fast)return'';const i=s.res.fast.findIndex(x=>x[0]===P.id);if(i<0)return'';const t=(s.res.fast[i][1]/1000).toFixed(2);return i===0?`<div class="fastbadge">最速正解！ ${t}秒</div>`:`<div class="fastbadge sub">${i+1}番目に速い正解 ${t}秒</div>`})()}
    ${ok&&combo>=2?`<div class="center" style="margin-top:6px">${comboHTML(combo,true)}</div>`:''}
@@ -1390,10 +1398,10 @@ function playerReveal(s){
   if(P._quiet===qi){P._quiet=null}else{flashBg(ok);if(ok){SE.ok();confetti(45);const g=$('#gainN');if(g){g.classList.add('pop');setTimeout(()=>fxBurst(g,16),120)}if(combo>=2)setTimeout(SE.combo,350)}else{SE.ng();shake($('#prc'))}}
   if(P.solo)$('#soloNext').onclick=e=>{e.currentTarget.disabled=true;soloStep()};
 }
-function soloStart(n,cat,rate,mode){
-  mode=mode||(rate?'r':'k');const pool=qPool(mode,cat,rate);
-  P.solo={mode,cat:cat||'',rate:rate||'',qs:shuffle(pool).slice(0,n),i:-1,score:0,streak:0,maxc:0,right:0,why:0,times:[]};P.inv={fifty:1,double:1,shield:1};P.me.it={};
-  P.id='me';soloStep();
+function soloStart(n,cat,rate,mode,ids){
+  mode=mode||(rate?'r':'k');const pool=ids?QUESTIONS.filter(q=>ids.includes(q.id)):qPool(mode,cat,rate);if(ids)n=pool.length;else if(cat==='miss')n=Math.min(n,pool.length);
+  P.solo={mode,cat:cat||'',rate:rate||'',ids:ids||null,wrong:[],qs:shuffle(pool).slice(0,n),i:-1,score:0,streak:0,maxc:0,right:0,why:0,times:[]};P.inv={fifty:1,double:1,shield:1};P.me.it={};
+  P.id='me';P.me.a={};P.me.w={};P._mk=null;soloStep();
 }
 function soloStep(){
   const S=P.solo;S.i++;
@@ -1404,9 +1412,9 @@ function soloStep(){
     app.innerHTML=`<div class="card center"><span class="kicker">練習の結果${S.cat?'　'+esc(S.cat):''}${S.mode==='r'?'　正答率 '+esc(RATES.find(x=>x[0]===S.rate)[1]):''}</span><div class="score-big" id="scN" style="margin-top:18px">0</div><div class="muted">点</div>
      <div class="stats"><div class="stat"><b>${S.right}<small style="font-size:15px;color:var(--sub)"> / ${S.qs.length}</small></b><span>正解</span></div><div class="stat"><b>${S.maxc}</b><span>最大コンボ</span></div><div class="stat"><b>${avg}${avg==='—'?'':'<small style="font-size:15px;color:var(--sub)"> 秒</small>'}</b><span>正解までの平均</span></div><div class="stat"><b>${S.why}</b><span>なぜ×？ 正解</span></div></div>
      ${tl.length?`<div class="sec">獲得した称号</div><div class="titles">${tl.map(([t,d],i)=>`<div class="tt" style="animation-delay:${1+i*.25}s"><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>`:''}
-     <img src="${IMG.kazu.good}" style="width:130px;margin-top:14px" alt=""><div class="row" style="justify-content:center;margin-top:10px"><button class="btn np big" id="again">もう一度</button><button class="btn" id="home">終了</button><button class="btn bugbtn">ご意見・不具合</button></div></div>`;
+     <img src="${IMG.kazu.good}" style="width:130px;margin-top:14px" alt=""><div class="row" style="justify-content:center;margin-top:10px">${S.wrong.length?`<button class="btn np big wide" id="redo">まちがえた${S.wrong.length}問だけもう一度</button>`:''}<button class="btn ${S.wrong.length?'':'np big'}" id="again">もう一度</button><button class="btn" id="home">${P.back?'部屋にもどる':'終了'}</button><button class="btn bugbtn">ご意見・不具合</button></div></div>`;
     countUp($('#scN'),0,S.score,1200);if(tl.length)setTimeout(()=>{SE.fanfare();confetti(80)},500);
-    $('#again').onclick=()=>soloStart(S.qs.length,S.cat,S.rate,S.mode);$('#home').onclick=()=>{document.body.classList.remove('phone');P=null;BGM.stop();title()};return}
+    $('#again').onclick=()=>soloStart(S.qs.length,S.cat,S.rate,S.mode,S.ids);if($('#redo'))$('#redo').onclick=()=>soloStart(0,'miss','','k',[...new Set(S.wrong)]);$('#home').onclick=()=>{if(P&&P.back){location.href=location.pathname+'?room='+P.back;return}document.body.classList.remove('phone');P=null;BGM.stop();title()};return}
   const q=S.qs[S.i];const pub={id:q.id,c:q.c,rt:q.rt,src:q.src,q:q.q,ch:q.ch,fx:fiftyOf(q)};const last=S.qs.length>=3&&S.i===S.qs.length-1;
   const after=(i,ms)=>{
     P.me.a[S.i]=[i,ms];clearInterval(P.tm);BGM.stop();
