@@ -526,6 +526,8 @@ details.qrbox{margin-top:14px}details.qrbox summary{cursor:pointer;color:var(--P
 .prank .rk .no{width:34px;height:34px;font-size:18px;flex:none}
 .prank .rk .sc{font-size:26px;letter-spacing:-.01em;line-height:1}.prank .rk .sc small{font-size:12px;color:var(--SUB);margin-left:2px;font-weight:700}
 .prank .rk .plus{font-size:13px;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--ok) 13%,#fff);flex:none}.prank .rk .plus.m{background:color-mix(in srgb,var(--ng) 12%,#fff)}
+/* v1.11 スマホで名前が消えないように：点数と＋点を右に縦並び・名前は最低4文字ぶん確保 */
+.prank .rk{gap:8px}.prank .rk .nm{min-width:4.5em}.prank .rk .rt{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.prank .rk .rt .sc{margin-left:0;white-space:nowrap}.prank .rk .rt .plus{padding:2px 8px;font-size:12px}
 .prank .rk .mv{font-size:12px;font-weight:800;flex:none}.prank .rk .mv.u{color:var(--ok)}.prank .rk .mv.d{color:var(--ng)}
 .rk .sc small{font-size:13px;color:var(--SUB);margin-left:3px;font-weight:700}
 .ppod{margin-top:14px}.ppod .pd .bar{width:84px;font-size:30px}.ppod .pd .av{width:56px;height:56px}.ppod .pd.p1 .av{width:74px;height:74px}.ppod .pd .nm{font-size:14px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-inline:auto}.ppod .pd .pts{font-size:16px}
@@ -701,7 +703,7 @@ function sndBtn(){const b=$('#snd');if(!b)return;b.textContent=BGM.on?'♪ BGM O
 // 使い方
 // ====== v1.4.2 ご意見・不具合（早押しバトル専用のGoogleフォーム→スプレッドシート「国試早押しバトル ご意見・不具合（回答）」） ======
 const BUG_URL='https://docs.google.com/forms/d/e/1FAIpQLScHN_k_Pzl2g-BrWz_oLloiIk6u5ZJAbwayfbWna_f5l9ETBQ/formResponse';
-const APP_VER='v1.10';
+const APP_VER='v1.11';
 function bugWhere(){try{if(H){const q=H.qi>=0&&H.qs[H.qi]?QUESTIONS.find(x=>x.id===H.qs[H.qi]):null;return `司会・${H.phase}・部屋${H.room}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}if(P){const S=P.solo,q=S&&S.qs&&S.qs[S.i];return `${S?'ひとり練習':'参加'}${P.room?'・部屋'+P.room:''}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}}catch(e){}return 'タイトル'}
 function bugForm(){
   const el=document.createElement('div');el.className='modal';
@@ -1310,7 +1312,7 @@ function bindShare(s,my,n,sc,tl){const b=$('#shBtn');if(!b)return;let file=null;
 function rankRows(s,withGain){const sc=s.scores||{};const nm=s.names||{};const l=Object.entries(sc).filter(([k])=>nm[k]).sort((a,b)=>b[1]-a[1]);
   const gn=withGain&&s.res&&s.res.gain?s.res.gain:null;const bef={};if(gn)for(const k in sc)bef[k]=sc[k]-(gn[k]||0);
   return `<div class="rank prank">${l.map(([k,v],i)=>{const g=gn?(gn[k]||0):0;const r=rankNo(sc,k);let mv='';if(gn){const a=rankNo(bef,k);if(a>r)mv=`<span class="mv u">▲${a-r}</span>`;else if(a<r)mv=`<span class="mv d">▼${r-a}</span>`}
-    return `<div class="rk ${k===P.id?'me':''} r${r}" style="animation-delay:${Math.min(i,12)*.05}s"><span class="no">${r}</span>${av(nm[k].c)}<span class="nm">${esc(nm[k].n)}${k===P.id?'<small>あなた</small>':''}</span>${s.nTeams?teamTag(teamOf(k,s)):''}${mv}<span class="sc">${v}<small>点</small></span>${g?`<span class="plus ${g<0?'m':''}">${g>0?'+'+g:g}</span>`:''}</div>`}).join('')}</div>`}
+    return `<div class="rk ${k===P.id?'me':''} r${r}" style="animation-delay:${Math.min(i,12)*.05}s"><span class="no">${r}</span>${av(nm[k].c)}<span class="nm">${esc(nm[k].n)}${k===P.id?'<small>あなた</small>':''}</span>${s.nTeams?teamTag(teamOf(k,s)):''}${mv}<span class="rt"><span class="sc">${v}<small>点</small></span>${g?`<span class="plus ${g<0?'m':''}">${g>0?'+'+g:g}</span>`:''}</span></div>`}).join('')}</div>`}
 function playerRank(s){
   clearOverlays();if(P._rv!==s.qi&&s.q){P._rv=s.qi;P.log=P.log||{};const m=P.me.a[s.qi];P.log[s.qi]={q:s.q,mine:m?m[0]:null}}
   const boss=s.boss&&s.boss.max;
