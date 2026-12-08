@@ -527,7 +527,16 @@ details.qrbox{margin-top:14px}details.qrbox summary{cursor:pointer;color:var(--P
 .prank .rk .sc{font-size:26px;letter-spacing:-.01em;line-height:1}.prank .rk .sc small{font-size:12px;color:var(--SUB);margin-left:2px;font-weight:700}
 .prank .rk .plus{font-size:13px;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--ok) 13%,#fff);flex:none}.prank .rk .plus.m{background:color-mix(in srgb,var(--ng) 12%,#fff)}
 /* v1.11 スマホで名前が消えないように：点数と＋点を右に縦並び・名前は最低4文字ぶん確保 */
-.prank .rk{gap:8px}.prank .rk .nm{min-width:4.5em}.prank .rk .rt{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.prank .rk .rt .sc{margin-left:0;white-space:nowrap}.prank .rk .rt .plus{padding:2px 8px;font-size:12px}
+.prank .rk{gap:8px}.prank .rk .nm{min-width:4.5em}
+/* v1.12 司会のランキング：名前は1行・点数と＋点は右にまとめる・人数が多いと詰める・次へボタンは画面の下に固定・スマホで司会しても崩れない */
+#rank .rk .nm,.rank .rk>.nm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rank .rk .rt{margin-left:auto;flex:none;display:flex;align-items:center;gap:14px}#rank .rk .rt .sc{margin-left:0;white-space:nowrap}
+#rank.many{gap:6px}#rank.many .rk{padding:7px 16px}#rank.many .rk .av{width:34px;height:34px}#rank.many .rk .sc{font-size:24px}
+.nxrow{position:sticky;bottom:10px;z-index:5}
+@media(max-width:600px){.h-rank{font-size:26px;margin:4px 0 10px}#rank .rk{gap:8px;padding:9px 12px;font-size:16px}#rank .rk .no{width:30px;height:30px;font-size:16px;flex:none}#rank .rk .av{width:32px;height:32px;flex:none}#rank .rk .nm{flex:1 1 auto;min-width:3.5em}
+#rank .rk .rt{flex-direction:column;align-items:flex-end;gap:2px}#rank .rk .sc{font-size:22px}#rank .rk .plus{font-size:12px;min-width:0}#rank .rk .combo,#rank .rk .tm{display:none}#rank .rk{overflow:hidden}#rank.many .rk{padding:7px 12px}#rank .rk .up,#rank .rk .down{font-size:12px;flex:none}
+.rank .rk>.nm{flex:1 1 auto}.rank .rk>.sc{font-size:22px;flex:none}.rank .rk{gap:10px}}
+.prank .rk .rt{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.prank .rk .rt .sc{margin-left:0;white-space:nowrap}.prank .rk .rt .plus{padding:2px 8px;font-size:12px}
 .prank .rk .mv{font-size:12px;font-weight:800;flex:none}.prank .rk .mv.u{color:var(--ok)}.prank .rk .mv.d{color:var(--ng)}
 .rk .sc small{font-size:13px;color:var(--SUB);margin-left:3px;font-weight:700}
 .ppod{margin-top:14px}.ppod .pd .bar{width:84px;font-size:30px}.ppod .pd .av{width:56px;height:56px}.ppod .pd.p1 .av{width:74px;height:74px}.ppod .pd .nm{font-size:14px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-inline:auto}.ppod .pd .pts{font-size:16px}
@@ -703,7 +712,7 @@ function sndBtn(){const b=$('#snd');if(!b)return;b.textContent=BGM.on?'♪ BGM O
 // 使い方
 // ====== v1.4.2 ご意見・不具合（早押しバトル専用のGoogleフォーム→スプレッドシート「国試早押しバトル ご意見・不具合（回答）」） ======
 const BUG_URL='https://docs.google.com/forms/d/e/1FAIpQLScHN_k_Pzl2g-BrWz_oLloiIk6u5ZJAbwayfbWna_f5l9ETBQ/formResponse';
-const APP_VER='v1.11';
+const APP_VER='v1.12';
 function bugWhere(){try{if(H){const q=H.qi>=0&&H.qs[H.qi]?QUESTIONS.find(x=>x.id===H.qs[H.qi]):null;return `司会・${H.phase}・部屋${H.room}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}if(P){const S=P.solo,q=S&&S.qs&&S.qs[S.i];return `${S?'ひとり練習':'参加'}${P.room?'・部屋'+P.room:''}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}}catch(e){}return 'タイトル'}
 function bugForm(){
   const el=document.createElement('div');el.className='modal';
@@ -1167,12 +1176,12 @@ function hostRank(){
   H.phase='rank';hostPush();BGM.start('lobby');
   const list=rankList();const last=H.qi===H.qs.length-1;const sc=Object.fromEntries(list);
   const prev=H.prevScores||{};const prevOrder=[...list].sort((a,b)=>(prev[b[0]]||0)-(prev[a[0]]||0)).map(x=>x[0]);
-  const max=Math.max(1,...list.map(x=>x[1]));
+  const max=Math.max(1,...list.map(x=>x[1]));const TOPN=10,more=Math.max(0,list.length-TOPN);
   app.innerHTML=`<div class="card"><div class="qbar"><span class="chip">第${H.qi+1}問 / ${H.qs.length} まで</span>${progHTML(H.qi+1,H.qs.length)}</div><div class="h-rank">${H.boss?'ダメージランキング':'ランキング'}</div>${H.boss&&H.boss.max?bossHTML({...H.boss,prev:H.boss.hp},0):''}${H.nTeams?teamRowsHTML(H.scores,H.team,H.nTeams):''}
-   <div class="rank" id="rank">${list.map(([k,s])=>{const r=rankNo(sc,k);const g=(H.res&&H.res.gain[k])||0;const from=H.prevScores?(prev[k]||0):Math.max(0,s-g);let mv='';
+   <div class="rank ${list.length>6?'many':''}" id="rank">${list.slice(0,TOPN).map(([k,s])=>{const r=rankNo(sc,k);const g=(H.res&&H.res.gain[k])||0;const from=H.prevScores?(prev[k]||0):Math.max(0,s-g);let mv='';
      if(H.prevScores){const a=rankNo(prev,k);if(a>r)mv=`<span class="up">▲${a-r}</span>`;else if(a<r)mv=`<span class="down">▼${r-a}</span>`}
-     return `<div class="rk r${r}" data-k="${k}"><span class="fill" style="width:${from/max*100}%" data-w="${s/max*100}"></span><span class="no">${r}</span>${av(H.players[k].chara)}<span>${esc(H.players[k].name)}${mcTag(H.players[k])}</span>${H.nTeams?teamTag(teamOf(k)):''}${mv}${comboHTML((H.streak||{})[k]||0)}<span class="sc" data-from="${from}" data-to="${s}">${from}</span><span class="plus ${g<=0&&((H.res&&H.res.bd[k])||[]).some(x=>x[0]==='お手つき')?'m':''}">${g>0?'+'+g:g<0?g:(((H.res&&H.res.bd[k])||[]).some(x=>x[0]==='お手つき')?'お手つき':'')}</span></div>`}).join('')}</div>
-   <div class="row" style="margin-top:26px;justify-content:flex-end"><button class="btn coral big" id="nx">${last||(H.boss&&H.boss.max&&H.boss.hp<=0)?'結果発表へ':'次の問題へ'}</button></div></div>`;
+     return `<div class="rk r${r}" data-k="${k}"><span class="fill" style="width:${from/max*100}%" data-w="${s/max*100}"></span><span class="no">${r}</span>${av(H.players[k].chara)}<span class="nm">${esc(H.players[k].name)}${mcTag(H.players[k])}</span>${H.nTeams?teamTag(teamOf(k)):''}${mv}${comboHTML((H.streak||{})[k]||0)}<span class="rt"><span class="sc" data-from="${from}" data-to="${s}">${from}</span><span class="plus ${g<=0&&((H.res&&H.res.bd[k])||[]).some(x=>x[0]==='お手つき')?'m':''}">${g>0?'+'+g:g<0?g:(((H.res&&H.res.bd[k])||[]).some(x=>x[0]==='お手つき')?'お手つき':'')}</span></span></div>`}).join('')}</div>${more?`<p class="center muted" style="margin-top:10px">ほか ${more}人の順位は、それぞれのスマホに出ています</p>`:''}
+   <div class="row nxrow" style="margin-top:26px;justify-content:flex-end"><button class="btn coral big" id="nx">${last||(H.boss&&H.boss.max&&H.boss.hp<=0)?'結果発表へ':'次の問題へ'}</button></div></div>`;
   const rows=[...document.querySelectorAll('#rank .rk')];
   // 前の順位の位置から、新しい順位へ動かす
   if(H.prevScores&&rows.length>1){const h=rows[1].offsetTop-rows[0].offsetTop;
@@ -1196,7 +1205,7 @@ function renderHostEnd(){
    ${TW?`<div class="sec">チーム戦</div><div class="teamwin">${tie?'引き分け！':`優勝　${TEAM_N[TW[0].i]}`}</div><div style="max-width:640px;margin:8px auto 0;text-align:left">${teamRowsHTML(H.scores,H.team,H.nTeams)}</div><div class="sec">個人</div>`:''}
    <div class="podium">${order.filter(i=>top[i]).map(i=>{const [k,s]=top[i];return `<div class="pd p${i+1}" style="animation-delay:${delay[i]}s">${i===0?`<div class="win">${H.boss&&H.boss.max?'最多ダメージ':'優勝'}</div>`:''}${av(H.players[k].chara)}<div class="nm">${esc(H.players[k].name)}${mcTag(H.players[k])}</div><div class="pts">${s}点</div><div class="bar" style="height:${hs[i]}px;background:${col[i]}">${rankNo(sc,k)}</div></div>`}).join('')}</div>
    ${tl.length?`<div class="sec" style="margin-top:34px">称号</div><div class="titles">${tl.map(([k,t,d],i)=>`<div class="tt" style="animation-delay:${3+i*.25}s">${av(H.players[k].chara)}<div><b>${esc(t)}</b>${esc(H.players[k].name)}<small>${esc(d)}</small></div></div>`).join('')}</div>`:''}
-   ${list.length>3?`<div class="rank" style="margin:28px auto 0;text-align:left;max-width:640px">${list.slice(3).map(([k,s])=>`<div class="rk"><span class="no">${rankNo(sc,k)}</span>${av(H.players[k].chara)}<span>${esc(H.players[k].name)}${mcTag(H.players[k])}</span>${H.nTeams?teamTag(teamOf(k)):''}<span class="sc">${s}</span></div>`).join('')}</div>`:''}
+   ${list.length>3?`<div class="rank" style="margin:28px auto 0;text-align:left;max-width:640px">${list.slice(3).map(([k,s])=>`<div class="rk"><span class="no">${rankNo(sc,k)}</span>${av(H.players[k].chara)}<span class="nm">${esc(H.players[k].name)}${mcTag(H.players[k])}</span>${H.nTeams?teamTag(teamOf(k)):''}<span class="sc">${s}</span></div>`).join('')}</div>`:''}
    <div class="row" style="margin-top:26px;justify-content:center"><img src="${IMG.kazu.good}" style="width:130px" alt=""><div class="bubble" style="text-align:left">おつかれさまでした。<br>間違えた問題は、おすすめ動画で復習を。</div></div>
    <div class="sec" style="text-align:left;max-width:760px;margin:30px auto 0">ふりかえり（正解率の低い順）</div><div style="max-width:760px;margin:0 auto">${reviewList()}</div>
    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn np" id="again">同じメンバーでもう一度</button><button class="btn" id="home">終了</button><button class="btn bugbtn">ご意見・不具合</button></div></div>`;
