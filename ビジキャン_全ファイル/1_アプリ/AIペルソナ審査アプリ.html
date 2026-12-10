@@ -1595,6 +1595,16 @@ html.kidMode body>#kLabBtn,html.kidMode body>#kNlBtn{bottom:calc(84px + env(safe
 .v63BvT em{position:absolute;top:6px;left:8px;font-style:normal;font-weight:900;color:#0071e3;background:#fff;border-radius:999px;padding:0 8px}
 #bdOv .v63bn{display:block;font-style:normal;font-weight:800;color:#0071e3;font-size:.9rem}
 .syRe{margin-top:8px;font-size:.85rem;color:#6e6e73;line-height:1.5}
+
+/* 2倍の 帯が 名前に かぶらない */
+html.kidMode body>#kX2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem;padding:8px 10px;line-height:1.3}
+html.kidMode.v63X2 #kid{padding-top:44px}html.kidMode.v63X2 #kid .kTop{top:44px}
+/* ゲーム おわり */
+#v63End{display:none;position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:9470;background:#fff;color:#1d1d1f;border-radius:16px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.15);border:2px solid #0071e3;text-align:center}
+html.kidMode body>#v63End.on{display:flex!important;flex-direction:column;gap:4px}
+#v63End b{font-size:1.1rem;color:#0071e3}#v63End span{font-size:.9rem;color:#6e6e73}
+html.kidMode.v63Ov body>#v63End{display:none!important}
+html.kidMode body:has(#v63End.on) #kid{padding-top:112px}html.kidMode body:has(#v63End.on) #kid .kTop{top:112px}
 </style>
 </head>
 <body>
@@ -4856,7 +4866,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   state.flowStep=i+1;state.flowT=cur.t;save();render();
   setTimeout(()=>{try{cur.go()}catch(e){console.error(e)}},cur.quiet?50:900);
  }
- window.flowNext=next;
+ window.flowNext=next;window.__flowRender=render;
  render();
  document.addEventListener('keydown',e=>{if(e.key==='PageDown'&&!e.target.closest('input,textarea,select')){e.preventDefault();next()}});
  /* ルールタブにも 入口 */
@@ -4879,7 +4889,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    if(hasGame()&&!confirm('新しい ゲームを はじめますか？\nいまの 社長・ツアー・結果・広告は きえて、さいしょから に なります。\n（のこしたい ときは「キャンセル」→「つづきから」）'))return;
    if(hasGame()){try{if(typeof ringBackup==='function')ringBackup()}catch(e){}
     state.rows=[];state.cycles={};state.stage=1;state.adGallery=[];state.presentOrder=[];state.flowStep=0;state.flowHide=0;state.sync={};state.joinShown=1;state.mapPos={};state.mapDone={};['events','flame','buzz','mini','miniAns','race','jump','tcAsk','tcAns','rsMemo','rsMemoAll','quizNow','quizN','quizUsed','research','calcTally','calcPid','buy','boss','bossLv','amb','pres','pbDone','diceTurn','talkDone','pwRes','pwAsk','labRes','labAsk','labPaid','snap','nlm','dice','rl','lastEvent','votes','manual','boomNext','aiFit','adKnowhow','resDist','bvote'].forEach(k=>{delete state[k]});
-    save();try{renderInputs();renderResults();renderStage()}catch(e){}}
+    save();try{renderInputs();renderResults();renderStage()}catch(e){}delete state.flowT;try{window.__flowRender&&window.__flowRender()}catch(e){}try{const c=document.getElementById('syncChip');if(c)c.style.display='none'}catch(e){}}
    else{state.flowStep=0;state.flowHide=0;state.joinShown=1;save()}
    try{SFX.fanfare()}catch(e){}
    window.v18speak&&v18speak('ようこそ！ ビジキャン ツアーランドへ！ きょうは みんなが 旅行会社の 社長だよ！',null,{rate:1.02,pitch:1.2});
@@ -6683,7 +6693,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
 (function(){
  const STG=[['たまご',0],['こども',1],['おとな',3],['でんせつ',4]];
  const stOf=lv=>{let n=STG[0][0];STG.forEach(x=>{if(lv>=x[1])n=x[0]});return n};
- const SAY={1:'まずは 相棒の 県を えらぼう！ 地図を タップしてね',2:'宿と 値段を きめよう。安いと 人が ふえる、高いと 1人ぶんが ふえるよ',3:'タイトルと キャッチコピーで 目立とう！',4:'観光スポットを 3つ。好きな 人が えらんで くれるよ',5:'ポスターを 作ろう！ 命令文は じぶんの ことばで',6:'さいごの ターンは 得点2倍！ ぎゃくてん できるよ！'};
+ const SAY={1:'まずは 相棒の 県を えらぼう！「きみの ツアー」の 地図を タップしてね',2:'宿と 値段を きめよう。安いと 人が ふえる、高いと 1人ぶんが ふえるよ',3:'タイトルと キャッチコピーで 目立とう！',4:'観光スポットを 3つ。好きな 人が えらんで くれるよ',5:'ポスターを 作ろう！ 命令文は じぶんの ことばで',6:'さいごの ターンは 得点2倍！ ぎゃくてん できるよ！'};
  window.__kidHooks=window.__kidHooks||[];
  window.__kidHooks.push(function(d){const K=window.__kid;if(!K||!K.me.name)return;const me=K.me;const r=(d.res||{})[me.id]||{};
   let o=document.getElementById('kBuddy');if(!o){o=document.createElement('div');o.id='kBuddy';document.body.appendChild(o);o.onclick=()=>o.classList.toggle('hide')}
@@ -7108,9 +7118,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
    o.querySelector('.pwX').onclick=()=>o.classList.remove('on')}
   if(dism.kBv==null)o.classList.add('on')}
 
+ /* ---------- スマホ：さいごの 回が おわったら 2倍の 帯を しまう／ゲームが おわったら「おわり」 ---------- */
+ let finDone=false;
+ function endKid(d){const K=window.__kid;if(!K||!K.me.name)return;const r=(d.res||{})[K.me.id]||{};
+  const x2=document.getElementById('kX2');const showX2=d.stage===6&&!(r.k>=6)&&!d.fin;
+  if(x2){if(x2.textContent!=='さいごの ターンは 得点2倍！')x2.textContent='さいごの ターンは 得点2倍！';x2.classList.toggle('on',showX2)}document.documentElement.classList.toggle('v63X2',showX2);
+  let e=document.getElementById('v63End');
+  if(!d.fin){if(e)e.classList.remove('on');finDone=false;return}
+  if(!e){e=document.createElement('div');e.id='v63End';document.body.appendChild(e)}
+  const h='<b>ゲーム おわり！ おつかれさま！</b><span>'+esc2(K.me.name)+' 社長'+(r.rank?'　さいごは '+r.rank+'位':'')+(r.coin!=null?'・'+r.coin+'万':'')+'</span>';
+  if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}e.classList.add('on');
+  /* おわった ときに 残っている 古い 画面を しまう（投票と キャラカードは 残す） */
+  if(!finDone){finDone=true;['kPlan','kArr','turnOv','kEv','kDice','kTC','kMg','kPb','kBy'].forEach(id=>{const o=document.getElementById(id);if(o&&o.classList.contains('on')){o.classList.remove('on');if(id==='turnOv')o.style.display=''}});upd()}}
+ /* 新しい 回の けっかが 来たら、前の 回の 作戦カードは しまう */
+ let lastK=0;function stalePlan(d){const K=window.__kid;if(!K)return;const r=(d.res||{})[K.me.id]||{};if(r.k&&r.k>lastK){if(lastK){const o=document.getElementById('kPlan');if(o&&o.classList.contains('on')&&new RegExp('^\\s*'+lastK+'回目').test(o.textContent))o.classList.remove('on')}lastK=r.k}}
  /* ---------- スマホ：毎回の 受け取り ---------- */
  window.__kidHooks=window.__kidHooks||[];
- window.__kidHooks.push(function(d){try{window.__kidSeen()}catch(e){}try{rejoinUI(d)}catch(e){}try{bvKid(d)}catch(e){}setTimeout(()=>{try{pager();upd()}catch(e){}},0)});
+ window.__kidHooks.push(function(d){try{window.__kidSeen()}catch(e){}try{rejoinUI(d)}catch(e){}try{bvKid(d)}catch(e){}try{stalePlan(d)}catch(e){}try{endKid(d)}catch(e){}setTimeout(()=>{try{pager();upd()}catch(e){}},0)});
  if(isKid()){watch();
   /* 待っている 画面にも へやばんごうの 入れなおし */
   setInterval(()=>{const w=document.querySelector('#kid .kWait');if(w&&!w.querySelector('.v63Room')){const a=document.createElement('div');a.innerHTML=roomForm('ずっと 先に すすまない ときは、先生に へやばんごうを 聞いて 入れなおしてね');w.appendChild(a.firstChild);bindRoomForm()}},1000);
@@ -7119,7 +7143,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  /* ==================== 先生の PC ==================== */
  /* ---------- 先生が とじた 画面は スマホにも 送らない ---------- */
  const GATE={dice:['dcOv'],boss:['bsOv'],mg:['mgOv'],pres:['prOv','fpOv'],race:['raceOv'],jump:['jumpOv'],buy:['byOv'],tc:['tcOv'],quiz:['qtOv']};
- window.__v63Gate=function(d){try{Object.keys(GATE).forEach(k=>{if(d[k]&&!GATE[k].some(id=>{const e=document.getElementById(id);return e&&e.classList.contains('on')}))d[k]=null})}catch(e){}return d};
+ window.__v63Gate=function(d){try{const fb=document.getElementById('flowBar');d.fin=(fb&&/ぜんぶ おわったよ/.test(fb.textContent))?1:0}catch(e){}try{Object.keys(GATE).forEach(k=>{if(d[k]&&!GATE[k].some(id=>{const e=document.getElementById(id);return e&&e.classList.contains('on')}))d[k]=null})}catch(e){}return d};
 
  /* IndexedDB：相棒キャラを PCに ずっと 残す */
  const DBN='bijicamp-chars';let dbp=null;
