@@ -2337,7 +2337,7 @@ function renderResults(){
   else over='<span class="minus">✗未回収</span>';
   const tr=document.createElement('tr');
   tr.innerHTML='<td>'+(i+1)+'</td><td>'+esc(x.r.name||'(名前なし)')+'</td><td>'+(EMO[x.r.dest]||'🗾')+' '+esc(x.r.dest)+'・'+esc(x.r.inn)+'<br><span class="sub">値段'+x.r.price+'万'+(x.r.ad&&state.stage>=5?'／広告あり':'')+'</span></td>'+
-  '<td>'+x.res.count+'人</td><td><b>'+x.res.revenue+'</b><br><span class="sub">'+x.res.count+'人×'+x.r.price+'万'+((x.res.scale||1)!==1?'×'+Math.round((x.res.scale||1)*100)+'%':'')+'</span></td>'+
+  '<td>'+x.res.count+'人'+(x.res.x2?'<br><span class="sub">（2倍）</span>':'')+'</td><td><b>'+x.res.revenue+'</b><br><span class="sub">'+x.res.count+'人×'+x.r.price+'万'+((x.res.scale||1)!==1?'×'+Math.round((x.res.scale||1)*100)+'%':'')+'</span></td>'+
   '<td class="'+(x.gain>=0?'plus':'minus')+'">'+(x.gain>=0?'+':'')+x.gain+'</td><td>'+over+'</td>'+
   '<td>'+((x.lg.bonus+x.lg.dice)?'<span class="'+((x.lg.bonus+x.lg.dice)>=0?'plus':'minus')+'">'+((x.lg.bonus+x.lg.dice)>=0?'+':'')+Math.round((x.lg.bonus+x.lg.dice)*10)/10+'</span>':'—')+'</td>'+
   '<td><b style="font-size:1.1rem">'+x.lg.final+'</b> <span class="'+(x.lg.final>=START?'plus':'minus')+'">'+(x.lg.final>=START?'▲':'▼')+'</span></td><td>'+hist+'</td>'+
@@ -5306,7 +5306,7 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
  function mgRender(){
   const z=state.mini;if(!z){mgOv.classList.remove('on');return}
   const ans=state.miniAns||{};const calc=z.type==='calc';
-  mgOv.innerHTML='<div class="mgBox"><div class="mgHead"><i class="sensei s2"></i><div><div class="mgT">ミニゲーム：'+(calc?'お金の 計算　第'+(z.qn||1)+'問 / '+(z.qmax||5)+'問':'営業トーク')+'</div><div class="mgS">'+(calc?'スマホに 1人ずつ ちがう もんだいが 出るよ。せいかいで <b>+5万</b>':'スマホで、きみの ツアーを 売りこむ ことばを 書こう。いちばんの 社長に <b>+10万</b>')+'</div></div></div>'+
+  mgOv.innerHTML='<div class="mgBox"><div class="mgHead"><i class="sensei s2"></i><div><div class="mgT">ミニゲーム：'+(calc?'お金の 計算　第'+(z.qn||1)+'問 / '+(z.qmax||5)+'問':'営業トーク')+'</div><div class="mgS">'+(calc?'スマホに 1人ずつ ちがう もんだいが 出るよ。せいかいで <b>+5万</b><br>（もんだいの お金は ほんとうの 計算。ゲームの お金は 小さく してあるよ）':'スマホで、きみの ツアーを 売りこむ ことばを 書こう。いちばんの 社長に <b>+10万</b>')+'</div></div></div>'+
    (calc?'':'<div class="mgTip"><b>営業トークの コツ</b><span>① だれに（家族？友だち？）</span><span>② なにが いい？（名物・名所）</span><span>③ いくら？</span><span>④ いまだけ！</span></div>')+
    (calc?'<div class="mgOffRow"><button id="mgOff" class="mgOffB">紙と えんぴつで やる（オフライン）に する</button></div>':'')+'<div class="mgList">'+P().map(r=>{const a=ans[r.id];const q=(z.qs||{})[r.id];
     if(calc){const okA=q&&(q.unit==='人'?Number(String(a).replace(/[^0-9]/g,''))===q.a:__yen(a)===q.a);const tl=(state.calcTally||{})[r.id]||0;const st=a==null?'<em>考え中…</em>':z.reveal?(okA?'<em class="ok">せいかい！ '+q.a+(q.unit||'万円')+'</em>':'<em class="ng">'+esc(a)+' → こたえ '+q.a+(q.unit||'万')+'</em>'):'<em>こたえた ✓</em>';
@@ -6619,7 +6619,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  if(document.documentElement.classList.contains('kidMode'))return;
  const prev=runCycleNow;
  runCycleNow=function(){const K=state.stage;const r=prev.apply(this,arguments);
-  try{if(K===6){const c=state.cycles[6];if(c&&c.results&&!c.x2){Object.keys(c.results).forEach(id=>{const x=c.results[id];x.count=(x.count||0)*2;x.revenue=Math.round((x.revenue||0)*2*10)/10});c.x2=1;save();try{renderLedger();renderSheet();renderRankBar();renderResults()}catch(e){}}}}catch(e){}
+  try{if(K===6){const c=state.cycles[6];if(c&&c.results&&!c.x2){Object.keys(c.results).forEach(id=>{const x=c.results[id];x.count=(x.count||0)*2;x.x2=1;x.revenue=Math.round((x.revenue||0)*2*10)/10});c.x2=1;save();try{renderLedger();renderSheet();renderRankBar();renderResults()}catch(e){}}}}catch(e){}
   return r};
 })();
 
