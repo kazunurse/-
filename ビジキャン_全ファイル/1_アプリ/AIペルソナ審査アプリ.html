@@ -1516,6 +1516,85 @@ html.kidMode body>#kPres.on{display:flex!important}
 #kid .jpScroll .jpGrid .jpT{font-size:12px!important;min-height:36px!important}
 #kid .jpScroll .jpGrid .jpT.l3{font-size:10.5px!important}
 #kArr .arNote{font-size:.72rem;color:#86868b;margin:-4px 0 6px;line-height:1.4}
+/* ===== v63：スマホの 画面（とじる・1画面ずつ・相棒キャラ） ===== */
+html.kidMode body>#v63Close.on,html.kidMode body>#v63Pg.on,html.kidMode body>#v63Net.on,html.kidMode body>#kBv.on,html.kidMode body>#kCard.on{display:flex!important}
+#v63Close,#v63Pg,#v63Net,#kBv,#kCard{display:none}
+/* どの 画面も 下まで スクロールできる（上下が 切れて とじるが 押せなかった） */
+html.kidMode body>#turnOv,html.kidMode body>#kEv,html.kidMode body>#kDice,html.kidMode body>#kTC,html.kidMode body>#kQz,html.kidMode body>#kMg,html.kidMode body>#kPb,html.kidMode body>#kBy,html.kidMode body>#kNl,html.kidMode body>#kBoss,html.kidMode body>#kRace,html.kidMode body>#kJump,html.kidMode body>#kTalk,html.kidMode body>#kPw,html.kidMode body>#kLab,html.kidMode body>#kPlan,html.kidMode body>#kStamp,html.kidMode body>#kAmb,html.kidMode body>#kArr,html.kidMode body>#kBv,html.kidMode body>#kCard{overflow-y:auto!important;-webkit-overflow-scrolling:touch;align-items:flex-start!important;padding-top:64px!important;padding-bottom:calc(40px + env(safe-area-inset-bottom))!important;box-sizing:border-box}
+html.kidMode body>#turnOv>*,html.kidMode body>#kEv>*,html.kidMode body>#kDice>*,html.kidMode body>#kTC>*,html.kidMode body>#kQz>*,html.kidMode body>#kMg>*,html.kidMode body>#kPb>*,html.kidMode body>#kBy>*,html.kidMode body>#kNl>*,html.kidMode body>#kBoss>*,html.kidMode body>#kRace>*,html.kidMode body>#kJump>*,html.kidMode body>#kTalk>*,html.kidMode body>#kPw>*,html.kidMode body>#kLab>*,html.kidMode body>#kPlan>*,html.kidMode body>#kStamp>*,html.kidMode body>#kAmb>*,html.kidMode body>#kArr>*,html.kidMode body>#kBv>*,html.kidMode body>#kCard>*{margin-top:auto!important;margin-bottom:auto!important;max-height:none!important;flex-shrink:0}
+/* いつも 見える とじるボタン（右上） */
+#v63Close{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:100000;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#1d1d1f;font-size:16px;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#v63Close span{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#1d1d1f;color:#fff;align-items:center;justify-content:center;font-size:15px;line-height:1}
+/* 中の「とじる」も ちゃんと ボタンに */
+html.kidMode .pwX,html.kidMode #lbX{display:block;width:100%;margin-top:10px;padding:12px!important;border-radius:14px!important;background:#f2f2f7!important;color:#1d1d1f!important;font-size:1rem!important;font-weight:800!important;border:0!important}
+/* 画面が 開いている 間は、下の ボタンや 相棒を かくす（かさならない） */
+html.kidMode.v63Ov body>#kBuddy,html.kidMode.v63Ov body>#kLabBtn,html.kidMode.v63Ov body>#kNlBtn,html.kidMode.v63Ov body>#v63Pg,html.kidMode.v63Ov body>#kPres{display:none!important}
+/* 1画面ずつ */
+#kMain .v63Hide{display:none!important}
+#kMain .v63Tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:inherit}
+#kMain .v63Tabs::-webkit-scrollbar{display:none}
+#kMain .v63Tabs button{flex:0 0 auto;border:1px solid #d2d2d7;background:#fff;color:#1d1d1f;border-radius:999px;padding:7px 12px;font-size:.85rem;font-weight:700;box-shadow:none}
+#kMain .v63Tabs button.on{background:#0071e3;border-color:#0071e3;color:#fff}
+#v63Pg{position:fixed;left:0;right:0;bottom:0;z-index:9450;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #d2d2d7;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#v63Pg button{border:0;border-radius:14px;padding:12px 16px;font-size:1rem;font-weight:800;background:#f2f2f7;color:#1d1d1f;box-shadow:none;min-width:92px}
+#v63Pg button.go{background:#0071e3;color:#fff}
+#v63Pg button:disabled{opacity:.35}
+#v63Pg span{text-align:center;font-size:.75rem;color:#6e6e73;line-height:1.3}
+#v63Pg span b{display:block;font-size:.9rem;color:#1d1d1f}
+html.kidMode #kid{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+html.kidMode body>#kBuddy{bottom:calc(78px + env(safe-area-inset-bottom))!important}
+html.kidMode body>#kLabBtn,html.kidMode body>#kNlBtn{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+/* つながりの ようす */
+#v63Net{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:99990;flex-direction:column;gap:6px;background:#fff;color:#1d1d1f;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);border:2px solid #0071e3}
+#v63Net b{font-size:1rem}#v63Net span{font-size:.85rem;color:#6e6e73}
+#v63Net button{border:0;border-radius:12px;padding:11px;background:#0071e3;color:#fff;font-weight:800;font-size:1rem}
+/* へやばんごう */
+.v63Room{display:flex;flex-direction:column;gap:6px;margin-top:12px;background:#f5f5f7;border-radius:14px;padding:12px}
+.v63Room b{font-size:1rem}.v63Room span{font-size:.85rem;color:#6e6e73}
+.v63RoomRow{display:flex;gap:8px}
+.v63RoomRow input{flex:1;min-width:0;font-size:1.3rem;letter-spacing:.15em;text-transform:uppercase;padding:10px;border:1px solid #d2d2d7;border-radius:12px}
+.v63RoomRow input.need{border-color:#ff3b30}
+.v63RoomRow button{border:0;border-radius:12px;padding:10px 18px;background:#0071e3;color:#fff;font-weight:800;font-size:1rem}
+#v63Re:empty{display:none}#v63Re{margin:12px 0;background:#f5f5f7;border-radius:14px;padding:12px}
+#v63Re>b{display:block;font-size:.95rem;margin-bottom:8px}
+#v63Re small{display:block;color:#6e6e73;margin-top:6px}
+.v63ReL{display:flex;flex-wrap:wrap;gap:8px}
+.v63ReL button{display:flex;align-items:center;gap:6px;border:1px solid #d2d2d7;background:#fff;color:#1d1d1f;border-radius:12px;padding:6px 10px;font-weight:700;font-size:.9rem}
+.v63ReL .pav{width:28px;height:28px}
+/* 相棒キャラの 名前・カード */
+.v63BN{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.v63BN label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.v63BN input{font-size:1.05rem;padding:10px;border:1px solid #d2d2d7;border-radius:12px}
+.v63BN small{color:#6e6e73}
+.v63CardBox{gap:10px!important}.v63CardBox img{width:100%;max-width:360px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.v63Tip{font-size:.95rem}.v63Dl{color:#0071e3;font-weight:700}
+/* 投票（スマホ） */
+#kBv,#kCard{position:fixed;inset:0;z-index:9490;justify-content:center;padding:12px;background:rgba(0,0,0,.6)}
+.v63BvBox p{margin:0;text-align:center}
+.v63BvG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.v63BvG button{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid #e5e5ea;background:#fff;color:#1d1d1f;border-radius:16px;padding:8px;box-shadow:none;min-width:0}
+.v63BvG button img,.v63BvG button i{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#f5f5f7;display:flex;align-items:center;justify-content:center;font-style:normal}
+.v63BvG button b{font-size:.95rem}.v63BvG button span{font-size:.75rem;color:#6e6e73}
+.v63BvG button.on{border-color:#0071e3;background:#eaf3ff}
+.v63BvG button.self{opacity:.45}
+.v63BvMsg{font-weight:700;color:#0071e3;text-align:center}
+.v63BvTop{display:flex;flex-direction:column;gap:10px;width:100%}
+.v63BvTop>div{display:grid;grid-template-columns:54px 80px 1fr;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px}
+.v63BvTop em{font-style:normal;font-weight:900;font-size:1.2rem;color:#0071e3}
+.v63BvTop img{width:80px;height:80px;object-fit:contain;border-radius:10px;background:#f5f5f7}
+.v63BvTop b{grid-column:3}.v63BvTop span{grid-column:3;font-size:.8rem;color:#6e6e73}
+/* 投票（先生の PC） */
+#bvOv{display:none;position:fixed;inset:0;z-index:9300;background:rgba(0,0,0,.55);align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px}
+#bvOv.on{display:flex}
+#bvOv .gmBox{margin:auto 0}
+.v63BvT{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
+.v63BvT>div{background:#fff;border:2px solid #e5e5ea;border-radius:16px;padding:10px;text-align:center;position:relative}
+.v63BvT>div.top{border-color:#0071e3}
+.v63BvT img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#f5f5f7}
+.v63BvT b{display:block;font-size:1.05rem;margin-top:6px}.v63BvT span{font-size:.85rem;color:#6e6e73}
+.v63BvT em{position:absolute;top:6px;left:8px;font-style:normal;font-weight:900;color:#0071e3;background:#fff;border-radius:999px;padding:0 8px}
+#bdOv .v63bn{display:block;font-style:normal;font-weight:800;color:#0071e3;font-size:.9rem}
+.syRe{margin-top:8px;font-size:.85rem;color:#6e6e73;line-height:1.5}
 </style>
 </head>
 <body>
@@ -4298,15 +4377,21 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  const tf=(u,o,ms)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(u,Object.assign({},o,{signal:c.signal})).then(r=>r.json()).finally(()=>clearTimeout(t))};
  const api={
   async get(room,extra){const u=GAS+'?a=get&room='+encodeURIComponent(room)+(extra||'');return tf(u,{cache:'no-store'},6000)},
-  async put(room,key,obj){return tf(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'put',room,key,v:Date.now(),token:key==='host'?window.__hostToken:undefined,json:JSON.stringify(obj)})},10000)},
+  async put(room,key,obj){return tf(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'put',room,key,v:Date.now(),token:key==='host'?window.__hostToken:undefined,json:JSON.stringify(obj)})},10000+Math.min(20000,Math.round(JSON.stringify(obj).length/8)))},
   /* 2026-12-07 v62.2 変化を一斉に受け取る（WebSocket）。15秒ごとにping、25秒返事がなければ切れたとして つなぎ直す */
-  sub(room,key,on,onOpen){let ws=null,alive=0,tm=null,retry=0,dead=false;
-   const open=()=>{if(dead)return;try{ws=new WebSocket(GAS.replace(/^http/,'ws')+'ws?room='+encodeURIComponent(room)+(key?'&key='+key:''))}catch(e){return setTimeout(open,3000)}
-    ws.onopen=()=>{alive=Date.now();retry=0;clearInterval(tm);tm=setInterval(()=>{if(Date.now()-alive>25000){alive=0;try{ws.close()}catch(e){}return}try{ws.send('ping')}catch(e){}},15000);onOpen&&onOpen()};
-    ws.onmessage=e=>{alive=Date.now();if(e.data==='pong')return;try{on(JSON.parse(e.data))}catch(x){}};
-    ws.onclose=()=>{alive=0;clearInterval(tm);if(!dead)setTimeout(open,Math.min(10000,1000*(++retry)))};
-    ws.onerror=()=>{try{ws.close()}catch(x){}}};
-   open();return {get ok(){return alive>0&&Date.now()-alive<25000},stop(){dead=true;clearInterval(tm);try{ws.close()}catch(e){}}}},
+  sub(room,key,on,onOpen){let ws=null,alive=0,tm=null,retry=0,dead=false,rt=null,ct=null;
+   /* v63：iPhoneで 画面を もどした とき、こわれた つながりを 待たずに すぐ つなぎ直す */
+   const kill=()=>{clearInterval(tm);clearTimeout(ct);if(ws){try{ws.onopen=ws.onmessage=ws.onclose=ws.onerror=null;ws.close()}catch(e){}ws=null}alive=0};
+   const again=ms=>{clearTimeout(rt);if(!dead)rt=setTimeout(open,ms)};
+   const open=()=>{if(dead)return;kill();let me;try{me=ws=new WebSocket(GAS.replace(/^http/,'ws')+'ws?room='+encodeURIComponent(room)+(key?'&key='+key:''))}catch(e){return again(3000)}
+    ct=setTimeout(()=>{if(ws===me&&me.readyState!==1){kill();again(500)}},8000);
+    me.onopen=()=>{if(ws!==me)return;clearTimeout(ct);alive=Date.now();retry=0;clearInterval(tm);tm=setInterval(()=>{if(Date.now()-alive>25000){kill();again(300);return}try{me.send('ping')}catch(e){}},10000);onOpen&&onOpen()};
+    me.onmessage=e=>{if(ws!==me)return;alive=Date.now();if(e.data==='pong')return;try{on(JSON.parse(e.data))}catch(x){}};
+    me.onclose=()=>{if(ws!==me)return;kill();again(Math.min(8000,800*(++retry)))};
+    me.onerror=()=>{try{me.close()}catch(x){}}};
+   const kick=()=>{if(dead)return;if(!(alive>0&&Date.now()-alive<20000)){retry=0;open()}else{try{ws.send('ping')}catch(e){open()}}};
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});window.addEventListener('online',kick);window.addEventListener('pageshow',kick);window.addEventListener('focus',kick);
+   open();return {get ok(){return alive>0&&Date.now()-alive<25000},kick,stop(){dead=true;clearTimeout(rt);kill()}}},
   async clear(room){return tf(GAS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'clear',room,token:window.__hostToken})},8000)}
  };
  window.__syncApi=api;
@@ -4342,7 +4427,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   return out;
  }
  function hostDoc(){
-  return {stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):'',lk:window.__tourLocked&&__tourLocked(r)?1:0,lk2:c&&window.__tourLocked&&__tourLocked(c)?1:0,bd:r.buddyId||''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||'',apo:state.flame.apology||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,nlm:window.__nlmPublic?__nlmPublic():null,boss:window.__bossPublic?__bossPublic():null,pw:window.__pwPublic?__pwPublic():null,lab:window.__labPublic?__labPublic():null,race:window.__racePublic?__racePublic():null,jump:window.__jumpPublic?__jumpPublic():null,talk:window.__talkPublic?__talkPublic():null,pres:window.__presPublic?__presPublic():null,amb:state.amb?{seq:state.amb.seq,mode:state.amb.mode,done:state.amb.done?1:0}:null,fast:window.__fast?(__fast()?1:0):0,quiz:(()=>{const z=state.quizNow;if(!z||state.quizOff)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[];o.amt=z.amt||{}}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()};
+  return (window.__v63Gate||(x=>x))({stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):'',lk:window.__tourLocked&&__tourLocked(r)?1:0,lk2:c&&window.__tourLocked&&__tourLocked(c)?1:0,bd:r.buddyId||''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||'',apo:state.flame.apology||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,nlm:window.__nlmPublic?__nlmPublic():null,bv:window.__bvPublic?__bvPublic():null,boss:window.__bossPublic?__bossPublic():null,pw:window.__pwPublic?__pwPublic():null,lab:window.__labPublic?__labPublic():null,race:window.__racePublic?__racePublic():null,jump:window.__jumpPublic?__jumpPublic():null,talk:window.__talkPublic?__talkPublic():null,pres:window.__presPublic?__presPublic():null,amb:state.amb?{seq:state.amb.seq,mode:state.amb.mode,done:state.amb.done?1:0}:null,fast:window.__fast?(__fast()?1:0):0,quiz:(()=>{const z=state.quizNow;if(!z||state.quizOff)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[];o.amt=z.amt||{}}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()});
  }
  function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
  let pushing=false,pushAgain=false,lastPush=0;
@@ -4356,7 +4441,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const j=j0||await api.get(s.room,'&since='+lastT);
    if(j&&j.ok){let ch=false;
     (j.items||[]).forEach(it=>{
-     if(it.key==='host')return;if(/^h_/.test(it.key)){const k=it.key.slice(2);seen[k]=Math.max(seen[k]||0,Date.now()-Math.max(0,(j.t||it.t)-it.t));return}if(!/^p_/.test(it.key))return;
+     if(it.key==='host')return;if(/^h_/.test(it.key)){const k=it.key.slice(2);seen[k]=Math.max(seen[k]||0,Date.now()-Math.max(0,(j.t||it.t)-it.t));return}if(/^bc_/.test(it.key)){try{window.__onBigChar&&__onBigChar(it.key.slice(3),it.json,it.t)}catch(e){}return}if(!/^p_/.test(it.key))return;
      if(applied[it.key]>=it.t)return;applied[it.key]=it.t;
      let d;try{d=JSON.parse(it.json)}catch(e){return}
      seen[it.key.slice(2)]=Date.now();
@@ -4411,7 +4496,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  function render(){
   const s=S();const url=s.room?kidUrl(s.room):'';
   ov.innerHTML='<div class="syBox"><div class="syHead"><i class="sensei s0"></i><div><div class="syT">みんなの 端末と つなぐ</div><div class="sub">子どもの 端末で QRコードを 読むか、URLを 開いてね。AIの キーは この PC だけ（子どもの 端末には 送りません）。</div></div><button class="syX">とじる</button></div>'+
-   (s.on?'<div class="syMain"><div id="syQr" class="syQr"></div><div class="syInfo"><div class="syCode">へやの ばんごう<b>'+esc(s.room)+'</b></div><div class="syUrl">'+esc(url)+'</div><div id="syncState"></div><div class="syList">'+persons().filter(r=>r.name).map(r=>playerAvatarHtml(r)+'<span>'+esc(r.name)+'</span>').join('')+'</div></div></div>':'<div class="syOff">いまは つないで いません。「つなぐ」を 押すと、へやが できて QRコードが 出ます。</div>')+
+   (s.on?'<div class="syMain"><div id="syQr" class="syQr"></div><div class="syInfo"><div class="syCode">へやの ばんごう<b>'+esc(s.room)+'</b></div><div class="syUrl">'+esc(url)+'</div><div class="syRe">スマホが おちたら：もう一度 QRを 読む →「自分の 名前を タップ」で つづきから。QRが ないときは kazunurse.github.io/-/bijicamp/?kid を ひらいて へやばんごう「<b>'+esc(s.room)+'</b>」</div><div id="syncState"></div><div class="syList">'+persons().filter(r=>r.name).map(r=>playerAvatarHtml(r)+'<span>'+esc(r.name)+'</span>').join('')+'</div></div></div>':'<div class="syOff">いまは つないで いません。「つなぐ」を 押すと、へやが できて QRコードが 出ます。</div>')+
    '<div class="syBtns">'+(s.on?'<button id="syStop" class="sySub">連動を とめる</button><button id="syNew" class="sySub">へやを 作りなおす</button>':'<button id="syStart">つなぐ（へやを 作る）</button>')+'</div></div>';
   ov.querySelector('.syX').onclick=()=>ov.classList.remove('on');
   const b1=document.getElementById('syStart');if(b1)b1.onclick=start;
@@ -4435,9 +4520,9 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const saveMe=()=>{try{localStorage.setItem(LS,JSON.stringify(me))}catch(e){}};saveMe();
   let host=null,lastSeq=null,sendT=null,sending=false,dirty=false;
   const root=document.createElement('div');root.id='kid';document.body.appendChild(root);
-  function send(){clearTimeout(sendT);dirty=true;sendT=setTimeout(async()=>{if(sending){send();return}sending=true;dirty=false;mark('おくっています…');let okk=false;try{const j=await api.put(room,'p_'+me.id,me);okk=!!(j&&j.ok);mark(okk?'先生に おくったよ ✓':(j&&j.error==='too_big'?'画像が 大きすぎるよ':'おくりなおしています…'));if(j&&j.error==='too_big')okk=true}catch(e){mark('おくりなおしています…')}sending=false;if(dirty)send();else if(!okk)setTimeout(()=>{if(!sending)send()},2500)},300)}
+  function send(){clearTimeout(sendT);dirty=true;sendT=setTimeout(async()=>{if(sending){send();return}sending=true;dirty=false;mark('おくっています…');let okk=false;try{const j=await api.put(room,'p_'+me.id,me);okk=!!(j&&j.ok);try{window.__kidNet&&__kidNet(okk,j)}catch(e){}mark(okk?'先生に おくったよ ✓':(j&&j.error==='too_big'?'画像が 大きすぎるよ':'おくりなおしています…'));if(j&&j.error==='too_big')okk=true}catch(e){try{window.__kidNet&&__kidNet(false,null)}catch(x){}mark('おくりなおしています…')}sending=false;if(dirty)send();else if(!okk)setTimeout(()=>{if(!sending)send()},2500)},300)}
   function mark(t){const m=document.getElementById('kSend');if(m)m.textContent=t}
-  let pulling=0,hostT=0,kidWs=null,kidFull=0;async function pull(j0){j0=(j0&&j0.items)?j0:null;if(!j0){if(pulling&&Date.now()-pulling<15000)return;pulling=Date.now();kidFull=Date.now()}try{const j=j0||await api.get(room,'&key=host');if(j&&j.ok){const h=(j.items||[]).find(x=>x.key==='host');if(h&&h.t<hostT)return;if(h){hostT=h.t;let d;try{d=JSON.parse(h.json)}catch(e){}if(d){const first=!host;const seqUp=host&&(d.seq>host.seq||d.stage!==host.stage);try{kidDice(d.dice)}catch(e){}try{kidTC(d)}catch(e){}try{kidQuiz(d.quiz)}catch(e){}try{kidExtra(d)}catch(e){}try{(window.__kidHooks||[]).forEach(fn=>{try{fn(d)}catch(e){}})}catch(e){}{const rk=d.rs&&d.rs.open?d.rs.seq:0;if(window.__rsSeq!==rk){const f=window.__rsSeq===undefined;window.__rsSeq=rk;if(!f&&document.getElementById('kMain'))setTimeout(draw,0)}}if(d.ev){if(!first&&d.ev.id!==window.__lastEv)setTimeout(()=>kidEvent(d.ev),seqUp?4500:0);window.__lastEv=d.ev.id}host=d;if(me.name&&!sending&&!(d.players||[]).some(p=>p.id===me.id)&&Date.now()-(window.__heal||0)>8000){window.__heal=Date.now();send()}try{if(!me.name&&document.getElementById('kName'))updJoin();else if(first||seqUp||!document.getElementById('kMain'))draw();else drawLive();if(seqUp)turn()}catch(e){}}}else if(!host){root.innerHTML='<div class="kWait"><i class="sensei s1"></i><b>先生の PC を まっています…</b><span>へや '+esc(room)+'</span></div>'}}}catch(e){}finally{if(!j0)pulling=0}}
+  let pulling=0,hostT=0,kidWs=null,kidFull=0;async function pull(j0){j0=(j0&&j0.items)?j0:null;if(!j0){if(pulling&&Date.now()-pulling<15000)return;pulling=Date.now();kidFull=Date.now()}try{const j=j0||await api.get(room,'&key=host');if(j&&j.ok){const h=(j.items||[]).find(x=>x.key==='host');if(h&&h.t<hostT)return;if(h){hostT=h.t;let d;try{d=JSON.parse(h.json)}catch(e){}if(d){const first=!host;const seqUp=host&&(d.seq>host.seq||d.stage!==host.stage);try{kidDice(d.dice)}catch(e){}try{kidTC(d)}catch(e){}try{kidQuiz(d.quiz)}catch(e){}try{kidExtra(d)}catch(e){}try{(window.__kidHooks||[]).forEach(fn=>{try{fn(d)}catch(e){}})}catch(e){}{const rk=d.rs&&d.rs.open?d.rs.seq:0;if(window.__rsSeq!==rk){const f=window.__rsSeq===undefined;window.__rsSeq=rk;if(!f&&document.getElementById('kMain'))setTimeout(draw,0)}}if(d.ev){if(!first&&d.ev.id!==window.__lastEv)setTimeout(()=>kidEvent(d.ev),seqUp?4500:0);window.__lastEv=d.ev.id}host=d;if(me.name&&!sending&&!(d.players||[]).some(p=>p.id===me.id)&&Date.now()-(window.__heal||0)>8000){window.__heal=Date.now();send()}try{if(!me.name&&document.getElementById('kName'))updJoin();else if(first||seqUp||!document.getElementById('kMain'))draw();else drawLive();if(seqUp)turn()}catch(e){}}}else if(!host&&!root.querySelector('.kWait')){root.innerHTML='<div class="kWait"><i class="sensei s1"></i><b>先生の PC を まっています…</b><span>へや '+esc(room)+'</span></div>'}}}catch(e){}finally{if(!j0)pulling=0}}
   function kidDice(dc){
    let o=document.getElementById('kDice');if(!o){o=document.createElement('div');o.id='kDice';document.body.appendChild(o)}
    let bn=document.getElementById('kDBan');if(!bn){bn=document.createElement('div');bn.id='kDBan';document.body.appendChild(bn)}
@@ -4594,7 +4679,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   function turn(){try{state.rows=host.players.map(p=>({id:p.id,name:p.name,avatar:p.av,dest:p.dest}));showTurn(host.stage,Math.max(0,host.stage-1))}catch(e){}}
   kidWs=api.sub(room,'host',j=>pull(j),()=>{kidFull=0;pull()});
   setInterval(()=>{if(kidWs&&kidWs.ok&&Date.now()-kidFull<15000)return;pull()},3000);setInterval(()=>{if(host&&host.fast&&!document.hidden&&!(kidWs&&kidWs.ok))pull()},1500);pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});setInterval(()=>{if(sending||document.hidden)return;api.put(room,'h_'+me.id,{hb:Date.now()}).catch(()=>{})},30000);setTimeout(()=>{api.put(room,'h_'+me.id,{hb:Date.now()}).catch(()=>{})},1500);
-  const PRF=Object.keys(PREF),INNS=Object.keys(INN);window.__kid={get me(){return me},get host(){return host},saveMe,send,draw:()=>draw(),mark:t=>mark(t)};
+  const PRF=Object.keys(PREF),INNS=Object.keys(INN);window.__kid={get me(){return me},get host(){return host},saveMe,send,draw:()=>draw(),mark:t=>mark(t),room,kick:()=>{try{kidWs&&kidWs.kick&&kidWs.kick()}catch(e){}pulling=0;pull();send()}};
   function draw(){
    if(!me.name){drawJoin();return}
    if(!me.inn||!me.price){me.inn=me.inn||'ホテル';me.price=me.price||20;saveMe();send()}
@@ -4632,7 +4717,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div>'+(st>=3?'<div class="kChgNote"><b>値段・タイトル・キャッチコピーは 毎回 かえて いいよ</b>かえると お客さんの 数が どう かわるか 見てみよう！</div>':'')+'<div id="kSend" class="sub"></div></div>'+f2.split('<!--A2-->')[0]+ad+(f2.split('<!--A2-->')[1]||'')+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v62.2</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v63</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -4736,17 +4821,19 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   
   S.push({t:'さいごの ターンは 得点2倍！（ぎゃくてん チャンス）',say:'',go:()=>{closeAll();try{openX2()}catch(e){}},quiet:true});
   turn(6);roul(2);roul(3);evt();buzz();tk('tour');
+  S.push({t:'NotebookLMで ピッチの じゅんび',say:'',go:()=>{closeAll();try{openNlm()}catch(e){}},quiet:true});
   S.push({t:'最終ピッチ（1人 2〜3分）',say:'最終ピッチ！',go:()=>{closeAll();try{openFinalPitch()}catch(e){}},quiet:true});
   show(6);
   S.push({t:'購入：お客さんコインで 友だちの ツアーを 買おう',say:'さいごは 購入タイム！',go:()=>{closeAll();try{openBuy()}catch(e){}},quiet:true});
   roul(4);
   S.push({t:'広告大賞の 発表',say:'つぎは、広告大賞の 発表だよ！ お客さんを いちばん 連れてきた 広告は どれかな？',go:()=>{closeAll();showTab('ads');setTimeout(()=>{const b=document.getElementById('adAwardShow');if(b)b.click();else v18speak('まだ 広告の 記録が ないよ。',null,{})},500)},quiet:true});
+  S.push({t:'相棒キャラ 大賞（みんなで 投票）',say:'',go:()=>{closeAll();try{openBuddyVote()}catch(e){}},quiet:true});
   S.push({t:'さいごの ボーナス賞',say:'さいごの ボーナス賞！',go:()=>{closeAll();try{openBonus()}catch(e){}},quiet:true});
   S.push({t:'ニッポン観光大使 はっぴょう（さいごの 発表）',say:'',go:()=>{closeAll();try{openAmbassador('final')}catch(e){}},quiet:true});
   S.push({t:'社長カード（名刺・通知表）',say:'',go:()=>{closeAll();try{openCeoCard()}catch(e){}},quiet:true});
   return S;
  }
- function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['prOv','gnOv','turnOv','hpOv','ambOv','ckOv','syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','bsOv','bnOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv','raceOv','jumpOv','mapOv','demoOv','tdOv','bdOv','ocOv','pwOv','labOv','x2Ov'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['prOv','gnOv','turnOv','hpOv','ambOv','ckOv','syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','bsOv','bnOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv','raceOv','jumpOv','mapOv','demoOv','tdOv','bdOv','ocOv','pwOv','labOv','x2Ov','bvOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
  function idx(){const S=steps();let i=Math.max(0,Math.min(S.length,Number(state.flowStep||0)));if(state.flowT&&i>0&&(!S[i-1]||S[i-1].t!==state.flowT)){let best=-1,bd=1e9;S.forEach((x,j)=>{if(x.t===state.flowT&&Math.abs(j-(i-1))<bd){bd=Math.abs(j-(i-1));best=j}});if(best>=0){i=best+1;state.flowStep=i;save()}}return i}
@@ -4791,7 +4878,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   document.getElementById('opNew').onclick=()=>{
    if(hasGame()&&!confirm('新しい ゲームを はじめますか？\nいまの 社長・ツアー・結果・広告は きえて、さいしょから に なります。\n（のこしたい ときは「キャンセル」→「つづきから」）'))return;
    if(hasGame()){try{if(typeof ringBackup==='function')ringBackup()}catch(e){}
-    state.rows=[];state.cycles={};state.stage=1;state.adGallery=[];state.presentOrder=[];state.flowStep=0;state.flowHide=0;state.sync={};state.joinShown=1;state.mapPos={};state.mapDone={};['events','flame','buzz','mini','miniAns','race','jump','tcAsk','tcAns','rsMemo','rsMemoAll','quizNow','quizN','quizUsed','research','calcTally','calcPid','buy','boss','bossLv','amb','pres','pbDone','diceTurn','talkDone','pwRes','pwAsk','labRes','labAsk','labPaid','snap','nlm','dice','rl','lastEvent','votes','manual','boomNext','aiFit','adKnowhow','resDist'].forEach(k=>{delete state[k]});
+    state.rows=[];state.cycles={};state.stage=1;state.adGallery=[];state.presentOrder=[];state.flowStep=0;state.flowHide=0;state.sync={};state.joinShown=1;state.mapPos={};state.mapDone={};['events','flame','buzz','mini','miniAns','race','jump','tcAsk','tcAns','rsMemo','rsMemoAll','quizNow','quizN','quizUsed','research','calcTally','calcPid','buy','boss','bossLv','amb','pres','pbDone','diceTurn','talkDone','pwRes','pwAsk','labRes','labAsk','labPaid','snap','nlm','dice','rl','lastEvent','votes','manual','boomNext','aiFit','adKnowhow','resDist','bvote'].forEach(k=>{delete state[k]});
     save();try{renderInputs();renderResults();renderStage()}catch(e){}}
    else{state.flowStep=0;state.flowHide=0;state.joinShown=1;save()}
    try{SFX.fanfare()}catch(e){}
@@ -6037,7 +6124,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  try{if(window.speechSynthesis){const tm=[];const c0=speechSynthesis.cancel.bind(speechSynthesis);try{c0()}catch(e){}
   speechSynthesis.speak=function(u){try{u&&u.onstart&&u.onstart()}catch(e){}tm.push(setTimeout(()=>{try{u&&u.onend&&u.onend()}catch(e){}},Math.min(9000,Math.max(800,String(u&&u.text||'').length*90))))};
   speechSynthesis.cancel=function(){tm.splice(0).forEach(clearTimeout);try{c0()}catch(e){}}}}catch(e){}
- window.__nlmPublic=function(){return null};
+ /* v63：NotebookLM を もどした（かずさん 2026-12-10） */
 })();
 
 /* ===== v51：日本地図（タイル型） ===== */
@@ -6866,6 +6953,233 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  const fix=()=>{document.querySelectorAll('#kid .jpScroll').forEach(sc=>{if(sc.dataset.sc)return;sc.dataset.sc=1;const on=sc.querySelector('.jpT.on');if(on){sc.scrollLeft=Math.max(0,on.offsetLeft-sc.clientWidth/2+on.offsetWidth/2)}else sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2})};
  let t=null;try{new MutationObserver(()=>{clearTimeout(t);t=setTimeout(fix,50)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();
+</script>
+<script>
+/* ===== v63（2026-12-10 かずさん）：つながり直し・へやばんごうで 途中から・相棒キャラの 名前／投票／保存・スマホは 1画面ずつ・とじるボタン ===== */
+(function(){
+ const qs=new URLSearchParams(location.search);
+ const esc2=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const api=()=>window.__syncApi;
+ const isKid=()=>document.documentElement.classList.contains('kidMode');
+
+ /* ---------- へやばんごうを 入れる 画面（?kid） ---------- */
+ function roomForm(msg){
+  return '<div class="v63Room"><b>へやばんごうを 入れてね</b>'+(msg?'<span>'+esc2(msg)+'</span>':'<span>先生の 画面に 出ている 5けたの ばんごう</span>')+
+   '<div class="v63RoomRow"><input id="v63Room" maxlength="8" autocomplete="off" autocapitalize="characters" inputmode="latin" placeholder="れい：AB3CD"><button type="button" id="v63RoomGo">入る</button></div></div>';
+ }
+ function bindRoomForm(){const i=document.getElementById('v63Room'),b=document.getElementById('v63RoomGo');if(!i||!b)return;
+  const go=()=>{const v=String(i.value||'').toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,8);if(v.length<4){i.classList.add('need');return}location.href=location.pathname+'?room='+v};
+  b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)go()}}
+ window.__v63RoomForm=roomForm;window.__v63BindRoom=bindRoomForm;
+ if(!qs.get('room')&&(qs.has('kid')||qs.has('join'))){
+  document.documentElement.classList.add('kidMode');
+  const k=document.createElement('div');k.id='kid';document.body.appendChild(k);
+  k.innerHTML='<div class="jBox kJoin"><div class="jHead"><i class="sensei s0"></i><div><div class="jT">ビジキャン ツアーランド</div><div class="jS">スマホが おちた ときも、ここから もどれるよ。</div></div></div>'+roomForm('')+'</div>';
+  bindRoomForm();return;
+ }
+
+ /* ---------- とじるボタン（スマホの 画面 ぜんぶ） ---------- */
+ const sImg=s=>(typeof s==='string'&&/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(s))?s:'';
+ const OVS=['turnOv','kEv','kDice','kTC','kQz','kMg','kPb','kBy','kNl','kBoss','kRace','kJump','kTalk','kPw','kLab','kPlan','kStamp','kAmb','kArr','kBv','kCard'];
+ const NOT=['kid','kDBan','kX2','kFl','kPres','kBuddy','kLabBtn','kStToast','kNlBtn','kBz','v63Close','v63Pg','v63Net'];
+ const sig=o=>String(o.textContent||'').replace(/[0-9０-９\s]/g,'').slice(0,50);
+ const dism={};
+ function openOvs(){return [...document.body.children].filter(e=>{if(!e.id||NOT.includes(e.id))return false;if(!(OVS.includes(e.id)||/Ov$/.test(e.id)))return false;if(!e.classList.contains('on'))return false;const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'})}
+ function topOv(){const L=openOvs();L.sort((a,b)=>(+getComputedStyle(b).zIndex||0)-(+getComputedStyle(a).zIndex||0));return L[0]||null}
+ function closeOne(o){if(!o)return;
+  const own=[...o.querySelectorAll('button')].find(b=>b.offsetParent!==null&&/^(とじる|閉じる)/.test(b.textContent.trim()));
+  dism[o.id]={s:sig(o),t:Date.now(),c:Date.now()};
+  if(own){try{own.click()}catch(e){}}
+  o.classList.remove('on');
+  if(o.id==='turnOv'){o.style.display=''}
+  upd()}
+ let btn=null;
+ function upd(){if(!isKid())return;
+  if(!btn){btn=document.createElement('button');btn.id='v63Close';btn.type='button';btn.innerHTML='とじる <span>×</span>';btn.onclick=e=>{e.preventDefault();e.stopPropagation();closeOne(topOv())};document.body.appendChild(btn)}
+  const any=openOvs().length>0;btn.classList.toggle('on',any);document.documentElement.classList.toggle('v63Ov',any)}
+ window.__v63CloseTop=()=>closeOne(topOv());
+ /* フックが 同じ 画面を すぐ 開きなおさないように（とじた ものと 中身が 同じなら 開かない） */
+ const mo=new MutationObserver(ms=>{if(!isKid())return;let ch=false;ms.forEach(m=>{const o=m.target;if(m.type==='attributes'&&o.parentNode===document.body&&o.classList.contains('on')&&dism[o.id]!=null){if(Date.now()-userAt>1500&&sig(o)===dism[o.id].s){dism[o.id].t=Date.now();o.classList.remove('on')}else delete dism[o.id]}ch=true});if(ch)upd()});
+ /* 自分の 番の サイコロなど：とじても 15秒で もう一度 出す（進行が 止まらないように） */
+ const MUST=['kDice','turnOv','kPlan'];
+ /* 25秒 開きなおしが なければ（先生が その 画面を 閉じた）、つぎは ふつうに 開く */
+ setInterval(()=>{const n=Date.now();Object.keys(dism).forEach(k=>{if(n-dism[k].t>25000||(MUST.includes(k)&&n-dism[k].c>15000))delete dism[k]})},3000);
+ /* 子どもが 自分で ボタンを 押した ときは 開いて よい */
+ let userAt=0;document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button,a,label');if(b&&b.id!=='v63Close'){userAt=Date.now()}},true);
+ function watch(){if(!isKid())return;mo.observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true,childList:true});upd()}
+
+ /* ---------- 相棒の ひとこと：6秒で しまう（ほかの ボタンに かぶらない） ---------- */
+ let budT=null,budH='';
+ setInterval(()=>{if(!isKid())return;const o=document.getElementById('kBuddy');if(!o)return;const h=o.dataset.h||'';if(h!==budH){budH=h;o.classList.remove('hide');clearTimeout(budT);budT=setTimeout(()=>o.classList.add('hide'),6000)}},700);
+
+ /* ---------- つながりの ようす（スマホ） ---------- */
+ let fails=0,lastOk=Date.now(),noRoom=false;
+ window.__kidNet=function(ok,j){if(ok){fails=0;lastOk=Date.now();noRoom=false}else{fails++;if(j&&j.error==='no_room')noRoom=true}netDraw()};
+ window.__kidSeen=function(){lastOk=Date.now();netDraw()};
+ function netDraw(){if(!isKid()||!window.__kid)return;let n=document.getElementById('v63Net');
+  const bad=noRoom||fails>=3||Date.now()-lastOk>30000;
+  if(!bad){if(n)n.classList.remove('on');return}
+  if(!n){n=document.createElement('div');n.id='v63Net';document.body.appendChild(n)}
+  const h=noRoom?'<b>先生の へやが 見つからないよ</b><span>先生に いまの へやばんごうを 聞いてね</span>'+(document.querySelector('#kid .kWait')?'':roomForm('')):'<b>先生の PC と つながっていないよ</b><span>Wi-Fiを たしかめて、下の ボタンを おしてね</span><button type="button" id="v63Kick">もう一度 つなぐ</button>';
+  if(n.dataset.h!==h){n.dataset.h=h;n.innerHTML=h;const k=document.getElementById('v63Kick');if(k)k.onclick=()=>{k.textContent='つないでいます…';fails=0;lastOk=Date.now();try{window.__kid.kick()}catch(e){}setTimeout(netDraw,4000)};bindRoomForm()}
+  n.classList.add('on')}
+ setInterval(netDraw,5000);
+
+ /* ---------- スマホ：前に 登録した 人は 名前を タップで もどる ---------- */
+ function rejoinUI(d){const K=window.__kid;if(!K||K.me.name)return;const box=document.querySelector('#kid .kJoin');if(!box)return;
+  let r=document.getElementById('v63Re');if(!r){r=document.createElement('div');r.id='v63Re';const hd=box.querySelector('.jHead');if(hd&&hd.nextSibling)box.insertBefore(r,hd.nextSibling);else box.prepend(r)}
+  const P=(d&&d.players)||[];const h=P.length?'<b>スマホが おちて もどって きた 人は、自分の 名前を タップ</b><div class="v63ReL">'+P.map(p=>'<button type="button" data-id="'+esc2(p.id)+'"><i class="pav pa'+(p.av||0)+'"></i>'+esc2(p.name)+' 社長</button>').join('')+'</div><small>はじめての 人は、下で キャラと ニックネームを えらんで 登録してね</small>':'';
+  if(r.dataset.h===h)return;r.dataset.h=h;r.innerHTML=h;
+  r.querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{const p=P.find(x=>x.id===b.dataset.id);if(!p)return;if(!confirm('「'+p.name+' 社長」で つづきから はじめる？\n（ほかの 人の 名前は えらばないでね）'))return;
+   b.disabled=true;b.textContent='もどしています…';let d2=null,gotOk=false;
+   try{const j=await api().get(K.room,'&key=p_'+p.id);gotOk=!!(j&&j.ok!==false&&j.items);const it=j&&j.items&&j.items.find(x=>x.key==='p_'+p.id);if(it)d2=JSON.parse(it.json)}catch(e){}
+   if(!d2||!d2.name){b.disabled=false;b.innerHTML='<i class="pav pa'+(p.av||0)+'"></i>'+esc2(p.name)+' 社長';alert(!gotOk?'つながらなかったよ。Wi-Fiを たしかめて、もう一度 タップしてね':'この 名前は 先生の PCで 入れた 名前なので、ここからは もどれないよ。先生に 言ってね');return}
+   const me=K.me;Object.keys(me).forEach(k=>delete me[k]);Object.assign(me,d2,{id:p.id,name:p.name,av:p.av});
+   try{const big=localStorage.getItem('bijiKidBig.'+K.room+'.'+p.id);if(!big)localStorage.removeItem('bijiKidBig.'+K.room)}catch(e){}
+   K.saveMe();K.send();K.draw()})}
+
+ /* ---------- スマホ：1画面ずつ（つぎへ で すすむ） ---------- */
+ let pg=0,pgStage=null;
+ const PG=[['now','いま やること'],['tour','きみの ツアー'],['tour2','2つ目の ツアー'],['ad','広告ポスター'],['res','けっか']];
+ function kindOf(e){const c=e.classList;
+  if(c.contains('kTop'))return 'top';if(c.contains('kFoot'))return 'foot';
+  if(e.id==='kRes')return 'res';
+  if(c.contains('kAdCard'))return c.contains('k2ad')?'tour2':'ad';
+  if(c.contains('kCard')&&c.contains('k2'))return 'tour2';
+  if(c.contains('kCard'))return 'tour';
+  return 'now'}
+ function pager(){if(!isKid())return;const m=document.getElementById('kMain');if(!m)return;
+  const st=(window.__kid&&window.__kid.host&&window.__kid.host.stage)||1;
+  if(pgStage!==null&&st!==pgStage)pg=0;pgStage=st;
+  const kids=[...m.children].filter(e=>!e.classList.contains('v63Tabs'));
+  const has={};kids.forEach(e=>{const k=kindOf(e);e.dataset.pg=k;has[k]=1});
+  const L=PG.filter(p=>has[p[0]]);if(!L.length)return;if(pg>=L.length)pg=L.length-1;const cur=L[pg][0];
+  kids.forEach(e=>{const k=e.dataset.pg;e.classList.toggle('v63Hide',!(k==='top'||k==='foot'||k===cur))});
+  let t=m.querySelector('.v63Tabs');if(!t){t=document.createElement('div');t.className='v63Tabs';const top=m.querySelector('.kTop');if(top&&top.nextSibling)m.insertBefore(t,top.nextSibling);else m.prepend(t)}
+  const th=L.map((p,i)=>'<button type="button" data-i="'+i+'" class="'+(i===pg?'on':'')+'">'+esc2(p[1])+'</button>').join('');if(t.dataset.h!==th){t.dataset.h=th;t.innerHTML=th;t.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+  let n=document.getElementById('v63Pg');if(!n){n=document.createElement('div');n.id='v63Pg';document.body.appendChild(n)}
+  const nh='<button type="button" id="v63Prev"'+(pg?'':' disabled')+'>◀ まえ</button><span>'+(pg+1)+' / '+L.length+'<b>'+esc2(L[pg][1])+'</b></span>'+(pg<L.length-1?'<button type="button" id="v63Next" class="go">つぎへ ▶</button>':'<button type="button" id="v63Next" class="go" disabled>おわり</button>');
+  if(n.dataset.h!==nh){n.dataset.h=nh;n.innerHTML=nh;document.getElementById('v63Prev').onclick=()=>go(pg-1);document.getElementById('v63Next').onclick=()=>go(pg+1)}
+  n.classList.add('on')}
+ document.addEventListener('click',e=>{if(!isKid()||!e.target.closest||!e.target.closest('.kSeeAll'))return;const m=document.getElementById('kMain');const a=m&&m.querySelector('.kAll');if(!a)return;let c=a;while(c&&c.parentNode!==m)c=c.parentNode;if(!c)return;const L=PG.filter(p=>[...m.children].some(x=>x.dataset.pg===p[0]));const i=L.findIndex(p=>p[0]===c.dataset.pg);if(i>=0&&i!==pg){pg=i;pager();setTimeout(()=>a.scrollIntoView({behavior:'smooth',block:'center'}),80)}},true);
+ function go(i){pg=Math.max(0,i);pager();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}}
+ window.__kidPager=pager;
+ let pgT=null;const pmo=new MutationObserver(()=>{clearTimeout(pgT);pgT=setTimeout(pager,60)});
+ setInterval(()=>{if(!isKid())return;const m=document.getElementById('kMain');if(m&&!m.__v63){m.__v63=1;pmo.observe(m,{childList:true});pager()}const pn=document.getElementById('v63Pg');if(pn&&!m)pn.classList.remove('on')},400);
+
+ /* ---------- 相棒キャラ：名前・カード保存（スマホ） ---------- */
+ const ob=window.__buddyCard;
+ if(ob)window.__buddyCard=function(p,me,locked){let h=ob(p,me,locked);
+  const nm='<div class="v63BN"><label>相棒キャラの 名前<input data-k="buddyName" maxlength="12" placeholder="れい：もみじまる" value="'+esc2(me.buddyName||'')+'"></label>'+
+   (me.buddyImg?'<button type="button" class="kSmall" id="v63Card">キャラカードを 保存する</button><small>この 画像は みんなの 投票に 出るよ。名前は ニックネームで（本名は 入れないでね）</small>':'<small>画像を 入れると、キャラカードを 保存できるよ</small>')+'</div>';
+  return h+nm};
+ function cardCanvas(me,img,cb){const c=document.createElement('canvas');c.width=720;c.height=960;const g=c.getContext('2d');
+  g.fillStyle='#ffffff';g.fillRect(0,0,720,960);g.fillStyle='#f5f5f7';g.fillRect(0,0,720,960);
+  g.fillStyle='#ffffff';g.beginPath();(g.roundRect?g.roundRect(30,30,660,900,36):g.rect(30,30,660,900));g.fill();
+  const done=im=>{if(im){const s=Math.min(560/im.width,560/im.height);const w=im.width*s,h=im.height*s;g.drawImage(im,(720-w)/2,80+(560-h)/2,w,h)}
+   g.fillStyle='#1d1d1f';g.textAlign='center';g.font='bold 64px "Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif';g.fillText(me.buddyName||'（名前なし）',360,730);
+   g.fillStyle='#6e6e73';g.font='32px "Hiragino Sans",sans-serif';g.fillText((me.dest?me.dest+'の 相棒':'相棒キャラ'),360,790);g.fillText('つくった 人：'+(me.name||'')+' 社長',360,840);
+   g.fillStyle='#0071e3';g.font='bold 26px "Hiragino Sans",sans-serif';g.fillText('ビジキャン ツアーランド',360,900);cb(c.toDataURL('image/png'))};
+  const im=new Image();im.onload=()=>done(im);im.onerror=()=>done(null);im.src=img}
+ function showCard(url,name){let o=document.getElementById('kCard');if(!o){o=document.createElement('div');o.id='kCard';document.body.appendChild(o)}
+  o.innerHTML='<div class="evBox v63CardBox"><b>キャラカード</b><img src="'+url+'" alt=""><div class="v63Tip">iPhoneは 画像を <b>長おし</b> →「"写真"に 保存」</div><a class="v63Dl" href="'+url+'" download="'+esc2((name||'aibou')+'.png')+'">ダウンロード（Android・PC）</a><button type="button" class="pwX">とじる</button></div>';
+  o.querySelector('.pwX').onclick=()=>o.classList.remove('on');o.classList.add('on')}
+ document.addEventListener('click',e=>{if(!e.target||e.target.id!=='v63Card')return;const K=window.__kid;if(!K)return;const me=K.me;let big='';try{big=localStorage.getItem('bijiKidBig.'+K.room+'.'+me.id)||''}catch(x){}cardCanvas(me,big||me.buddyImg,u=>showCard(u,me.buddyName))});
+ /* 大きい 画像を べつに 先生へ（先生の PCに 保存する用） */
+ document.addEventListener('change',e=>{const K=window.__kid;if(!K||!e.target||e.target.id!=='kBudFile')return;const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=async()=>{try{const big=await window.__shrinkImg(rd.result,160000);if(!big)return;try{localStorage.setItem('bijiKidBig.'+K.room+'.'+K.me.id,big)}catch(x){}
+   for(let t=0;t<4;t++){try{const j=await api().put(K.room,'bc_'+K.me.id,{img:big,at:Date.now()});if(j&&j.ok)break}catch(x){}await new Promise(r=>setTimeout(r,2000))}}catch(x){}};rd.readAsDataURL(fl)});
+
+ /* ---------- 相棒キャラ 投票（スマホ） ---------- */
+ let bvSeq=null,bvRev=null,bvList=null,bvLoading=false;
+ async function bvLoad(room,seq){if(bvLoading)return;bvLoading=true;try{const j=await api().get(room,'&key=bvote');const it=j&&j.items&&j.items.find(x=>x.key==='bvote');if(it){const d=JSON.parse(it.json);if(d.seq===seq)bvList=d.list||[]}}catch(e){}bvLoading=false}
+ function bvKid(d){const K=window.__kid;if(!K||!K.me.name)return;const z=d.bv;let o=document.getElementById('kBv');
+  if(!z){if(o)o.classList.remove('on');return}
+  if(!o){o=document.createElement('div');o.id='kBv';document.body.appendChild(o)}
+  if(bvSeq!==z.seq){bvSeq=z.seq;bvList=null;delete dism.kBv}
+  if(bvRev!==!!z.reveal){bvRev=!!z.reveal;delete dism.kBv}
+  if(!bvList){o.innerHTML='<div class="evBox v63BvBox"><b>相棒キャラ 大賞</b><p>キャラを 読みこんでいます…</p></div>';o.classList.add('on');bvLoad(K.room,z.seq).then(()=>{if(bvList)bvKid(d)});return}
+  const me=K.me;const mine=me.bvote&&me.bvote.seq===z.seq?me.bvote.pick:'';
+  let h='<div class="evBox v63BvBox"><b>相棒キャラ 大賞</b>';
+  if(z.reveal&&z.top){h+='<p>けっか はっぴょう！</p><div class="v63BvTop">'+z.top.map((t,i)=>{const c=bvList.find(x=>x.id===t.id)||{};return '<div><em>'+(1+z.top.filter(y=>y.n>t.n).length)+'位</em>'+(sImg(c.img)?'<img src="'+sImg(c.img)+'" alt="">':'')+'<b>'+esc2(c.bn||'')+'</b><span>'+esc2(c.owner||'')+' 社長・'+t.n+'票</span></div>'}).join('')+'</div>'}
+  else h+='<p>いちばん すきな 相棒キャラに 1票！（自分の キャラには 入れられないよ）</p><div class="v63BvG">'+bvList.map(c=>{const self=c.id===me.id;return '<button type="button" data-id="'+esc2(c.id)+'" class="'+(mine===c.id?'on':'')+(self?' self':'')+'"'+(self?' disabled':'')+'>'+(sImg(c.img)?'<img src="'+sImg(c.img)+'" alt="">':'<i>？</i>')+'<b>'+esc2(c.bn||'（名前なし）')+'</b><span>'+esc2(c.owner)+' 社長'+(self?'（きみ）':'')+'</span></button>'}).join('')+'</div><div class="v63BvMsg">'+(mine?'投票したよ！ 先生が しめきるまで かえられるよ':'タップして えらんでね')+'</div>';
+  h+='<button type="button" class="pwX">とじる</button></div>';
+  if(o.dataset.h!==h){o.dataset.h=h;o.innerHTML=h;
+   o.querySelectorAll('.v63BvG [data-id]').forEach(b=>b.onclick=()=>{me.bvote={seq:z.seq,pick:b.dataset.id};K.saveMe();K.send();bvKid(d)});
+   o.querySelector('.pwX').onclick=()=>o.classList.remove('on')}
+  if(dism.kBv==null)o.classList.add('on')}
+
+ /* ---------- スマホ：毎回の 受け取り ---------- */
+ window.__kidHooks=window.__kidHooks||[];
+ window.__kidHooks.push(function(d){try{window.__kidSeen()}catch(e){}try{rejoinUI(d)}catch(e){}try{bvKid(d)}catch(e){}setTimeout(()=>{try{pager();upd()}catch(e){}},0)});
+ if(isKid()){watch();
+  /* 待っている 画面にも へやばんごうの 入れなおし */
+  setInterval(()=>{const w=document.querySelector('#kid .kWait');if(w&&!w.querySelector('.v63Room')){const a=document.createElement('div');a.innerHTML=roomForm('ずっと 先に すすまない ときは、先生に へやばんごうを 聞いて 入れなおしてね');w.appendChild(a.firstChild);bindRoomForm()}},1000);
+  return}
+
+ /* ==================== 先生の PC ==================== */
+ /* ---------- 先生が とじた 画面は スマホにも 送らない ---------- */
+ const GATE={dice:['dcOv'],boss:['bsOv'],mg:['mgOv'],pres:['prOv','fpOv'],race:['raceOv'],jump:['jumpOv'],buy:['byOv'],tc:['tcOv'],quiz:['qtOv']};
+ window.__v63Gate=function(d){try{Object.keys(GATE).forEach(k=>{if(d[k]&&!GATE[k].some(id=>{const e=document.getElementById(id);return e&&e.classList.contains('on')}))d[k]=null})}catch(e){}return d};
+
+ /* IndexedDB：相棒キャラを PCに ずっと 残す */
+ const DBN='bijicamp-chars';let dbp=null;
+ function db(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{try{const q=indexedDB.open(DBN,1);q.onupgradeneeded=()=>{q.result.createObjectStore('c',{keyPath:'k'})};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}});return dbp}
+ async function dbPut(v){try{const d=await db();await new Promise((res,rej)=>{const t=d.transaction('c','readwrite');t.objectStore('c').put(v);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}}
+ async function dbAll(){try{const d=await db();return await new Promise((res,rej)=>{const q=d.transaction('c').objectStore('c').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}catch(e){return []}}
+ const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const gameKey=()=>((state.sync&&state.sync.room)||'PC')+'-'+ymd();
+ let keepQ=Promise.resolve();
+ function keep(r,big,bigAt){keepQ=keepQ.then(()=>keep0(r,big,bigAt)).catch(()=>{});return keepQ}
+ async function keep0(r,big,bigAt){if(!r||!(r.buddy||big))return;const k=gameKey()+'|'+r.id;const all=await dbAll();const rec=all.find(x=>x.k===k)||{};
+  if(big){rec.big=big;rec.bigAt=bigAt||Date.now()}
+  const bt=+String(r.buddyId||'').slice(1)||0;const img=(rec.big&&(rec.bigAt||0)>=bt-60000)?rec.big:(r.buddy||rec.img);
+  await dbPut(Object.assign(rec,{k,game:gameKey(),date:ymd(),id:r.id,owner:r.name||'',bn:r.buddyName||'',pref:r.dest||'',img,bid:r.buddyId||'',votes:(state.bvote&&state.bvote.res&&state.bvote.res[r.id])||rec.votes||0,at:Date.now()}))}
+ const bigSeen={};
+ window.__onBigChar=function(id,json,t){if(bigSeen[id]>=t)return;bigSeen[id]=t;let d;try{d=JSON.parse(json)}catch(e){return}const r=state.rows.find(x=>x.id===id);if(r&&d&&d.img)keep(r,d.img,d.at||t)};
+ /* スマホから：名前・投票 */
+ const prev=window.__onKidDoc;
+ window.__onKidDoc=function(id,d){try{const r=state.rows.find(x=>x.id===id);
+   /* はじめての 受けとりで 行が まだ ないときは、行が できてから もう一度（キャラが 消えないように） */
+   if(!r&&d&&d.name&&!d.__v63r){const d2=Object.assign({},d,{__v63r:1});setTimeout(()=>{try{if(state.rows.find(x=>x.id===id)){window.__onKidDoc(id,d2);save();try{renderInputs()}catch(e){}}}catch(e){}},60)}
+   if(r&&d){let ch=false;
+   if(d.buddyName!=null&&r.buddyName!==String(d.buddyName).slice(0,12)){r.buddyName=String(d.buddyName).slice(0,12);ch=true}
+   if(d.buddyImg&&d.buddyId&&r.buddyId!==d.buddyId)setTimeout(()=>keep(r),200);
+   if(ch){save();setTimeout(()=>keep(r),200);try{const o=document.getElementById('bdOv');if(o&&o.classList.contains('on'))window.openBuddy()}catch(e){}}
+   const z=state.bvote;if(z&&d.bvote&&d.bvote.seq===z.seq&&z.open&&d.bvote.pick!==id){if(z.votes[id]!==d.bvote.pick){z.votes[id]=d.bvote.pick;save();bvRender()}}
+  }}catch(e){}return prev&&prev(id,d)};
+ /* 相棒キャラ 一覧に 名前と ボタンを 足す */
+ const oOpen=window.openBuddy;
+ window.openBuddy=function(){oOpen&&oOpen();try{const ov=document.getElementById('bdOv');ov.querySelectorAll('.bdItem').forEach((it,i)=>{const L=persons().filter(r=>r.name);const r=L[i];if(r&&r.buddyName&&!it.querySelector('.v63bn')){const s=document.createElement('em');s.className='v63bn';s.textContent=r.buddyName;it.insertBefore(s,it.querySelector('b'))}});
+  const bt=ov.querySelector('.gmBtns');if(bt&&!bt.querySelector('#v63Vote')){bt.insertAdjacentHTML('afterbegin','<button id="v63Vote" class="gmSub">みんなで 投票</button><button id="v63Save" class="gmSub">PCに 保存（ファイル）</button>');document.getElementById('v63Vote').onclick=()=>window.openBuddyVote();document.getElementById('v63Save').onclick=saveFile}}catch(e){}};
+ /* 投票（先生） */
+ const bv=document.createElement('div');bv.id='bvOv';document.body.appendChild(bv);
+ function tally(){const z=state.bvote;const n={};if(!z)return n;Object.keys(z.votes||{}).forEach(v=>{const p=z.votes[v];n[p]=(n[p]||0)+1});return n}
+ function bvRender(){if(!bv.classList.contains('on'))return;const z=state.bvote;const L=persons().filter(r=>r.name&&r.buddy);const n=tally();const voted=Object.keys(z.votes||{}).length;const all=persons().filter(r=>r.name).length;
+  const rank=L.map(r=>({r,n:n[r.id]||0})).sort((a,b)=>b.n-a.n);
+  bv.innerHTML='<div class="gmBox"><div class="gmTop"><div class="gmT">相棒キャラ 大賞（みんなで 投票）</div><div class="gmTime">'+(z.reveal?'けっか':voted+' / '+all+'人 投票')+'</div></div>'+
+   (L.length?'':'<div class="gmHow"><span>まだ 相棒キャラの 画像が ありません。スマホの「相棒キャラの 画像を えらぶ」で 入れてね</span></div>')+
+   '<div class="v63BvT">'+(z.reveal?rank:L.map(r=>({r,n:0}))).map((x,i)=>'<div class="'+(z.reveal&&x.n>0&&rank.filter(y=>y.n>x.n).length<3?'top':'')+'">'+(z.reveal?'<em>'+(1+rank.filter(y=>y.n>x.n).length)+'位</em>':'')+'<img src="'+sImg(x.r.buddy)+'" alt=""><b>'+esc2(x.r.buddyName||'（名前なし）')+'</b><span>'+esc2(x.r.name)+' 社長'+(z.reveal?'・'+x.n+'票':'')+'</span></div>').join('')+'</div>'+
+   '<div class="gmBtns">'+(z.reveal?'':'<button id="bvRev">しめきって 発表</button>')+'<button id="bvSave" class="gmSub">PCに 保存（ファイル）</button><button id="bvX" class="gmSub">とじる</button></div></div>';
+  const rv=document.getElementById('bvRev');if(rv)rv.onclick=()=>{z.reveal=1;z.open=0;z.res=tally();save();persons().filter(r=>r.name&&r.buddy).forEach(r=>keep(r));try{SFX.coin()}catch(e){}bvRender();try{syncPushSoon()}catch(e){}};
+  document.getElementById('bvSave').onclick=saveFile;document.getElementById('bvX').onclick=()=>{bv.classList.remove('on');try{syncPushSoon()}catch(e){}}}
+ window.openBuddyVote=function(){const z=state.bvote;if(!z||z.reveal&&!confirm('もう一度 投票を やりなおす？（さっきの けっかは 消えるよ）')){if(z&&z.reveal){bv.classList.add('on');bvRender();return}}
+  if(!z||z.reveal)state.bvote={seq:Date.now(),open:1,votes:{}};save();
+  const L=persons().filter(r=>r.name&&r.buddy).map(r=>({id:r.id,bn:r.buddyName||'',owner:r.name,img:r.buddy}));
+  try{const s=state.sync;if(s&&s.on&&s.room)api().put(s.room,'bvote',{seq:state.bvote.seq,list:L}).catch(()=>{})}catch(e){}
+  bv.classList.add('on');bvRender();try{syncPushSoon()}catch(e){}};
+ window.__bvPublic=function(){const z=state.bvote;if(!z||!bv.classList.contains('on'))return null;const o={seq:z.seq,open:z.open?1:0,reveal:z.reveal?1:0};if(z.reveal){const n=z.res||tally();const A=Object.keys(n).map(id=>({id,n:n[id]})).sort((a,b)=>b.n-a.n);o.top=A.filter(x=>x.n>0&&A.filter(y=>y.n>x.n).length<3)}return o};
+ /* PCに 保存：1つの HTMLファイル（画像と 名前つき）。これまでの キャラも いっしょに */
+ async function saveFile(){for(const r of persons().filter(r=>r.name&&r.buddy))await keep(r);
+  const all=(await dbAll()).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.votes||0)-(a.votes||0));
+  const by={};all.forEach(x=>{(by[x.game]=by[x.game]||[]).push(x)});
+  const html='<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>相棒キャラ ずかん</title><style>body{font-family:"Hiragino Sans",sans-serif;background:#f5f5f7;color:#1d1d1f;margin:0;padding:24px}h1{font-size:28px}h2{font-size:18px;color:#6e6e73;margin-top:32px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}.c{background:#fff;border-radius:18px;padding:14px;text-align:center}.c img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px}.c b{display:block;font-size:20px;margin-top:8px}.c span{color:#6e6e73;font-size:14px}</style></head><body><h1>相棒キャラ ずかん</h1>'+
+   Object.keys(by).map(g=>'<h2>'+esc2(by[g][0].date||'')+'（へや '+esc2(g.split('-')[0])+'）</h2><div class="g">'+by[g].map(x=>'<div class="c"><img src="'+sImg(x.img)+'" alt=""><b>'+esc2(x.bn||'（名前なし）')+'</b><span>'+esc2(x.pref||'')+'の 相棒・'+esc2(x.owner)+' 社長'+(x.votes?'・'+x.votes+'票':'')+'</span></div>').join('')+'</div>').join('')+'</body></html>';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='相棒キャラずかん_'+ymd()+'.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+ window.__saveCharFile=saveFile;
+ /* 画像が 入ったら いつも PCに 残す（ゲームを 新しくしても 消えない） */
+ const keptB={};setInterval(()=>{try{persons().filter(r=>r.name&&r.buddy&&r.buddyId&&keptB[r.id]!==r.buddyId).forEach(r=>{keptB[r.id]=r.buddyId;keep(r)})}catch(e){}},5000);
+})();
+
 </script>
 </body>
 </html>
