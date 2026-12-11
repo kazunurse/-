@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>関連図をつくる｜NursePath+</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GBCRRCG4PH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GBCRRCG4PH');
+</script>
+<style>
+:root{
+  --bg:#f5f5f7; --line:#d2d2d7; --text:#1d1d1f; --sub:#6e6e73; --blue:#0071e3;
+  --font:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--font);overflow:hidden}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* 上の帯 */
+.top{position:fixed;left:0;right:0;top:0;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0 16px;
+  display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #e5e5ea;z-index:20}
+.top .app{font-size:13px;color:var(--sub);white-space:nowrap}
+.top input{flex:1;min-width:0;font:600 17px var(--font);color:var(--text);border:0;background:transparent;padding:8px 6px;border-radius:8px;outline:none}
+.top input:focus{background:var(--bg)}
+.top .more{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--blue)}
+.top .more:active{background:var(--bg)}
+
+/* 図の場所 */
+#viewport{position:fixed;left:0;right:0;top:calc(56px + env(safe-area-inset-top));bottom:calc(64px + env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch}
+#stage{position:relative;margin:16px}
+#board{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #e5e5ea}
+.band{position:absolute;left:0;right:0}
+.band .lab{position:absolute;left:0;top:0;bottom:0;width:56px;display:flex;align-items:center;justify-content:center}
+.band .lab span{writing-mode:vertical-rl;font-size:14px;letter-spacing:.15em;color:var(--sub)}
+.band.b0,.band.b2{background:#f7f7f9}
+.b-title{position:absolute;left:24px;top:22px;font:600 26px var(--font);color:var(--text);white-space:nowrap}
+#edges{position:absolute;left:0;top:0;overflow:visible}
+#edges .hit{stroke:transparent;stroke-width:20;fill:none;cursor:pointer}
+#edges .ln{fill:none;stroke-width:2.2}
+#edges .solid .ln{stroke:#55555a}
+#edges .dash .ln{stroke:#8e8e93;stroke-dasharray:9 7}
+#edges .sel .ln{stroke:var(--blue)}
+#edges .ah{stroke:none}
+#edges .solid .ah{fill:#55555a}#edges .dash .ah{fill:#8e8e93}#edges .sel .ah{fill:var(--blue)}
+
+.node{position:absolute;border-radius:12px;padding:10px 12px;font-size:15px;line-height:21px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;color:var(--text)}
+.node .tg{font-size:11px;line-height:16px;height:18px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .l{white-space:pre}
+.k-cause{background:#f2f2f5;border:1.5px solid #c7c7cc}
+.k-now{background:#fff;border:1.5px solid #86868b}
+.k-core{background:var(--blue);border:1.5px solid var(--blue);color:#fff;font-weight:600}
+.k-core .tg{color:rgba(255,255,255,.8)}
+.k-str{background:#fff;border:1.5px solid var(--blue)}
+.k-risk{background:#fff;border:1.5px dashed #86868b}
+.k-prob{background:#fff;border:2.5px solid var(--text);font-weight:600}
+.k-ask{background:#fff;border:1.5px dotted #aeaeb2;color:var(--sub)}
+.node.sel{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
+.node.from{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
+.connecting .node:not(.from){cursor:pointer}
+.legend{position:absolute;left:24px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--sub);align-items:center}
+.legend i{display:inline-block;width:22px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:6px}
+.legend .ar{display:inline-block;width:30px;height:0;border-top:2px solid #55555a;vertical-align:4px;margin-right:6px}
+.legend .ar.d{border-top:2px dashed #8e8e93}
+
+/* 下の道具 */
+.tools{position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+  background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid #e5e5ea;display:flex;justify-content:center;z-index:20}
+.tools button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--blue)}
+.tools button:disabled{color:#c7c7cc}
+.tools button.main{color:var(--blue);font-weight:600}
+.tools button:active{opacity:.5}
+
+/* 選んだときの帯 */
+.act{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));background:#fff;border-radius:14px;
+  box-shadow:0 0 0 1px #e5e5ea,0 8px 24px rgba(0,0,0,.08);display:none;align-items:center;padding:6px;gap:2px;z-index:21;max-width:calc(100% - 24px)}
+.act.on{display:flex}
+.act button{padding:9px 12px;border-radius:9px;font-size:14px;color:var(--blue);white-space:nowrap}
+.act button:active{background:var(--bg)}
+.act button.del{color:#d70015}
+.act .msg{font-size:14px;padding:0 8px;white-space:nowrap}
+.seg{display:inline-flex;background:var(--bg);border-radius:9px;padding:2px}
+.seg button{padding:6px 12px;border-radius:7px;font-size:13px;color:var(--text)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+
+/* シート */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:30;display:none}
+.shade.on{display:block}
+.sheet{visibility:hidden;position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:560px;max-height:88%;overflow:auto;background:#fff;border-radius:16px 16px 0 0;
+  padding:8px 20px calc(20px + env(safe-area-inset-bottom));z-index:31;transition:transform .28s ease,visibility 0s .28s}
+.sheet.on{visibility:visible;transform:translate(-50%,0);transition:transform .28s ease}
+@media (min-width:760px){.sheet{bottom:50%;border-radius:16px;transform:translate(-50%,60%);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s,visibility 0s .2s}
+  .sheet.on{transform:translate(-50%,50%);opacity:1;pointer-events:auto;transition:opacity .2s,transform .2s}}
+.grab{width:36px;height:5px;border-radius:3px;background:#d1d1d6;margin:0 auto 10px}
+.sheet h2{font-size:20px;margin:6px 0 14px}
+.sheet h3{font-size:13px;color:var(--sub);font-weight:400;margin:18px 0 8px}
+.sheet .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.btn{padding:11px 20px;border-radius:11px;font-size:15px;font-weight:600}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.sec{background:var(--bg);color:var(--blue)}
+textarea{width:100%;min-height:88px;font:16px/1.5 var(--font);border:1px solid var(--line);border-radius:11px;padding:10px 12px;resize:vertical;outline:none;color:var(--text)}
+textarea:focus{border-color:var(--blue)}
+.kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.kinds button{display:flex;align-items:center;gap:10px;padding:10px;border-radius:11px;background:var(--bg);font-size:14px;text-align:left;border:1.5px solid transparent}
+.kinds button.on{border-color:var(--blue);background:#fff}
+.kinds i{flex:none;width:26px;height:18px;border-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:7px 12px;border-radius:16px;background:var(--bg);font-size:13px}
+.chips button.on{background:var(--blue);color:#fff}
+.note{font-size:13px;color:var(--sub);line-height:1.6}
+.list button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 4px;border-bottom:1px solid #e5e5ea;font-size:16px;text-align:left}
+.list button:last-child{border-bottom:0}
+.list .ic{color:var(--blue)}
+.list button.del{color:#d70015}.list button.del .ic{color:#d70015}
+.prev{width:100%;border-radius:10px;box-shadow:0 0 0 1px #e5e5ea;display:block}
+.howto p{font-size:15px;line-height:1.7;margin:0 0 10px}
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(29,29,31,.88);color:#fff;font-size:14px;padding:9px 16px;border-radius:18px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:420px){.top .app{display:none}}
+@media (prefers-reduced-motion:reduce){.sheet,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="app">関連図をつくる</span>
+  <input id="title" aria-label="関連図のタイトル" placeholder="タイトル（例：Aさん 70代 心不全）">
+  <button class="more" id="btnMenu" aria-label="メニュー"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
+</header>
+
+<main id="viewport"><div id="stage"><div id="board"></div></div></main>
+
+<div class="act" id="act"></div>
+
+<nav class="tools">
+  <button class="main" id="btnAdd"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M12 9.5v5M9.5 12h5"/></svg>箱を足す</button>
+  <button id="btnUndo"><svg class="ic" viewBox="0 0 24 24"><path d="M9 7 5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-2"/></svg>もどす</button>
+  <button id="btnOut"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5"/></svg>小さく</button>
+  <button id="btnIn"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5M11 8.5v5"/></svg>大きく</button>
+  <button id="btnSave"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 17v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2"/></svg>画像で保存</button>
+</nav>
+
+<div class="shade" id="shade"></div>
+
+<!-- 箱を書く -->
+<section class="sheet" id="shEdit" role="dialog" aria-label="箱を書く">
+  <div class="grab"></div>
+  <h2 id="edTitle">箱を足す</h2>
+  <h3>箱の種類</h3>
+  <div class="kinds" id="edKinds"></div>
+  <h3>書く内容</h3>
+  <textarea id="edText" placeholder="例：息苦しくて食事は半分ほど"></textarea>
+  <h3>看護理論の項目から選ぶ（なくてもよい）</h3>
+  <div class="chips" id="edTheory"></div>
+  <div class="chips" id="edItems" style="margin-top:10px"></div>
+  <div class="row"><button class="btn sec" id="edCancel">やめる</button><button class="btn pri" id="edOk">OK</button></div>
+</section>
+
+<!-- メニュー -->
+<section class="sheet" id="shMenu" role="dialog" aria-label="メニュー">
+  <div class="grab"></div>
+  <div class="list">
+    <button id="mHow"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>使い方と書き方のコツ</button>
+    <button id="mFit"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>全体を画面に合わせる</button>
+    <button id="mSample"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>見本を開く（架空の患者さん）</button>
+    <button id="mNew" class="del"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>まっさらにして新しく作る</button>
+  </div>
+  <p class="note" style="margin-top:14px">書いた内容はこの端末の中にだけ自動で残ります（送信はしません）。生徒さんや患者さんが特定できる名前は書かないでください。<br>試作 v0.1</p>
+</section>
+
+<!-- 使い方 -->
+<section class="sheet howto" id="shHow" role="dialog" aria-label="使い方">
+  <div class="grab"></div>
+  <h2>使い方</h2>
+  <p>1. 「箱を足す」で種類を選んで書きます。箱は指（マウス）で動かせます。</p>
+  <p>2. 箱をタップ →「矢印をのばす」→ つなぐ先の箱をタップ。今起きていることは実線、これから起こりうることは点線にします。</p>
+  <p>3. できたら「画像で保存」。iPhone は出てきた画像を長押しして「写真に保存」。</p>
+  <h3>書き方のコツ</h3>
+  <p>上の段＝原因・背景（病気、生活、年齢など）。真ん中＝今の状態（症状・検査値・本人の言葉）と強み。下の段＝起こりうることと看護問題。</p>
+  <p>中心の問題（疾患）から、今の状態へ。今の状態から看護問題へ、と上から下に流します。強みも看護問題につなぐと、計画で活かしやすくなります。</p>
+  <p>わからないこと・まだ確かめていないことは「？要確認」の箱にして、実習で聞きます。</p>
+  <div class="row"><button class="btn pri" data-close>とじる</button></div>
+</section>
+
+<!-- 保存 -->
+<section class="sheet" id="shOut" role="dialog" aria-label="画像で保存">
+  <div class="grab"></div>
+  <h2>画像で保存</h2>
+  <img id="outImg" class="prev" alt="関連図の画像">
+  <p class="note" id="outNote">iPhone・iPad は画像を長押しして「写真に保存」を選びます。</p>
+  <div class="row"><button class="btn sec" data-close>とじる</button><a class="btn pri" id="outDl" download="関連図.png" style="text-decoration:none">ダウンロード</a></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+// ---- 図の大きさ（kmap.py と同じ3段） ----
+var W = 1200, H = 1010, NW = 190;
+var BANDS = [
+  {label:'原因・背景', y:80, h:260},
+  {label:'現在の状態', y:340, h:300},
+  {label:'今後の可能性と看護問題', y:640, h:300}
+];
+var LEG_Y = 958;
+var FONT = '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif';
+var KINDS = {
+  cause:{name:'原因・背景', band:0, bg:'#f2f2f5', bd:'#c7c7cc', w:1.5},
+  now:{name:'現在の状態', band:1, bg:'#ffffff', bd:'#86868b', w:1.5},
+  core:{name:'中心の問題（疾患）', band:1, bg:'#0071e3', bd:'#0071e3', w:1.5, bold:true, fg:'#ffffff'},
+  str:{name:'強み', band:1, bg:'#ffffff', bd:'#0071e3', w:1.5},
+  risk:{name:'起こりうること', band:2, bg:'#ffffff', bd:'#86868b', w:1.5, dash:[6,5]},
+  prob:{name:'看護問題 #', band:2, bg:'#ffffff', bd:'#1d1d1f', w:2.5, bold:true},
+  ask:{name:'？要確認', band:1, bg:'#ffffff', bd:'#aeaeb2', w:1.5, dash:[2,4], fg:'#6e6e73'}
+};
+var KORDER = ['cause','now','core','str','risk','prob','ask'];
+
+// ---- 看護理論の項目 ----
+var THEORY = {
+  'ゴードン':['健康知覚-健康管理','栄養-代謝','排泄','活動-運動','睡眠-休息','認知-知覚','自己知覚-自己概念','役割-関係','セクシュアリティ-生殖','コーピング-ストレス耐性','価値-信念'],
+  'ヘンダーソン':['正常に呼吸する','適切に飲食する','あらゆる排泄経路から排泄する','身体の位置を動かし、よい姿勢を保つ','睡眠と休息をとる','適切な衣類を選び、着脱する','体温を正常範囲内に保つ','身体を清潔に保ち、皮膚を保護する','環境のさまざまな危険を避ける','自分の感情や欲求を伝える','自分の信仰に従って礼拝する','達成感のある仕事をする','遊び・レクリエーションに参加する','学習し、発見し、好奇心を満たす'],
+  'ロイ':['生理的様式：酸素化','生理的様式：栄養','生理的様式：排泄','生理的様式：活動と休息','生理的様式：防衛','生理的様式：感覚','生理的様式：水分・電解質','生理的様式：神経学的機能','生理的様式：内分泌機能','自己概念様式','役割機能様式','相互依存様式'],
+  'オレム':['空気の摂取','水分の摂取','食物の摂取','排泄','活動と休息のバランス','孤独と社会的相互作用のバランス','危険の予防','正常であることの促進','発達的セルフケア要件','健康逸脱に対するセルフケア要件'],
+  'マズロー':['生理的欲求','安全の欲求','所属と愛の欲求','承認の欲求','自己実現の欲求']
+};
+
+// ---- 見本（架空の患者さん） ----
+function sample(){
+  var T = 'ゴードン｜';
+  return {
+    title:'見本：Aさん 78歳 男性 COPD急性増悪（架空の例）',
+    nodes:[
+      {id:'c1',x:90,y:130,kind:'cause',text:'喫煙歴50年（1日20本）',tag:T+'健康知覚-健康管理'},
+      {id:'c2',x:300,y:130,kind:'cause',text:'かぜをきっかけに3日前から息苦しさが悪化',tag:''},
+      {id:'c3',x:720,y:130,kind:'cause',text:'78歳・加齢による呼吸機能の低下',tag:''},
+      {id:'k1',x:510,y:360,kind:'core',text:'COPD急性増悪',tag:''},
+      {id:'n1',x:90,y:440,kind:'now',text:'安静時も呼吸困難・SpO2 89%（酸素2L）',tag:T+'活動-運動'},
+      {id:'n2',x:300,y:440,kind:'now',text:'痰が多く、自分で出しにくい',tag:''},
+      {id:'n3',x:720,y:440,kind:'now',text:'息苦しくて食事は半分ほど・1か月で体重3kg減',tag:T+'栄養-代謝'},
+      {id:'n4',x:930,y:440,kind:'now',text:'トイレ歩行で息切れ・ベッドで過ごす時間が長い',tag:''},
+      {id:'s1',x:510,y:560,kind:'str',text:'妻が毎日面会・「家に帰りたい」と話す',tag:T+'役割-関係'},
+      {id:'a1',x:300,y:690,kind:'ask',text:'在宅酸素の使い方をどこまで知っているか？',tag:''},
+      {id:'r1',x:720,y:690,kind:'risk',text:'低栄養のおそれ',tag:''},
+      {id:'r2',x:930,y:690,kind:'risk',text:'筋力低下・転倒のおそれ',tag:''},
+      {id:'p1',x:90,y:820,kind:'prob',text:'#1 痰を出しにくく、息苦しさが強い（非効果的気道浄化）',tag:''},
+      {id:'p2',x:720,y:820,kind:'prob',text:'#2 息切れで動けず、活動量が落ちている（活動耐性低下）',tag:''}
+    ],
+    edges:[
+      {id:'e1',from:'c1',to:'k1',style:'solid'},{id:'e2',from:'c2',to:'k1',style:'solid'},{id:'e3',from:'c3',to:'k1',style:'solid'},
+      {id:'e4',from:'k1',to:'n1',style:'solid'},{id:'e5',from:'k1',to:'n2',style:'solid'},{id:'e6',from:'k1',to:'n3',style:'solid'},{id:'e7',from:'k1',to:'n4',style:'solid'},
+      {id:'e8',from:'n1',to:'p1',style:'solid'},{id:'e9',from:'n2',to:'p1',style:'solid'},
+      {id:'e10',from:'n3',to:'r1',style:'dash'},{id:'e11',from:'n4',to:'r2',style:'dash'},
+      {id:'e12',from:'r1',to:'p2',style:'dash'},{id:'e13',from:'r2',to:'p2',style:'dash'},
+      {id:'e14',from:'s1',to:'p2',style:'solid'}
+    ]
+  };
+}
+
+// ---- 状態 ----
+var KEY = 'kanrenzu_v1';
+var doc, hist = [], sel = null, connect = null, scale = 1;
+try { doc = JSON.parse(localStorage.getItem(KEY)); } catch(e) { doc = null; }
+if (!doc || !doc.nodes) doc = sample();
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(doc)); } catch(e){} }
+function snap(){ hist.push(JSON.stringify(doc)); if (hist.length > 60) hist.shift(); $('btnUndo').disabled = false; }
+function uid(p){ return p + Date.now().toString(36) + Math.floor(Math.random()*1e4).toString(36); }
+function $(id){ return document.getElementById(id); }
+function nodeById(id){ for (var i=0;i<doc.nodes.length;i++) if (doc.nodes[i].id===id) return doc.nodes[i]; return null; }
+
+// ---- 文字の折り返し（画面と画像で同じ計算） ----
+var mctx = document.createElement('canvas').getContext('2d');
+var NOBREAK = '、。）」』),.・ー';
+function wrap(text, bold){
+  mctx.font = (bold ? '600 ' : '400 ') + '15px ' + FONT;
+  var max = NW - 24 - 3, out = [];
+  String(text || ' ').split('\n').forEach(function(para){
+    var cur = '';
+    // 英数字のつながり（SpO2・89% など）は1かたまりで折り返す
+    (para.match(/[A-Za-z0-9.%\/+\-]+|[\s\S]/g) || []).forEach(function(tk){
+      if (cur && mctx.measureText(cur + tk).width > max && NOBREAK.indexOf(tk) < 0){
+        if (tk.length > 1 && mctx.measureText(tk).width > max){ Array.from(tk).forEach(function(ch){ if (cur && mctx.measureText(cur + ch).width > max){ out.push(cur); cur = ch; } else cur += ch; }); return; }
+        out.push(cur); cur = tk.replace(/^\s+/, '');
+      } else cur += tk;
+    });
+    out.push(cur);
+  });
+  return out;
+}
+function layout(n){
+  var k = KINDS[n.kind], lines = wrap(n.text, k.bold);
+  var h = 20 + lines.length * 21 + (n.tag ? 18 : 0) + (n.kind==='prob' ? 2 : 0);
+  return {lines:lines, w:NW, h:h};
+}
+function rects(){
+  var r = {};
+  doc.nodes.forEach(function(n){ var L = layout(n); r[n.id] = {x1:n.x, y1:n.y, x2:n.x+L.w, y2:n.y+L.h, L:L}; });
+  return r;
+}
+// kmap.py と同じつなぎ方：上下に離れていれば上下の辺、重なれば左右の辺
+function ends(A, B){
+  var acx=(A.x1+A.x2)/2, acy=(A.y1+A.y2)/2, bcx=(B.x1+B.x2)/2, bcy=(B.y1+B.y2)/2;
+  if (A.y2 < B.y1 || B.y2 < A.y1){
+    var down = A.y2 < B.y1;
+    return [acx+(bcx-acx)*0.15, down?A.y2:A.y1, bcx-(bcx-acx)*0.15, down?B.y1:B.y2];
+  }
+  return [bcx>acx?A.x2:A.x1, acy, bcx>acx?B.x1:B.x2, bcy];
+}
+
+// ---- 描く ----
+var board = $('board');
+function render(){
+  board.innerHTML = '';
+  board.style.width = W + 'px'; board.style.height = H + 'px';
+  board.classList.toggle('connecting', !!connect);
+  var t = document.createElement('div'); t.className = 'b-title'; t.textContent = doc.title || '関連図'; board.appendChild(t);
+  BANDS.forEach(function(b, i){
+    var d = document.createElement('div'); d.className = 'band b' + i;
+    d.style.top = b.y + 'px'; d.style.height = b.h + 'px';
+    d.innerHTML = '<div class="lab"><span></span></div>'; d.querySelector('span').textContent = b.label;
+    board.appendChild(d);
+  });
+  var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.id = 'edges'; svg.setAttribute('width', W); svg.setAttribute('height', H);
+  board.appendChild(svg);
+  var R = rects();
+  doc.nodes.forEach(function(n){
+    var k = KINDS[n.kind], L = R[n.id].L, el = document.createElement('div');
+    el.className = 'node k-' + n.kind + (sel && sel.type==='node' && sel.id===n.id ? ' sel' : '') + (connect && connect.from===n.id ? ' from' : '');
+    el.style.left = n.x + 'px'; el.style.top = n.y + 'px'; el.style.width = L.w + 'px'; el.style.height = L.h + 'px';
+    el.dataset.id = n.id;
+    if (n.tag){ var tg = document.createElement('div'); tg.className = 'tg'; tg.textContent = n.tag; el.appendChild(tg); }
+    L.lines.forEach(function(s){ var l = document.createElement('div'); l.className = 'l'; l.textContent = s || ' '; el.appendChild(l); });
+    bindNode(el, n);
+    board.appendChild(el);
+  });
+  var lg = document.createElement('div'); lg.className = 'legend'; lg.style.top = (LEG_Y - 2) + 'px';
+  KORDER.forEach(function(kk){
+    var k = KINDS[kk], s = document.createElement('span'), i = document.createElement('i');
+    i.style.background = k.bg; i.style.border = k.w + 'px ' + (k.dash ? (k.dash[0] < 4 ? 'dotted' : 'dashed') : 'solid') + ' ' + k.bd;
+    s.appendChild(i); s.appendChild(document.createTextNode(k.name)); lg.appendChild(s);
+  });
+  lg.insertAdjacentHTML('beforeend', '<span><b class="ar"></b>今起きている</span><span><b class="ar d"></b>起こりうる</span>');
+  board.appendChild(lg);
+  renderEdges(R);
+  renderAct();
+  $('title').value = doc.title || '';
+}
+function renderEdges(R){
+  R = R || rects();
+  var svg = $('edges'); svg.innerHTML = '';
+  var NS = 'http://www.w3.org/2000/svg';
+  doc.edges.forEach(function(e){
+    var A = R[e.from], B = R[e.to]; if (!A || !B) return;
+    var p = ends(A, B), dx = p[2]-p[0], dy = p[3]-p[1], len = Math.hypot(dx, dy); if (len < 1) return;
+    var ux = dx/len, uy = dy/len, bx = p[2]-ux*13, by = p[3]-uy*13;
+    var g = document.createElementNS(NS,'g');
+    g.setAttribute('class', e.style + (sel && sel.type==='edge' && sel.id===e.id ? ' sel' : ''));
+    var hit = document.createElementNS(NS,'path'); hit.setAttribute('class','hit'); hit.setAttribute('d','M'+p[0]+' '+p[1]+'L'+p[2]+' '+p[3]);
+    var ln = document.createElementNS(NS,'path'); ln.setAttribute('class','ln'); ln.setAttribute('d','M'+p[0]+' '+p[1]+'L'+bx+' '+by);
+    var ah = document.createElementNS(NS,'path'); ah.setAttribute('class','ah');
+    ah.setAttribute('d','M'+p[2]+' '+p[3]+'L'+(bx-uy*7)+' '+(by+ux*7)+'L'+(bx+uy*7)+' '+(by-ux*7)+'Z');
+    g.appendChild(ln); g.appendChild(ah); g.appendChild(hit);
+    hit.addEventListener('click', function(ev){ ev.stopPropagation(); if (connect) return; sel = {type:'edge', id:e.id}; render(); });
+    svg.appendChild(g);
+  });
+}
+
+// ---- 箱を動かす・選ぶ ----
+function bindNode(el, n){
+  var st = null;
+  el.addEventListener('pointerdown', function(ev){
+    if (ev.button > 0) return;
+    ev.stopPropagation();
+    st = {x:ev.clientX, y:ev.clientY, nx:n.x, ny:n.y, moved:false, pid:ev.pointerId};
+    try { el.setPointerCapture(ev.pointerId); } catch(e){}
+  });
+  el.addEventListener('pointermove', function(ev){
+    if (!st || connect) return;
+    var dx = (ev.clientX - st.x)/scale, dy = (ev.clientY - st.y)/scale;
+    if (!st.moved && Math.abs(dx) + Math.abs(dy) < 5/scale) return;
+    if (!st.moved){ st.moved = true; snap(); el.style.cursor = 'grabbing'; }
+    var L = layout(n);
+    n.x = Math.round(Math.min(W - L.w - 8, Math.max(64, st.nx + dx)));
+    n.y = Math.round(Math.min(LEG_Y - L.h - 12, Math.max(76, st.ny + dy)));
+    el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+    renderEdges();
+  });
+  function end(){
+    if (!st) return;
+    var moved = st.moved; st = null; el.style.cursor = '';
+    if (moved){ save(); return; }
+    tapNode(n.id);
+  }
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', function(){ if (st && st.moved) save(); st = null; });
+  el.addEventListener('dblclick', function(){ openEdit(n.id); });
+}
+function tapNode(id){
+  if (connect){
+    if (id === connect.from){ connect = null; render(); return; }
+    var dup = doc.edges.some(function(e){ return e.from===connect.from && e.to===id; });
+    if (dup){ toast('もうつながっています'); return; }
+    snap();
+    var e = {id:uid('e'), from:connect.from, to:id, style:connect.style};
+    doc.edges.push(e); save();
+    connect = null; sel = {type:'edge', id:e.id}; render();
+    toast('矢印をつなぎました');
+    return;
+  }
+  if (sel && sel.type==='node' && sel.id===id){ openEdit(id); return; }
+  sel = {type:'node', id:id}; render();
+}
+board.addEventListener('click', function(ev){
+  if (ev.target.closest('.node')) return;
+  if (connect){ return; }
+  if (sel){ sel = null; render(); }
+});
+
+// ---- 選んだときの帯 ----
+function renderAct(){
+  var a = $('act'); a.innerHTML = ''; a.className = 'act';
+  function b(label, fn, cls){ var x = document.createElement('button'); x.textContent = label; if (cls) x.className = cls; x.onclick = fn; a.appendChild(x); return x; }
+  if (connect){
+    a.classList.add('on');
+    var m = document.createElement('span'); m.className = 'msg'; m.textContent = 'つなぐ先の箱をタップ'; a.appendChild(m);
+    var sg = document.createElement('span'); sg.className = 'seg';
+    [['solid','実線'],['dash','点線']].forEach(function(s){
+      var x = document.createElement('button'); x.textContent = s[1]; if (connect.style===s[0]) x.className = 'on';
+      x.onclick = function(){ connect.style = s[0]; renderAct(); }; sg.appendChild(x);
+    });
+    a.appendChild(sg);
+    b('やめる', function(){ connect = null; render(); });
+    return;
+  }
+  if (!sel) return;
+  a.classList.add('on');
+  if (sel.type === 'node'){
+    var n = nodeById(sel.id); if (!n){ sel = null; a.className='act'; return; }
+    b('書きかえる', function(){ openEdit(n.id); });
+    b('矢印をのばす', function(){ connect = {from:n.id, style:(n.kind==='risk' ? 'dash' : 'solid')}; sel = null; render(); });
+    b('複製', function(){
+      snap(); var c = JSON.parse(JSON.stringify(n)); c.id = uid('n'); c.x = Math.min(W-NW-8, n.x+24); c.y = n.y+24;
+      doc.nodes.push(c); sel = {type:'node', id:c.id}; save(); render();
+    });
+    b('削除', function(){ delSel(); }, 'del');
+  } else {
+    var e = null; doc.edges.forEach(function(x){ if (x.id===sel.id) e = x; });
+    if (!e){ sel = null; a.className='act'; return; }
+    var sg2 = document.createElement('span'); sg2.className = 'seg';
+    [['solid','実線'],['dash','点線']].forEach(function(s){
+      var x = document.createElement('button'); x.textContent = s[1]; if (e.style===s[0]) x.className = 'on';
+      x.onclick = function(){ if (e.style!==s[0]){ snap(); e.style = s[0]; save(); render(); } }; sg2.appendChild(x);
+    });
+    a.appendChild(sg2);
+    b('向きを反対に', function(){ snap(); var t = e.from; e.from = e.to; e.to = t; save(); render(); });
+    b('削除', function(){ delSel(); }, 'del');
+  }
+}
+function delSel(){
+  if (!sel) return;
+  snap();
+  if (sel.type === 'node'){
+    var id = sel.id;
+    doc.nodes = doc.nodes.filter(function(n){ return n.id !== id; });
+    doc.edges = doc.edges.filter(function(e){ return e.from !== id && e.to !== id; });
+  } else {
+    var eid = sel.id; doc.edges = doc.edges.filter(function(e){ return e.id !== eid; });
+  }
+  sel = null; save(); render();
+}
+
+// ---- 箱を書くシート ----
+var edit = null, theoryNow = null;
+try { theoryNow = localStorage.getItem(KEY + '_theory') || null; } catch(e){}
+function openEdit(id){
+  var n = id ? nodeById(id) : null;
+  edit = {id:id || null, kind:n ? n.kind : 'now', tag:n ? (n.tag || '') : ''};
+  if (edit.tag){ var t0 = edit.tag.split('｜')[0]; if (THEORY[t0]) theoryNow = t0; }
+  $('edTitle').textContent = n ? '箱を書きかえる' : '箱を足す';
+  $('edText').value = n ? n.text : '';
+  drawKinds(); drawTheory();
+  openSheet('shEdit');
+  if (!n) setTimeout(function(){ if (window.matchMedia('(min-width:760px)').matches) $('edText').focus(); }, 250);
+}
+function drawKinds(){
+  var box = $('edKinds'); box.innerHTML = '';
+  KORDER.forEach(function(kk){
+    var k = KINDS[kk], x = document.createElement('button'), i = document.createElement('i');
+    i.style.background = k.bg; i.style.border = k.w + 'px ' + (k.dash ? (k.dash[0] < 4 ? 'dotted' : 'dashed') : 'solid') + ' ' + k.bd;
+    x.appendChild(i); x.appendChild(document.createTextNode(k.name));
+    if (edit.kind === kk) x.className = 'on';
+    x.onclick = function(){ edit.kind = kk; drawKinds(); };
+    box.appendChild(x);
+  });
+}
+function drawTheory(){
+  var box = $('edTheory'); box.innerHTML = '';
+  ['なし'].concat(Object.keys(THEORY)).forEach(function(name){
+    var x = document.createElement('button'); x.textContent = name;
+    if ((name==='なし' && !theoryNow) || name===theoryNow) x.className = 'on';
+    x.onclick = function(){ theoryNow = name==='なし' ? null : name; if (!theoryNow) edit.tag = ''; try{ localStorage.setItem(KEY+'_theory', theoryNow || ''); }catch(e){} drawTheory(); };
+    box.appendChild(x);
+  });
+  var items = $('edItems'); items.innerHTML = '';
+  if (!theoryNow) return;
+  THEORY[theoryNow].forEach(function(it){
+    var tag = theoryNow + '｜' + it, x = document.createElement('button'); x.textContent = it;
+    if (edit.tag === tag) x.className = 'on';
+    x.onclick = function(){ edit.tag = (edit.tag === tag) ? '' : tag; drawTheory(); };
+    items.appendChild(x);
+  });
+}
+$('edOk').onclick = function(){
+  var text = $('edText').value.trim();
+  if (!text){ toast('書く内容を入れてください'); $('edText').focus(); return; }
+  snap();
+  if (edit.id){
+    var n = nodeById(edit.id); n.text = text; n.kind = edit.kind; n.tag = edit.tag;
+    if (n.x > W - NW - 8) n.x = W - NW - 8;
+  } else {
+    var p = freeSpot(edit.kind);
+    var nn = {id:uid('n'), x:p.x, y:p.y, kind:edit.kind, text:text, tag:edit.tag};
+    doc.nodes.push(nn); sel = {type:'node', id:nn.id};
+  }
+  save(); closeSheets(); render();
+  if (!edit.id) reveal(sel.id);
+};
+$('edCancel').onclick = closeSheets;
+function freeSpot(kind){
+  // 見えている場所の近くで、ほかの箱と重ならない所をさがす
+  var b = BANDS[KINDS[kind].band], vp = $('viewport'), R = rects();
+  var cx = Math.min(W - NW - 8, Math.max(64, (vp.scrollLeft + vp.clientWidth/2 - 16)/scale - NW/2)), cy = b.y + 30;
+  var best = null, bd = Infinity;
+  for (var y = b.y + 16; y <= b.y + b.h - 70; y += 10){
+    for (var x = 64; x <= W - NW - 8; x += 10){
+      var ok = true;
+      for (var id in R){ var r = R[id]; if (x < r.x2 + 16 && x + NW > r.x1 - 16 && y < r.y2 + 16 && y + 64 > r.y1 - 16){ ok = false; break; } }
+      if (!ok) continue;
+      var d = Math.abs(x - cx) + Math.abs(y - cy) * 1.5;
+      if (d < bd){ bd = d; best = {x:x, y:y}; }
+    }
+  }
+  return best || {x:Math.round(cx), y:b.y + 30};
+}
+function reveal(id){
+  var n = nodeById(id), vp = $('viewport'); if (!n) return;
+  var left = n.x*scale + 16, top = n.y*scale + 16;
+  if (left < vp.scrollLeft || left + NW*scale > vp.scrollLeft + vp.clientWidth || top < vp.scrollTop || top + 80*scale > vp.scrollTop + vp.clientHeight)
+    vp.scrollTo({left: Math.max(0, left - vp.clientWidth/2 + NW*scale/2), top: Math.max(0, top - vp.clientHeight/3), behavior:'smooth'});
+}
+
+// ---- シートの開け閉め ----
+function openSheet(id){ closeSheets(true); $('shade').classList.add('on'); $(id).classList.add('on'); }
+function closeSheets(keep){
+  document.querySelectorAll('.sheet.on').forEach(function(s){ s.classList.remove('on'); });
+  if (keep !== true) $('shade').classList.remove('on');
+}
+$('shade').onclick = closeSheets;
+document.querySelectorAll('[data-close]').forEach(function(b){ b.onclick = closeSheets; });
+
+// ---- 大きさ ----
+function setScale(s){
+  var vp = $('viewport'), cx = (vp.scrollLeft + vp.clientWidth/2)/scale, cy = (vp.scrollTop + vp.clientHeight/2)/scale;
+  scale = Math.max(0.25, Math.min(1.6, Math.round(s*100)/100));
+  board.style.transform = 'scale(' + scale + ')';
+  var st = $('stage'); st.style.width = (W*scale) + 'px'; st.style.height = (H*scale) + 'px';
+  vp.scrollLeft = cx*scale - vp.clientWidth/2; vp.scrollTop = cy*scale - vp.clientHeight/2;
+  $('btnOut').disabled = scale <= 0.25; $('btnIn').disabled = scale >= 1.6;
+}
+function fit(){ var vp = $('viewport'), sw = (vp.clientWidth - 32)/W, sh = (vp.clientHeight - 32)/H; setScale(Math.min(vp.clientWidth >= 760 ? Math.min(sw, sh) : sw, 1)); vp.scrollTo(0,0); }
+$('btnIn').onclick = function(){ setScale(scale*1.2); };
+$('btnOut').onclick = function(){ setScale(scale/1.2); };
+
+// ---- もどす ----
+$('btnUndo').onclick = function(){
+  if (!hist.length) return;
+  doc = JSON.parse(hist.pop()); sel = null; connect = null; save(); render();
+  $('btnUndo').disabled = !hist.length;
+};
+
+// ---- タイトル ----
+$('title').addEventListener('input', function(){ doc.title = this.value; var t = board.querySelector('.b-title'); if (t) t.textContent = doc.title || '関連図'; save(); });
+
+// ---- メニュー ----
+$('btnMenu').onclick = function(){ openSheet('shMenu'); };
+$('mHow').onclick = function(){ openSheet('shHow'); };
+$('mFit').onclick = function(){ closeSheets(); fit(); };
+$('mSample').onclick = function(){
+  if (doc.nodes.length && !confirm('今の図を見本に置きかえます（「もどす」で戻せます）。よろしいですか？')) return;
+  snap(); doc = sample(); sel = null; connect = null; save(); closeSheets(); render(); fit();
+};
+$('mNew').onclick = function(){
+  if (doc.nodes.length && !confirm('今の図を消して、まっさらにします（「もどす」で戻せます）。よろしいですか？')) return;
+  snap(); doc = {title:'', nodes:[], edges:[]}; sel = null; connect = null; save(); closeSheets(); render();
+  setTimeout(function(){ $('title').focus(); }, 50);
+};
+$('btnAdd').onclick = function(){ connect = null; openEdit(null); };
+
+// ---- 画像で保存（kmap.py と同じ描き方を canvas で） ----
+function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function exportPNG(){
+  var S = 2, cv = document.createElement('canvas'); cv.width = W*S; cv.height = H*S;
+  var c = cv.getContext('2d'); c.scale(S, S);
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#1d1d1f'; c.font = '600 26px ' + FONT; c.textBaseline = 'top'; c.fillText(doc.title || '関連図', 24, 26);
+  BANDS.forEach(function(b, i){
+    if (i !== 1){ c.fillStyle = '#f7f7f9'; c.fillRect(0, b.y, W, b.h); }
+    c.fillStyle = '#6e6e73'; c.font = '400 14px ' + FONT; c.textBaseline = 'middle'; c.textAlign = 'center';
+    var chars = Array.from(b.label), step = 17, y0 = b.y + b.h/2 - (chars.length-1)*step/2;
+    chars.forEach(function(ch, k){ c.fillText(ch, 28, y0 + k*step); });
+    c.textAlign = 'left';
+  });
+  var R = rects();
+  doc.edges.forEach(function(e){
+    var A = R[e.from], B = R[e.to]; if (!A || !B) return;
+    var p = ends(A, B), dx = p[2]-p[0], dy = p[3]-p[1], len = Math.hypot(dx, dy); if (len < 1) return;
+    var ux = dx/len, uy = dy/len, bx = p[2]-ux*13, by = p[3]-uy*13, col = e.style==='dash' ? '#8e8e93' : '#55555a';
+    c.strokeStyle = col; c.lineWidth = 2.2; c.setLineDash(e.style==='dash' ? [9,7] : []);
+    c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(bx, by); c.stroke(); c.setLineDash([]);
+    c.fillStyle = col; c.beginPath(); c.moveTo(p[2], p[3]); c.lineTo(bx-uy*7, by+ux*7); c.lineTo(bx+uy*7, by-ux*7); c.closePath(); c.fill();
+  });
+  doc.nodes.forEach(function(n){
+    var k = KINDS[n.kind], r = R[n.id], L = r.L;
+    rr(c, r.x1, r.y1, L.w, L.h, 12); c.fillStyle = k.bg; c.fill();
+    c.strokeStyle = k.bd; c.lineWidth = k.w; c.setLineDash(k.dash || []);
+    rr(c, r.x1 + k.w/2, r.y1 + k.w/2, L.w - k.w, L.h - k.w, 12 - k.w/2); c.stroke(); c.setLineDash([]);
+    var y = r.y1 + 10 + k.w - 1.5; c.textBaseline = 'top';
+    if (n.tag){ c.font = '400 11px ' + FONT; c.fillStyle = n.kind==='core' ? 'rgba(255,255,255,.8)' : '#6e6e73'; c.fillText(n.tag, r.x1 + 12 + k.w - 1.5, y + 2, NW - 26); y += 18; }
+    c.font = (k.bold ? '600 ' : '400 ') + '15px ' + FONT; c.fillStyle = k.fg || '#1d1d1f';
+    L.lines.forEach(function(s, i){ c.fillText(s, r.x1 + 12 + k.w - 1.5, y + 3 + i*21); });
+  });
+  // 凡例
+  var x = 24, y = LEG_Y; c.font = '400 13px ' + FONT; c.textBaseline = 'middle';
+  KORDER.forEach(function(kk){
+    var k = KINDS[kk]; rr(c, x, y, 22, 16, 5); c.fillStyle = k.bg; c.fill();
+    c.strokeStyle = k.bd; c.lineWidth = k.w; c.setLineDash(k.dash ? [3,2] : []); c.stroke(); c.setLineDash([]);
+    c.fillStyle = '#6e6e73'; c.fillText(k.name, x + 28, y + 8); x += 28 + c.measureText(k.name).width + 18;
+  });
+  [['solid','今起きている'],['dash','起こりうる']].forEach(function(s){
+    c.strokeStyle = s[0]==='dash' ? '#8e8e93' : '#55555a'; c.lineWidth = 2; c.setLineDash(s[0]==='dash' ? [6,4] : []);
+    c.beginPath(); c.moveTo(x, y+8); c.lineTo(x+30, y+8); c.stroke(); c.setLineDash([]);
+    c.fillStyle = '#6e6e73'; c.fillText(s[1], x + 36, y + 8); x += 36 + c.measureText(s[1]).width + 18;
+  });
+  c.textAlign = 'right'; c.fillStyle = '#aeaeb2'; c.font = '400 12px ' + FONT; c.fillText('NursePath+ 関連図をつくる', W - 20, H - 14);
+  return cv;
+}
+$('btnSave').onclick = function(){
+  if (!doc.nodes.length){ toast('まだ箱がありません'); return; }
+  var cv = exportPNG(), name = (doc.title || '関連図').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 40) + '.png';
+  cv.toBlob(function(blob){
+    var url = URL.createObjectURL(blob);
+    $('outImg').src = url; $('outDl').href = url; $('outDl').setAttribute('download', name);
+    openSheet('shOut');
+    try { gtag('event', 'kanrenzu_save', {nodes: doc.nodes.length}); } catch(e){}
+  }, 'image/png');
+};
+
+// ---- キーボード（PC） ----
+document.addEventListener('keydown', function(ev){
+  if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if ((ev.key === 'Delete' || ev.key === 'Backspace') && sel){ ev.preventDefault(); delSel(); }
+  else if ((ev.metaKey || ev.ctrlKey) && ev.key === 'z'){ ev.preventDefault(); $('btnUndo').onclick(); }
+  else if (ev.key === 'Escape'){ connect = null; sel = null; closeSheets(); render(); }
+});
+
+var tt;
+function toast(s){ var t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, 1600); }
+
+// ---- はじめ ----
+$('btnUndo').disabled = true;
+render();
+var vw = $('viewport').clientWidth;
+if (vw >= 900) fit(); else setScale(0.72);
+$('viewport').scrollTo(0, 0);
+window.__kz = {get doc(){ return doc; }, exportPNG: exportPNG, setScale: setScale};
+})();
+</script>
+</body>
+</html>
