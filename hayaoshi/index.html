@@ -712,7 +712,7 @@ function sndBtn(){const b=$('#snd');if(!b)return;b.textContent=BGM.on?'♪ BGM O
 // 使い方
 // ====== v1.4.2 ご意見・不具合（早押しバトル専用のGoogleフォーム→スプレッドシート「国試早押しバトル ご意見・不具合（回答）」） ======
 const BUG_URL='https://docs.google.com/forms/d/e/1FAIpQLScHN_k_Pzl2g-BrWz_oLloiIk6u5ZJAbwayfbWna_f5l9ETBQ/formResponse';
-const APP_VER='v1.12.3';
+const APP_VER='v1.12.4';
 function bugWhere(){try{if(H){const q=H.qi>=0&&H.qs[H.qi]?QUESTIONS.find(x=>x.id===H.qs[H.qi]):null;return `司会・${H.phase}・部屋${H.room}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}if(P){const S=P.solo,q=S&&S.qs&&S.qs[S.i];return `${S?'ひとり練習':'参加'}${P.room?'・部屋'+P.room:''}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}}catch(e){}return 'タイトル'}
 function bugForm(){
   const el=document.createElement('div');el.className='modal';
@@ -1076,7 +1076,7 @@ function hostNext(){
   if(H.stage!=='count'){BGM.stop();H.stage='count';H.phase='count';H.nq=nq;hostPush();const nqq=QUESTIONS.find(x=>x.id===H.qs[nq]);countdown(`第${nq+1}問　${nqq?nqq.c:''}`,()=>hostNext());return}
   H.stage=null;clearOverlays();
   H.qi=nq;H._allIn=false;H._allWhy=false;H.whyQ=null;H.res=null;H._buzzN=0;H.mult=mult;
-  {const qq=QUESTIONS.find(x=>x.id===H.qs[nq]);const L=qq?qq.q.length:0;H.tq=H.t+(L>320?20:L>160?10:0)}   // 事例つきの長い問題は読む時間を足す
+  {const qq=QUESTIONS.find(x=>x.id===H.qs[nq]);const L=qq?qq.q.length:0;H.tq=H.t+(L>320?20:L>160?10:0);if(qq&&qq.c==='計算問題')H.tq=Math.max(H.tq,60)}   // 計算問題は60秒（2026-12-11 かずさん）   // 事例つきの長い問題は読む時間を足す
   H.phase='q';H.qStart=Date.now();hostPush();
   hostQScreen(H.tq);
 }
@@ -1441,7 +1441,7 @@ function soloStep(){
       setTimeout(()=>playerReveal({q:{...pub,a:q.a,r:q.r,w:q.w,m:q.m,v:q.v},qi:S.i,total:S.qs.length,why:{...why},scores:{me:S.score},res:{gain:{me:g},bd:{me:bd},combo:{me:S.streak},mult}}),400);
     }),500);
   };
-  const go=()=>{BGM.stop();countdown(`第${S.i+1}問`,()=>{BGM.start('q');{const L=q.q.length,T=20+(L>320?20:L>160?10:0);playerQuestion(pub,S.i,S.qs.length,T,after,()=>after(-1,T*1000))}})};
+  const go=()=>{BGM.stop();countdown(`第${S.i+1}問`,()=>{BGM.start('q');{const L=q.q.length,T=q.c==='計算問題'?60:20+(L>320?20:L>160?10:0);playerQuestion(pub,S.i,S.qs.length,T,after,()=>after(-1,T*1000))}})};
   if(last){lastCall();setTimeout(go,2200)}else go();
 }
 // ====== はじまり ======
