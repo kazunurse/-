@@ -8,7 +8,7 @@
 <title>Nurse Path+ ダッシュボード</title>
 <link rel="apple-touch-icon" href="img/kazu6.png">
 <style>
-:root{--b:#3f74e0;--b2:#5f92f7;--c:#38b3d4;--c2:#69c5df;--tb:#eaf1fe;--tc:#e4f5fa;--bg:#f5f5f7;--t:#1d1d1f;--g:#6e6e73;--line:#e5e5ea}
+:root{--b:#0071e3;--b2:#3d93ef;--c:#0071e3;--c2:#3d93ef;--tb:#e8f2fd;--tc:#e4f5fa;--bg:#f5f5f7;--t:#1d1d1f;--g:#6e6e73;--line:#e5e5ea}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -176,7 +176,7 @@ h3 .tile{width:28px;height:28px;border-radius:8px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(29,29,31,.92);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:20;display:flex;gap:8px;align-items:center;white-space:nowrap}
 
 /* v0.4 デザイン */
-.hero{position:relative;background:linear-gradient(180deg,#eaf1fe 0%,#f3f7ff 100%);border-radius:22px;padding:20px 18px 18px;margin-bottom:14px;overflow:hidden}
+.hero{position:relative;background:#0071e3;border-radius:22px;padding:20px 18px 18px;margin-bottom:14px;overflow:hidden}
 .hero img{position:absolute;right:-6px;bottom:-4px;width:118px;height:118px}
 .hero .hi{font-size:14px;color:var(--g)}
 .hero .nm{font-size:22px;font-weight:800;margin:2px 0 4px}
@@ -209,75 +209,122 @@ h3 .tile{width:28px;height:28px;border-radius:8px}
 .lk .tile{width:36px;height:36px;border-radius:10px}
 #who small{display:block;font-size:11px;color:#aeaeb2;text-align:right}
 
-/* v0.5 色を足す（ロゴの青と水色だけ） */
-html,body{background:#eef3fb}
-header{background:rgba(255,255,255,.95)}
-.hero{background:linear-gradient(135deg,#4f86f0 0%,#5f9ff3 55%,#69c5df 100%);color:#fff}
-.hero .hi,.hero .ms{color:rgba(255,255,255,.92)}
-.hero .nm{color:#fff}
-.hero .cd{box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.seg{background:#dbe6fb}
-.seg button{color:#3a4a6b}
-.seg button.on{background:var(--b);color:#fff;box-shadow:0 2px 6px rgba(63,116,224,.3)}
-nav button.on .pill{background:var(--b);color:#fff}
-h2{color:#1f3f8f}
-h3{color:#1f3f8f}
-.card,.qt,.stat>div,.sumrow>div,.lbtn,.notice,.banner{box-shadow:0 1px 3px rgba(31,63,143,.08)}
-.tile{background:#dfe9fd}
-.tile.c{background:#d6f0f7}
-.taskhead,.dc .hd{color:#1f3f8f}
-.steps .st.ok .num{background:#38b3d4;border-color:#38b3d4}
-.bar i{background:linear-gradient(90deg,#3f74e0,#69c5df)}
-.meter i{background:#a9c3f5}
-.meter i.ok{background:linear-gradient(90deg,#3f74e0,#5f9ff3)}
-.tbl th{background:#e6eefc;color:#3a4a6b}
-.tbl th.st{background:#e6eefc}
-.tbl tr.av td,.tbl tr.av .st{background:#e4f5fa}
-.qt{border-top:3px solid #69c5df}
-.qt:nth-child(odd){border-top-color:#3f74e0}
-.last{border-left-color:#38b3d4}
-.nextbox{background:#e4f5fa}
-.nextbox .ic{color:#38b3d4}
-.days .n b,.big{color:#1f3f8f}
-.an{border-color:#9fc0f8;background:linear-gradient(180deg,#f3f7ff 0%,#fff 60%)}
-.lk.pri,.lbtn.main{background:linear-gradient(135deg,#3f74e0,#5f9ff3)}
-.add{background:linear-gradient(135deg,#3f74e0,#38b3d4)}
+/* v0.8 Apple風（2026-12-11 かずさん「安っぽい・Appleを参考に・同系色でまとめる・オレンジは節々に」）
+   白と#f2f2f7が土台／文字は黒とグレー／色は青の同系色だけ／オレンジは「あと○点」と進み具合の輪だけ／影・グラデーション・色帯なし */
+:root{--b:#0071e3;--b2:#4a8cf7;--b3:#1f4fb8;--tb:#e8f2fd;--bg:#f2f2f7;--t:#000;--g:#8e8e93;--line:#e5e5ea;--acc:#f08a24}
+html,body{background:var(--bg)}
+.wrap{padding:18px 16px 120px}
+h2{font-size:32px;font-weight:800;letter-spacing:-.6px;color:#000;margin:6px 2px 16px}
+h3{font-size:20px;font-weight:700;letter-spacing:-.3px;color:#000;margin:30px 2px 10px}
+h3 .tile{display:none}
+.card,.qt,.stat>div,.sumrow>div,.lbtn,.banner,.tbl,.notice{box-shadow:none!important}
+.card{border-radius:14px;padding:16px;border:0!important}
+.lab,.diff{color:var(--g)}
+/* アイコン：iPhoneの設定アプリのような青の角丸＋白い絵 */
+.tile,.tile.c,.tile.o{width:30px;height:30px;border-radius:8px;background:var(--b);color:#fff}
+.tile.c{background:var(--b2)}
+.tile.o{background:var(--b3)}
+.tile .ic{width:18px;height:18px}
+.taskhead,.dc .hd{color:#000;font-size:17px}
+/* 上のあいさつ */
+.hero{background:#fff;color:#000;border-radius:16px;padding:20px 18px}
+.hero .hi{color:var(--g);font-size:13px}
+.hero .nm{color:#000;font-size:26px;font-weight:800;letter-spacing:-.4px}
+.hero .ms{color:#3c3c43}
+.hero .cd{background:var(--bg);border:0;box-shadow:none;border-radius:12px;padding:10px 14px}
+.hero .cd b{color:var(--b);font-size:36px;font-weight:700}
+/* 行のボタン */
+.lbtn{border-radius:14px;padding:14px 16px}
+.lbtn.main{background:#fff;color:#000;font-size:16px;padding:14px 16px}
+.lbtn.main small{color:var(--g)}
+.lbtn.main .tile{background:var(--b);color:#fff}
+.lbtn.main .arw{color:#c7c7cc!important}
+.lk{background:#fff;border:0;border-radius:14px;padding:12px 14px}
+.card .lk{background:var(--bg)}
+.lk .tile{width:30px;height:30px;border-radius:8px}
+.lk.pri{background:var(--b);color:#fff}
+.lk.pri .tile{background:rgba(255,255,255,.2);color:#fff}
+.arw{color:#c7c7cc}
+/* 切り替え（iPhoneのセグメント） */
+.seg{background:rgba(118,118,128,.12);border-radius:9px;padding:2px}
+.seg button{color:#000;border-radius:7px;font-size:14px;padding:7px 4px}
+.seg button.on{background:#fff;color:#000;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);font-weight:600}
+/* 下のタブ */
+nav{background:rgba(249,249,249,.94)}
+nav button .pill{background:none!important;height:28px}
+nav button{color:#999}
+nav button.on{color:var(--b)}
+nav button.on .pill{color:var(--b)}
+/* 今月やること */
+.steps{padding:4px 16px;border-top:0}
+.steps .num{border:2px solid #c7c7cc;color:var(--g)}
+.steps .st.ok .num,.task.done .ck{background:var(--b);border-color:var(--b);color:#fff}
+.task .ck{border-color:#c7c7cc}
+.ring circle:last-of-type{stroke:var(--acc)}
+/* 成績 */
+.big,.days .n b{color:#000}
+.sumrow>div{border-radius:14px;border-top:0!important}
+.sumrow b.ok,.tbl .ok,.tbl .jd.o{color:var(--b)}
+.diff:not(.up){color:var(--acc);font-weight:600}
+.diff.up{color:var(--b)}
+.meter{background:#e5e5ea;height:6px}
+.meter i{background:#a8cdf6}
+.meter i.ok{background:var(--b)}
+.meter u{background:#000;width:2px}
+.bar i,.dots i.on{background:var(--b)}
+.tbl{border-radius:14px}
+.tbl th,.tbl th.st{background:#fff;color:var(--g)}
+.tbl tr.av td,.tbl tr.av .st{background:#f5f8fe}
+.add{background:var(--b);box-shadow:0 6px 16px rgba(47,111,228,.28);border-radius:24px}
+/* すぐ開く */
+.qt{border:0!important;border-radius:14px;font-weight:500;color:#000;padding:16px 8px 14px}
+.qt .tile{width:40px;height:40px;border-radius:10px}
+.qt .tile .ic{width:22px;height:22px}
+/* 面談・目標 */
+.last{border-left:0}
+.nextbox{background:var(--bg)}
+.nextbox .ic{color:var(--b)}
+.tl .it:before{border-color:var(--b)}
+.tl .n{color:var(--b)}
+.an{border:0;background:#fff}
+.an .cnt b{color:#000}
+.stat>div{border-radius:14px;border-top:0!important}
+.dc{border-top:0!important}
+.banner .tile{background:var(--b2);color:#fff}
+.grow .gr{padding:2px 0}
+.grow .g2{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.gnum{display:flex;align-items:baseline;gap:8px;margin:4px 0 2px}
+.gnum span{font-size:20px;color:var(--g);font-weight:600}
+.gnum .to{font-size:16px}
+.gnum b{font-size:34px;font-weight:700;letter-spacing:-.5px}
+.gnum em{font-style:normal;font-size:15px;font-weight:700;margin-left:4px}
+.gnum em.up{color:var(--b)}
+.gnum em.dn{color:var(--acc)}
+.glink{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:14px;color:var(--t);cursor:pointer}
+.glink b{color:var(--b)}
+.glink small{display:block;font-size:12px;color:var(--g);margin-top:2px}
+.chd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.chd b{font-size:16px}
+/* その他のリンク：iPhoneの設定のような1枚のまとまり */
+.lgroup{background:#fff;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.lgroup a{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 16px;text-decoration:none;color:#000;position:relative}
+.lgroup a+a:before{content:"";position:absolute;top:0;left:62px;right:0;height:1px;background:var(--line)}
+.lgroup .tile{width:32px;height:32px;border-radius:8px}
+.lgroup .lt{flex:1;font-size:16px;line-height:1.35}
+.lgroup .lt small{display:block;font-size:12px;color:var(--g);margin-top:1px}
+.tile.i-play{background:var(--b3)}
+.tile.i-lib{background:var(--b)}
+.tile.i-tv{background:var(--b2)}
+.tile.i-drive{background:#5b8def}
 
-/* v0.6 反対色（オレンジ）をポイントだけに：注目してほしい所・まだの所・押してほしいボタン */
-:root{--o:#ff8a3d;--o2:#fff1e6}
-.hero .cd b{color:var(--o)}
-.days .n b{color:var(--o)}
-.diff:not(.up){color:var(--o);font-weight:600}
-.meter i:not(.ok){background:#ffc59a}
-.tbl .jd.x{color:var(--o)}
-.steps .st:not(.ok) .num{border-color:var(--o);color:var(--o)}
-.taskhead b{color:var(--o)}
-.add{background:linear-gradient(135deg,#ff8a3d,#ffa86b);box-shadow:0 4px 14px rgba(255,138,61,.35)}
-.lk.pri,.lbtn.main{background:linear-gradient(135deg,#3f74e0,#5f9ff3)}
-.an .cnt b{color:var(--o)}
-.dots i.on{background:var(--o)}
-.qt:nth-child(even){border-top-color:var(--o)}
-.notice .ni{background:var(--o2);color:var(--o)}
-.banner .tile{background:var(--o2);color:var(--o)}
-.ring circle:last-of-type{stroke:var(--o)}
-
-/* v0.6 3色：青＝基本／水色＝できた・進み具合・面談／オレンジ＝注目・まだ・押してほしい・目標 */
-.tile.o{background:#ffe6d3;color:#f2711c}
-.qt{border-top-width:4px}
-.qt:nth-child(1),.qt:nth-child(6){border-top-color:#3f74e0}
-.qt:nth-child(2),.qt:nth-child(3){border-top-color:#ff8a3d}
-.qt:nth-child(4),.qt:nth-child(5){border-top-color:#38b3d4}
-.steps{border-top:4px solid #ff8a3d}
-.dc{border-top:4px solid #ff8a3d}
-.stat>div:first-child{border-top:4px solid #38b3d4}
-.stat>div:last-child{border-top:4px solid #3f74e0}
-.sumrow>div{border-top:4px solid #3f74e0}
-.an{border:1.5px solid #ffc89f;background:linear-gradient(180deg,#fff6ef 0%,#fff 55%)}
-.lk.pri{background:linear-gradient(135deg,#ff8a3d,#ffa86b);border-color:#ff8a3d}
-.lk.pri .tile{background:rgba(255,255,255,.22);color:#fff}
-.task .ck{border-color:#ffb27d}
-.task.done .ck{background:#38b3d4;border-color:#38b3d4}
-.hero .cd{border:2px solid #ffd2b0}
+/* v0.9 白地×明るい青（2026-12-11 かずさん「Bいいよね」・Appleのサイト風：白地に薄いグレーの箱・色は数字とボタンだけ） */
+:root{--b:#0071e3;--b2:#3d93ef;--b3:#0058b0;--tb:#e8f2fd;--bg:#ffffff;--line:#ececf0}
+html,body,#app,main{background:#fff}
+.card,.hero,.lgroup,.tbl,.stat>div,.sumrow>div,.lbtn,.lbtn.main,.qt,.banner,.lk,.an{background:#f5f5f7;border:0;box-shadow:none}
+.hero .cd,.card .lk,.nextbox{background:#fff}
+header,.top,nav,.tabbar{background:rgba(255,255,255,.92)}
+.lk.pri,.card .lk.pri{background:var(--b);color:#fff}
+.lk.pri small{color:rgba(255,255,255,.85)}
 </style>
 </head>
 <body>
@@ -328,6 +375,10 @@ function load(k) { try { return localStorage.getItem(k) || ''; } catch (e) { ret
 
 /* アイコン（Feather・MIT） */
 var IC = {
+  play: '<rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/>',
+  tv: '<rect x="2" y="7" width="20" height="13" rx="2"/><polyline points="17 2 12 7 7 2"/>',
+  lib: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/>',
+  drive: '<polygon points="8 3 16 3 22 14 18 21 6 21 2 14 8 3"/><line x1="8" y1="3" x2="14" y2="14"/><line x1="2" y1="14" x2="14" y2="14"/>',
   home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
   score: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
   goal: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
@@ -471,7 +522,7 @@ function thisMonthGoal() { var m = nowMonth(), g = null; S.d.goals.forEach(funct
 
 function ring(done, total) {
   var r = 15, c = 2 * Math.PI * r, f = total ? done / total : 0;
-  return '<svg class="ring" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="' + r + '" fill="none" stroke="#e3e8f2" stroke-width="5"/><circle cx="20" cy="20" r="' + r + '" fill="none" stroke="#3f74e0" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (c * f).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 20 20)"/><text x="20" y="24.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1d1d1f">' + done + '/' + total + '</text></svg>';
+  return '<svg class="ring" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="' + r + '" fill="none" stroke="#e3e8f2" stroke-width="5"/><circle cx="20" cy="20" r="' + r + '" fill="none" stroke="#0071e3" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (c * f).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 20 20)"/><text x="20" y="24.5" font-size="12" font-weight="700" text-anchor="middle" fill="#1d1d1f">' + done + '/' + total + '</text></svg>';
 }
 function lk(url, icon, title, sub, pri) { return '<a class="lk' + (pri ? ' pri' : '') + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + tile(icon) + '<span class="lt">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="arw"' + (pri ? ' style="color:#fff"' : '') + '>›</span></a>'; }
 function analysisCard() {
@@ -479,7 +530,7 @@ function analysisCard() {
   var h = '<div class="card an"><div class="taskhead">' + tile('doc', 'o', 36) + '模試分析（かず学長が分析します）</div>';
   h += '<div class="cnt"><span class="lab">今年度（' + esc(a.from || '4/1') + '〜）</span><b>' + used + '回</b><span class="lab">/ 無料' + MOSHI_FREE + '回</span></div>';
   h += '<div class="dots">' + [0, 1, 2].map(function (i) { return '<i' + (i < used ? ' class="on"' : '') + '></i>'; }).join('') + '</div>';
-  h += '<div class="lab" style="line-height:1.6">' + (left > 0 ? 'あと<b style="color:#3f74e0">' + left + '回</b>無料で分析できます。' : '今年度の無料分は使いました。') + ' 4回目からは' + (MOSHI_PRICE ? MOSHI_PRICE : '有料') + 'です。</div>';
+  h += '<div class="lab" style="line-height:1.6">' + (left > 0 ? 'あと<b style="color:#0071e3">' + left + '回</b>無料で分析できます。' : '今年度の無料分は使いました。') + ' 4回目からは' + (MOSHI_PRICE ? MOSHI_PRICE : '有料') + 'です。</div>';
   if (a.list && a.list.length) h += '<div class="lab" style="margin-top:6px">これまで：' + a.list.map(function (x) { return esc(x.date); }).join('・') + '</div>';
   h += '<div style="margin-top:10px;font-weight:700;font-size:14px">模試を受けたら、成績表を送って申し込んでね</div>';
   h += lk(LINKS.formN, 'doc', 'フォームから申し込む', '成績表の写真を送るだけ（Googleアカウントはいりません）', true);
@@ -547,7 +598,7 @@ function home() {
     function df(v, line) { if (v == null) return ''; var d = Math.round((v - line) * 10) / 10; return d >= 0 ? '<div class="diff up">合格ライン（' + line + '）＋' + d + '点</div>' : '<div class="diff">合格ライン（' + line + '）まで あと' + (-d) + '点</div>'; }
     h += '<div class="card"><div class="lab">' + last.m + '月' + (last.label ? '・' + esc(S.kind === 'kango' && /^\d+$/.test(last.label) ? '第' + last.label + '回' : last.label) : '') + '</div><div class="two" style="margin-top:8px">' +
       '<div><div class="lab">必修</div><div class="big">' + (last.hissu == null ? '—' : last.hissu) + '<small>/50</small></div>' + meter(last.hissu, 50, L.h) + df(last.hissu, L.h) + '</div>' +
-      '<div><div class="lab">一般＋状況</div><div class="big">' + (last.ij == null ? '—' : last.ij) + '<small>/' + L.full + '</small></div>' + meter(last.ij, L.full, L.ij) + df(last.ij, L.ij) + '</div></div></div>';
+      '<div><div class="lab">一般＋状況</div><div class="big">' + (last.ij == null ? '—' : last.ij) + '<small>/' + L.full + '</small></div>' + meter(last.ij, L.full, L.ij) + df(last.ij, L.ij) + '</div></div>' + (function () { var f = fit(recs(S.kind), 'ij'); if (!f || f.n < 3) return ''; var d = Math.round((f.la - f.fa) * 10) / 10; return '<button type="button" class="glink" data-go="score"><span>はじめの3回より <b>' + (d >= 0 ? '＋' : '') + d + '点</b><small>一般＋状況・のびかたを見る</small></span><span class="arw">›</span></button>'; })() + '</div>';
   }
   var mt = meetings().filter(function (x) { return x.next; }), lm = mt[mt.length - 1];
   if (lm) h += '<h3>' + tile('meet', true, 28) + '次にやること</h3><div class="card"><div class="lab">' + esc(lm.date) + 'の面談より</div><div style="font-size:16px;line-height:1.7;margin-top:4px">' + esc(lm.next) + '</div></div>';
@@ -564,49 +615,53 @@ function meter(v, max, line) { if (v == null) return ''; return '<div class="met
 /* 成績（スプレッドシートと同じ表） */
 function cell(v, line, cls) { if (v == null) return '<td class="nil">—</td>'; return '<td class="' + (cls || '') + (line != null && v >= line ? ' ok' : '') + '">' + v + '</td>'; }
 function jd(v, line) { if (v == null) return '<td class="jd"></td>'; return v >= line ? '<td class="jd o">○</td>' : '<td class="jd x">×</td>'; }
-function chartBars(list, kind) {
-  if (!list.length) return '';
-  var W = 360, H = 220, P = 30, B = 22, n = list.length, max = 250, min = 100;
-  var cw = (W - P * 2) / n;
-  function x(i) { return P + cw * i + cw / 2; }
-  function y(v) { return H - B - (H - B - 14) * Math.max(0, (v - min) / (max - min)); }
-  var g = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="一般＋状況の推移">';
-  [100, 150, 200, 250].forEach(function (v) { g += '<line x1="' + P + '" x2="' + (W - P) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#eee"/><text x="' + (P - 6) + '" y="' + (y(v) + 4) + '" font-size="10" fill="#aeaeb2" text-anchor="end">' + v + '</text>'; });
-  list.forEach(function (r, i) {
-    if (r.ij == null) return;
-    var L = lines(r, kind), bw = Math.min(28, cw * .6);
-    g += '<rect x="' + (x(i) - bw / 2) + '" y="' + y(r.ij) + '" width="' + bw + '" height="' + (H - B - y(r.ij)) + '" rx="4" fill="' + (r.ij >= L.ij ? '#3f74e0' : '#a9c3f5') + '"/>';
-    g += '<text x="' + x(i) + '" y="' + (y(r.ij) - 5) + '" font-size="10" fill="#6e6e73" text-anchor="middle">' + r.ij + '</text>';
-    g += '<text x="' + x(i) + '" y="' + (H - 6) + '" font-size="11" fill="#6e6e73" text-anchor="middle">' + r.m + '月</text>';
+function fit(list, key) {
+  var pts = []; list.forEach(function (r, i) { if (r[key] != null) pts.push([i, r[key]]); });
+  if (pts.length < 2) return null;
+  var sx = 0, sy = 0, sxy = 0, sxx = 0, k = pts.length;
+  pts.forEach(function (p) { sx += p[0]; sy += p[1]; sxy += p[0] * p[1]; sxx += p[0] * p[0]; });
+  var a = (k * sxy - sx * sy) / (k * sxx - sx * sx || 1), b = (sy - a * sx) / k;
+  var f3 = pts.slice(0, Math.min(3, k)), l3 = pts.slice(-Math.min(3, k));
+  function av(q) { return Math.round(q.reduce(function (s, p) { return s + p[1]; }, 0) / q.length * 10) / 10; }
+  return { a: a, b: b, pts: pts, first: pts[0][1], last: pts[k - 1][1], fa: av(f3), la: av(l3), n: k };
+}
+function growthCard(list, kind) {
+  var L = { h: LINE_H, ij: LINE_IJ }, rows = [['ij', '一般＋状況', L.ij, 250], ['hissu', '必修', L.h, 50]];
+  var h = '<div class="card grow">';
+  rows.forEach(function (q, idx) {
+    var f = fit(list, q[0]); if (!f) return;
+    var d = Math.round((f.la - f.fa) * 10) / 10, per = Math.round(f.a * 10) / 10;
+    h += '<div class="gr' + (idx ? ' g2' : '') + '"><div class="lab">' + q[1] + '・はじめの3回 → 最近の3回</div>' +
+      '<div class="gnum"><span>' + f.fa + '</span><span class="to">→</span><b>' + f.la + '</b><em class="' + (d >= 0 ? 'up' : 'dn') + '">' + (d >= 0 ? '＋' : '') + d + '点</em></div>' +
+      '<div class="lab">1回ごとに平均 ' + (per >= 0 ? '＋' : '') + per + '点 ' + (per > 0.2 ? 'のびています' : per < -0.2 ? '下がっています' : 'ほぼ横ばい') +
+      (kind === 'kango' ? '' : '・最近の3回は合格ライン（' + q[2] + '）' + (f.la >= q[2] ? 'を超えています' : 'まで あと' + Math.round((q[2] - f.la) * 10) / 10 + '点')) + '</div></div>';
   });
-  var line = kind === 'kango' ? null : LINE_IJ;
-  if (line) g += '<line x1="' + P + '" x2="' + (W - P) + '" y1="' + y(line) + '" y2="' + y(line) + '" stroke="#38b3d4" stroke-width="1.5" stroke-dasharray="5 4"/><text x="' + (W - P) + '" y="' + (y(line) - 4) + '" font-size="10" fill="#38b3d4" text-anchor="end">合格ライン170</text>';
-  // トレンド（直線のあてはめ）
-  var pts = []; list.forEach(function (r, i) { if (r.ij != null) pts.push([i, r.ij]); });
-  if (pts.length >= 2) {
-    var sx = 0, sy = 0, sxy = 0, sxx = 0, k = pts.length;
-    pts.forEach(function (p) { sx += p[0]; sy += p[1]; sxy += p[0] * p[1]; sxx += p[0] * p[0]; });
-    var a = (k * sxy - sx * sy) / (k * sxx - sx * sx || 1), b = (sy - a * sx) / k;
-    g += '<line x1="' + x(pts[0][0]) + '" y1="' + y(a * pts[0][0] + b) + '" x2="' + x(pts[k - 1][0]) + '" y2="' + y(a * pts[k - 1][0] + b) + '" stroke="#1d1d1f" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>';
-  }
-  g += '</svg><div class="legend"><span><i style="background:#3f74e0"></i>合格ライン以上</span><span><i style="background:#a9c3f5"></i>合格ライン未満</span><span><i style="background:none;border-top:2px dotted #1d1d1f;height:0;width:16px"></i>トレンド（のびかた）</span></div>';
-  return '<div class="card"><div class="lab" style="margin-bottom:6px">一般＋状況（棒グラフ）</div>' + g + '</div>';
+  return h + '</div>';
 }
-function chartLine(list, kind) {
-  var pts = list.filter(function (r) { return r.hissu != null; });
-  if (pts.length < 1) return '';
-  var W = 360, H = 170, P = 30, B = 22, n = list.length, min = 25, max = 50;
-  var cw = (W - P * 2) / n;
-  function x(i) { return P + cw * i + cw / 2; }
-  function y(v) { return H - B - (H - B - 14) * Math.max(0, (v - min) / (max - min)); }
-  var g = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="必修の推移">';
-  [30, 40, 50].forEach(function (v) { g += '<line x1="' + P + '" x2="' + (W - P) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#eee"/><text x="' + (P - 6) + '" y="' + (y(v) + 4) + '" font-size="10" fill="#aeaeb2" text-anchor="end">' + v + '</text>'; });
-  g += '<line x1="' + P + '" x2="' + (W - P) + '" y1="' + y(40) + '" y2="' + y(40) + '" stroke="#38b3d4" stroke-width="1.5" stroke-dasharray="5 4"/><text x="' + (W - P) + '" y="' + (y(40) - 4) + '" font-size="10" fill="#38b3d4" text-anchor="end">合格ライン40</text>';
-  var d = ''; list.forEach(function (r, i) { if (r.hissu == null) return; d += (d ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(r.hissu).toFixed(1); });
-  g += '<path d="' + d + '" fill="none" stroke="#3f74e0" stroke-width="3" stroke-linejoin="round"/>';
-  list.forEach(function (r, i) { if (r.hissu == null) return; g += '<circle cx="' + x(i) + '" cy="' + y(r.hissu) + '" r="4.5" fill="#fff" stroke="#3f74e0" stroke-width="2.5"/><text x="' + x(i) + '" y="' + (y(r.hissu) - 9) + '" font-size="10" fill="#6e6e73" text-anchor="middle">' + r.hissu + '</text><text x="' + x(i) + '" y="' + (H - 6) + '" font-size="11" fill="#6e6e73" text-anchor="middle">' + r.m + '月</text>'; });
-  return '<div class="card"><div class="lab" style="margin-bottom:6px">必修（折れ線）</div>' + g + '</svg></div>';
+function chartArea(list, kind, key, title, min, max, ticks, line) {
+  var f = fit(list, key), pts = list.map(function (r, i) { return [i, r[key]]; }).filter(function (p) { return p[1] != null; });
+  if (!pts.length) return '';
+  var W = 360, H = 200, P = 30, B = 24, n = list.length, cw = (W - P * 2) / Math.max(1, n - 1);
+  function x(i) { return n === 1 ? W / 2 : P + cw * i; }
+  function y(v) { return H - B - (H - B - 16) * Math.min(1, Math.max(0, (v - min) / (max - min))); }
+  var g = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + title + 'の推移">';
+  ticks.forEach(function (v) { g += '<line x1="' + P + '" x2="' + (W - 8) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#ececf0"/><text x="' + (P - 6) + '" y="' + (y(v) + 4) + '" font-size="10" fill="#aeaeb2" text-anchor="end">' + v + '</text>'; });
+  if (line) g += '<line x1="' + P + '" x2="' + (W - 8) + '" y1="' + y(line) + '" y2="' + y(line) + '" stroke="#8e8e93" stroke-width="1" stroke-dasharray="4 4"/><text x="' + (W - 8) + '" y="' + (y(line) - 5) + '" font-size="10" fill="#8e8e93" text-anchor="start" dx="' + (P + 4 - (W - 8)) + '">合格ライン ' + line + '</text>';
+  var d = pts.map(function (p, j) { return (j ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1); }).join('');
+  if (pts.length > 1) g += '<path d="' + d + 'L' + x(pts[pts.length - 1][0]).toFixed(1) + ' ' + (H - B) + 'L' + x(pts[0][0]).toFixed(1) + ' ' + (H - B) + 'Z" fill="#0071e3" fill-opacity=".08"/>';
+  if (f) g += '<line x1="' + x(f.pts[0][0]) + '" y1="' + y(f.a * f.pts[0][0] + f.b) + '" x2="' + x(f.pts[f.n - 1][0]) + '" y2="' + y(f.a * f.pts[f.n - 1][0] + f.b) + '" stroke="#f08a24" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>';
+  g += '<path d="' + d + '" fill="none" stroke="#0071e3" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  pts.forEach(function (p, j) {
+    var last = j === pts.length - 1, ok = line ? p[1] >= line : true;
+    g += '<circle cx="' + x(p[0]) + '" cy="' + y(p[1]) + '" r="' + (last ? 5.5 : 3.5) + '" fill="' + (last ? '#0071e3' : '#fff') + '" stroke="#0071e3" stroke-width="2"/>';
+    if (last || pts.length <= 8) g += '<text x="' + x(p[0]) + '" y="' + (y(p[1]) - 10) + '" font-size="' + (last ? 12 : 10) + '" font-weight="' + (last ? 700 : 400) + '" fill="' + (last ? '#000' : '#8e8e93') + '" text-anchor="middle">' + p[1] + '</text>';
+  });
+  list.forEach(function (r, i) { if (n <= 8 || i % 2 === 0 || i === n - 1) g += '<text x="' + x(i) + '" y="' + (H - 6) + '" font-size="10" fill="#8e8e93" text-anchor="middle">' + r.m + '月</text>'; });
+  g += '</svg>';
+  return '<div class="card"><div class="chd"><b>' + title + '</b><span class="lab">' + pts.length + '回分</span></div>' + g + '<div class="legend"><span><i style="background:#0071e3;height:3px;vertical-align:3px"></i>点数</span><span><i style="background:none;border-top:2px dotted #f08a24;height:0;width:16px;vertical-align:3px"></i>のびかた（平均の線）</span>' + (line ? '<span><i style="background:none;border-top:1px dashed #8e8e93;height:0;width:16px;vertical-align:3px"></i>合格ライン</span>' : '') + '</div></div>';
 }
+function chartBars(list, kind) { return chartArea(list, kind, 'ij', '一般＋状況', 100, 250, [100, 150, 200, 250], kind === 'kango' ? null : LINE_IJ); }
+function chartLine(list, kind) { return chartArea(list, kind, 'hissu', '必修', 25, 50, [30, 40, 50], 40); }
 function score() {
   var list = recs(S.kind), kango = S.kind === 'kango';
   var h = '<h2>成績</h2><div class="seg"><button type="button" data-kind="moshi"' + (!kango ? ' class="on"' : '') + '>模試</button><button type="button" data-kind="kango"' + (kango ? ' class="on"' : '') + '>カンゴルー</button></div>';
@@ -614,6 +669,7 @@ function score() {
   else {
     var ah = avg(list, 'hissu'), aij = avg(list, 'ij');
     h += '<div class="sumrow"><div><div class="lab">全期間平均・必修</div><b class="' + (ah >= LINE_H ? 'ok' : '') + '">' + (ah == null ? '—' : ah) + '</b><small>/50</small>' + meter(ah, 50, LINE_H) + '</div><div><div class="lab">全期間平均・一般＋状況</div><b class="' + (aij >= LINE_IJ ? 'ok' : '') + '">' + (aij == null ? '—' : aij) + '</b><small>/250</small>' + meter(aij, 250, LINE_IJ) + '</div></div>';
+    h += '<h3>のびかた</h3>' + growthCard(list, S.kind) + chartBars(list, S.kind) + chartLine(list, S.kind) + '<h3>記録の一覧</h3>';
     h += '<div class="tbl"><table><thead><tr><th class="st">月</th><th>' + (kango ? '回' : '種類') + '</th><th>必修<small>/50</small></th><th>判定</th><th>一般<small>/130</small></th><th>状況<small>/120</small></th><th>一般＋状況<small>/250</small></th><th>判定</th><th>合計<small>/300</small></th><th>判定</th>' + (kango ? '<th>その回の<br>合格ライン</th>' : '') + '</tr></thead><tbody>';
     var r3 = list.slice(-3);
     [['全期間平均', list], ['直近3回平均', r3]].forEach(function (a) {
@@ -627,7 +683,6 @@ function score() {
         (kango ? '<td class="lb">' + (BORDER[+r.label] ? '必修' + L.h + '・一般状況' + L.ij + '/' + L.full : esc(r.border || '—')) + '</td>' : '') + '</tr>';
     });
     h += '</tbody></table></div><div class="lab" style="margin:8px 2px 0;line-height:1.6">○＝合格ライン以上（模試は必修40・一般＋状況170）。' + (kango ? 'カンゴルーは、その回の本番の合格ラインで判定しています。' : '') + '表は横にスクロールできます。</div>';
-    h += '<h3>' + tile('trend', false, 28) + 'グラフ</h3>' + chartBars(list, S.kind) + chartLine(list, S.kind);
   }
   if (!kango) h += '<h3>' + tile('doc', 'o', 28) + '模試分析</h3>' + analysisCard();
   h += '<button type="button" class="add" id="addBtn">＋ 記録する</button>';
@@ -716,7 +771,7 @@ function goal() {
     '<div><button type="button" class="btn sm" data-save="goal" data-row="' + g.row + '">保存する</button></div><div class="lab" style="margin-top:10px">面談までに書いておいてね。</div></div>';
   var past = S.d.goals.filter(function (x) { return (x.goal || x.howto || x.next) && x !== g; });
   if (past.length) h += '<h3>' + tile('list', 'o', 28) + 'これまでの目標</h3><div class="card gl">' + past.slice().reverse().map(function (x) {
-    return '<div class="row"><div class="m">' + x.m + '月' + (x.round > 1 ? '（翌年）' : '') + '</div><div class="s">' + esc(x.goal || '（目標なし）') + '</div>' + (x.howto ? '<div class="lab">評価：' + esc(x.howto) + '</div>' : '') + (x.next ? '<div class="lab" style="color:#3f74e0">次の課題：' + esc(x.next) + '</div>' : '') + '</div>';
+    return '<div class="row"><div class="m">' + x.m + '月' + (x.round > 1 ? '（翌年）' : '') + '</div><div class="s">' + esc(x.goal || '（目標なし）') + '</div>' + (x.howto ? '<div class="lab">評価：' + esc(x.howto) + '</div>' : '') + (x.next ? '<div class="lab" style="color:#0071e3">次の課題：' + esc(x.next) + '</div>' : '') + '</div>';
   }).join('') + '</div>';
   return h;
 }
@@ -742,7 +797,7 @@ function schedCard() {
   var t = S.stype, lb = sc.labels || [];
   ['work', 'off', 'school'].forEach(function (k, i) { if (lb[i]) STYPE[k] = lb[i]; });
   var h = '<h3>' + tile('clock', true, 28) + '1日のスケジュール</h3><div class="seg">' + ['work', 'off', 'school'].map(function (k) { return '<button type="button" data-stype="' + k + '"' + (t === k ? ' class="on"' : '') + '>' + esc(STYPE[k]) + '</button>'; }).join('') + '</div>';
-  h += '<div class="card"><div class="lab">この日の勉強時間：<b style="color:#3f74e0;font-size:16px">' + esc(sc.study[SIDX[t]] || '0時間') + '</b>（目安：社会人90分・現役120分）。「勉強」と書くと勉強時間に数えます。押すと書きかえられます。</div><div class="sc" style="margin-top:8px">' +
+  h += '<div class="card"><div class="lab">この日の勉強時間：<b style="color:#0071e3;font-size:16px">' + esc(sc.study[SIDX[t]] || '0時間') + '</b>（目安：社会人90分・現役120分）。「勉強」と書くと勉強時間に数えます。押すと書きかえられます。</div><div class="sc" style="margin-top:8px">' +
     sc.rows.map(function (r, i) { var v = r[t]; return '<button type="button" class="r' + (/勉強/.test(v[0]) ? ' study' : '') + '" data-sched="' + i + '"><span class="tm">' + esc(r.t) + '</span><span class="ac' + (v[0] ? '' : ' no') + '">' + esc(v[0] || '＋ 予定を入れる') + (v[1] ? '<small>' + esc(v[1]) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div>';
   return h;
 }
@@ -765,6 +820,16 @@ function openSched(i) {
 }
 
 /* その他 */
+function linkIcon(l) {
+  var s = (l.title + ' ' + (l.cat || '') + ' ' + l.url).toLowerCase();
+  if (/図書館|online-library/.test(s)) return 'lib';
+  if (/チューブ|online-tube/.test(s)) return 'tv';
+  if (/youtube|youtu\.be|動画/.test(s)) return 'play';
+  if (/drive\.google|docs\.google|google|ドライブ/.test(s)) return 'drive';
+  if (/line|lin\.ee/.test(s)) return 'send';
+  if (/予約|面談/.test(s)) return 'cal';
+  return 'ext';
+}
 function more() {
   var ls = S.d.links || [], mine = null, ts = S.d.tasks || [], left = ts.filter(function (t) { return !t.done; }).length;
   var T = [['link', 'リンク'], ['task', 'やること'], ['guide', '使い方']];
@@ -774,7 +839,7 @@ function more() {
   mine = myFile();
   h += bookLinks().replace('class="lk pri"', 'class="lk" style="margin:0 0 10px"') + lk(LINKS.line, 'send', 'サポートLINE', '質問・相談はこちらから');
   var rest = ls.filter(function (l) { return l !== mine && l.url; });
-  if (rest.length) { h += '<h3>' + tile('link', false, 28) + 'そのほかのリンク</h3>'; rest.forEach(function (l) { h += '<a class="lbtn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + tile('ext') + '<span class="lt">' + esc(l.title) + '<small>' + esc([l.cat, l.date].filter(Boolean).join('・')) + '</small></span><span class="arw">›</span></a>'; }); }
+  if (rest.length) { h += '<h3>そのほかのリンク</h3><div class="lgroup">'; rest.forEach(function (l) { var n = linkIcon(l); h += '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + tile(n).replace('class="tile"', 'class="tile i-' + n + '"') + '<span class="lt">' + esc(l.title) + (l.cat || l.date ? '<small>' + esc([l.cat, l.date].filter(Boolean).join('・')) + '</small>' : '') + '</span><span class="arw">›</span></a>'; }); h += '</div>'; }
   return h;
 }
 
