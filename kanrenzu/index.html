@@ -63,6 +63,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .node.sel{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
 .node.from{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
 .connecting .node:not(.from){cursor:pointer}
+.bend{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:13px;background:#fff;border:2.5px solid var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.18);touch-action:none;cursor:move;z-index:5;display:none}
+.bend::after{content:'';position:absolute;left:7px;top:7px;width:7px;height:7px;border-radius:4px;background:var(--blue)}
 .legend{position:absolute;left:24px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--sub);align-items:center}
 .legend i{display:inline-block;width:22px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:6px}
 .legend .ar{display:inline-block;width:30px;height:0;border-top:2px solid #55555a;vertical-align:4px;margin-right:6px}
@@ -122,6 +124,51 @@ textarea:focus{border-color:var(--blue)}
 .toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(29,29,31,.88);color:#fff;font-size:14px;padding:9px 16px;border-radius:18px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media (max-width:420px){.top .app{display:none}}
+/* ═══ v0.2：右の「整理」（種類ごとに書く・AIで整理・病態の教材） ═══ */
+#side{position:fixed;right:0;top:calc(56px + env(safe-area-inset-top));bottom:calc(64px + env(safe-area-inset-bottom));width:360px;background:#fff;border-left:1px solid #e5e5ea;z-index:19;display:none;flex-direction:column}
+body.side-open #side{display:flex}
+@media (min-width:900px){body.side-open #viewport{right:360px}body.side-open .act{left:calc(50% - 180px)}}
+@media (max-width:899px){#side{width:auto;left:0;border-left:0;z-index:22}}
+.sd-head{display:flex;align-items:center;gap:8px;padding:12px 16px 8px}
+.sd-head h2{font-size:20px;margin:0;flex:1}
+.sd-x{width:34px;height:34px;border-radius:17px;background:var(--bg);display:grid;place-items:center;color:var(--sub)}
+.sd-body{flex:1;overflow:auto;padding:0 16px 24px;-webkit-overflow-scrolling:touch}
+.sd-sec{border-top:1px solid #e5e5ea;padding:14px 0 6px}
+.sd-sec:first-child{border-top:0;padding-top:4px}
+.sd-sec h3{font-size:15px;margin:0 0 4px}
+.sd-sec .note{margin:0 0 10px}
+.sd-tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;margin-bottom:10px;scrollbar-width:none}
+.sd-tabs::-webkit-scrollbar{display:none}
+.sd-tabs button{flex:none;padding:7px 11px;border-radius:16px;background:var(--bg);font-size:13px;white-space:nowrap}
+.sd-tabs button.on{background:var(--text);color:#fff}
+.sd-tabs button .c{color:var(--sub);margin-left:4px;font-size:12px}
+.sd-tabs button.on .c{color:#c7c7cc}
+.sd-add{display:flex;gap:6px}
+.sd-add input{flex:1;min-width:0;font:16px var(--font);border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none}
+.sd-add input:focus{border-color:var(--blue)}
+.sd-add button,.sd-btn{padding:9px 14px;border-radius:10px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.sd-btn.sec{background:var(--bg);color:var(--blue)}
+.sd-btn:disabled{opacity:.45}
+.sd-list{margin:8px 0 0;padding:0;list-style:none}
+.sd-list li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f0f0f2;font-size:14px;line-height:1.45}
+.sd-list li .t{flex:1;min-width:0;word-break:break-all}
+.sd-list li.done .t{color:#aeaeb2}
+.sd-list li button{flex:none;font-size:13px;color:var(--blue);padding:5px 8px;border-radius:8px}
+.sd-list li button:active{background:var(--bg)}
+.sd-list li .rm{color:#aeaeb2;padding:5px 6px}
+.sd-list .empty{color:#aeaeb2;font-size:13px;border:0}
+.sd-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#sdText{min-height:120px}
+.sd-st{font-size:13px;color:var(--sub);margin-top:8px;min-height:18px}
+.sd-st.err{color:#d70015}
+.sd-dis{width:100%;font:16px var(--font);padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+.sd-kz{margin:10px 0 0;padding:0;list-style:none}
+.sd-kz li{padding:10px 0;border-bottom:1px solid #f0f0f2}
+.sd-kz .f{font-size:14px;line-height:1.45}
+.sd-kz .s{font-size:12px;color:var(--sub);margin-top:2px;line-height:1.5}
+.sd-lib{display:block;text-align:center;margin-top:10px;text-decoration:none}
+.tools button.on{color:var(--text)}
+@media (max-width:420px){.act{padding:4px}.act button{padding:9px 7px;font-size:13.5px}.act .seg button{padding:6px 8px}.act .msg{padding:0 4px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.sheet,.toast{transition:none}}
 </style>
 </head>
@@ -138,6 +185,7 @@ textarea:focus{border-color:var(--blue)}
 
 <nav class="tools">
   <button class="main" id="btnAdd"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M12 9.5v5M9.5 12h5"/></svg>箱を足す</button>
+  <button id="btnSide"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M14 4v16M7 8.5h4M7 12h4M7 15.5h4"/></svg>整理</button>
   <button id="btnUndo"><svg class="ic" viewBox="0 0 24 24"><path d="M9 7 5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-2"/></svg>もどす</button>
   <button id="btnOut"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5"/></svg>小さく</button>
   <button id="btnIn"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5M11 8.5v5"/></svg>大きく</button>
@@ -169,7 +217,7 @@ textarea:focus{border-color:var(--blue)}
     <button id="mSample"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>見本を開く（架空の患者さん）</button>
     <button id="mNew" class="del"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>まっさらにして新しく作る</button>
   </div>
-  <p class="note" style="margin-top:14px">書いた内容はこの端末の中にだけ自動で残ります（送信はしません）。生徒さんや患者さんが特定できる名前は書かないでください。<br>試作 v0.1</p>
+  <p class="note" style="margin-top:14px">書いた内容はこの端末の中にだけ自動で残ります（送信はしません）。生徒さんや患者さんが特定できる名前は書かないでください。<br>試作 v0.2</p>
 </section>
 
 <!-- 使い方 -->
@@ -178,6 +226,7 @@ textarea:focus{border-color:var(--blue)}
   <h2>使い方</h2>
   <p>1. 「箱を足す」で種類を選んで書きます。箱は指（マウス）で動かせます。</p>
   <p>2. 箱をタップ →「矢印をのばす」→ つなぐ先の箱をタップ。今起きていることは実線、これから起こりうることは点線にします。</p>
+  <p>矢印をタップすると真ん中に丸が出ます。丸を動かすと矢印が曲がります（ほかの箱をよけたいとき）。</p>
   <p>3. できたら「画像で保存」。iPhone は出てきた画像を長押しして「写真に保存」。</p>
   <h3>書き方のコツ</h3>
   <p>上の段＝原因・背景（病気、生活、年齢など）。真ん中＝今の状態（症状・検査値・本人の言葉）と強み。下の段＝起こりうることと看護問題。</p>
@@ -194,6 +243,34 @@ textarea:focus{border-color:var(--blue)}
   <p class="note" id="outNote">iPhone・iPad は画像を長押しして「写真に保存」を選びます。</p>
   <div class="row"><button class="btn sec" data-close>とじる</button><a class="btn pri" id="outDl" download="関連図.png" style="text-decoration:none">ダウンロード</a></div>
 </section>
+
+<aside id="side" aria-label="整理">
+  <div class="sd-head"><h2>整理する</h2><button class="sd-x" id="sdClose" aria-label="とじる"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sd-body">
+    <section class="sd-sec">
+      <h3>種類ごとに書き出す</h3>
+      <p class="note">思いついた順に書いて、あとで「図に置く」。</p>
+      <div class="sd-tabs" id="sdTabs"></div>
+      <div class="sd-add"><input id="sdIn" enterkeyhint="done" placeholder="例：SpO2 89%（酸素2L）"><button id="sdAddBtn">追加</button></div>
+      <ul class="sd-list" id="sdList"></ul>
+      <div class="sd-row"><button class="sd-btn sec" id="sdPlaceAll">この種類をまとめて図に置く</button></div>
+    </section>
+    <section class="sd-sec" id="sdAISec">
+      <h3>AIで整理する</h3>
+      <p class="note">受け持ちの患者さんのことを、話すように書いてください（キーボードのマイクで話してもOK）。AIが種類ごとに分けて、上の書き出しに入れます。名前・病院名など、人がわかることは書かないでください。</p>
+      <textarea id="sdText" placeholder="例：78歳の男性。COPDで、かぜをきっかけに3日前から息苦しさが強くなって入院。酸素2Lでも SpO2 89%。痰が多くて自分で出しにくい。食事は半分くらい…"></textarea>
+      <div class="sd-row"><button class="sd-btn" id="sdAI">AIで整理する</button></div>
+      <div class="sd-st" id="sdSt"></div>
+    </section>
+    <section class="sd-sec">
+      <h3>病態の教材</h3>
+      <p class="note">病態を選ぶと、オンライン図書館の事前学習から関係する教材が出ます。</p>
+      <select class="sd-dis" id="sdDis"></select>
+      <ul class="sd-kz" id="sdKz"></ul>
+      <div id="sdKzMore"></div>
+    </section>
+  </div>
+</aside>
 
 <div class="toast" id="toast"></div>
 
@@ -233,7 +310,7 @@ var THEORY = {
 function sample(){
   var T = 'ゴードン｜';
   return {
-    title:'見本：Aさん 78歳 男性 COPD急性増悪（架空の例）',
+    title:'見本：Aさん 78歳 男性 COPD急性増悪（架空の例）', disease:'COPD',
     nodes:[
       {id:'c1',x:90,y:130,kind:'cause',text:'喫煙歴50年（1日20本）',tag:T+'健康知覚-健康管理'},
       {id:'c2',x:300,y:130,kind:'cause',text:'かぜをきっかけに3日前から息苦しさが悪化',tag:''},
@@ -312,6 +389,27 @@ function ends(A, B){
   return [bcx>acx?A.x2:A.x1, acy, bcx>acx?B.x1:B.x2, bcy];
 }
 
+// 曲げた矢印：e.bx/e.by＝2つの箱の中心の真ん中からのずれ（箱を動かしても形がくずれない）
+function rectEdge(R, px, py){
+  var cx = (R.x1+R.x2)/2, cy = (R.y1+R.y2)/2, dx = px-cx, dy = py-cy;
+  if (!dx && !dy) return [cx, R.y2];
+  var hw = (R.x2-R.x1)/2 + 3, hh = (R.y2-R.y1)/2 + 3;
+  var t = Math.min(dx ? hw/Math.abs(dx) : Infinity, dy ? hh/Math.abs(dy) : Infinity);
+  return [cx+dx*t, cy+dy*t];
+}
+function geo(e, A, B){
+  if (e.bx == null){ var p = ends(A, B); return {p0:[p[0],p[1]], p2:[p[2],p[3]], c:null, mid:[(p[0]+p[2])/2,(p[1]+p[3])/2]}; }
+  var mx = ((A.x1+A.x2)/2 + (B.x1+B.x2)/2)/2, my = ((A.y1+A.y2)/2 + (B.y1+B.y2)/2)/2;
+  var H = [mx+e.bx, my+e.by], p0 = rectEdge(A, H[0], H[1]), p2 = rectEdge(B, H[0], H[1]);
+  return {p0:p0, p2:p2, c:[2*H[0]-(p0[0]+p2[0])/2, 2*H[1]-(p0[1]+p2[1])/2], mid:H, m:[mx,my]};
+}
+function arrowParts(g){
+  var from = g.c || g.p0, dx = g.p2[0]-from[0], dy = g.p2[1]-from[1], len = Math.hypot(dx, dy);
+  if (len < 1) return null;
+  var ux = dx/len, uy = dy/len, bx = g.p2[0]-ux*13, by = g.p2[1]-uy*13;
+  return {ux:ux, uy:uy, bx:bx, by:by, head:[[g.p2[0],g.p2[1]],[bx-uy*7,by+ux*7],[bx+uy*7,by-ux*7]]};
+}
+var bendEl = null, bendDrag = null;
 // ---- 描く ----
 var board = $('board');
 function render(){
@@ -350,25 +448,54 @@ function render(){
   renderEdges(R);
   renderAct();
   $('title').value = doc.title || '';
+  if (document.body.classList.contains('side-open') && window.drawSideHook) window.drawSideHook();
 }
 function renderEdges(R){
   R = R || rects();
   var svg = $('edges'); svg.innerHTML = '';
-  var NS = 'http://www.w3.org/2000/svg';
+  var NS = 'http://www.w3.org/2000/svg', selE = null;
   doc.edges.forEach(function(e){
     var A = R[e.from], B = R[e.to]; if (!A || !B) return;
-    var p = ends(A, B), dx = p[2]-p[0], dy = p[3]-p[1], len = Math.hypot(dx, dy); if (len < 1) return;
-    var ux = dx/len, uy = dy/len, bx = p[2]-ux*13, by = p[3]-uy*13;
-    var g = document.createElementNS(NS,'g');
-    g.setAttribute('class', e.style + (sel && sel.type==='edge' && sel.id===e.id ? ' sel' : ''));
-    var hit = document.createElementNS(NS,'path'); hit.setAttribute('class','hit'); hit.setAttribute('d','M'+p[0]+' '+p[1]+'L'+p[2]+' '+p[3]);
-    var ln = document.createElementNS(NS,'path'); ln.setAttribute('class','ln'); ln.setAttribute('d','M'+p[0]+' '+p[1]+'L'+bx+' '+by);
+    var g = geo(e, A, B), a = arrowParts(g); if (!a) return;
+    var d = g.c ? 'M'+g.p0[0]+' '+g.p0[1]+'Q'+g.c[0]+' '+g.c[1]+' '+a.bx+' '+a.by : 'M'+g.p0[0]+' '+g.p0[1]+'L'+a.bx+' '+a.by;
+    var isSel = sel && sel.type==='edge' && sel.id===e.id; if (isSel) selE = {e:e, g:g};
+    var gg = document.createElementNS(NS,'g'); gg.setAttribute('class', e.style + (isSel ? ' sel' : ''));
+    var hit = document.createElementNS(NS,'path'); hit.setAttribute('class','hit'); hit.setAttribute('d', d);
+    var ln = document.createElementNS(NS,'path'); ln.setAttribute('class','ln'); ln.setAttribute('d', d);
     var ah = document.createElementNS(NS,'path'); ah.setAttribute('class','ah');
-    ah.setAttribute('d','M'+p[2]+' '+p[3]+'L'+(bx-uy*7)+' '+(by+ux*7)+'L'+(bx+uy*7)+' '+(by-ux*7)+'Z');
-    g.appendChild(ln); g.appendChild(ah); g.appendChild(hit);
+    ah.setAttribute('d','M'+a.head.map(function(p){ return p[0]+' '+p[1]; }).join('L')+'Z');
+    gg.appendChild(ln); gg.appendChild(ah); gg.appendChild(hit);
     hit.addEventListener('click', function(ev){ ev.stopPropagation(); if (connect) return; sel = {type:'edge', id:e.id}; render(); });
-    svg.appendChild(g);
+    svg.appendChild(gg);
   });
+  // 曲げるための丸（選んだ矢印の真ん中）
+  if (!bendEl || bendEl.parentNode !== board){
+    bendEl = document.createElement('div'); bendEl.className = 'bend'; bendEl.setAttribute('aria-label', '矢印を曲げる');
+    bendEl.addEventListener('pointerdown', function(ev){
+      if (!sel || sel.type !== 'edge') return;
+      ev.stopPropagation(); ev.preventDefault();
+      var e = null; doc.edges.forEach(function(x){ if (x.id === sel.id) e = x; }); if (!e) return;
+      bendDrag = {e:e, moved:false}; try { bendEl.setPointerCapture(ev.pointerId); } catch(_){}
+    });
+    bendEl.addEventListener('pointermove', function(ev){
+      if (!bendDrag) return;
+      var r = board.getBoundingClientRect(), x = (ev.clientX - r.left)/scale, y = (ev.clientY - r.top)/scale;
+      var R2 = rects(), A = R2[bendDrag.e.from], B = R2[bendDrag.e.to]; if (!A || !B) return;
+      if (!bendDrag.moved){ bendDrag.moved = true; snap(); }
+      var mx = ((A.x1+A.x2)/2 + (B.x1+B.x2)/2)/2, my = ((A.y1+A.y2)/2 + (B.y1+B.y2)/2)/2;
+      var ox = x - mx, oy = y - my;
+      // まっすぐに近いときは まっすぐに戻す
+      var sx = (B.x1+B.x2)/2 - (A.x1+A.x2)/2, sy = (B.y1+B.y2)/2 - (A.y1+A.y2)/2, sl = Math.hypot(sx, sy) || 1;
+      if (Math.abs((ox*sy - oy*sx)/sl) < 10){ delete bendDrag.e.bx; delete bendDrag.e.by; }
+      else { bendDrag.e.bx = Math.round(ox); bendDrag.e.by = Math.round(oy); }
+      renderEdges(R2);
+    });
+    var endB = function(){ if (!bendDrag) return; var m = bendDrag.moved; bendDrag = null; if (m){ save(); renderAct(); } };
+    bendEl.addEventListener('pointerup', endB); bendEl.addEventListener('pointercancel', endB);
+    board.appendChild(bendEl);
+  }
+  if (selE && !connect){ bendEl.style.display = 'block'; bendEl.style.left = selE.g.mid[0] + 'px'; bendEl.style.top = selE.g.mid[1] + 'px'; }
+  else bendEl.style.display = 'none';
 }
 
 // ---- 箱を動かす・選ぶ ----
@@ -417,7 +544,7 @@ function tapNode(id){
   sel = {type:'node', id:id}; render();
 }
 board.addEventListener('click', function(ev){
-  if (ev.target.closest('.node')) return;
+  if (ev.target.closest('.node') || ev.target.closest('.bend')) return;
   if (connect){ return; }
   if (sel){ sel = null; render(); }
 });
@@ -458,7 +585,8 @@ function renderAct(){
       x.onclick = function(){ if (e.style!==s[0]){ snap(); e.style = s[0]; save(); render(); } }; sg2.appendChild(x);
     });
     a.appendChild(sg2);
-    b('向きを反対に', function(){ snap(); var t = e.from; e.from = e.to; e.to = t; save(); render(); });
+    b('向きを反対に', function(){ snap(); var t = e.from; e.from = e.to; e.to = t; if (e.bx != null){ e.bx = -e.bx; e.by = -e.by; } save(); render(); });
+    if (e.bx != null) b('まっすぐに', function(){ snap(); delete e.bx; delete e.by; save(); render(); });
     b('削除', function(){ delSel(); }, 'del');
   }
 }
@@ -597,7 +725,7 @@ $('mSample').onclick = function(){
 };
 $('mNew').onclick = function(){
   if (doc.nodes.length && !confirm('今の図を消して、まっさらにします（「もどす」で戻せます）。よろしいですか？')) return;
-  snap(); doc = {title:'', nodes:[], edges:[]}; sel = null; connect = null; save(); closeSheets(); render();
+  snap(); doc = {title:'', nodes:[], edges:[], memo:{}, disease:''}; sel = null; connect = null; save(); closeSheets(); render();
   setTimeout(function(){ $('title').focus(); }, 50);
 };
 $('btnAdd').onclick = function(){ connect = null; openEdit(null); };
@@ -619,11 +747,13 @@ function exportPNG(){
   var R = rects();
   doc.edges.forEach(function(e){
     var A = R[e.from], B = R[e.to]; if (!A || !B) return;
-    var p = ends(A, B), dx = p[2]-p[0], dy = p[3]-p[1], len = Math.hypot(dx, dy); if (len < 1) return;
-    var ux = dx/len, uy = dy/len, bx = p[2]-ux*13, by = p[3]-uy*13, col = e.style==='dash' ? '#8e8e93' : '#55555a';
+    var g = geo(e, A, B), a = arrowParts(g); if (!a) return;
+    var col = e.style==='dash' ? '#8e8e93' : '#55555a';
     c.strokeStyle = col; c.lineWidth = 2.2; c.setLineDash(e.style==='dash' ? [9,7] : []);
-    c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(bx, by); c.stroke(); c.setLineDash([]);
-    c.fillStyle = col; c.beginPath(); c.moveTo(p[2], p[3]); c.lineTo(bx-uy*7, by+ux*7); c.lineTo(bx+uy*7, by-ux*7); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(g.p0[0], g.p0[1]);
+    if (g.c) c.quadraticCurveTo(g.c[0], g.c[1], a.bx, a.by); else c.lineTo(a.bx, a.by);
+    c.stroke(); c.setLineDash([]);
+    c.fillStyle = col; c.beginPath(); c.moveTo(a.head[0][0], a.head[0][1]); c.lineTo(a.head[1][0], a.head[1][1]); c.lineTo(a.head[2][0], a.head[2][1]); c.closePath(); c.fill();
   });
   doc.nodes.forEach(function(n){
     var k = KINDS[n.kind], r = R[n.id], L = r.L;
@@ -672,13 +802,139 @@ document.addEventListener('keydown', function(ev){
 var tt;
 function toast(s){ var t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, 1600); }
 
+// ═══ v0.2：右の「整理」 ═══
+var AI_ON = false; // AIの中継を動かしたら true にする（2026-12-12 かずさん「公開だけ（AIはまだ）」）
+var AI_URL = 'https://kanrenzu-ai.kanngogakuseikazu.workers.dev/organize';
+var LIB_URL = 'https://www.nurse-kazu.com/online-library/';
+var KYOZAI = {"COPD":[["成人看護","2.成人事前学習","＜慢性閉塞性肺疾患 ＣＯＰＤ＞",7],["成人看護","3.成人事前学習","慢性閉塞性肺疾患（COPD）",8],["成人看護","3.成人事前学習","感冒予防・・・インフルエンザワクチンは COPDの死亡率を減",9],["成人看護","成人看護学_慢性疾患の疾患別セルフケア指導ガイド（糖尿病・心不全・COPD・慢性腎臓病と透析）","単元4 COPD",0],["成人看護","成人看護学_慢性疾患の疾患別セルフケア指導ガイド（糖尿病・心不全・COPD・慢性腎臓病と透析）","COPD（慢性閉塞性肺疾患）",0],["成人看護","成人看護学_発達課題とよくある疾患の観察ポイント_増補版","COPD（慢性閉塞性肺疾患）",0],["老年看護学","老年看護学_高齢者の特徴とよくある疾患_増補版","COPD（慢性閉塞性肺疾患）",0]],"肺炎":[["在宅看護","在宅看護論_訪問看護の視点とよくある疾患_増補版","誤嚥性肺炎",0],["小児看護","2.小児事前学習","肺炎",5],["小児看護","20小児事前学習","肺炎",1],["小児看護","20小児事前学習","ウイルス性肺炎",2],["小児看護","22小児事前学習","肺炎とは、肺の炎症であり、感染症以外の種々の病因によるものも",3],["小児看護","24小児事前学習","肺炎",32],["小児看護","6.小児事前学習","肺炎",1],["小児看護","小児看護_小児看護学実習の進め方ガイド（遊び・声かけ・バイタル・発達・家族）","肺炎",0]],"喘息":[["小児看護","2.小児事前学習","喘息性気管支炎",6],["小児看護","2.小児事前学習","気管支喘息",7],["小児看護","20小児事前学習","気管支喘息",8],["小児看護","22小児事前学習","気管支喘息",1],["小児看護","24小児事前学習","気管支喘息",33],["小児看護","7.小児事前学習","喘息性気管支炎の場合の気流制限は、おもに気管支の周囲を取り囲",1],["小児看護","小児看護_小児の主な疾患の看護実習ガイド（熱性けいれん・気管支喘息・感染症・脱水・川崎病・虐待の気づき）","単元3 小児の気管支喘息",0],["小児看護","小児看護_小児の主な疾患の看護実習ガイド（熱性けいれん・気管支喘息・感染症・脱水・川崎病・虐待の気づき）","小児の気管支喘息",0]],"心不全":[["在宅看護","在宅看護論_訪問看護の視点とよくある疾患_増補版","心疾患（心不全等）",0],["成人看護","成人看護学_循環器疾患の看護実習ガイド（狭心症・心筋梗塞・心不全・不整脈・心臓カテーテル検査と心臓リハビリ）","単元3 心不全の看護（急性期）",0],["成人看護","成人看護学_循環器疾患の看護実習ガイド（狭心症・心筋梗塞・心不全・不整脈・心臓カテーテル検査と心臓リハビリ）","左心不全・右心不全／観察／体位・安静",0],["成人看護","成人看護学_循環器疾患の看護実習ガイド（狭心症・心筋梗塞・心不全・不整脈・心臓カテーテル検査と心臓リハビリ）","心不全の看護（急性期）",0],["成人看護","成人看護学_循環器疾患の看護実習ガイド（狭心症・心筋梗塞・心不全・不整脈・心臓カテーテル検査と心臓リハビリ）","表：左心不全と右心不全",0],["成人看護","成人看護学_慢性疾患の疾患別セルフケア指導ガイド（糖尿病・心不全・COPD・慢性腎臓病と透析）","単元3 心不全",0],["成人看護","成人看護学_慢性疾患の疾患別セルフケア指導ガイド（糖尿病・心不全・COPD・慢性腎臓病と透析）","心不全",0],["成人看護","成人看護学_発達課題とよくある疾患の観察ポイント_増補版","心不全",0]],"心筋梗塞":[["成人看護","成人看護学_循環器疾患の看護実習ガイド（狭心症・心筋梗塞・心不全・不整脈・心臓カテーテル検査と心臓リハビリ）","単元1 狭心症と心筋梗塞",0],["成人看護","成人看護学_循環器疾患の看護実習ガイド（狭心症・心筋梗塞・心不全・不整脈・心臓カテーテル検査と心臓リハビリ）","狭心症と心筋梗塞",0],["成人看護","成人看護学_循環器疾患の看護実習ガイド（狭心症・心筋梗塞・心不全・不整脈・心臓カテーテル検査と心臓リハビリ）","表：急性心筋梗塞の流れと看護",0],["成人看護","成人看護学_発達課題とよくある疾患の観察ポイント_増補版","急性心筋梗塞",0]],"高血圧":[["母性看護","母性看護_母性看護学実習の進め方ガイド（妊娠・分娩・産褥・新生児）","妊娠高血圧症候群（HDP）",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","単元2 妊娠高血圧症候群を深掘り",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","妊娠高血圧症候群（HDP）",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","母体 妊娠高血圧・早産・羊水過多",0],["母性看護","母性看護学_妊娠期分娩期産褥期新生児の観察ポイント_増補版","妊娠高血圧症候群（HDP）",0],["老年看護学","老年看護学_高齢者の特徴とよくある疾患_増補版","高血圧症",0],["小児看護","4.小児事前学習","腎炎との鑑別が必要。",34]],"脳梗塞":[["在宅看護","在宅看護論_訪問看護の視点とよくある疾患_増補版","脳血管疾患（脳卒中後遺症）",0],["在宅看護","最新版　事前学習　まとめ","病型はアルツハイマー型認知症が最も多く、次いで脳血管性認知症",23],["成人看護","成人看護学_発達課題とよくある疾患の観察ポイント_増補版","脳梗塞",0],["老年看護学","1.老年事前学習","脳血管性認知症",3],["老年看護学","4.老年事前学習","脳卒中治療におけるソーシャルワーカーの役割",16],["老年看護学","5.老年事前学習","脳卒中治療におけるソーシャルワーカーの役割",16],["老年看護学","老年看護学_生活機能別ケア実習ガイド（嚥下・褥瘡・排泄・転倒・せん妄・薬）","準備因子 高齢、認知症、脳血管障害",0],["老年看護学","老年看護学_高齢者の特徴とよくある疾患_増補版","脳梗塞",0]],"糖尿病":[["在宅看護","在宅看護論_訪問看護の視点とよくある疾患_増補版","糖尿病（在宅療養）",0],["小児看護","小児看護学_発達段階の理解とよくある疾患_増補版","1型糖尿病",0],["成人看護","11.成人事前学習","創部離開：低栄養状態、高齢、糖尿病の合併、大量ステロイド剤使",10],["成人看護","成人看護学_内分泌・代謝疾患の看護実習ガイド（糖尿病・甲状腺・副腎・下垂体系）","単元2 糖尿病の病態とアセスメント",0],["成人看護","成人看護学_内分泌・代謝疾患の看護実習ガイド（糖尿病・甲状腺・副腎・下垂体系）","単元3 糖尿病治療薬と看護のポイント",0],["成人看護","成人看護学_内分泌・代謝疾患の看護実習ガイド（糖尿病・甲状腺・副腎・下垂体系）","糖尿病の病態とアセスメント",0],["成人看護","成人看護学_内分泌・代謝疾患の看護実習ガイド（糖尿病・甲状腺・副腎・下垂体系）","③ 糖尿病の診断基準",0],["成人看護","成人看護学_内分泌・代謝疾患の看護実習ガイド（糖尿病・甲状腺・副腎・下垂体系）","糖尿病治療薬と看護のポイント",0]],"慢性腎臓病":[["成人看護","成人看護学_慢性疾患の疾患別セルフケア指導ガイド（糖尿病・心不全・COPD・慢性腎臓病と透析）","単元5 慢性腎臓病と透析",0],["成人看護","成人看護学_慢性疾患の疾患別セルフケア指導ガイド（糖尿病・心不全・COPD・慢性腎臓病と透析）","慢性腎臓病と透析",0],["成人看護","成人看護学_慢性疾患の疾患別セルフケア指導ガイド（糖尿病・心不全・COPD・慢性腎臓病と透析）","② 血液透析中の患者さん",0],["成人看護","成人看護学_発達課題とよくある疾患の観察ポイント_増補版","慢性腎臓病（CKD）・透析患者",0],["成人看護","成人看護学_腎・泌尿器疾患の看護実習ガイド（尿のアセスメント・CKDと透析・シャント管理・尿路感染・導尿とカテーテル管理）","慢性腎臓病（CKD）と腎不全の看護",0],["成人看護","成人看護学_腎・泌尿器疾患の看護実習ガイド（尿のアセスメント・CKDと透析・シャント管理・尿路感染・導尿とカテーテル管理）","② 腎不全で起こること：観察の4本柱",0],["成人看護","成人看護学_腎・泌尿器疾患の看護実習ガイド（尿のアセスメント・CKDと透析・シャント管理・尿路感染・導尿とカテーテル管理）","透析患者さんの看護（シャント管理）",0],["成人看護","成人看護学_腎・泌尿器疾患の看護実習ガイド（尿のアセスメント・CKDと透析・シャント管理・尿路感染・導尿とカテーテル管理）","① 透析の種類",0]],"肝硬変":[["成人看護","成人看護学_消化器疾患の看護実習ガイド（腹部のアセスメント・消化管出血・肝硬変・膵炎・内視鏡検査）","単元3 肝硬変の看護",0],["成人看護","成人看護学_消化器疾患の看護実習ガイド（腹部のアセスメント・消化管出血・肝硬変・膵炎・内視鏡検査）","肝硬変の看護",0],["成人看護","成人看護学_消化器疾患の看護実習ガイド（腹部のアセスメント・消化管出血・肝硬変・膵炎・内視鏡検査）","表：肝硬変の症状と看護",0],["成人看護","成人看護学_発達課題とよくある疾患の観察ポイント_増補版","肝硬変",0],["小児看護","10.小児事前学習","歳 6 か月児健康診査",3],["小児看護","24小児事前学習","歳6 か月児健康診査",2]],"胃がん":[["成人看護","成人看護学_発達課題とよくある疾患の観察ポイント_増補版","胃切除術後患者",0],["老年看護学","17.老年事前学習","胃がん",6],["老年看護学","17.老年事前学習","胃がんの検査、診断",7],["老年看護学","17.老年事前学習","胃がんの治療",8],["成人看護","11.成人事前学習","術式別の看護",16],["成人看護","14.成人事前学習","術式別の看護",1],["成人看護","15.成人事前学習","術式別の看護",21],["成人看護","4.成人事前学習","術後せん妄",10]],"大腸がん":[["成人看護","11.成人事前学習","（２）大腸切除術を受ける患者の看護（大腸がん）",17],["成人看護","4.成人事前学習","大腸がん",12],["成人看護","15.成人事前学習","臓器からの出血",23]],"がん（化学療法）":[["在宅看護","在宅看護論_訪問看護の視点とよくある疾患_増補版","がん（緩和ケア）",0],["在宅看護","在宅看護論_訪問看護の視点とよくある疾患_増補版","悪性新生物（がん）在宅緩和ケア",0],["小児看護","20小児事前学習","症状の緩和",3],["成人看護","2.成人事前学習","看護：①化学療法の副作用のマネジメント",9],["成人看護","3.成人事前学習","Ⅰ．化学療法の副作用について",10],["成人看護","成人看護学_がん看護の実習ガイド（化学療法・放射線・骨髄抑制・オンコロジックエマージェンシー・乳がんとボディイメージ）","単元2 化学療法の副作用と看護",0],["成人看護","成人看護学_がん看護の実習ガイド（化学療法・放射線・骨髄抑制・オンコロジックエマージェンシー・乳がんとボディイメージ）","化学療法の副作用と看護",0],["成人看護","成人看護学_がん看護の実習ガイド（化学療法・放射線・骨髄抑制・オンコロジックエマージェンシー・乳がんとボディイメージ）","Bさん・化学療法2日目",0]],"大腿骨骨折":[["在宅看護","在宅看護論_訪問看護の視点とよくある疾患_増補版","骨折・変形性関節症等",0],["小児看護","2.小児事前学習","骨折",11],["小児看護","20小児事前学習","四肢の骨折の牽引療法",24],["小児看護","20小児事前学習","骨折した小児の看護",25],["小児看護","20小児事前学習","開放骨折時の看護",26],["看護理論","看護理論_主要看護理論とアセスメントの視点","具体例：骨折患者の場合",0],["老年看護学","18.老年事前学習","転倒による骨折",2],["老年看護学","老年看護学_高齢者の特徴とよくある疾患_増補版","大腿骨頸部骨折",0]],"術後":[["成人看護","10.成人事前学習","手術後に起こりやすい合併症",1],["成人看護","10.成人事前学習","術後イレウス",4],["成人看護","10.成人事前学習","術後せん妄",5],["成人看護","11.成人事前学習","手術・麻酔方法、予測される合併症、術後の一般的経過",5],["成人看護","11.成人事前学習","術後患者の看護",8],["成人看護","11.成人事前学習","手術後におこりやすい合併症",11],["成人看護","11.成人事前学習","手術後",20],["成人看護","15.成人事前学習","つまり、皮膚欠損などがなく縫合創部だけなら、手術後 3 日間",19]],"白血病":[["小児看護","4.小児事前学習","感染、血液凝固異常と動静脈血栓、ステロイド剤長期投与による副",33],["成人看護","11.成人事前学習","血液検査",4],["成人看護","成人看護学_慢性疾患の疾患別セルフケア指導ガイド（糖尿病・心不全・COPD・慢性腎臓病と透析）","② 血液透析中の患者さん",0],["成人看護","成人看護学_発達課題とよくある疾患の観察ポイント_増補版","血液系",0],["成人看護","成人看護学_腎・泌尿器疾患の看護実習ガイド（尿のアセスメント・CKDと透析・シャント管理・尿路感染・導尿とカテーテル管理）","② 血液透析の1日の流れと観察",0],["成人看護","成人看護学_腎・泌尿器疾患の看護実習ガイド（腎不全・透析・尿路感染・前立腺肥大・尿道カテーテル）","単元3 血液透析と腹膜透析",0],["成人看護","成人看護学_腎・泌尿器疾患の看護実習ガイド（腎不全・透析・尿路感染・前立腺肥大・尿道カテーテル）","血液透析と腹膜透析",0],["成人看護","成人看護学_血液疾患の看護実習ガイド（貧血・白血病・悪性リンパ腫・DIC・輸血療法）","白血病と化学療法（骨髄抑制のケア）",0]],"認知症":[["在宅看護","在宅看護論_訪問看護の視点とよくある疾患_増補版","認知症",0],["在宅看護","在宅看護論_訪問看護の視点とよくある疾患_増補版","認知症（在宅療養）",0],["在宅看護","最新版　事前学習　まとめ","認知症",22],["在宅看護","最新版　事前学習　まとめ","病型はアルツハイマー型認知症が最も多く、次いで脳血管性認知症",23],["小児看護","老年・小児看護学の完全収録ガイド（最終版ブック 第2部）","生活習慣の評価とケア・認知症ケア",0],["小児看護","老年・小児看護学の完全収録ガイド（最終版ブック 第2部）","認知症ケア",0],["小児看護","老年・小児看護学の完全収録ガイド（最終版ブック 第2部）","表：認知症の主な種類と特徴",0],["精神看護","精神看護_精神看護学実習の進め方ガイド（アセスメント・コミュニケーション・薬・退院支援）","抗認知症薬",0]],"統合失調症":[["在宅看護","最新版　事前学習　まとめ","統合失調症",25],["精神看護","10.精神事前学習","抗精神病薬…主として統合失調症の治療に用いられるが、躁病や境",18],["精神看護","11.精神事前学習","抗精神病薬…主として統合失調症の治療に用いられるが、躁病や境",18],["精神看護","12.精神事前学習","抗精神病薬…主として統合失調症の治療に用いられるが、躁病や境",2],["精神看護","12.精神事前学習","レスにうまく対処できない患者である。統合失調症や重症のうつ病",7],["精神看護","2.精神事前学習","抗精神病薬…主として統合失調症の治療に用いられるが、躁病や境",2],["精神看護","2.精神事前学習","レスにうまく対処できない患者である。統合失調症や重症のうつ病",7],["精神看護","8.精神事前学習","統合失調症の看護（急性期）",9]],"うつ病":[["在宅看護","最新版　事前学習　まとめ","うつ病",26],["精神看護","10.精神事前学習","うつ病",9],["精神看護","10.精神事前学習","気分障害の特徴で、たいせつなことは、うつ病相や躁病相が終わる",12],["精神看護","11.精神事前学習","うつ病",9],["精神看護","11.精神事前学習","気分障害の特徴で、たいせつなことは、うつ病相や躁病相が終わる",12],["精神看護","12.精神事前学習","レスにうまく対処できない患者である。統合失調症や重症のうつ病",7],["精神看護","2.精神事前学習","レスにうまく対処できない患者である。統合失調症や重症のうつ病",7],["精神看護","8.精神事前学習","躁うつ病の治療",12]],"妊娠高血圧":[["母性看護","母性看護_母性看護学実習の進め方ガイド（妊娠・分娩・産褥・新生児）","妊娠高血圧症候群（HDP）",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","単元2 妊娠高血圧症候群を深掘り",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","妊娠高血圧症候群（HDP）",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","母体 妊娠高血圧・早産・羊水過多",0],["母性看護","母性看護学_妊娠期分娩期産褥期新生児の観察ポイント_増補版","妊娠高血圧症候群（HDP）",0]],"帝王切開":[["母性看護","母性事前学習①","帝王切開",1],["母性看護","母性看護_母性看護学実習の進め方ガイド（妊娠・分娩・産褥・新生児）","⑤ 普通分娩と帝王切開の違い",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","異常のサインと、帝王切開の周術期ケア",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","分娩期の異常と普通分娩/帝王切開",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","②普通分娩と帝王切開",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","図5 普通分娩と帝王切開のちがい",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","③帝王切開の看護（周術期の視点）",0],["母性看護","母性看護学_ハイリスク妊娠・異常分娩・産褥異常・新生児の異常の看護実習ガイド（妊娠高血圧・糖尿病・切迫早産・帝王切開・弛緩出血・黄疸）","帝王切開は周術期＋母児接触の両立",0]],"新生児":[["小児看護","2.小児事前学習","新生児集中治療室（ＮＩＣＵ）の特徴と看護",27],["小児看護","24小児事前学習","新生児集中治療室（ＮＩＣＵ）の特徴と看護",44],["小児看護","小児看護学_発達段階の理解とよくある疾患_増補版","新生児",0],["母性看護","母性事前学習②","新生児期",11],["母性看護","母性事前学習②","呼吸・循環：出生後すぐに新生児は泣きはじめ(第一呼吸または第",12],["母性看護","母性事前学習②","新生児の免疫",14],["母性看護","母性事前学習②","新生児の反射",15],["母性看護","母性事前学習②","新生児の健康状態のアセスメント",16]],"小児の肺炎・喘息":[["小児看護","1.小児事前学習","小児は胸郭未発達や一回換気量が少ないこと、気道内径が小さく気",1],["小児看護","10.小児事前学習","小児の入院環境",6],["小児看護","10.小児事前学習","日常的な病気や症状を訴えて受診する小児と家族への対応",10],["小児看護","18.小児事前学習","小児は胸郭未発達や一回換気量が少ないこと、気道内径が小さく気",1],["小児看護","2.小児事前学習","喘息性気管支炎",6],["小児看護","2.小児事前学習","小児の主要症状別看護",16],["小児看護","2.小児事前学習","栄養の補給：可能な範囲で小児の好む食材・調理法や与え方などを",18],["小児看護","2.小児事前学習","小児の入院環境について（総論 p214）",20]],"褥瘡":[["在宅看護","在宅看護論_訪問看護の視点とよくある疾患_増補版","皮膚・褥瘡",0],["在宅看護","在宅看護論_訪問看護の視点とよくある疾患_増補版","褥瘡",0],["老年看護学","老年看護学_生活機能別ケア実習ガイド（嚥下・褥瘡・排泄・転倒・せん妄・薬）","単元3 皮膚を守る：褥瘡予防",0],["老年看護学","老年看護学_生活機能別ケア実習ガイド（嚥下・褥瘡・排泄・転倒・せん妄・薬）","皮膚を守る：褥瘡予防",0],["老年看護学","老年看護学_生活機能別ケア実習ガイド（嚥下・褥瘡・排泄・転倒・せん妄・薬）","図：褥瘡の要因と予防ケア",0],["老年看護学","老年看護学_生活機能別ケア実習ガイド（嚥下・褥瘡・排泄・転倒・せん妄・薬）","図：褥瘡の深さ分類と観察",0],["老年看護学","老年看護学_生活機能別ケア実習ガイド（嚥下・褥瘡・排泄・転倒・せん妄・薬）","消えない発赤は褥瘡の始まり",0],["老年看護学","20.老年事前学習","高齢者に特徴的な変調",5]]};
+var MKINDS = ['cause','now','core','str','risk','prob','ask'];
+var MNAME = {cause:'原因・背景', now:'現在の状態', core:'中心の問題', str:'強み', risk:'起こりうること', prob:'看護問題', ask:'？要確認'};
+var sdKind = 'now';
+function memo(){ if (!doc.memo) doc.memo = {}; MKINDS.forEach(function(k){ if (!doc.memo[k]) doc.memo[k] = []; }); return doc.memo; }
+function sideOpen(on){
+  document.body.classList.toggle('side-open', on);
+  $('btnSide').classList.toggle('on', on);
+  try { localStorage.setItem(KEY + '_side', on ? '1' : ''); } catch(e){}
+  if (on) drawSide();
+  if (window.innerWidth >= 900) setTimeout(fit, 30);
+}
+function drawSide(){
+  var m = memo(), tabs = $('sdTabs'); tabs.innerHTML = '';
+  MKINDS.forEach(function(k){
+    var b = document.createElement('button'); b.className = k === sdKind ? 'on' : '';
+    b.textContent = MNAME[k];
+    var n = m[k].filter(function(x){ return !x.placed; }).length;
+    if (n){ var c = document.createElement('span'); c.className = 'c'; c.textContent = n; b.appendChild(c); }
+    b.onclick = function(){ sdKind = k; drawSide(); };
+    tabs.appendChild(b);
+  });
+  $('sdIn').placeholder = {cause:'例：喫煙歴50年', now:'例：SpO2 89%（酸素2L）', core:'例：COPD急性増悪', str:'例：妻が毎日面会に来る', risk:'例：低栄養のおそれ', prob:'例：痰を出しにくく息苦しい', ask:'例：在宅酸素の使い方を知っているか？'}[sdKind];
+  var ul = $('sdList'); ul.innerHTML = '';
+  if (!m[sdKind].length){ var e = document.createElement('li'); e.className = 'empty'; e.textContent = 'まだありません'; ul.appendChild(e); }
+  m[sdKind].forEach(function(it, i){
+    var li = document.createElement('li'); li.className = it.placed ? 'done' : '';
+    var t = document.createElement('span'); t.className = 't'; t.textContent = it.t; li.appendChild(t);
+    var p = document.createElement('button'); p.textContent = it.placed ? '置いた' : '図に置く';
+    p.onclick = function(){ placeMemo(sdKind, i); };
+    var r = document.createElement('button'); r.className = 'rm'; r.setAttribute('aria-label', '消す'); r.textContent = '×';
+    r.onclick = function(){ snap(); m[sdKind].splice(i, 1); save(); drawSide(); };
+    li.appendChild(p); li.appendChild(r); ul.appendChild(li);
+  });
+  $('sdPlaceAll').disabled = !m[sdKind].some(function(x){ return !x.placed; });
+  // 病態
+  var sel = $('sdDis');
+  if (!sel.options.length){
+    var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '病態をえらぶ'; sel.appendChild(o0);
+    Object.keys(KYOZAI).forEach(function(d){ var o = document.createElement('option'); o.value = d; o.textContent = d; sel.appendChild(o); });
+  }
+  sel.value = doc.disease || '';
+  drawKyozai();
+}
+function placeMemo(k, i, quiet){
+  var it = memo()[k][i]; if (!it) return null;
+  if (!quiet) snap();
+  var text = (k === 'prob' && !/^#/.test(it.t)) ? '#' + (doc.nodes.filter(function(n){ return n.kind === 'prob'; }).length + 1) + ' ' + it.t : it.t;
+  var p = freeSpot(k);
+  var n = {id:uid('n'), x:p.x, y:p.y, kind:k, text:text, tag:''};
+  doc.nodes.push(n); it.placed = true;
+  if (!quiet){ sel = {type:'node', id:n.id}; save(); render(); drawSide(); reveal(n.id); toast('図に置きました'); }
+  return n;
+}
+function addMemo(k, t){
+  var m = memo(); t = String(t).trim(); if (!t) return false;
+  if (m[k].some(function(x){ return x.t === t; })) return false;
+  m[k].push({t:t, placed:false}); return true;
+}
+$('sdAddBtn').onclick = function(){
+  var v = $('sdIn').value; if (!v.trim()) { $('sdIn').focus(); return; }
+  snap(); if (!addMemo(sdKind, v)) toast('もう入っています');
+  $('sdIn').value = ''; save(); drawSide(); $('sdIn').focus();
+};
+$('sdIn').addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); $('sdAddBtn').onclick(); } });
+$('sdPlaceAll').onclick = function(){
+  var m = memo(), cnt = 0; snap();
+  m[sdKind].forEach(function(it, i){ if (!it.placed){ placeMemo(sdKind, i, true); cnt++; } });
+  sel = null; save(); render(); drawSide(); toast(cnt + '個 図に置きました');
+};
+$('sdClose').onclick = function(){ sideOpen(false); };
+$('btnSide').onclick = function(){ sideOpen(!document.body.classList.contains('side-open')); };
+
+// AI：送るのは書いた文章だけ。中継は保存しない。
+function callAI(text){
+  return fetch(AI_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:text})})
+    .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+}
+var aiBusy = false;
+$('sdAI').onclick = function(){
+  var text = $('sdText').value.trim(), st = $('sdSt');
+  if (text.length < 10){ st.className = 'sd-st err'; st.textContent = 'もう少しくわしく書いてください。'; return; }
+  if (aiBusy) return;
+  aiBusy = true; $('sdAI').disabled = true; st.className = 'sd-st'; st.textContent = 'AIが整理しています…（10〜20秒）';
+  var timer = setTimeout(function(){ st.textContent = 'もう少しかかっています…'; }, 15000);
+  Promise.race([ (window.__kzCallAI || callAI)(text), new Promise(function(_, ng){ setTimeout(function(){ ng(new Error('timeout')); }, 45000); }) ])
+    .then(function(j){
+      if (!j || j.error) throw new Error(j && j.error || 'empty');
+      snap();
+      var cnt = 0;
+      if (j.core && addMemo('core', j.core)) cnt++;
+      ['cause','now','str','risk','prob','ask'].forEach(function(k){ (j[k] || []).forEach(function(t){ if (addMemo(k, t)) cnt++; }); });
+      if (j.disease && KYOZAI[j.disease] && !doc.disease) doc.disease = j.disease;
+      save(); sdKind = memo().now.some(function(x){ return !x.placed; }) ? 'now' : sdKind; drawSide();
+      st.className = 'sd-st'; st.textContent = cnt ? cnt + '個に分けて、上の書き出しに入れました。AIの分け方は下書きです。自分で確かめて「図に置く」。' : '新しく分けられるものはありませんでした。';
+      try { gtag('event', 'kanrenzu_ai', {items: cnt}); } catch(e){}
+    })
+    .catch(function(){ st.className = 'sd-st err'; st.textContent = 'うまく整理できませんでした。少し時間をおいて、もう一度押してください。'; })
+    .then(function(){ clearTimeout(timer); aiBusy = false; $('sdAI').disabled = false; });
+};
+
+// 病態の教材（図書館の事前学習のさくいんから・ファイルごとにまとめる）
+$('sdDis').onchange = function(){ snap(); doc.disease = this.value; save(); drawKyozai(); if (doc.disease) try { gtag('event', 'kanrenzu_disease', {disease: doc.disease}); } catch(e){} };
+function drawKyozai(){
+  var ul = $('sdKz'), more = $('sdKzMore'); ul.innerHTML = ''; more.innerHTML = '';
+  var d = doc.disease; if (!d || !KYOZAI[d]) return;
+  var by = {}, order = [];
+  KYOZAI[d].forEach(function(x){ var key = x[1]; if (!by[key]){ by[key] = {subj:x[0], file:x[1], secs:[]}; order.push(key); } if (x[2]) by[key].secs.push(x[2] + (x[3] ? '（' + x[3] + 'ページ）' : '')); });
+  order.forEach(function(k){
+    var g = by[k], li = document.createElement('li');
+    var f = document.createElement('div'); f.className = 'f'; f.textContent = g.file.replace(/^[^_]+_/, ''); li.appendChild(f);
+    var s = document.createElement('div'); s.className = 's'; s.textContent = g.subj + (g.secs.length ? '　/　' + g.secs.slice(0, 3).join('・') : ''); li.appendChild(s);
+    ul.appendChild(li);
+  });
+  var a = document.createElement('a'); a.className = 'sd-btn sd-lib'; a.href = LIB_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'オンライン図書館で開く';
+  var n = document.createElement('p'); n.className = 'note'; n.style.marginTop = '8px'; n.textContent = '図書館は NursePath+ の会員向けです。合言葉で入って「疾患・テーマで探す」で「' + d + '」と探すと、上の教材が開けます。';
+  more.appendChild(a); more.appendChild(n);
+}
+if (!AI_ON) $('sdAISec').style.display = 'none';
+try { if (localStorage.getItem(KEY + '_side') === '1' || (localStorage.getItem(KEY + '_side') === null && window.innerWidth >= 900)) document.body.classList.add('side-open'); } catch(e){}
+
+window.drawSideHook = drawSide;
 // ---- はじめ ----
 $('btnUndo').disabled = true;
 render();
 var vw = $('viewport').clientWidth;
 if (vw >= 900) fit(); else setScale(0.72);
 $('viewport').scrollTo(0, 0);
-window.__kz = {get doc(){ return doc; }, exportPNG: exportPNG, setScale: setScale};
+window.__kz = {get doc(){ return doc; }, exportPNG: exportPNG, setScale: setScale, fit: fit};
 })();
 </script>
 </body>
