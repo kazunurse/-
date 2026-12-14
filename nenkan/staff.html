@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>参加人数（チーム用）｜Nurse Path+</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="brand">Nurse Path+　チーム用</p>
+  <h1>参加人数</h1>
+  <p class="lead" id="now"></p>
+</header>
+<p class="note" id="demo" hidden>見本です。人数はためしの数字です。</p>
+<section id="login" hidden>
+  <p class="meta">合言葉を入れてください。</p>
+  <input id="key" type="password" autocomplete="off">
+  <button class="plain" id="go" type="button">見る</button>
+</section>
+<p class="msg" id="status"></p>
+<main id="main"></main>
+<footer><p>人数は、ボタンを押した人の数です。押していない人は入りません。</p></footer>
+</div>
+<script src="yotei.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  var API = window.NENKAN_API, el = NK.el, today = NK.today();
+  var events = NK.events().filter(function (e) { return e.attend; });
+  var main = document.getElementById('main'), status = document.getElementById('status'), login = document.getElementById('login');
+  var fromLink = new URLSearchParams(location.hash.slice(1)).get('k');
+  if (fromLink) { localStorage.setItem('nenkan-key', fromLink); history.replaceState(null, '', location.pathname + location.search); }
+  var t = NK.parts(today);
+  document.getElementById('now').textContent = '今日は ' + t.m + '月' + t.d + '日（' + t.w + '）';
+
+  function card(e, c, showDate) {
+    var ev = el('div', 'ev'), p = NK.parts(e.date);
+    if (showDate) ev.appendChild(el('p', 'meta', p.m + '月' + p.d + '日（' + p.w + '）'));
+    ev.appendChild(el('p', 'title', e.title));
+    ev.appendChild(el('p', 'meta', NK.meta(e)));
+    var row = el('div', 'counts');
+    [['yes', '参加'], ['no', '不参加']].forEach(function (x) {
+      var s = el('span', x[0], x[1]); s.appendChild(el('b', '', c[x[0]] || 0)); s.appendChild(document.createTextNode('人')); row.appendChild(s);
+    });
+    ev.appendChild(row);
+    return ev;
+  }
+  function section(title, list, counts, showDate, empty) {
+    main.appendChild(el('h2', '', title));
+    var box = el('div', 'box');
+    list.forEach(function (e) { box.appendChild(card(e, counts[e.id] || {}, showDate)); });
+    if (!list.length) { var ev = el('div', 'ev'); ev.appendChild(el('p', 'meta', empty)); box.appendChild(ev); }
+    main.appendChild(box);
+  }
+  function draw(counts) {
+    main.textContent = '';
+    section('今日', events.filter(function (e) { return e.date === today; }), counts, false, '今日の予定はありません');
+    section('これから', events.filter(function (e) { return e.date > today; }).slice(0, 6), counts, true, 'これからの予定はありません');
+    var b = el('button', 'plain', '最新の人数にする'); b.type = 'button'; b.onclick = load; main.appendChild(b);
+  }
+  function load() {
+    if (!API) {
+      document.getElementById('demo').hidden = false;
+      var sample = {};
+      events.forEach(function (e, i) { sample[e.id] = i === 0 ? { yes: 12, no: 3 } : { yes: 0, no: 0 }; });
+      return draw(sample);
+    }
+    var key = localStorage.getItem('nenkan-key');
+    if (!key) { login.hidden = false; return; }
+    status.className = 'msg'; status.textContent = '読み込んでいます…';
+    fetch(API + '?k=' + encodeURIComponent(key))
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) { localStorage.removeItem('nenkan-key'); login.hidden = false; main.textContent = ''; status.className = 'msg err'; status.textContent = '合言葉が違います'; return; }
+        login.hidden = true; status.textContent = ''; draw(r.counts);
+      })
+      .catch(function () { status.className = 'msg err'; status.textContent = '読み込めませんでした。時間をおいてもう一度開いてください。'; });
+  }
+  document.getElementById('go').onclick = function () {
+    var v = document.getElementById('key').value.trim();
+    if (v) { localStorage.setItem('nenkan-key', v); load(); }
+  };
+  load();
+})();
+</script>
+</body>
+</html>

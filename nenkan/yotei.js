@@ -1,0 +1,33 @@
+// 年間スケジュールの予定。直すのはこのファイルだけです。
+// 予定を足す：events に1行足す（順番はばらばらでOK。自動で日付順に並びます）
+//   date 日にち / start・end 時間（無ければ消す）/ title 予定の名前 / who 担当 / place 場所
+//   attend: true なら「参加する・参加しない」ボタンが出ます
+// 同じ日に同じ名前を2つ入れるときは、片方に key: 'b' を足してください（人数が混ざらないように）
+// ※このファイルは公開されます。Zoomのリンク・パスコード・生徒の名前は書かないでください
+window.YOTEI = {
+  year: 2027,
+  updated: '2026-12-14',
+
+  // 月ごとのテーマと、日にちがまだ決まっていないもの（書いていない月は「未定」）
+  months: {
+    1: { theme: '精神看護・在宅看護・社会保障', pending: ['かず学長の勉強会（3回の予定）'] },
+    2: { theme: '災害看護・統合', pending: ['かず学長の勉強会（3回の予定）'] },
+  },
+
+  events: [
+    { date: '2027-01-03', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-02-07', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-02-14', title: '第116回 看護師国家試験', attend: false },
+    { date: '2027-03-07', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-03-24', start: '14:00', title: '国家試験の合格発表', who: '厚生労働省のホームページ', attend: false },
+    { date: '2027-04-04', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-05-02', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-06-06', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-07-04', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-08-01', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-09-05', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-10-03', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-11-07', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-12-05', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+  ],
+};

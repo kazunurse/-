@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2027年 年間スケジュール｜Nurse Path+</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="brand">Nurse Path+</p>
+  <h1>2027年<br>年間スケジュール</h1>
+  <p class="lead">決まった予定から順に更新します。</p>
+</header>
+<p class="note" id="demo" hidden>見本です。押しても人数に入りません。</p>
+<nav id="nav" aria-label="月を選ぶ"></nav>
+<main id="list"></main>
+<footer>
+  <p>Zoomの案内は公式LINEでお送りします。</p>
+  <p>「参加する・参加しない」は人数を数えるためのものです。名前は送られません。あとから何度でも変えられます。</p>
+  <p>予定は変わることがあります。<span id="updated"></span></p>
+</footer>
+</div>
+<script src="yotei.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  var API = window.NENKAN_API, el = NK.el, today = NK.today(), events = NK.events();
+  var store = JSON.parse(localStorage.getItem('nenkan-answers') || '{}');
+  var device = localStorage.getItem('nenkan-device');
+  if (!device) {
+    device = Array.from(crypto.getRandomValues(new Uint8Array(12)), function (b) { return NK.pad(b.toString(16)); }).join('');
+    localStorage.setItem('nenkan-device', device);
+  }
+  document.getElementById('demo').hidden = !!API;
+  var u = NK.parts(window.YOTEI.updated);
+  document.getElementById('updated').textContent = '（' + u.m + '月' + u.d + '日更新）';
+
+  function buttons(e) {
+    var wrap = el('div'), box = el('div', 'btns'), msg = el('p', 'msg');
+    var list = [['yes', '参加する'], ['no', '参加しない']].map(function (c) {
+      var b = el('button', '', c[1]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', store[e.id] === c[0]);
+      b.onclick = function () { send(c[0]); };
+      box.appendChild(b);
+      return [c[0], b];
+    });
+    function paint() { list.forEach(function (x) { x[1].setAttribute('aria-pressed', store[e.id] === x[0]); }); }
+    function lock(v) { list.forEach(function (x) { x[1].disabled = v; }); }
+    function done() {
+      msg.className = 'msg';
+      msg.textContent = store[e.id] === 'yes' ? '「参加する」で受け付けました' : '「参加しない」で受け付けました';
+    }
+    function send(answer) {
+      var save = function () {
+        store[e.id] = answer;
+        localStorage.setItem('nenkan-answers', JSON.stringify(store));
+        paint(); done();
+      };
+      if (!API) return save();
+      lock(true); msg.className = 'msg'; msg.textContent = '送っています…';
+      fetch(API, { method: 'POST', body: JSON.stringify({ id: e.id, device: device, answer: answer }) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) { if (!r.ok) throw new Error(); save(); })
+        .catch(function () { msg.className = 'msg err'; msg.textContent = '送れませんでした。もう一度押してください。'; })
+        .then(function () { lock(false); });
+    }
+    wrap.appendChild(box); wrap.appendChild(msg);
+    return wrap;
+  }
+
+  function item(e) {
+    var past = e.date < today, ev = el('div', 'ev' + (past ? ' past' : ''));
+    var row = el('div', 'row'), day = el('div', 'day'), body = el('div', 'body'), p = NK.parts(e.date);
+    day.appendChild(el('b', '', p.d)); day.appendChild(el('span', '', p.w + '曜'));
+    body.appendChild(el('p', 'title', e.title));
+    var meta = NK.meta(e); if (meta) body.appendChild(el('p', 'meta', meta));
+    row.appendChild(day); row.appendChild(body); ev.appendChild(row);
+    if (e.attend && !past) ev.appendChild(buttons(e));
+    return ev;
+  }
+
+  function pendingItem(title) {
+    var ev = el('div', 'ev'), row = el('div', 'row'), day = el('div', 'day'), body = el('div', 'body');
+    day.appendChild(el('span', 'tbd', '未定'));
+    body.appendChild(el('p', 'title', title));
+    body.appendChild(el('p', 'meta', '日にちが決まったらお知らせします'));
+    row.appendChild(day); row.appendChild(body); ev.appendChild(row);
+    return ev;
+  }
+
+  var nav = document.getElementById('nav'), list = document.getElementById('list');
+  for (var m = 1; m <= 12; m++) {
+    var a = el('a', '', m + '月'); a.href = '#m' + m; nav.appendChild(a);
+    var info = window.YOTEI.months[m] || {};
+    var h = el('h2', '', m + '月'); h.id = 'm' + m; list.appendChild(h);
+    list.appendChild(el('p', 'theme', info.theme ? '勉強会のテーマ：' + info.theme : '勉強会のテーマ：未定'));
+    var box = el('div', 'box');
+    events.filter(function (e) { return e.date.indexOf(window.YOTEI.year + '-' + NK.pad(m)) === 0; })
+      .forEach(function (e) { box.appendChild(item(e)); });
+    (info.pending || ['そのほかの勉強会・イベント']).forEach(function (t) { box.appendChild(pendingItem(t)); });
+    list.appendChild(box);
+  }
+  // 今の月から開く
+  if (!location.hash && today.indexOf(window.YOTEI.year + '-') === 0 && today.slice(5, 7) !== '01') {
+    document.getElementById('m' + Number(today.slice(5, 7))).scrollIntoView({ behavior: 'auto' });
+  }
+})();
+</script>
+</body>
+</html>
