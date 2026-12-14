@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務委託契約書の電子署名</title>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<style>
+  :root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--sub:#6e6e73;--accent:#0071e3;--line:#d2d2d7;--err:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8;word-break:auto-phrase;overflow-wrap:anywhere}
+  .wrap{max-width:640px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:0;border-radius:14px;padding:20px;margin-bottom:16px}
+  h1{font-size:20px;text-align:center;margin:0 0 4px;}
+  .to{text-align:right;color:var(--sub);font-size:14px}
+  h2{font-size:15px;margin:16px 0 2px}
+  ul,ol{margin:0;padding-left:1.2em;font-size:14px}
+  .outro{font-size:14px;margin-top:14px}
+  label{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}
+  input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:16px}
+  #pad{width:100%;height:180px;border:2px dashed var(--line);border-radius:8px;background:#fff;touch-action:none;display:block}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--sub)}
+  button{font-family:inherit;cursor:pointer}
+  .ghost{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px;color:var(--ink)}
+  .agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px}
+  .agree input{width:22px;height:22px;margin-top:3px;flex:none}
+  #go{width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:700}
+  #go:disabled{opacity:.4;cursor:not-allowed}
+  .msg{text-align:center;padding:32px 8px}
+  .err{color:var(--err);font-size:14px;margin-top:10px;min-height:1.4em}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbzF4QqsVkf5aICuhbgv3R9OFBXL_5I0my0J7gnUG56NlzLPA7oSP5Rvu7WZncKqXyJOAQ/exec';
+const TOKEN = new URLSearchParams(location.search).get('t') || '';
+let D = {state:'loading', token:TOKEN};
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function msg(title, sub){ app.innerHTML = '<div class="card msg"><h2 style="font-size:18px">'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'; }
+
+msg('読み込み中…', '少しお待ちください。');
+fetch(API + '?action=info&t=' + encodeURIComponent(TOKEN))
+  .then(r => r.json())
+  .then(j => {
+    D = j;
+    if (D.state === 'invalid') msg('このリンクは無効です', 'お手数ですが、かずまでご連絡ください。');
+    else if (D.state === 'done') msg('署名済みです', 'この契約書はすでに署名が完了しています。');
+    else render();
+  })
+  .catch(() => msg('読み込めませんでした', '通信状況をご確認のうえ、ページを再読み込みしてください。'));
+
+function render(){
+  const p = D.pledge;
+  let h = '<div class="card"><h1>'+esc(p.title)+'</h1><div class="to">'+esc(p.to)+'</div><div class="to">'+esc(p.member)+' 様の担当：'+esc(p.planLabel)+'</div><p style="font-size:14px">'+esc(p.intro)+'</p>';
+  p.items.forEach(it => { const t = it.b.length > 1 ? (it.list || 'ol') : 'ul'; h += '<h2>'+esc(it.h)+'</h2><'+t+'>'+it.b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</'+t+'>'; });
+  h += '<p class="outro">'+esc(p.outro)+'</p></div>';
+  h += '<div class="card"><label for="name">氏名</label><input type="text" id="name" autocomplete="name" maxlength="50">'
+     + '<label for="addr">住所</label><input type="text" id="addr" autocomplete="street-address" maxlength="200">'
+     + '<label>手書きサイン（指またはマウスでお書きください）</label><canvas id="pad"></canvas>'
+     + '<div class="row"><span id="hint">ここにサインしてください</span><button class="ghost" id="clear" type="button">書き直す</button></div>'
+     + '<label class="agree"><input type="checkbox" id="agree"><span>上記の内容をすべて読み、理解したうえで同意します。</span></label>'
+     + '<button id="go" disabled>署名して送信する</button><div class="err" id="err"></div></div>';
+  app.innerHTML = h;
+  setup();
+}
+
+function setup(){
+  const c = document.getElementById('pad'), ctx = c.getContext('2d');
+  const r = Math.max(window.devicePixelRatio || 1, 1);
+  const rect = c.getBoundingClientRect();
+  c.width = rect.width * r; c.height = rect.height * r; ctx.scale(r, r);
+  ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+  let drawing = false, drawn = false, last = null;
+  const pos = e => { const b = c.getBoundingClientRect(); return {x: e.clientX - b.left, y: e.clientY - b.top}; };
+  c.addEventListener('pointerdown', e => { drawing = true; last = pos(e); c.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(last.x+.1, last.y+.1); ctx.stroke(); drawn = true; check(); });
+  c.addEventListener('pointermove', e => { if(!drawing) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; });
+  ['pointerup','pointercancel'].forEach(t => c.addEventListener(t, () => { drawing = false; }));
+  document.getElementById('clear').onclick = () => { ctx.clearRect(0,0,c.width,c.height); drawn = false; check(); };
+  const name = document.getElementById('name'), addr = document.getElementById('addr'), agree = document.getElementById('agree'), go = document.getElementById('go'), err = document.getElementById('err');
+  function check(){ go.disabled = !(name.value.trim() && addr.value.trim() && drawn && agree.checked); }
+  [name, addr, agree].forEach(el => el.addEventListener('input', check));
+  let cw = c.clientWidth;
+  window.addEventListener('resize', () => { if (c.clientWidth && c.clientWidth !== cw) { cw = c.clientWidth; const rc = c.getBoundingClientRect(); c.width = rc.width*r; c.height = rc.height*r; ctx.setTransform(r,0,0,r,0,0); ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; drawn = false; check(); } });
+  go.onclick = () => {
+    go.disabled = true; go.textContent = '送信中…'; err.textContent = '';
+    // 透明背景のままだとPDFで黒塗りになるため白背景に合成
+    const o = document.createElement('canvas'); o.width = c.width; o.height = c.height;
+    const oc = o.getContext('2d'); oc.fillStyle = '#fff'; oc.fillRect(0,0,o.width,o.height); oc.drawImage(c,0,0);
+    fetch(API, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({action: 'sign', token: D.token, name: name.value, address: addr.value, agree: agree.checked, signature: o.toDataURL('image/png'), ua: navigator.userAgent})
+    })
+      .then(r => r.json())
+      .then(j => {
+        if (j && j.ok) msg('署名が完了しました', 'ご協力ありがとうございました。このページは閉じて大丈夫です。');
+        else { err.textContent = (j && j.error) || '送信に失敗しました。'; go.textContent = '署名して送信する'; check(); }
+      })
+      .catch(() => { err.textContent = '通信に失敗しました。もう一度お試しください。'; go.textContent = '署名して送信する'; check(); });
+  };
+}
+</script>
+</body>
+</html>
