@@ -100,3 +100,21 @@ footer p+p{margin-top:8px}
 
 .msg.err{color:#b3261e}
 .btns button:disabled{opacity:.5}
+
+.ev.big{padding-right:132px;min-height:0}
+.ev.big .bi{width:104px;height:auto;right:14px;bottom:auto;top:50%;transform:translateY(-50%);opacity:.95}
+
+.ev.big{padding-right:100px}
+.ev.big .bi{width:80px;right:12px}
+.ev.big .title{font-size:18px;word-break:auto-phrase;text-wrap:balance}
+
+.notice{font-size:14px;color:var(--ink);font-weight:600;margin-top:10px;line-height:1.5}
+.hero>div{padding-right:6px}
+
+.hero{display:block;padding:30px 20px 26px;margin-bottom:16px}
+.hero>div{padding:0}
+.hero .logo{display:block;width:132px;height:auto;margin-bottom:18px}
+.hero h1{font-size:30px;letter-spacing:-.01em}
+.hero .today{margin-top:10px}
+.hero .notice{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sec{margin-top:36px}

@@ -76,8 +76,7 @@
   if (nx) {
     var s = $('next'), card = el('div', 'card next'), p = NK.parts(nx.date);
     s.hidden = false;
-    var sh = el('div', 'shead'), si = el('img'); si.src = 'ill_ecg.png'; si.alt = '';
-    sh.appendChild(el('h2', 'sec', '次の予定')); sh.appendChild(si); s.appendChild(sh);
+    s.appendChild(el('h2', 'sec', '次の予定'));
     var row = el('div', 'nrow'), d = el('div', 'ndate'), b = el('div', 'body');
     d.appendChild(el('span', '', p.m + '月')); d.appendChild(el('b', '', p.d)); d.appendChild(el('span', '', p.w + '曜'));
     b.appendChild(el('p', 'until', until(nx.date)));
@@ -132,7 +131,7 @@
       d.appendChild(el('b', '', p.d)); d.appendChild(el('span', '', p.w + '曜'));
       var ev = row_(kind(e) + (past ? ' past' : ''), d, e.title, NK.meta(e));
       if (!e.attend && !past) ev.querySelector('.body').appendChild(el('p', 'until', until(e.date)));
-      if (!e.attend) { var bi = el('img', 'bi'); bi.src = /合格発表/.test(e.title) ? 'ill_pass.png' : 'ill_exam.png'; bi.alt = ''; ev.appendChild(bi); }
+      if (!e.attend) { var bi = el('img', 'bi'); bi.src = 'logo.png'; bi.alt = 'Nurse Path+'; ev.appendChild(bi); }
       if (e.attend && !past) ev.appendChild(buttons(e));
       box.appendChild(ev);
     });
