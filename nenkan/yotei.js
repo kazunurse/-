@@ -25,6 +25,8 @@ window.YOTEI = {
   },
 
   events: [
+    { date: '2026-12-29', start: '20:00', end: '22:00', title: '冬季講習｜国試 全範囲総復習', who: 'かず学長', place: 'Zoom', attend: true },
+    { date: '2026-12-31', start: '21:00', end: '22:00', title: 'ナース祭り', place: 'Zoom', attend: true },
     { date: '2027-01-03', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
     { date: '2027-02-07', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
     { date: '2027-02-14', title: '第116回 看護師国家試験', attend: false },
