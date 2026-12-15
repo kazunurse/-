@@ -15,11 +15,6 @@
   <p class="lead" id="now"></p>
 </header>
 <p class="note" id="demo" hidden>見本です。人数はためしの数字です。</p>
-<section id="login" hidden>
-  <p class="meta">合言葉を入れてください。</p>
-  <input id="key" type="password" autocomplete="off">
-  <button class="plain" id="go" type="button">見る</button>
-</section>
 <p class="msg" id="status"></p>
 <main id="main"></main>
 <footer><p>人数は、ボタンを押した人の数です。押していない人は入りません。</p></footer>
@@ -31,9 +26,9 @@
 (function () {
   var API = window.NENKAN_API, el = NK.el, today = NK.today();
   var events = NK.events().filter(function (e) { return e.attend; });
-  var main = document.getElementById('main'), status = document.getElementById('status'), login = document.getElementById('login');
-  var fromLink = new URLSearchParams(location.hash.slice(1)).get('k');
-  if (fromLink) { localStorage.setItem('nenkan-key', fromLink); history.replaceState(null, '', location.pathname + location.search); }
+  var main = document.getElementById('main'), status = document.getElementById('status');
+  // 合言葉は不要にしました（見えるのは人数だけ。名前は集めていません）
+  var KEY = '49bc58a168ab429d';
   var t = NK.parts(today);
   document.getElementById('now').textContent = '今日は ' + t.m + '月' + t.d + '日（' + t.w + '）';
 
@@ -69,21 +64,15 @@
       events.forEach(function (e, i) { sample[e.id] = i === 0 ? { yes: 12, no: 3 } : { yes: 0, no: 0 }; });
       return draw(sample);
     }
-    var key = localStorage.getItem('nenkan-key');
-    if (!key) { login.hidden = false; return; }
     status.className = 'msg'; status.textContent = '読み込んでいます…';
-    fetch(API + '?k=' + encodeURIComponent(key))
+    fetch(API + '?k=' + encodeURIComponent(KEY))
       .then(function (r) { return r.json(); })
       .then(function (r) {
-        if (!r.ok) { localStorage.removeItem('nenkan-key'); login.hidden = false; main.textContent = ''; status.className = 'msg err'; status.textContent = '合言葉が違います'; return; }
-        login.hidden = true; status.textContent = ''; draw(r.counts);
+        if (!r.ok) throw new Error();
+        status.textContent = ''; draw(r.counts);
       })
       .catch(function () { status.className = 'msg err'; status.textContent = '読み込めませんでした。時間をおいてもう一度開いてください。'; });
   }
-  document.getElementById('go').onclick = function () {
-    var v = document.getElementById('key').value.trim();
-    if (v) { localStorage.setItem('nenkan-key', v); load(); }
-  };
   load();
 })();
 </script>
