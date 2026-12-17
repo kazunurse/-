@@ -137,7 +137,7 @@ body.side-open #side{display:flex}
 .sd-sec:first-child{border-top:0;padding-top:4px}
 .sd-sec h3{font-size:15px;margin:0 0 4px}
 .sd-sec .note{margin:0 0 10px}
-.sd-tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;margin-bottom:10px;scrollbar-width:none}
+.sd-tabs{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:2px;margin-bottom:10px;scrollbar-width:none}
 .sd-tabs::-webkit-scrollbar{display:none}
 .sd-tabs button{flex:none;padding:7px 11px;border-radius:16px;background:var(--bg);font-size:13px;white-space:nowrap}
 .sd-tabs button.on{background:var(--text);color:#fff}
@@ -169,6 +169,8 @@ body.side-open #side{display:flex}
 .sd-lib{display:block;text-align:center;margin-top:10px;text-decoration:none}
 .tools button.on{color:var(--text)}
 @media (max-width:420px){.act{padding:4px}.act button{padding:9px 7px;font-size:13.5px}.act .seg button{padding:6px 8px}.act .msg{padding:0 4px;font-size:13px}}
+#shEdit .row{position:sticky;bottom:0;background:#fff;padding:10px 0}
+.b-title{max-width:1150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){.sheet,.toast{transition:none}}
 </style>
 </head>
@@ -217,7 +219,7 @@ body.side-open #side{display:flex}
     <button id="mSample"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>見本を開く（架空の患者さん）</button>
     <button id="mNew" class="del"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>まっさらにして新しく作る</button>
   </div>
-  <p class="note" style="margin-top:14px">書いた内容はこの端末の中にだけ自動で残ります（送信はしません）。生徒さんや患者さんが特定できる名前は書かないでください。<br>試作 v0.2</p>
+  <p class="note" style="margin-top:14px">書いた内容はこの端末の中にだけ自動で残ります（送信はしません）。生徒さんや患者さんが特定できる名前は書かないでください。<br>試作 v0.3</p>
 </section>
 
 <!-- 使い方 -->
@@ -226,7 +228,7 @@ body.side-open #side{display:flex}
   <h2>使い方</h2>
   <p>1. 「箱を足す」で種類を選んで書きます。箱は指（マウス）で動かせます。</p>
   <p>2. 箱をタップ →「矢印をのばす」→ つなぐ先の箱をタップ。今起きていることは実線、これから起こりうることは点線にします。</p>
-  <p>矢印をタップすると真ん中に丸が出ます。丸を動かすと矢印が曲がります（ほかの箱をよけたいとき）。</p>
+  <p>矢印をタップすると真ん中に丸が出ます。丸を動かすと線の通り道が変わります（ほかの箱をよけたいとき）。「まっすぐに」で斜めの直線にもできます。</p>
   <p>3. できたら「画像で保存」。iPhone は出てきた画像を長押しして「写真に保存」。</p>
   <h3>書き方のコツ</h3>
   <p>上の段＝原因・背景（病気、生活、年齢など）。真ん中＝今の状態（症状・検査値・本人の言葉）と強み。下の段＝起こりうることと看護問題。</p>
@@ -360,6 +362,7 @@ function wrap(text, bold){
     var cur = '';
     // 英数字のつながり（SpO2・89% など）は1かたまりで折り返す
     (para.match(/[A-Za-z0-9.%\/+\-]+|[\s\S]/g) || []).forEach(function(tk){
+      if (!cur && tk.length > 1 && mctx.measureText(tk).width > max){ Array.from(tk).forEach(function(ch){ if (cur && mctx.measureText(cur + ch).width > max){ out.push(cur); cur = ch; } else cur += ch; }); return; }
       if (cur && mctx.measureText(cur + tk).width > max && NOBREAK.indexOf(tk) < 0){
         if (tk.length > 1 && mctx.measureText(tk).width > max){ Array.from(tk).forEach(function(ch){ if (cur && mctx.measureText(cur + ch).width > max){ out.push(cur); cur = ch; } else cur += ch; }); return; }
         out.push(cur); cur = tk.replace(/^\s+/, '');
@@ -379,35 +382,105 @@ function rects(){
   doc.nodes.forEach(function(n){ var L = layout(n); r[n.id] = {x1:n.x, y1:n.y, x2:n.x+L.w, y2:n.y+L.h, L:L}; });
   return r;
 }
-// kmap.py と同じつなぎ方：上下に離れていれば上下の辺、重なれば左右の辺
-function ends(A, B){
-  var acx=(A.x1+A.x2)/2, acy=(A.y1+A.y2)/2, bcx=(B.x1+B.x2)/2, bcy=(B.y1+B.y2)/2;
-  if (A.y2 < B.y1 || B.y2 < A.y1){
-    var down = A.y2 < B.y1;
-    return [acx+(bcx-acx)*0.15, down?A.y2:A.y1, bcx-(bcx-acx)*0.15, down?B.y1:B.y2];
+// 直角の矢印：縦と横だけ・角は少し丸く・ほかの箱はなるべくよける
+// e.bx/e.by＝丸で動かした「通り道」（2つの箱の中心の真ん中からのずれ）。e.straight＝まっすぐ
+function hits(pts, R, e){
+  var n = 0;
+  for (var id in R){
+    if (id === e.from || id === e.to) continue;
+    var r = R[id];
+    for (var i=1;i<pts.length;i++){
+      var a = pts[i-1], b = pts[i];
+      if (Math.max(a[0],b[0]) > r.x1-5 && Math.min(a[0],b[0]) < r.x2+5 && Math.max(a[1],b[1]) > r.y1-5 && Math.min(a[1],b[1]) < r.y2+5) n++;
+    }
   }
-  return [bcx>acx?A.x2:A.x1, acy, bcx>acx?B.x1:B.x2, bcy];
+  return n;
 }
-
-// 曲げた矢印：e.bx/e.by＝2つの箱の中心の真ん中からのずれ（箱を動かしても形がくずれない）
-function rectEdge(R, px, py){
-  var cx = (R.x1+R.x2)/2, cy = (R.y1+R.y2)/2, dx = px-cx, dy = py-cy;
-  if (!dx && !dy) return [cx, R.y2];
-  var hw = (R.x2-R.x1)/2 + 3, hh = (R.y2-R.y1)/2 + 3;
+function plen(p){ var t = 0; for (var i=1;i<p.length;i++) t += Math.abs(p[i][0]-p[i-1][0]) + Math.abs(p[i][1]-p[i-1][1]); return t; }
+function tidy(p){
+  var o = [p[0]];
+  for (var i=1;i<p.length;i++){
+    var q = p[i], l = o[o.length-1];
+    if (Math.abs(q[0]-l[0]) < .5 && Math.abs(q[1]-l[1]) < .5) continue;
+    var k = o[o.length-2];
+    if (k && ((k[0]===l[0] && l[0]===q[0]) || (k[1]===l[1] && l[1]===q[1]))) o.pop();
+    o.push(q);
+  }
+  return o;
+}
+function rectEdge(r, px, py){
+  var cx = (r.x1+r.x2)/2, cy = (r.y1+r.y2)/2, dx = px-cx, dy = py-cy;
+  if (!dx && !dy) return [cx, r.y2];
+  var hw = (r.x2-r.x1)/2 + 3, hh = (r.y2-r.y1)/2 + 3;
   var t = Math.min(dx ? hw/Math.abs(dx) : Infinity, dy ? hh/Math.abs(dy) : Infinity);
   return [cx+dx*t, cy+dy*t];
 }
-function geo(e, A, B){
-  if (e.bx == null){ var p = ends(A, B); return {p0:[p[0],p[1]], p2:[p[2],p[3]], c:null, mid:[(p[0]+p[2])/2,(p[1]+p[3])/2]}; }
-  var mx = ((A.x1+A.x2)/2 + (B.x1+B.x2)/2)/2, my = ((A.y1+A.y2)/2 + (B.y1+B.y2)/2)/2;
-  var H = [mx+e.bx, my+e.by], p0 = rectEdge(A, H[0], H[1]), p2 = rectEdge(B, H[0], H[1]);
-  return {p0:p0, p2:p2, c:[2*H[0]-(p0[0]+p2[0])/2, 2*H[1]-(p0[1]+p2[1])/2], mid:H, m:[mx,my]};
+function geo(e, A, B, R){
+  var acx=(A.x1+A.x2)/2, acy=(A.y1+A.y2)/2, bcx=(B.x1+B.x2)/2, bcy=(B.y1+B.y2)/2;
+  var mx = (acx+bcx)/2, my = (acy+bcy)/2;
+  var down = B.y1 - A.y2 >= 30, up = A.y1 - B.y2 >= 30, vert = down || up;
+  var H = e.bx == null ? null : [mx+e.bx, my+e.by];
+  if (e.straight){
+    var q0 = rectEdge(A, bcx, bcy), q2 = rectEdge(B, acx, acy);
+    return {pts:[q0,q2], mid:[(q0[0]+q2[0])/2,(q0[1]+q2[1])/2], m:[mx,my]};
+  }
+  var best = null, mid = null, pts;
+  if (vert){
+    var sg = down ? 1 : -1, y0 = down ? A.y2 : A.y1, y1 = down ? B.y1 : B.y2;
+    var gap = Math.min(20, Math.abs(y1-y0)/2), ya = y0+sg*gap, yb = y1-sg*gap;
+    if (H){
+      pts = [[acx,y0],[acx,ya],[H[0],ya],[H[0],yb],[bcx,yb],[bcx,y1]];
+      mid = [H[0], (ya+yb)/2];
+    } else if (Math.abs(acx-bcx) < 8){
+      pts = [[bcx,y0],[bcx,y1]];
+    } else {
+      var fanIn = doc.edges.filter(function(x){ return x.to===e.to; }).length > doc.edges.filter(function(x){ return x.from===e.from; }).length;
+      var ys = fanIn ? [yb, ya, (y0+y1)/2] : [ya, yb, (y0+y1)/2];
+      var cand = ys.map(function(y){ return [[acx,y0],[acx,y],[bcx,y],[bcx,y1]]; });
+      if (R) for (var id in R){
+        [R[id].x1-10, R[id].x2+10].forEach(function(x){ cand.push([[acx,y0],[acx,ya],[x,ya],[x,yb],[bcx,yb],[bcx,y1]]); });
+      }
+      cand.forEach(function(p, i){
+        var sc = (R ? hits(tidy(p), R, e) : 0)*100000 + (i < 3 ? i : 1000 + plen(p));
+        if (!best || sc < best.sc) best = {p:p, sc:sc};
+      });
+      pts = best.p;
+    }
+  } else {
+    var right = bcx > acx, x0 = right ? A.x2 : A.x1, x1 = right ? B.x1 : B.x2, xm = (x0+x1)/2;
+    if (H){
+      pts = [[x0,acy],[xm,acy],[xm,H[1]],[bcx, H[1]]];
+      var p0 = rectEdge(A, H[0], H[1]), p2 = rectEdge(B, H[0], H[1]);
+      var top = H[1] < Math.min(A.y1,B.y1) || H[1] > Math.max(A.y2,B.y2);
+      if (top) pts = [[acx, H[1]<acy?A.y1:A.y2],[acx,H[1]],[bcx,H[1]],[bcx, H[1]<bcy?B.y1:B.y2]];
+      else pts = [p0,[H[0],p0[1]],[H[0],p2[1]],p2];
+      mid = [H[0], H[1]];
+    } else pts = [[x0,acy],[xm,acy],[xm,bcy],[x1,bcy]];
+  }
+  pts = tidy(pts);
+  if (!mid){
+    var k = 1, len = 0;
+    for (var i=1;i<pts.length;i++){ var l = plen([pts[i-1],pts[i]]); if (l > len){ len = l; k = i; } }
+    mid = [(pts[k-1][0]+pts[k][0])/2, (pts[k-1][1]+pts[k][1])/2];
+  }
+  return {pts:pts, mid:mid, m:[mx,my]};
 }
 function arrowParts(g){
-  var from = g.c || g.p0, dx = g.p2[0]-from[0], dy = g.p2[1]-from[1], len = Math.hypot(dx, dy);
+  var P = g.pts, n = P.length; if (n < 2) return null;
+  var end = P[n-1], from = P[n-2], dx = end[0]-from[0], dy = end[1]-from[1], len = Math.hypot(dx, dy);
   if (len < 1) return null;
-  var ux = dx/len, uy = dy/len, bx = g.p2[0]-ux*13, by = g.p2[1]-uy*13;
-  return {ux:ux, uy:uy, bx:bx, by:by, head:[[g.p2[0],g.p2[1]],[bx-uy*7,by+ux*7],[bx+uy*7,by-ux*7]]};
+  var ux = dx/len, uy = dy/len, t = Math.min(13, len), bx = end[0]-ux*t, by = end[1]-uy*t;
+  var Q = P.slice(0, n-1).concat([[bx,by]]), d = 'M'+Q[0][0]+' '+Q[0][1];
+  for (var i=1;i<Q.length-1;i++){
+    var a = Q[i-1], c = Q[i], b = Q[i+1];
+    var la = Math.hypot(c[0]-a[0], c[1]-a[1]), lb = Math.hypot(b[0]-c[0], b[1]-c[1]);
+    var r = Math.min(8, la/2, lb/2);
+    if (!(r > 0)){ d += 'L'+c[0]+' '+c[1]; continue; }
+    d += 'L'+(c[0]-(c[0]-a[0])/la*r)+' '+(c[1]-(c[1]-a[1])/la*r)+'Q'+c[0]+' '+c[1]+' '+(c[0]+(b[0]-c[0])/lb*r)+' '+(c[1]+(b[1]-c[1])/lb*r);
+  }
+  d += 'L'+bx+' '+by;
+  var tx = end[0]-ux*13, ty = end[1]-uy*13;
+  return {d:d, head:[end,[tx-uy*7,ty+ux*7],[tx+uy*7,ty-ux*7]]};
 }
 var bendEl = null, bendDrag = null;
 // ---- 描く ----
@@ -456,8 +529,8 @@ function renderEdges(R){
   var NS = 'http://www.w3.org/2000/svg', selE = null;
   doc.edges.forEach(function(e){
     var A = R[e.from], B = R[e.to]; if (!A || !B) return;
-    var g = geo(e, A, B), a = arrowParts(g); if (!a) return;
-    var d = g.c ? 'M'+g.p0[0]+' '+g.p0[1]+'Q'+g.c[0]+' '+g.c[1]+' '+a.bx+' '+a.by : 'M'+g.p0[0]+' '+g.p0[1]+'L'+a.bx+' '+a.by;
+    var g = geo(e, A, B, R), a = arrowParts(g); if (!a) return;
+    var d = a.d;
     var isSel = sel && sel.type==='edge' && sel.id===e.id; if (isSel) selE = {e:e, g:g};
     var gg = document.createElementNS(NS,'g'); gg.setAttribute('class', e.style + (isSel ? ' sel' : ''));
     var hit = document.createElementNS(NS,'path'); hit.setAttribute('class','hit'); hit.setAttribute('d', d);
@@ -484,9 +557,10 @@ function renderEdges(R){
       if (!bendDrag.moved){ bendDrag.moved = true; snap(); }
       var mx = ((A.x1+A.x2)/2 + (B.x1+B.x2)/2)/2, my = ((A.y1+A.y2)/2 + (B.y1+B.y2)/2)/2;
       var ox = x - mx, oy = y - my;
-      // まっすぐに近いときは まっすぐに戻す
-      var sx = (B.x1+B.x2)/2 - (A.x1+A.x2)/2, sy = (B.y1+B.y2)/2 - (A.y1+A.y2)/2, sl = Math.hypot(sx, sy) || 1;
-      if (Math.abs((ox*sy - oy*sx)/sl) < 10){ delete bendDrag.e.bx; delete bendDrag.e.by; }
+      delete bendDrag.e.straight;
+      // 自動の線の近くで はなすと 自動に戻る
+      var auto = geo({from:bendDrag.e.from, to:bendDrag.e.to}, A, B, R2).mid;
+      if (Math.hypot(x-auto[0], y-auto[1]) < 12){ delete bendDrag.e.bx; delete bendDrag.e.by; }
       else { bendDrag.e.bx = Math.round(ox); bendDrag.e.by = Math.round(oy); }
       renderEdges(R2);
     });
@@ -494,7 +568,7 @@ function renderEdges(R){
     bendEl.addEventListener('pointerup', endB); bendEl.addEventListener('pointercancel', endB);
     board.appendChild(bendEl);
   }
-  if (selE && !connect){ bendEl.style.display = 'block'; bendEl.style.left = selE.g.mid[0] + 'px'; bendEl.style.top = selE.g.mid[1] + 'px'; }
+  if (selE && !connect){ bendEl.style.display = 'block'; bendEl.style.left = (selE.g.mid[0] + (plen(selE.g.pts) < 70 ? 26 : 0)) + 'px'; bendEl.style.top = selE.g.mid[1] + 'px'; }
   else bendEl.style.display = 'none';
 }
 
@@ -572,7 +646,7 @@ function renderAct(){
     b('書きかえる', function(){ openEdit(n.id); });
     b('矢印をのばす', function(){ connect = {from:n.id, style:(n.kind==='risk' ? 'dash' : 'solid')}; sel = null; render(); });
     b('複製', function(){
-      snap(); var c = JSON.parse(JSON.stringify(n)); c.id = uid('n'); c.x = Math.min(W-NW-8, n.x+24); c.y = n.y+24;
+      snap(); var c = JSON.parse(JSON.stringify(n)); c.id = uid('n'); c.x = Math.min(W-NW-8, n.x+24); c.y = n.y+24; clampY(c);
       doc.nodes.push(c); sel = {type:'node', id:c.id}; save(); render();
     });
     b('削除', function(){ delSel(); }, 'del');
@@ -586,7 +660,8 @@ function renderAct(){
     });
     a.appendChild(sg2);
     b('向きを反対に', function(){ snap(); var t = e.from; e.from = e.to; e.to = t; if (e.bx != null){ e.bx = -e.bx; e.by = -e.by; } save(); render(); });
-    if (e.bx != null) b('まっすぐに', function(){ snap(); delete e.bx; delete e.by; save(); render(); });
+    b(e.straight ? '直角に' : 'まっすぐに', function(){ snap(); if (e.straight) delete e.straight; else e.straight = true; delete e.bx; delete e.by; save(); render(); });
+    if (e.bx != null) b('自動の線に', function(){ snap(); delete e.bx; delete e.by; save(); render(); });
     b('削除', function(){ delSel(); }, 'del');
   }
 }
@@ -648,18 +723,25 @@ $('edOk').onclick = function(){
   var text = $('edText').value.trim();
   if (!text){ toast('書く内容を入れてください'); $('edText').focus(); return; }
   snap();
+  if (edit.kind === 'prob' && !/^[#＃]/.test(text)){
+    var cur = edit.id && /^#(\d+)/.exec(nodeById(edit.id).text);
+    text = '#' + (cur ? cur[1] : nextProb()) + ' ' + text;
+  }
   if (edit.id){
-    var n = nodeById(edit.id); n.text = text; n.kind = edit.kind; n.tag = edit.tag;
+    var n = nodeById(edit.id); if (!n){ closeSheets(); return; } n.text = text; n.kind = edit.kind; n.tag = edit.tag;
     if (n.x > W - NW - 8) n.x = W - NW - 8;
+    clampY(n);
   } else {
     var p = freeSpot(edit.kind);
     var nn = {id:uid('n'), x:p.x, y:p.y, kind:edit.kind, text:text, tag:edit.tag};
-    doc.nodes.push(nn); sel = {type:'node', id:nn.id};
+    clampY(nn); doc.nodes.push(nn); sel = {type:'node', id:nn.id};
   }
   save(); closeSheets(); render();
   if (!edit.id) reveal(sel.id);
 };
 $('edCancel').onclick = closeSheets;
+function nextProb(){ return doc.nodes.reduce(function(m, n){ var x = n.kind === 'prob' && /^#(\d+)/.exec(n.text); return x ? Math.max(m, +x[1]) : m; }, 0) + 1; }
+function clampY(n){ n.y = Math.max(76, Math.min(LEG_Y - layout(n).h - 12, n.y)); }
 function freeSpot(kind){
   // 見えている場所の近くで、ほかの箱と重ならない所をさがす
   var b = BANDS[KINDS[kind].band], vp = $('viewport'), R = rects();
@@ -674,7 +756,9 @@ function freeSpot(kind){
       if (d < bd){ bd = d; best = {x:x, y:y}; }
     }
   }
-  return best || {x:Math.round(cx), y:b.y + 30};
+  if (best) return best;
+  var k = doc.nodes.length % 8;
+  return {x:Math.min(W - NW - 8, Math.round(cx) + k*22), y:b.y + 30 + k*16};
 }
 function reveal(id){
   var n = nodeById(id), vp = $('viewport'); if (!n) return;
@@ -713,7 +797,9 @@ $('btnUndo').onclick = function(){
 };
 
 // ---- タイトル ----
-$('title').addEventListener('input', function(){ doc.title = this.value; var t = board.querySelector('.b-title'); if (t) t.textContent = doc.title || '関連図'; save(); });
+var titleSnapped = false;
+$('title').addEventListener('focus', function(){ titleSnapped = false; });
+$('title').addEventListener('input', function(){ if (!titleSnapped){ snap(); titleSnapped = true; } doc.title = this.value; var t = board.querySelector('.b-title'); if (t) t.textContent = doc.title || '関連図'; save(); });
 
 // ---- メニュー ----
 $('btnMenu').onclick = function(){ openSheet('shMenu'); };
@@ -733,10 +819,12 @@ $('btnAdd').onclick = function(){ connect = null; openEdit(null); };
 // ---- 画像で保存（kmap.py と同じ描き方を canvas で） ----
 function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
 function exportPNG(){
-  var S = 2, cv = document.createElement('canvas'); cv.width = W*S; cv.height = H*S;
+  var right = 900; var RR = rects(); for (var id in RR) right = Math.max(right, RR[id].x2 + 32);
+  var CW = Math.min(W, Math.ceil(right));
+  var S = 2, cv = document.createElement('canvas'); cv.width = CW*S; cv.height = H*S;
   var c = cv.getContext('2d'); c.scale(S, S);
   c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
-  c.fillStyle = '#1d1d1f'; c.font = '600 26px ' + FONT; c.textBaseline = 'top'; c.fillText(doc.title || '関連図', 24, 26);
+  c.fillStyle = '#1d1d1f'; c.font = '600 26px ' + FONT; c.textBaseline = 'top'; c.fillText(doc.title || '関連図', 24, 26, CW - 48);
   BANDS.forEach(function(b, i){
     if (i !== 1){ c.fillStyle = '#f7f7f9'; c.fillRect(0, b.y, W, b.h); }
     c.fillStyle = '#6e6e73'; c.font = '400 14px ' + FONT; c.textBaseline = 'middle'; c.textAlign = 'center';
@@ -747,12 +835,10 @@ function exportPNG(){
   var R = rects();
   doc.edges.forEach(function(e){
     var A = R[e.from], B = R[e.to]; if (!A || !B) return;
-    var g = geo(e, A, B), a = arrowParts(g); if (!a) return;
+    var g = geo(e, A, B, R), a = arrowParts(g); if (!a) return;
     var col = e.style==='dash' ? '#8e8e93' : '#55555a';
     c.strokeStyle = col; c.lineWidth = 2.2; c.setLineDash(e.style==='dash' ? [9,7] : []);
-    c.beginPath(); c.moveTo(g.p0[0], g.p0[1]);
-    if (g.c) c.quadraticCurveTo(g.c[0], g.c[1], a.bx, a.by); else c.lineTo(a.bx, a.by);
-    c.stroke(); c.setLineDash([]);
+    c.stroke(new Path2D(a.d)); c.setLineDash([]);
     c.fillStyle = col; c.beginPath(); c.moveTo(a.head[0][0], a.head[0][1]); c.lineTo(a.head[1][0], a.head[1][1]); c.lineTo(a.head[2][0], a.head[2][1]); c.closePath(); c.fill();
   });
   doc.nodes.forEach(function(n){
@@ -777,7 +863,7 @@ function exportPNG(){
     c.beginPath(); c.moveTo(x, y+8); c.lineTo(x+30, y+8); c.stroke(); c.setLineDash([]);
     c.fillStyle = '#6e6e73'; c.fillText(s[1], x + 36, y + 8); x += 36 + c.measureText(s[1]).width + 18;
   });
-  c.textAlign = 'right'; c.fillStyle = '#aeaeb2'; c.font = '400 12px ' + FONT; c.fillText('NursePath+ 関連図をつくる', W - 20, H - 14);
+  c.textAlign = 'right'; c.fillStyle = '#aeaeb2'; c.font = '400 12px ' + FONT; c.fillText('NursePath+ 関連図をつくる', CW - 20, H - 14);
   return cv;
 }
 $('btnSave').onclick = function(){
@@ -793,6 +879,7 @@ $('btnSave').onclick = function(){
 
 // ---- キーボード（PC） ----
 document.addEventListener('keydown', function(ev){
+  if (document.querySelector('.sheet.on')){ if (ev.key === 'Escape') closeSheets(); return; }
   if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if ((ev.key === 'Delete' || ev.key === 'Backspace') && sel){ ev.preventDefault(); delSel(); }
   else if ((ev.metaKey || ev.ctrlKey) && ev.key === 'z'){ ev.preventDefault(); $('btnUndo').onclick(); }
@@ -853,7 +940,7 @@ function drawSide(){
 function placeMemo(k, i, quiet){
   var it = memo()[k][i]; if (!it) return null;
   if (!quiet) snap();
-  var text = (k === 'prob' && !/^#/.test(it.t)) ? '#' + (doc.nodes.filter(function(n){ return n.kind === 'prob'; }).length + 1) + ' ' + it.t : it.t;
+  var text = (k === 'prob' && !/^#/.test(it.t)) ? '#' + nextProb() + ' ' + it.t : it.t;
   var p = freeSpot(k);
   var n = {id:uid('n'), x:p.x, y:p.y, kind:k, text:text, tag:''};
   doc.nodes.push(n); it.placed = true;
@@ -932,8 +1019,10 @@ window.drawSideHook = drawSide;
 $('btnUndo').disabled = true;
 render();
 var vw = $('viewport').clientWidth;
-if (vw >= 900) fit(); else setScale(0.72);
+if (vw >= 900) fit(); else setScale(0.8);
 $('viewport').scrollTo(0, 0);
+// スマホは 中心の問題が真ん中に見える所から始める
+if (vw < 900) doc.nodes.some(function(n){ if (n.kind !== 'core') return false; $('viewport').scrollLeft = (n.x + NW/2)*scale + 16 - vw/2; return true; });
 window.__kz = {get doc(){ return doc; }, exportPNG: exportPNG, setScale: setScale, fit: fit};
 })();
 </script>
