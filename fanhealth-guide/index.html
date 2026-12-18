@@ -1,54 +1,120 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Fun and Health 先生向け 利用手順</title>
+<title>Fun and Health 先生向け 使い方ガイド</title>
 <style>
-:root{--teal:#2fa6a0;--tealD:#1f7f7a;--tealL:#e8f5f4;--navy:#1d3a4a;--ink:#2b3a42;--ink2:#5d6d75;--dust:#d6e4e2}
-*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:#fbfdfd;line-height:1.8}
-header{background:linear-gradient(135deg,var(--teal),var(--tealD));color:#fff;padding:34px 20px;text-align:center}
-header small{letter-spacing:.2em;font-size:.75rem;opacity:.9}header h1{margin:6px 0 0;font-size:1.35rem}
-main{max-width:720px;margin:0 auto;padding:20px}
-h2{font-size:1.1rem;color:var(--navy);border-left:5px solid var(--teal);padding-left:10px;margin:34px 0 12px}
-.card{background:#fff;border:1.5px solid var(--dust);border-radius:14px;padding:16px 18px;margin:12px 0}
-.step{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
-.step b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;line-height:28px;font-size:.85rem}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.flow span{background:var(--tealL);border:1.5px solid var(--dust);border-radius:20px;padding:6px 12px;font-size:.82rem}
-.flow i{color:var(--teal);font-style:normal}
-table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{border:1px solid var(--dust);padding:8px;text-align:left;vertical-align:top}th{background:var(--tealL)}
-a.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:10px 20px;border-radius:24px;font-size:.88rem}
-.note{font-size:.8rem;color:var(--ink2)}.ok{color:var(--tealD);font-weight:600}
-footer{text-align:center;font-size:.7rem;color:var(--ink2);padding:30px}
+:root{--teal:#2fa6a0;--tealD:#1f7f7a;--tealL:#e8f5f4;--navy:#1d3a4a;--ink:#2b3a42;--ink2:#5d6d75;--dust:#d6e4e2;--coral:#f08a6c;--sun:#ffd86b;--sunL:#fff7de}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:#f6fbfa;line-height:1.85;font-size:16px}
+header{background:linear-gradient(135deg,var(--teal),var(--tealD));color:#fff;padding:38px 20px 30px;text-align:center}
+header small{letter-spacing:.2em;font-size:.75rem;opacity:.9}header h1{margin:8px 0 6px;font-size:1.5rem}header p{margin:0;font-size:.95rem;opacity:.95}
+main{max-width:760px;margin:0 auto;padding:18px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+nav.toc a{background:#fff;border:1.5px solid var(--dust);border-radius:20px;padding:6px 14px;font-size:.82rem;color:var(--tealD);text-decoration:none}
+h2{font-size:1.2rem;color:var(--navy);margin:42px 0 14px;display:flex;align-items:center;gap:10px}
+h2 .n{background:var(--teal);color:#fff;border-radius:50%;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;flex:0 0 34px}
+.card{background:#fff;border:1.5px solid var(--dust);border-radius:16px;padding:18px 20px;margin:14px 0}
+.big{background:var(--sunL);border:2px solid var(--sun);border-radius:16px;padding:16px 18px;margin:14px 0;font-size:1.02rem}
+/* 流れ図 */
+.flow{display:flex;flex-direction:column;gap:0;margin:14px 0}
+.node{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.node .ic{font-size:1.6rem}.node b{display:block;color:var(--navy)}.node small{color:var(--ink2)}
+.node.who-t{border-color:var(--coral);background:#fff5f1}.node.who-u{border-color:var(--teal)}
+.arrow{text-align:center;color:var(--teal);font-size:1.3rem;line-height:1.2;padding:2px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;margin:6px 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+/* ボタン */
+a.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:13px 24px;border-radius:28px;font-size:1rem;font-weight:600;margin:6px 8px 6px 0;box-shadow:0 3px 0 var(--tealD)}
+a.btn.sub{background:#fff;color:var(--tealD);border:2px solid var(--teal);box-shadow:none}
+a.btn.off{background:#cfd8d7;box-shadow:none;pointer-events:none}
+/* ステップ */
+.step{display:flex;gap:14px;margin:18px 0}
+.step .no{flex:0 0 38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step h3{margin:0 0 4px;font-size:1.05rem;color:var(--navy)}
+/* 表 */
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff}th,td{border:1.5px solid var(--dust);padding:9px 10px;text-align:left;vertical-align:top}th{background:var(--tealL)}
+.sheet{background:#fff;border:2px solid #34a853;border-radius:10px;overflow:hidden;font-size:.82rem;margin:10px 0}
+.sheet .h{display:grid;grid-template-columns:50px 1.6fr 1.4fr 1fr;background:#34a853;color:#fff;font-weight:700}
+.sheet .r{display:grid;grid-template-columns:50px 1.6fr 1.4fr 1fr;border-top:1px solid var(--dust)}
+.sheet div>div,.sheet .h>div,.sheet .r>div{padding:7px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 区分 */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tier{border-radius:14px;padding:14px 10px;text-align:center;font-size:.85rem;background:#fff;border:2px solid var(--dust)}
+.tier .e{font-size:1.7rem}.tier b{display:block;margin:2px 0}
+.tier.free{border-color:#7cc6a4;background:#eefaf3}.tier.fh{border-color:var(--sun);background:var(--sunL)}.tier.lock{border-color:var(--coral);background:#fff5f1}
+@media(max-width:520px){.tiers{grid-template-columns:1fr}}
+.mock{border:2px solid var(--dust);border-radius:14px;overflow:hidden;background:#fff;max-width:340px;margin:10px auto}
+.mock .ph{height:90px;background:linear-gradient(135deg,var(--tealL),var(--dust))}
+.mock .b{padding:10px 12px;font-size:.78rem}.mock .nm{font-weight:700;font-size:.95rem;color:var(--navy)}
+.mock .vo{background:var(--tealL);border-radius:8px;padding:6px 8px;margin-top:6px;border:2px dashed var(--coral)}
+.mock .lk{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.mock .lk span{border:1.5px solid var(--teal);border-radius:14px;padding:1px 9px;color:var(--tealD);font-size:.72rem}
+.mock .vl{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}.mock .vl div{aspect-ratio:9/12;background:#cfe0dd;border-radius:6px;font-size:.62rem;color:#fff;display:flex;align-items:flex-end;padding:0}.mock .vl div span{background:rgba(0,0,0,.55);width:100%;padding:3px}
+.note{font-size:.85rem;color:var(--ink2)}.ok{color:var(--tealD);font-weight:700}
+.qa details{background:#fff;border:1.5px solid var(--dust);border-radius:12px;padding:12px 16px;margin:8px 0}.qa summary{cursor:pointer;font-weight:600;color:var(--navy)}
+footer{text-align:center;font-size:.72rem;color:var(--ink2);padding:34px}
 </style></head><body>
-<header><small>FUN AND HEALTH</small><h1>先生向け 利用手順</h1></header>
+<header><small>FUN AND HEALTH</small><h1>先生向け 使い方ガイド</h1><p>先生がやることは、たった3つです</p></header>
 <main>
+<nav class="toc"><a href="#flow">① 全体の流れ</a><a href="#todo">② 先生がやること</a><a href="#tier">③ 公開区分</a><a href="#see">④ 出来上がりの見え方</a><a href="#qa">⑤ 困ったとき</a></nav>
 
-<h2>1. 全体の流れ</h2>
-<div class="card"><p>会員さんが先生のページを見て、入会するまでの流れです。</p>
-<div class="flow"><span>先生ページを見る</span><i>▶</i><span>無料動画で興味</span><i>▶</i><span>会員登録フォームに回答</span><i>▶</i><span>運営が確認→お支払いリンク</span><i>▶</i><span>入金後、先生のLINEオープンチャットへ</span></div>
-<p class="note">お支払いの案内と、会員さんの管理は運営（トールさん・かずさん）が行います。先生は、下の「やること」だけで大丈夫です。</p></div>
+<h2 id="flow"><span class="n">1</span>全体の流れ（会員さんが入会するまで）</h2>
+<div class="legend"><span><i style="background:#fff5f1;border:2px solid var(--coral)"></i>運営がやる</span><span><i style="background:#fff;border:2px solid var(--teal)"></i>会員さん／先生</span></div>
+<div class="flow">
+ <div class="node who-u"><span class="ic">📱</span><div><b>先生のページを見る</b><small>QRコードやリンクから</small></div></div><div class="arrow">▼</div>
+ <div class="node who-u"><span class="ic">▶️</span><div><b>無料の動画で、先生の雰囲気を知る</b><small>先生がやること＝動画を入れる</small></div></div><div class="arrow">▼</div>
+ <div class="node who-u"><span class="ic">📝</span><div><b>会員登録フォームに回答</b><small>参加したい先生を選ぶ</small></div></div><div class="arrow">▼</div>
+ <div class="node who-t"><span class="ic">✅</span><div><b>運営が確認 → お支払いリンクを送る</b><small>先生は何もしなくてOK</small></div></div><div class="arrow">▼</div>
+ <div class="node who-t"><span class="ic">💬</span><div><b>入金のあと、先生のLINEオープンチャットへ招待</b><small>ここから先生と交流</small></div></div>
+</div>
 
-<h2>2. 先生がやること（3つだけ）</h2>
-<div class="step"><b>1</b><div><strong>プロフィールを入れる（最初の1回）</strong><br>下のフォームに、お名前・自己紹介（100文字以内）・写真・Instagram・LINE などを入れて送信します。先生ページに自動で載ります。
-<br><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdvd5WW9niOSMtR74HUpxG0vtOG_EqsWmNsyWDFR1AhoQS_OQ/viewform" target="_blank" rel="noopener">先生プロフィール登録フォーム</a></div></div>
-<div class="step"><b>2</b><div><strong>動画を入れる（増やすたびに）</strong><br>運営が、先生専用の「動画登録シート」を作って共有します。1行に1本、次の3つを書くだけです。
-<table><tr><th>列</th><th>書くこと</th></tr>
-<tr><td>タイトル</td><td>動画の名前。<span class="ok">一覧に表示されます。</span>100本あっても分かるよう、内容が伝わる名前にしてください（例：「①肩こりが楽になる30秒ストレッチ」）</td></tr>
-<tr><td>YouTube URL</td><td>YouTubeの限定公開などのURL</td></tr>
-<tr><td>公開区分</td><td>無料／ファン&ヘルス会員／ロック（有料）から選びます</td></tr></table>
-<p class="note">上から順に並びます。12本ずつ表示され、「もっと見る」で続きが開きます。</p></div></div>
-<div class="step"><b>3</b><div><strong>ひとこと・SNSを入れる（任意）</strong><br>同じプロフィールフォームに、「Fun and Healthへのひとこと」「X」「その他のSNS・リンク」の欄があります。<br>・ひとこと：先生一覧のカードに載ります（60〜100文字くらい）。参加を考えている方の安心材料になります。<br>・その他のリンク：YouTube・TikTok・ブログ・お店のページなど、1行に1つ「名前 URL」で書くとボタンになります。</div></div>
+<h2 id="todo"><span class="n">2</span>先生がやること（3つだけ）</h2>
+<div class="big">👉 <b>まず①だけやればOK。</b>②③は、準備ができたときに。</div>
 
-<h2>3. 公開区分の意味</h2>
-<div class="card"><table><tr><th>区分</th><th>見られる人</th></tr>
-<tr><td>無料</td><td>だれでも</td></tr><tr><td>ファン&ヘルス会員</td><td>コミュニティ全体の会員さん（と有料会員）</td></tr><tr><td>ロック（有料）</td><td>先生のサロンの有料会員さん</td></tr></table>
-<p class="note">1本目は無料にしておくと、初めての方に先生の雰囲気が伝わります。</p></div>
+<div class="step"><div class="no">①</div><div style="flex:1"><h3>プロフィールを入れる（最初の1回）</h3>
+<p>お名前・自己紹介（100文字以内）・写真・Instagram・LINE を入れて「送信」。<span class="ok">先生ページに自動で載ります。</span><br>あとから変えたいときは、もう一度送信すればOK（いちばん新しい回答が使われます）。</p>
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdvd5WW9niOSMtR74HUpxG0vtOG_EqsWmNsyWDFR1AhoQS_OQ/viewform" target="_blank" rel="noopener">📝 プロフィール登録フォームを開く</a>
+<div class="card"><b>写真のコツ</b><br>・正方形（1000×1000px以上）<br>・お顔がはっきり見えるもの<br>・背景画像は、先生ページの一番上に出ます（なくてもOK）</div></div></div>
 
-<h2>4. 内容を変えたいとき</h2>
-<div class="card"><p>プロフィール：フォームをもう一度送信してください。<strong>いちばん新しい回答</strong>が使われます。<br>動画：動画登録シートの行を直すだけです（少し待つと反映されます）。</p></div>
+<div class="step"><div class="no">②</div><div style="flex:1"><h3>動画を入れる（増やすたびに）</h3>
+<p>先生専用の「動画登録シート」（スプレッドシート）に、<b>1行＝1本</b>で書きます。</p>
+<div class="sheet"><div class="h"><div>順番</div><div>タイトル</div><div>YouTube URL</div><div>公開区分</div></div>
+<div class="r"><div>1</div><div>① はじめまして</div><div>https://youtu.be/…</div><div>無料</div></div>
+<div class="r"><div>2</div><div>② 肩こり30秒ストレッチ</div><div>https://youtu.be/…</div><div>ファン&ヘルス</div></div>
+<div class="r"><div>3</div><div>③ 深い呼吸のコツ</div><div>https://youtu.be/…</div><div>ロック</div></div></div>
+<p><span class="ok">タイトルは、一覧にそのまま表示されます。</span>100本になっても見分けられるよう、内容が分かる名前にしてください。<br>（例：「① 肩こりが楽になる30秒ストレッチ」）</p>
+<b>あなたの動画登録シート</b><br>
+<a class="btn sub" href="https://docs.google.com/spreadsheets/d/1ljyXV9N3ZJznL8RRhksxT6W-kTsGughLynKShzDMShI/edit" target="_blank" rel="noopener">ひさずみ るみこ 先生</a>
+<a class="btn sub" href="https://docs.google.com/spreadsheets/d/1uz5VT0NTpOVAzo5mNmziPKcAbNxacOrrvPv3jkY3MJI/edit" target="_blank" rel="noopener">じゅげむ 先生</a>
+<a class="btn sub off">黒須 由里 先生（準備中・できたらお知らせします）</a>
+<p class="note">※ 開けないときは、運営が先生のメールアドレスで共有します。お知らせください。新しい先生の分は、運営が作ってお渡しします。</p></div></div>
 
-<h2>5. 困ったとき</h2>
-<div class="card"><p>反映されない・写真が出ない・動画が開かないときは、運営（トールさん／かずさん）にLINEでお知らせください。<br>写真は、正方形（1000×1000px以上）でお顔がはっきり見えるものがきれいに出ます。</p></div>
+<div class="step"><div class="no">③</div><div style="flex:1"><h3>ひとこと・SNSを入れる（おすすめ）</h3>
+<p>①と同じフォームに、次の欄があります。</p>
+<table><tr><th>欄</th><th>どこに出る？</th></tr>
+<tr><td>Fun and Healthへのひとこと</td><td>先生一覧のカード。参加を迷っている方の安心材料に。60〜100文字くらい</td></tr>
+<tr><td>X（旧Twitter）</td><td>先生ページのボタン</td></tr>
+<tr><td>その他のSNS・リンク</td><td>YouTube・TikTok・ブログなど。1行に1つ「名前 URL」と書くとボタンになります</td></tr></table></div></div>
+
+<h2 id="tier"><span class="n">3</span>公開区分（動画を、だれに見せるか）</h2>
+<div class="tiers">
+ <div class="tier free"><div class="e">🌱</div><b>無料</b>だれでも見られる<br><span class="note">1本目におすすめ</span></div>
+ <div class="tier fh"><div class="e">⭐</div><b>ファン&ヘルス会員</b>コミュニティ全体の会員さん</div>
+ <div class="tier lock"><div class="e">🔒</div><b>ロック（有料）</b>先生のサロンの有料会員さん</div>
+</div>
+
+<h2 id="see"><span class="n">4</span>出来上がりの見え方</h2>
+<div class="mock"><div class="ph"></div><div class="b"><div class="nm">○○ 先生</div>自己紹介（①で入れた文）
+<div class="vo">💬 先生からのひとこと（③で入れた文）</div>
+<div class="lk"><span>Instagram</span><span>X</span><span>LINE</span><span>YouTube</span></div>
+<div class="vl"><div><span>① はじめまして</span></div><div><span>② 肩こり…</span></div><div><span>③ 深い呼吸…</span></div></div></div></div>
+<p class="note" style="text-align:center">動画は12本ずつ表示。「もっと見る」で続きが開きます。</p>
+
+<h2 id="qa"><span class="n">5</span>困ったとき</h2>
+<div class="qa">
+<details><summary>入れたのに、ページに出ない</summary>少し待ってから、ページを開き直してください。それでも出ないときは、運営にLINEでお知らせください。</details>
+<details><summary>写真が出ない／切れる</summary>正方形・1000×1000px以上の写真を、もう一度フォームで送信してください。</details>
+<details><summary>動画シートが開けない</summary>先生のメールアドレスで共有が必要です。運営にお知らせください。</details>
+<details><summary>入会・お支払いの問い合わせが来た</summary>運営（トールさん／かずさん）にお任せください。先生の対応は不要です。</details>
+</div>
 </main>
 <footer>© Fun and Health 先生が集うオンラインコミュニティ</footer>
 </body></html>
