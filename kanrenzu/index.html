@@ -171,6 +171,15 @@ body.side-open #side{display:flex}
 @media (max-width:420px){.act{padding:4px}.act button{padding:9px 7px;font-size:13.5px}.act .seg button{padding:6px 8px}.act .msg{padding:0 4px;font-size:13px}}
 #shEdit .row{position:sticky;bottom:0;background:#fff;padding:10px 0}
 .b-title{max-width:1150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fb{position:sticky;left:0;box-sizing:border-box;width:100%;padding:8px 16px 32px;display:none}
+#fb.ready{display:block}
+#fb .box{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left}
+#fb h2{font-size:17px;margin:0 0 4px}
+#fb p{font-size:13px;color:var(--sub);margin:0 0 10px}
+#fb select,#fb textarea{box-sizing:border-box;width:100%;font:16px var(--font);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;background:#fff;color:var(--text)}
+#fb textarea{min-height:88px;resize:vertical}
+#fb button{width:100%;padding:11px;border-radius:10px;background:var(--blue);color:#fff;font-size:15px;font-weight:600}
+#fb button:disabled{opacity:.5}
 @media (prefers-reduced-motion:reduce){.sheet,.toast{transition:none}}
 </style>
 </head>
@@ -181,7 +190,14 @@ body.side-open #side{display:flex}
   <button class="more" id="btnMenu" aria-label="メニュー"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
 </header>
 
-<main id="viewport"><div id="stage"><div id="board"></div></div></main>
+<main id="viewport"><div id="stage"><div id="board"></div></div><div id="fb"><form class="box" id="fbForm">
+  <h2>ご意見・不具合を送る</h2>
+  <p>使いにくい所や、ほしい機能を教えてください。名前は要りません。患者さんや自分の個人情報は書かないでください。</p>
+  <select id="fbType" aria-label="種類"><option>ご意見</option><option>不具合</option><option>ほしい機能</option></select>
+  <textarea id="fbText" aria-label="内容" maxlength="1000" placeholder="例：矢印をもっと簡単につなぎたい"></textarea>
+  <button type="submit" id="fbSend">送る</button>
+</form></div>
+</main>
 
 <div class="act" id="act"></div>
 
@@ -880,7 +896,7 @@ $('btnSave').onclick = function(){
 // ---- キーボード（PC） ----
 document.addEventListener('keydown', function(ev){
   if (document.querySelector('.sheet.on')){ if (ev.key === 'Escape') closeSheets(); return; }
-  if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
   if ((ev.key === 'Delete' || ev.key === 'Backspace') && sel){ ev.preventDefault(); delSel(); }
   else if ((ev.metaKey || ev.ctrlKey) && ev.key === 'z'){ ev.preventDefault(); $('btnUndo').onclick(); }
   else if (ev.key === 'Escape'){ connect = null; sel = null; closeSheets(); render(); }
@@ -1015,6 +1031,19 @@ if (!AI_ON) $('sdAISec').style.display = 'none';
 try { if (localStorage.getItem(KEY + '_side') === '1' || (localStorage.getItem(KEY + '_side') === null && window.innerWidth >= 900)) document.body.classList.add('side-open'); } catch(e){}
 
 window.drawSideHook = drawSide;
+
+// ---- ご意見 ----
+var FB_URL = 'https://script.google.com/macros/s/AKfycbwQaPl_T09CvS4lqk_RYJnCPLiAGrQCcRxcdAzfAAW6CQ-7q7w99XM5k-iEOEuHqjJ1/exec';
+if (FB_URL) $('fb').classList.add('ready');
+$('fbForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var msg = $('fbText').value.trim(), btn = $('fbSend');
+  if (!msg){ toast('内容を書いてください'); return; }
+  btn.disabled = true; btn.textContent = '送っています…';
+  var done = function(ok){ btn.disabled = false; btn.textContent = '送る'; if (ok) $('fbText').value = ''; toast(ok ? '送りました。ありがとうございます' : '送れませんでした。時間をおいてもう一度お願いします'); };
+  fetch(FB_URL, {method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({type:$('fbType').value, message:msg, screen: window.innerWidth < 900 ? 'スマホ' : 'PC'})})
+    .then(function(r){ return r.json(); }).then(function(r){ done(!!r.ok); }).catch(function(){ done(false); });
+});
 // ---- はじめ ----
 $('btnUndo').disabled = true;
 render();
