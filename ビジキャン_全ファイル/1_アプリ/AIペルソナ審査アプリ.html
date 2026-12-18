@@ -686,7 +686,7 @@ html.kidMode body{background:#eaf3fb!important}
 #syncChip{bottom:96px!important}
 body{padding-bottom:90px}
 .flowStartBtn{background:#69db7c!important;font-size:1.15rem!important}
-@media(max-width:600px){#flowBar .fbSen{display:none}.fbT{font-size:.85rem}.fbBtns .go{font-size:1rem!important;padding:6px 12px!important}}
+@media(max-width:600px){#flowBar{bottom:52px;flex-wrap:wrap;gap:4px 6px;padding:6px 8px;max-height:60vh}#syncChip{bottom:190px!important}body{padding-bottom:150px}.fbMid{flex:1 1 100%}.fbT{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.fbBtns{flex:1 1 100%;justify-content:flex-end}#flowBar .fbSen{display:none}.fbT{font-size:.85rem}.fbBtns .go{font-size:1rem!important;padding:6px 12px!important}}
 /* v26: オープニング */
 #opOv{position:fixed;inset:0;z-index:9800;display:flex;align-items:center;justify-content:center;padding:14px;background:linear-gradient(180deg,#4dabf7 0%,#a5d8ff 55%,#b2f2bb 100%);overflow:hidden;transition:opacity .5s}
 #opOv.out{opacity:0;pointer-events:none}
@@ -720,6 +720,7 @@ body{padding-bottom:90px}
 /* v28: イベントタイム */
 #evOv,#kEv{position:fixed;inset:0;z-index:9470;display:none;align-items:center;justify-content:center;padding:12px;background:radial-gradient(circle at 50% 40%,#e64980,#3b1f5e 70%)}
 #evOv.on,#kEv.on{display:flex}
+#evOv{overflow-y:auto;align-items:flex-start}#evOv .evBox{margin:auto}
 html.kidMode body>#kEv.on{display:flex!important}
 .evBox{width:min(720px,100%);background:#fffdf5;color:#1b2a41;border:5px solid #1b2a41;border-radius:26px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 8px 0 #1b2a41}
 .evHead{display:flex;align-items:center;gap:10px}.evHead .sensei{width:70px;height:80px}.evT{font-size:clamp(2rem,7vw,3.2rem);font-weight:900;color:#e64980;text-shadow:0 3px 0 rgba(0,0,0,.15)}
@@ -1104,9 +1105,9 @@ html.kidMode body>#kNl.on{display:flex!important}html.kidMode body>#kBz.on{displ
 .ev2 .ev2Step.ok{background:#eef5ff}
 .ev2 .ev2H{font-weight:800;margin-bottom:6px}.ev2 .ev2H b{color:#0071e3}
 .ev2Who,.ev2Ev{display:flex;flex-wrap:wrap;gap:6px}
-.ev2Who button{display:flex;align-items:center;gap:6px;border:2px solid transparent;border-radius:999px;padding:4px 10px 4px 4px;background:#fff;font-weight:700;cursor:pointer}
+.ev2Who button{display:flex;align-items:center;gap:6px;border:2px solid transparent;border-radius:999px;padding:4px 10px 4px 4px;background:#fff;color:#1d1d1f;font-weight:700;cursor:pointer}
 .ev2Who button .pav{width:30px;height:30px;border-width:2px}
-.ev2Ev button{border:2px solid transparent;border-radius:12px;padding:6px 10px;background:#fff;cursor:pointer;text-align:left}
+.ev2Ev button{border:2px solid transparent;border-radius:12px;padding:6px 10px;background:#fff;color:#1d1d1f;cursor:pointer;text-align:left}
 .ev2Ev button b{display:block;font-size:.95rem}.ev2Ev button small{font-weight:800}
 .ev2Ev button.good small{color:#2b8a3e}.ev2Ev button.bad small{color:#e03131}
 .ev2Who button.on,.ev2Ev button.on{border-color:#0071e3;background:#e6f0fd}
@@ -1610,14 +1611,14 @@ html.kidMode body:has(#v63End.on) #kid{padding-top:112px}html.kidMode body:has(#
 <body>
 <div class="wrap">
 <div class="hero"><div class="deco">🧳🗾✈️</div><button id="muteBtn" style="position:absolute;right:16px;bottom:14px;background:rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:.85rem">🔊 音あり</button><h1>✈️ ビジキャン ツアーランド</h1><p>AIといっしょに、旅行会社の社長になろう！</p></div>
-<details class="staff"><summary>📘 運営用：このアプリの説明と使い方</summary><div class="note">このアプリは、「お客さん役のペルソナ（ふだんは100人）」を自動で作り、参加者のツアーを見せて、<b>誰がどのツアーを買うか</b>を決めます。結果は、100人が気に入ったツアーに集まる絵で見られます。インターネットには接続せず、この画面の中だけで動きます。タイトルや観光スポットは「言葉の一致」で見る簡易版です。</div>
+<details class="staff"><summary>📘 運営用：このアプリの説明と使い方</summary><div class="note">このアプリは、「お客さん役のペルソナ（ふだんは100人）」を自動で作り、参加者のツアーを見せて、<b>誰がどのツアーを買うか</b>を決めます。結果は、100人が気に入ったツアーに集まる絵で見られます。ふだんはこの画面の中で動きます。スマホ連動を使うときは、ニックネーム・キャラ・入力した内容・広告画像が中継サーバーに送られます。タイトルや観光スポットは「言葉の一致」で見る簡易版です。</div>
 
 <div class="card" style="background:var(--accent2)">
 <h3 style="margin-top:0">使い方（3ステップ）</h3>
 <ol style="margin:4px 0 0 1.2em;padding:0">
 <li><b>参加者の情報を入力</b>する（行き先・宿・値段・タイトル・観光スポット・広告）。</li>
 <li><b>いまの回（1〜6回目）を選んで</b>、「ペルソナ100人に見せる」ボタンを押す。</li>
-<li><b>結果</b>（誰が何人に買われたか、売上、ドリームコイン）と、<b>アンケート</b>（選んだ理由）を見る。気づいたことを直して、次の回へ。</li></ol></div>
+<li><b>結果</b>（誰が何人に買われたか、売上、ツアー）と、<b>アンケート</b>（選んだ理由）を見る。気づいたことを直して、次の回へ。</li></ol></div>
 
 </details>
 
@@ -1632,7 +1633,7 @@ html.kidMode body:has(#v63End.on) #kid{padding-top:112px}html.kidMode body:has(#
 <div id="rankBar"></div></div>
 <div class="tabpane" data-pane="rank"><h2>ランキング</h2><div class="row" style="margin:14px 0"><button id="rankShowC" style="font-size:1.1rem;padding:10px 22px;background:linear-gradient(135deg,#37b24d,#69db7c);border-radius:12px">📋 この回のランキング発表</button><button id="rankShow" style="font-size:1.1rem;padding:10px 22px;background:linear-gradient(135deg,#f59f00,#ff6b6b);border-radius:12px">🏆 ぜんたいのランキング発表</button></div>
 <h3 id="rankCycleT">📋 この回のランキング</h3><div class="sub">この回で、いくら 稼いだか（売上）の じゅんばんだよ。</div><div id="rankCycle"></div>
-<h3>🏆 ぜんたいのランキング</h3><div class="sub">いまの ドリームコイン（ぜんぶの 回の お金）の じゅんばんだよ。</div>
+<h3>🏆 ぜんたいのランキング</h3><div class="sub">いまの ツアー（ぜんぶの 回の お金）の じゅんばんだよ。</div>
 <div id="rankBig"></div></div>
 <div class="tabpane" data-pane="money"><h2>収支（お金のまとめ）</h2>
 <div class="card" id="bkTour"><h3 style="margin-top:0">💾 バックアップ（お金の積み上げは、必ず取っておく）</h3><div id="lsUse" class="sub"></div>
@@ -1647,7 +1648,7 @@ html.kidMode body:has(#v63End.on) #kid{padding-top:112px}html.kidMode body:has(#
 <div><label>金額（万円）</label><input type="number" id="mkAmt" value="10" step="5" style="width:90px"></div>
 <div><label>メモ</label><input type="text" id="mkMemo" placeholder="例：賞金1位" style="width:160px"></div>
 <button id="mkAdd">追加</button></div>
-<div class="sub" id="mkNote">マイナスも入れられます。「友だちが買った」は、買った人が持つお客さんコイン（50万円まで）から出て、買われた人のドリームコインに入ります。</div>
+<div class="sub" id="mkNote">マイナスも入れられます。「友だちが買った」は、買った人が持つお客さんコイン（50万円まで）から出て、買われた人のツアーに入ります。</div>
 <div class="tbl"><table id="mkTbl"><thead><tr><th>種類</th><th>人</th><th>金額</th><th>メモ</th><th></th></tr></thead><tbody></tbody></table></div></div><div id="sheet"></div>
 <div id="ledger"></div>
 </div>
@@ -1656,11 +1657,11 @@ html.kidMode body:has(#v63End.on) #kid{padding-top:112px}html.kidMode body:has(#
 <div id="dupWarn"></div>
 <div class="sub">行き先・宿・値段・タイトル・観光スポット3か所・広告を入力します。値段は5万円刻みで、「上限」の数字までです。宿と行き先を変えると、上限も変わります。</div>
 <div class="card tbl"><table id="inputTbl"><thead><tr>
-<th>#</th><th>名前</th><th data-need="1">行き先</th><th data-need="2">宿</th><th data-need="2">値段(万)</th><th>上限</th><th data-need="3">タイトル</th><th data-need="3">キャッチコピー<br><span class="sub">長めでOK（60字まで）</span></th><th data-need="4">観光スポット1</th><th data-need="4">観光スポット2</th><th data-need="4">観光スポット3</th><th data-need="5">広告を出す<br>(広告費10万円)</th><th>ことばチェック</th></tr></thead><tbody></tbody></table>
+<th>#</th><th>名前</th><th data-need="1">行き先</th><th data-need="2">宿</th><th data-need="2">値段(万)</th><th>上限</th><th data-need="3">タイトル</th><th data-need="3">キャッチコピー<br><span class="sub">長めでOK（60字まで）</span></th><th data-need="3">観光スポット1</th><th data-need="3">観光スポット2</th><th data-need="3">観光スポット3</th><th data-need="5">広告を出す<br>(広告費10万円)</th><th>ことばチェック</th></tr></thead><tbody></tbody></table>
 <div style="margin-top:8px"><button class="sec" id="addRow">参加者を追加</button> <span class="sub">（最大15人）</span>　<label style="display:inline">🎫 ツアーコンダクター称号の値段（万円）<input type="number" id="kidFee" min="0" step="5" style="width:70px"></label><span class="sub"> いまは20万円（0ならタダ）。表の「🎫 称号を買った」にチェックすると、この値段が引かれて、2つ目のツアーを作れるよ</span></div></div>
 <div class="card"><b>🤖 AIキャッチコピー案だし</b> <span class="sub">（ボタンを押すと、AIが タイトルと キャッチコピーの案を 3つずつ 出します。気に入ったら クリックで 入ります）</span>
 <div class="row" style="margin-top:6px"><div><label>どのツアー？</label><select id="ideaWho"></select></div><button id="ideaBtn">🤖 案を出してもらう</button></div><div id="ideaOut" style="margin-top:8px"></div></div>
-<div id="aiDlg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:95;align-items:center;justify-content:center"><div class="card" style="max-width:600px;width:92%;max-height:90vh;overflow:auto"><h3 style="margin-top:0">🤖 AIせってい（ここに 1回 入れるだけ）</h3><div class="sub" style="margin:6px 0">Claude の APIキーを この端末にだけ 保存します。ファイルやバックアップには入りません。つながらない時は、いつもの仕組みのままです。名前は送りません（タイトル・キャッチコピー・行き先だけ）。</div>
+<div id="aiDlg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:95;align-items:center;justify-content:center"><div class="card" style="max-width:600px;width:92%;max-height:90vh;overflow:auto"><h3 style="margin-top:0">🤖 AIせってい（ここに 1回 入れるだけ）</h3><div class="sub" style="margin:6px 0">Claude の APIキーを この端末にだけ 保存します。ファイルやバックアップには入りません。つながらない時は、いつもの仕組みのままです。AIにはツアーの内容・結果・広告画像が送られます。自由に書く欄や画像に、名前や顔を入れないでください。</div>
 <div class="row"><div><label>どのAI？</label><select id="aiProv"><option value="claude">Claude（キーは sk-ant-…）</option><option value="openai">ChatGPT / OpenAI（キーは sk-…）</option></select></div><div><label>モデル名（空欄でおまかせ）</label><input type="text" id="aiModel" placeholder="claude-haiku-5-5 / gpt-4o-mini" style="min-width:200px"></div><div><label>APIキー</label><input type="password" id="aiKey" autocomplete="off" style="min-width:280px"></div><button class="sec" id="aiKeySave">保存</button><button class="sec" id="aiKeyDel">消す</button><span class="sub" id="aiKeyState"></span></div><div class="card" style="background:#f4fbf4;margin-top:10px"><b>🤖 AIは どこで つかえる？</b><ol style="margin:6px 0 0 18px;padding:0">
 <li><b>✏️ 入力タブ</b>：「AIキャッチコピー案だし」→ タイトル案・コピー案が出る（クリックで入る）</li>
 <li><b>📋 結果タブ</b>（ツアーごと）：「AIせんせいに 見てもらう」＝売れた理由・おかしいところ ／「お客さんの声を AIで書き直す」</li>
@@ -1689,7 +1690,7 @@ html.kidMode body:has(#v63End.on) #kid{padding-top:112px}html.kidMode body:has(#
 <option value="100">つける：売上が元手を上回るようにする</option>
 <option value="none">つけない：自然な結果のまま</option></select>
 <div class="sub">元手＝交通費＋宿代＋広告費。もし自然な結果で売上が元手に届かないツアーがあれば、好みが近い人をそのツアーに回して届くようにします（結果の欄に「保証枠」と出ます）。</div></div>
-<div><label>最初の元手（万円）</label><input type="number" id="startCoin" value="150" min="50" step="10"><div class="sub">ドリームコインの<br>最初の金額</div></div>
+<div><label>最初の元手（万円）</label><input type="number" id="startCoin" value="150" min="50" step="10"><div class="sub">ツアーの<br>最初の金額</div></div>
 <div><label>毎回、最低これだけは増える（万円）</label><input type="number" id="margin" value="2" min="0" step="1"><div class="sub">元手が、1回ごとに<br>これだけ増えていきます</div></div>
 <div><label>広告費（万円）</label><input type="number" id="adcost" value="10" min="0" step="5"><div class="sub">広告を出す1人あたり</div></div>
 <div><label>売上の大きさ（%）<br><span class="sub">6回ぶん積み上がるので、10%くらいが目安（15本以上のとき）</span></label><input type="number" id="scale" value="10" min="5" max="300" step="5"><div class="sub">少ないときは<br>自動で小さくします</div></div>
@@ -1712,16 +1713,16 @@ html.kidMode body:has(#v63End.on) #kid{padding-top:112px}html.kidMode body:has(#
 <div style="overflow-x:auto"><div id="plaza"></div></div>
 <div class="sub" id="legend" style="margin-top:6px"></div></div>
 <div id="loc"></div>
-<div class="row"><button id="plazaToResult" style="font-size:1.1rem">結果を見る ▶</button></div></div>
+<div class="row"><button class="sec" id="replay2">お客さんの 動きを もう一度 見る</button><button id="plazaToResult" style="font-size:1.1rem">結果を見る ▶</button></div></div>
 <div class="tabpane" data-pane="result">
 <h2>📋 けっか はっぴょう</h2>
 <div id="awards"></div>
 <div id="kidResult"></div>
 <details class="staff"><summary>📊 運営用：くわしい表と、お金のしくみ</summary>
-<div class="note" id="resNote">お金は<b>回ごとに積み上がります</b>。1回目で交通費、2回目で宿代、5回目で広告費（出す人だけ）が引かれ、そのたびにペルソナの購入で稼いだ分が足されます。<b>ドリームコイン ＝ 元手 − 費用の累計 ＋ 稼ぎの累計 ＋ サイコロ・団体客</b>。元手（<span id="startNote">150</span>万円）を超えれば、増えたことになります。</div>
+<div class="note" id="resNote">お金は<b>回ごとに積み上がります</b>。1回目で交通費、2回目で宿代、5回目で広告費（出す人だけ）が引かれ、そのたびにペルソナの購入で稼いだ分が足されます。<b>ツアー ＝ 元手 − 費用の累計 ＋ 稼ぎの累計 ＋ サイコロ・団体客</b>。元手（<span id="startNote">150</span>万円）を超えれば、増えたことになります。</div>
 <div id="warn"></div>
 <div class="card tbl"><table id="resTbl"><thead><tr>
-<th>順位</th><th>名前</th><th>ツアー</th><th>今回の人数</th><th>今回の稼ぎ(万)</th><th>累計もうけ(万)</th><th>元手の回収</th><th>サイコロ・団体客(万)</th><th>ドリームコイン(万)</th><th>回ごとの稼ぎ</th><th>声</th></tr></thead><tbody></tbody></table></div>
+<th>順位</th><th>名前</th><th>ツアー</th><th>今回の人数</th><th>今回の稼ぎ(万)</th><th>累計もうけ(万)</th><th>元手の回収</th><th>サイコロ・団体客(万)</th><th>ツアー(万)</th><th>回ごとの稼ぎ</th><th>声</th></tr></thead><tbody></tbody></table></div>
 </details>
 <div id="survey"></div>
 <div id="voices"></div>
@@ -1749,7 +1750,7 @@ html.kidMode body:has(#v63End.on) #kid{padding-top:112px}html.kidMode body:has(#
 
 <h2>🎲 サイコロ</h2>
 <div class="card">
-<div class="sub">各自3回ずつ（1日目に2回・2日目に1回）。振る人を選んで、ボタンを押します。出目は<b>乱数</b>で決まります。結果は、ドリームコインに自動で足し引きされます。</div>
+<div class="sub">各自3回ずつ（1日目に2回・2日目に1回）。振る人を選んで、ボタンを押します。出目は<b>乱数</b>で決まります。結果は、ツアーに自動で足し引きされます。</div>
 <div class="row" style="align-items:flex-start;margin-top:10px">
 <div style="text-align:center;min-width:240px">
 <div class="row" style="justify-content:center"><div><label>振る人</label><select id="dicePlayer"></select></div></div>
@@ -1780,9 +1781,9 @@ html.kidMode body:has(#v63End.on) #kid{padding-top:112px}html.kidMode body:has(#
 <div class="row" style="margin-top:8px"><div><label>投票する人</label><select id="voteWho"></select></div><button class="sec" id="voteReset">票を ぜんぶ 消す</button></div>
 <div class="row" style="margin-top:10px"><button id="aiJudgeBtn">🤖 AIに キャッチコピーを 採点してもらう</button><span class="sub">（APIキーを入れた時だけ）</span></div><div id="aiJudge" style="margin-top:8px"></div><div id="voteList" style="margin-top:10px"></div><div id="voteTally" style="margin-top:10px"></div></div>
 </div>
-<div class="tabpane" data-pane="rules"><h2>📖 ルール</h2><div class="cardgrid"><div class="rcard"><div class="remo">🔒</div><h3>ほんとうの なまえは かかないよ</h3><p>タイトルや キャッチコピーに、じぶんや ともだちの ほんとうの なまえ、学校の なまえ、でんわ、LINEの なまえは かかないでね。AIに 送られることが あるからね。</p></div><div class="rcard"><div class="remo">🧳</div><h3>きみは「旅行会社の社長」だよ！</h3><p>AI（えーあい）という、かしこいコンピューターと、いっしょに、<br>たのしい旅行ツアーを作って、売ろう！</p><p>いちばんお金が多い社長が、<b>ゆうしょう</b>！</p></div><div class="rcard"><div class="remo">💰</div><h3>さいしょのお金は、150万円</h3><p>このゲームの中だけで使う、お金の名前は<b>「ドリームコイン」</b>。</p><p>さいしょに、みんなに 150万円ずつ、くばるよ。</p><p>ツアーが売れると、お金が<b>どんどん ふえていく</b>！</p></div><div class="rcard"><div class="remo">🗾</div><h3>① 行き先を えらぼう</h3><p>都道府県のカードから、じゃんけんで、じゅんばんに えらぶよ。</p><p><b>同じ県は、えらべません。</b></p><p>遠いほど、行くのにお金が かかるよ。</p><p>かかるお金：近い 10万円　／　ちょっと遠い 20万円　／　北海道・沖縄 30万円</p></div><div class="rcard"><div class="remo">🎒</div><h3>ツアーは、1人 1つ 作るよ！</h3><p>行き先と宿を えらんで、<b>自分の ツアー</b>を 1つ 作ろう。</p><p>同じ県は、<b>だれとも かぶれません</b>。</p><p>もっと 作りたい人は、<b>🎫 ツアーコンダクターの 称号</b>を お金で 買うと、2つ目も つくれるよ。2つ目にも 交通費や 宿代が かかるよ。</p></div><div class="rcard"><div class="remo">🏨</div><h3>② とまる宿を えらぼう</h3><p>かかるお金：ゲストハウス 10万円　／　ホテル 30万円　／　高級旅館 60万円</p><p>いい宿ほど、高い ねだんを つけられる。でも、お金は へるよ。</p></div><div class="rcard"><div class="remo">🏷️</div><h3>③ ツアーの ねだんを きめよう</h3><p>5万円ずつ えらべるよ。ただし、つけられる いちばん高い ねだんが きまってる。</p><p>遠い所や いい宿ほど、高く つけられる。</p><p>でも、高すぎると、お客さんは 買ってくれない！</p></div><div class="rcard"><div class="remo">✍️</div><h3>④ ツアーを 作ろう</h3><p>ツアーの名前（タイトル）と、<b>長めの キャッチコピー</b>、行ってほしい 見どころ 3つを 決めよう。空欄だと お客さんは あまり 買わないよ！</p><p>広告を出す人は、ポスターの絵も 作るよ。</p><p>AIに聞いて、いい言葉を 考えよう！</p></div><div class="rcard"><div class="remo">🤖</div><h3>⑤ AIの お客さん 100人が 買うよ</h3><p>コンピューターが、いろんな人（100人）の、ふりをして、</p><p>「どのツアーを 買うか」を えらぶよ。</p><p><b>買ってくれた人の数 × ねだん</b> が、きみの もうけ！</p><p>1日目に 5回、2日目に 1回、結果が 出るよ。</p><p>「3・2・1！」のあと、お客さんが ツアーに むかって 走りだす！</p><p>そのあと、ランキングが 発表されるよ。</p></div><div class="rcard"><div class="remo">📣</div><h3>⑥ 広告を 出そう（出さなくても OK）</h3><p>お金 10万円で、ツアーを たくさんの人に 知らせられるよ。</p><p>広告を出すと、お客さんが 買いやすくなる！</p><p>ルーレットでも、当たりやすくなるよ。</p></div><div class="rcard"><div class="remo">🎲</div><h3>サイコロ（ひとり 3回）</h3><p>1：20万円 ふえる　　2：10万円 へる</p><p>3：チャンスカード！（クリアしたら 20万円 ふえる）</p><p>4：リピーターが きた！ 10万円 ふえる</p><p>5：30万円 ふえる　　6：20万円 へる</p></div><div class="rcard"><div class="remo">🎡</div><h3>お客さん団体 ルーレット（ぜんぶで 4回）</h3><p>ルーレットで 当たった人の ツアーに、団体のお客さんが やってくる！</p><p>もらえるお金は<b>「ねだん × 団体の人数」</b>。大きく ふえるチャンス！</p><p>広告を出した人は、名前が 2つぶん 入るから、当たりやすいよ。</p></div><div class="rcard"><div class="remo">🎤</div><h3>2日目：さいごの 発表（ピッチ）</h3><p>ツアーの いいところを、みんなの前で 発表しよう！</p><p>みんなが、<b>お客さんコイン 50万円</b> を もらって、</p><p>友だちの ツアーを 買うよ。</p><p>さいごに、AIの お客さんも 買うよ。</p></div><div class="rcard"><div class="remo">🏆</div><h3>ゆうしょうは だれ？</h3><p>ドリームコインが いちばん 多い人が ゆうしょう！</p><p>AIが 高く 評価した人には、しょうきんも あるよ。</p><p>みんなに、しょうじょうが あるよ。</p></div><div class="rcard"><div class="remo">🔓</div><h3>入力は 回ごとに ひらくよ</h3><p>1回目：<b>行き先</b>だけ（交通費が かかる）</p><p>2回目：<b>宿・ねだん</b>　　3回目：<b>タイトル・キャッチコピー</b></p><p>4回目：<b>観光スポット</b>　　5回目：<b>広告</b></p><p>まだの ところは「◯回目から」と 出て、入れられないよ。</p></div><div class="rcard"><div class="remo">📝</div><h3>キャッチコピーも 作ろう</h3><p>タイトルに くわえて、<b>長めの ひとこと</b>（60字まで）を 作ろう。</p><p>お客さんも、人も、キャッチコピーを 見て えらぶよ。</p><p><b>空欄</b>の ツアーは、お客さんが あまり 買わないよ！</p></div><div class="rcard"><div class="remo">🧐</div><h3>その県で ゆうめいな ことばを つかおう</h3><p>行き先に 合わない ことば（たとえば 滋賀で「温泉」）は、お客さんに あまり ひびかないよ。</p><p>都道府県カードの ★を 見て、その県の にんきを しらべよう。</p></div><div class="rcard"><div class="remo">🎫</div><h3>ツアーコンダクターの しょうごう</h3><p>お金（はじめは <b>20万円</b>）で「ツアーコンダクター」の 称号を 買うと、<b>2つ目の ツアー</b>が 作れるよ。</p><p>2つ目の ツアーにも、交通費や 宿代が かかるよ。</p><p>途中の 回からでも 買えるよ。</p></div><div class="rcard"><div class="remo">🌈</div><h3>ブームルーレット</h3><p>回すと「どの 好みが ブームか」と「売上の 係数」が きまるよ。</p><p>ブームの 好みの お客さんが、いつもより ひかれやすく なる！</p></div><div class="rcard"><div class="remo">📝</div><h3>キャッチコピー投票</h3><p>タイトルと キャッチコピーだけ を 見て、いちばん ひかれた ツアーに <b>1票</b>。（自分のには 入れられないよ）</p><p>1票 ＝ <b>2万円</b> が その人に 入るよ。</p></div><div class="rcard"><div class="remo">🗺️</div><h3>すごろく</h3><p>「すごろく」で、みんなの ツアーづくりの 進みぐあいが 見えるよ。</p><p>コマが 🏁 ゴールに 着くのを めざそう！</p><p>各マスに「AIに きく ところ」と「自分で きめる ところ」が 書いてあるよ。</p></div><div class="rcard"><div class="remo">🎯</div><h3>ご当地クイズ</h3><p>47都道府県の クイズが、1県に 2問ずつ あるよ。</p><p>わからない ときは「AIに ヒントを きく」。答えたあとに「この県は ◯◯が好きな お客さんに にんき」が 出るよ。</p></div><div class="rcard"><div class="remo">📊</div><h3>「なんで 売れたの？」</h3><p>結果の画面で、お客さんが <b>どうして 買ってくれたか</b> が 棒グラフで 見えるよ。</p><p>AIが「理由・お客さんの声（3人）・次に やること」を まとめてくれる（先生が AIを つないだ とき）。</p></div><div class="rcard"><div class="remo">🔒</div><h3>AIを つかうときの おやくそく</h3><p>自分や 友だち、おうちの人の<br>名前・住所・電話番号・学校の名前・顔の写真は、AIに 入れない。</p><p>AIの 答えは、まちがうことが あるよ。自分でも たしかめよう。</p><p>つかい おわったら、チャットの きろくを 消そう。</p></div></div></div>
+<div class="tabpane" data-pane="rules"><h2>📖 ルール</h2><div class="cardgrid"><div class="rcard"><div class="remo">🔒</div><h3>ほんとうの なまえは かかないよ</h3><p>タイトルや キャッチコピーに、じぶんや ともだちの ほんとうの なまえ、学校の なまえ、でんわ、LINEの なまえは かかないでね。AIに 送られることが あるからね。</p></div><div class="rcard"><div class="remo">🧳</div><h3>きみは「旅行会社の社長」だよ！</h3><p>AI（えーあい）という、かしこいコンピューターと、いっしょに、<br>たのしい旅行ツアーを作って、売ろう！</p><p>いちばんお金が多い社長が、<b>ゆうしょう</b>！</p></div><div class="rcard"><div class="remo">💰</div><h3>さいしょのお金は、150万円</h3><p>このゲームの中だけで使う、お金の名前は<b>「ツアー」</b>。</p><p>さいしょに、みんなに 150万円ずつ、くばるよ。</p><p>ツアーが売れると、お金が<b>どんどん ふえていく</b>！</p></div><div class="rcard"><div class="remo">🗾</div><h3>① 行き先を えらぼう</h3><p>都道府県のカードから、じゃんけんで、じゅんばんに えらぶよ。</p><p><b>同じ県は、えらべません。</b></p><p>遠いほど、行くのにお金が かかるよ。</p><p>かかるお金：近い 10万円　／　ちょっと遠い 20万円　／　北海道・沖縄 30万円</p></div><div class="rcard"><div class="remo">🎒</div><h3>ツアーは、1人 1つ 作るよ！</h3><p>行き先と宿を えらんで、<b>自分の ツアー</b>を 1つ 作ろう。</p><p>同じ県は、<b>だれとも かぶれません</b>。</p><p>もっと 作りたい人は、<b>🎫 ツアーコンダクターの 称号</b>を お金で 買うと、2つ目も つくれるよ。2つ目にも 交通費や 宿代が かかるよ。</p></div><div class="rcard"><div class="remo">🏨</div><h3>② とまる宿を えらぼう</h3><p>かかるお金：ゲストハウス 10万円　／　ホテル 30万円　／　高級旅館 60万円</p><p>いい宿ほど、高い ねだんを つけられる。でも、お金は へるよ。</p></div><div class="rcard"><div class="remo">🏷️</div><h3>③ ツアーの ねだんを きめよう</h3><p>5万円ずつ えらべるよ。ただし、つけられる いちばん高い ねだんが きまってる。</p><p>遠い所や いい宿ほど、高く つけられる。</p><p>でも、高すぎると、お客さんは 買ってくれない！</p></div><div class="rcard"><div class="remo">✍️</div><h3>④ ツアーを 作ろう</h3><p>ツアーの名前（タイトル）と、<b>長めの キャッチコピー</b>、行ってほしい 見どころ 3つを 決めよう。空欄だと お客さんは あまり 買わないよ！</p><p>広告を出す人は、ポスターの絵も 作るよ。</p><p>AIに聞いて、いい言葉を 考えよう！</p></div><div class="rcard"><div class="remo">🤖</div><h3>⑤ AIの お客さん 100人が 買うよ</h3><p>コンピューターが、いろんな人（100人）の、ふりをして、</p><p>「どのツアーを 買うか」を えらぶよ。</p><p><b>買ってくれた人の数 × ねだん</b> が、きみの もうけ！</p><p>1日目に 5回、2日目に 1回、結果が 出るよ。</p><p>「3・2・1！」のあと、お客さんが ツアーに むかって 走りだす！</p><p>そのあと、ランキングが 発表されるよ。</p></div><div class="rcard"><div class="remo">📣</div><h3>⑥ 広告を 出そう（出さなくても OK）</h3><p>お金 10万円で、ツアーを たくさんの人に 知らせられるよ。</p><p>広告を出すと、お客さんが 買いやすくなる！</p><p>ルーレットでも、当たりやすくなるよ。</p></div><div class="rcard"><div class="remo">🎲</div><h3>サイコロ（ひとり 3回）</h3><p>1：20万円 ふえる　　2：10万円 へる</p><p>3：チャンスカード！（クリアしたら 20万円 ふえる）</p><p>4：リピーターが きた！ 10万円 ふえる</p><p>5：30万円 ふえる　　6：20万円 へる</p></div><div class="rcard"><div class="remo">🎡</div><h3>お客さん団体 ルーレット（ぜんぶで 4回）</h3><p>ルーレットで 当たった人の ツアーに、団体のお客さんが やってくる！</p><p>もらえるお金は<b>「ねだん × 団体の人数」</b>。大きく ふえるチャンス！</p><p>広告を出した人は、名前が 2つぶん 入るから、当たりやすいよ。</p></div><div class="rcard"><div class="remo">🎤</div><h3>2日目：さいごの 発表（ピッチ）</h3><p>ツアーの いいところを、みんなの前で 発表しよう！</p><p>みんなが、<b>お客さんコイン 50万円</b> を もらって、</p><p>友だちの ツアーを 買うよ。</p><p>さいごに、AIの お客さんも 買うよ。</p></div><div class="rcard"><div class="remo">🏆</div><h3>ゆうしょうは だれ？</h3><p>ツアーが いちばん 多い人が ゆうしょう！</p><p>AIが 高く 評価した人には、しょうきんも あるよ。</p><p>みんなに、しょうじょうが あるよ。</p></div><div class="rcard"><div class="remo">🔓</div><h3>入力は 回ごとに ひらくよ</h3><p>1回目：<b>行き先</b>だけ（交通費が かかる）</p><p>2回目：<b>宿・ねだん</b>　　3回目：<b>タイトル・キャッチコピー</b></p><p>4回目：<b>観光スポット</b>　　5回目：<b>広告</b></p><p>まだの ところは「◯回目から」と 出て、入れられないよ。</p></div><div class="rcard"><div class="remo">📝</div><h3>キャッチコピーも 作ろう</h3><p>タイトルに くわえて、<b>長めの ひとこと</b>（60字まで）を 作ろう。</p><p>お客さんも、人も、キャッチコピーを 見て えらぶよ。</p><p><b>空欄</b>の ツアーは、お客さんが あまり 買わないよ！</p></div><div class="rcard"><div class="remo">🧐</div><h3>その県で ゆうめいな ことばを つかおう</h3><p>行き先に 合わない ことば（たとえば 滋賀で「温泉」）は、お客さんに あまり ひびかないよ。</p><p>都道府県カードの ★を 見て、その県の にんきを しらべよう。</p></div><div class="rcard"><div class="remo">🎫</div><h3>ツアーコンダクターの しょうごう</h3><p>お金（はじめは <b>20万円</b>）で「ツアーコンダクター」の 称号を 買うと、<b>2つ目の ツアー</b>が 作れるよ。</p><p>2つ目の ツアーにも、交通費や 宿代が かかるよ。</p><p>途中の 回からでも 買えるよ。</p></div><div class="rcard"><div class="remo">🌈</div><h3>ブームルーレット</h3><p>回すと「どの 好みが ブームか」と「売上の 係数」が きまるよ。</p><p>ブームの 好みの お客さんが、いつもより ひかれやすく なる！</p></div><div class="rcard"><div class="remo">📝</div><h3>キャッチコピー投票</h3><p>タイトルと キャッチコピーだけ を 見て、いちばん ひかれた ツアーに <b>1票</b>。（自分のには 入れられないよ）</p><p>1票 ＝ <b>2万円</b> が その人に 入るよ。</p></div><div class="rcard"><div class="remo">🗺️</div><h3>すごろく</h3><p>「すごろく」で、みんなの ツアーづくりの 進みぐあいが 見えるよ。</p><p>コマが 🏁 ゴールに 着くのを めざそう！</p><p>各マスに「AIに きく ところ」と「自分で きめる ところ」が 書いてあるよ。</p></div><div class="rcard"><div class="remo">🎯</div><h3>ご当地クイズ</h3><p>47都道府県の クイズが、1県に 2問ずつ あるよ。</p><p>わからない ときは「AIに ヒントを きく」。答えたあとに「この県は ◯◯が好きな お客さんに にんき」が 出るよ。</p></div><div class="rcard"><div class="remo">📊</div><h3>「なんで 売れたの？」</h3><p>結果の画面で、お客さんが <b>どうして 買ってくれたか</b> が 棒グラフで 見えるよ。</p><p>AIが「理由・お客さんの声（3人）・次に やること」を まとめてくれる（先生が AIを つないだ とき）。</p></div><div class="rcard"><div class="remo">🔒</div><h3>AIを つかうときの おやくそく</h3><p>自分や 友だち、おうちの人の<br>名前・住所・電話番号・学校の名前・顔の写真は、AIに 入れない。</p><p>AIの 答えは、まちがうことが あるよ。自分でも たしかめよう。</p><p>つかい おわったら、チャットの きろくを 消そう。</p></div></div></div>
 <div class="tabpane" data-pane="howto"><h2>📘 やり方（スライド）</h2><div class="sub" style="font-size:1.05rem">「◀ ▶」で すすめるよ。AIへの 聞き方は「コピー」を おすと、そのまま つかえるよ。</div><div id="howtoBox"></div></div>
-<div class="tabpane" data-pane="sched"><h2>📅 スケジュール（14時スタート・時間は仮です）</h2><div class="sub" style="font-size:1.05rem">「📘 やり方」を おすと、その時間の やり方スライドが 開くよ。</div><h3>1日目</h3><div class="card tbl"><table><thead><tr><th>時間</th><th>やること</th><th>くわしく</th><th></th></tr></thead><tbody><tr><td class="t" style="white-space:nowrap"><b>14:00〜14:20</b></td><td><b>開会</b></td><td>ドリームコイン150万円を1人ずつ配る。ルール説明スライドを見て、全体の流れをつかむ。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>14:20〜15:00</b></td><td><b>学び（AIの使い方）</b></td><td>AIの使い方30分（質問のコツ3つ・個人情報は入れない）と、ツアーの作り方10分。1人1台のiPadをセットする。</td><td><button class="sec howgo" data-how="2">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>15:00〜15:15</b></td><td><b>行き先を選ぶ</b></td><td>じゃんけん（またはかけっこ）で順番を決めて、都道府県カードを選ぶ。1人1つ（2つ目は任意）。同じ県は選べない。交通費（10/20/30万円かかる）を払う。</td><td><button class="sec howgo" data-how="0">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>15:15〜15:30</b></td><td><b>お客さんに見せる①（行き先だけ）</b></td><td>運営が行き先を入力して、「見せる」。3・2・1のあと、お客さんが集まる。どのツアーが人気か、見てみよう。</td><td><button class="sec howgo" data-how="1">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>15:30〜15:40</b></td><td><b>サイコロ1回目</b></td><td>1人ずつ振る。出た目で、お金が増えたり減ったりする。3はチャンスカード。</td><td><button class="sec howgo" data-how="10">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>15:40〜15:55</b></td><td><b>宿を調べて、値段を決める</b></td><td>AIに「〇〇県には、どんな宿があるか」「ゲストハウス・ホテル・高級旅館は、何がちがうか」を聞いて、1つ選ぶ。宿代を払って、値段を5万円きざみで決める（上限あり）。</td><td><button class="sec howgo" data-how="3">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>15:55〜16:10</b></td><td><b>お客さんに見せる②（宿・値段）</b></td><td>宿と値段を入力して、見せる。高いと売れにくいかも？ 結果を見て、値段を直すか考える。</td><td><button class="sec howgo" data-how="1">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>16:10〜16:25</b></td><td><b>おやつ・休憩</b></td><td></td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>16:25〜16:35</b></td><td><b>ルーレット1回目・サイコロ2回目</b></td><td>団体客ルーレットを回す。当たった人のツアーに、団体のお客さんが来る。続けて、サイコロ2回目。</td><td><button class="sec howgo" data-how="10">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>16:35〜17:00</b></td><td><b>タイトルを作る</b></td><td>AIに「〇〇県で、△△が好きな人向けの旅行ツアーの名前を5つ考えて」と聞いて、1つ選ぶか、自分で直す。</td><td><button class="sec howgo" data-how="4">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>17:00〜17:15</b></td><td><b>お客さんに見せる③（タイトル）</b></td><td>タイトルを入力して、見せる。お客さんの こえ（買った理由）を読んでみよう。</td><td><button class="sec howgo" data-how="1">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>17:15〜17:35</b></td><td><b>観光スポットを決める</b></td><td>AIに「〇〇県の観光スポット」を聞いて、ツアーで行く3か所を決める。</td><td><button class="sec howgo" data-how="6">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>17:35〜17:50</b></td><td><b>お客さんに見せる④（観光スポット）</b></td><td>3か所を入力して、見せる。</td><td><button class="sec howgo" data-how="1">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>17:50〜18:10</b></td><td><b>地域調べ（ご当地クイズ）</b></td><td>AIに「〇〇県の名物と歴史」を聞いて、3行メモにまとめる。そのあと「クイズ」タブで、自分の県や、ほかの県のクイズに挑戦して、答えを選ぶ。広告づくりのヒントにもなる。</td><td><button class="sec howgo" data-how="7">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>18:10〜18:20</b></td><td><b>広告を作る（出す人だけ）</b></td><td>広告費10万円。ChatGPTでポスター画像を作って、運営に出す。出さない人は休憩。運営が画像をアプリに貼る。</td><td><button class="sec howgo" data-how="8">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>18:20〜18:45</b></td><td><b>ミニ発表（30秒）・お客さんに見せる⑤</b></td><td>自分のツアーを30秒で発表する。広告を出した人は、広告も入れて見せる。</td><td><button class="sec howgo" data-how="9">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>18:45〜19:10</b></td><td><b>かけっこ</b></td><td>体を動かす時間。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>19:10〜19:20</b></td><td><b>今日のふりかえり</b></td><td>ランキングを見て、明日やり直すところを考える。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>19:20〜20:20</b></td><td><b>夕食（鍋）</b></td><td></td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>20:20〜21:10</b></td><td><b>入浴</b></td><td>班ごとに交代。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>21:10〜21:45</b></td><td><b>スマイルゲーム・自由時間（短め）</b></td><td></td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>21:45〜22:00</b></td><td><b>就寝準備</b></td><td>22:00消灯。</td><td></td></tr></tbody></table></div><h3>2日目</h3><div class="card tbl"><table><thead><tr><th>時間</th><th>やること</th><th>くわしく</th><th></th></tr></thead><tbody><tr><td class="t" style="white-space:nowrap"><b>7:00〜9:00</b></td><td><b>起床・朝食・準備</b></td><td></td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>9:00〜9:15</b></td><td><b>開始・サイコロ3回目</b></td><td>昨日のランキングを見る。1人ずつサイコロ。</td><td><button class="sec howgo" data-how="10">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>9:15〜9:30</b></td><td><b>学び</b></td><td>広告・タイトル・伝え方のコツ。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>9:30〜10:45</b></td><td><b>考える時間（75分）</b></td><td>昨日の結果を見て、値段・タイトル・観光スポット・広告を直す。AIにもう一度聞く。早く終わった人は、動画づくりや発表の練習。自由に動いてよい。9:30にルーレット2回目。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>10:45〜10:55</b></td><td><b>ルーレット3回目・最終ピッチの準備</b></td><td>発表の順番と、持ち時間（2〜3分）を確認する。</td><td><button class="sec howgo" data-how="10">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>10:55〜11:50</b></td><td><b>最終ピッチ・お客さんに見せる⑥</b></td><td>1人2〜3分。値段を発表する。1日目からの全部を見せる（最後の一発勝負）。</td><td><button class="sec howgo" data-how="1">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>11:50〜12:05</b></td><td><b>購入</b></td><td>AIのお客さんが買う。みんなは、お客さんコイン50万円で、友だちのツアーを買う。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>12:05〜12:15</b></td><td><b>ルーレット4回目・親へのLINE投票</b></td><td></td><td><button class="sec howgo" data-how="10">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>12:15〜13:00</b></td><td><b>精算・表彰</b></td><td>ドリームコインが一番多い人が優勝。全員に賞状。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>13:00〜</b></td><td><b>昼食・解散準備</b></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="tabpane" data-pane="sched"><h2>📅 スケジュール（14時スタート・時間は仮です）</h2><div class="sub" style="font-size:1.05rem">「📘 やり方」を おすと、その時間の やり方スライドが 開くよ。</div><h3>1日目</h3><div class="card tbl"><table><thead><tr><th>時間</th><th>やること</th><th>くわしく</th><th></th></tr></thead><tbody><tr><td class="t" style="white-space:nowrap"><b>14:00〜14:20</b></td><td><b>開会</b></td><td>ツアー150万円を1人ずつ配る。ルール説明スライドを見て、全体の流れをつかむ。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>14:20〜15:00</b></td><td><b>学び（AIの使い方）</b></td><td>AIの使い方30分（質問のコツ3つ・個人情報は入れない）と、ツアーの作り方10分。1人1台のiPadをセットする。</td><td><button class="sec howgo" data-how="2">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>15:00〜15:15</b></td><td><b>行き先を選ぶ</b></td><td>じゃんけん（またはかけっこ）で順番を決めて、都道府県カードを選ぶ。1人1つ（2つ目は任意）。同じ県は選べない。交通費（10/20/30万円かかる）を払う。</td><td><button class="sec howgo" data-how="0">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>15:15〜15:30</b></td><td><b>お客さんに見せる①（行き先だけ）</b></td><td>運営が行き先を入力して、「見せる」。3・2・1のあと、お客さんが集まる。どのツアーが人気か、見てみよう。</td><td><button class="sec howgo" data-how="1">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>15:30〜15:40</b></td><td><b>サイコロ1回目</b></td><td>1人ずつ振る。出た目で、お金が増えたり減ったりする。3はチャンスカード。</td><td><button class="sec howgo" data-how="10">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>15:40〜15:55</b></td><td><b>宿を調べて、値段を決める</b></td><td>AIに「〇〇県には、どんな宿があるか」「ゲストハウス・ホテル・高級旅館は、何がちがうか」を聞いて、1つ選ぶ。宿代を払って、値段を5万円きざみで決める（上限あり）。</td><td><button class="sec howgo" data-how="3">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>15:55〜16:10</b></td><td><b>お客さんに見せる②（宿・値段）</b></td><td>宿と値段を入力して、見せる。高いと売れにくいかも？ 結果を見て、値段を直すか考える。</td><td><button class="sec howgo" data-how="1">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>16:10〜16:25</b></td><td><b>おやつ・休憩</b></td><td></td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>16:25〜16:35</b></td><td><b>ルーレット1回目・サイコロ2回目</b></td><td>団体客ルーレットを回す。当たった人のツアーに、団体のお客さんが来る。続けて、サイコロ2回目。</td><td><button class="sec howgo" data-how="10">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>16:35〜17:00</b></td><td><b>タイトルを作る</b></td><td>AIに「〇〇県で、△△が好きな人向けの旅行ツアーの名前を5つ考えて」と聞いて、1つ選ぶか、自分で直す。</td><td><button class="sec howgo" data-how="4">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>17:00〜17:15</b></td><td><b>お客さんに見せる③（タイトル）</b></td><td>タイトルを入力して、見せる。お客さんの こえ（買った理由）を読んでみよう。</td><td><button class="sec howgo" data-how="1">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>17:15〜17:35</b></td><td><b>観光スポットを決める</b></td><td>AIに「〇〇県の観光スポット」を聞いて、ツアーで行く3か所を決める。</td><td><button class="sec howgo" data-how="6">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>17:35〜17:50</b></td><td><b>お客さんに見せる④（観光スポット）</b></td><td>3か所を入力して、見せる。</td><td><button class="sec howgo" data-how="1">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>17:50〜18:10</b></td><td><b>地域調べ（ご当地クイズ）</b></td><td>AIに「〇〇県の名物と歴史」を聞いて、3行メモにまとめる。そのあと「クイズ」タブで、自分の県や、ほかの県のクイズに挑戦して、答えを選ぶ。広告づくりのヒントにもなる。</td><td><button class="sec howgo" data-how="7">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>18:10〜18:20</b></td><td><b>広告を作る（出す人だけ）</b></td><td>広告費10万円。ChatGPTでポスター画像を作って、運営に出す。出さない人は休憩。運営が画像をアプリに貼る。</td><td><button class="sec howgo" data-how="8">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>18:20〜18:45</b></td><td><b>ミニ発表（30秒）・お客さんに見せる⑤</b></td><td>自分のツアーを30秒で発表する。広告を出した人は、広告も入れて見せる。</td><td><button class="sec howgo" data-how="9">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>18:45〜19:10</b></td><td><b>かけっこ</b></td><td>体を動かす時間。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>19:10〜19:20</b></td><td><b>今日のふりかえり</b></td><td>ランキングを見て、明日やり直すところを考える。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>19:20〜20:20</b></td><td><b>夕食（鍋）</b></td><td></td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>20:20〜21:10</b></td><td><b>入浴</b></td><td>班ごとに交代。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>21:10〜21:45</b></td><td><b>スマイルゲーム・自由時間（短め）</b></td><td></td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>21:45〜22:00</b></td><td><b>就寝準備</b></td><td>22:00消灯。</td><td></td></tr></tbody></table></div><h3>2日目</h3><div class="card tbl"><table><thead><tr><th>時間</th><th>やること</th><th>くわしく</th><th></th></tr></thead><tbody><tr><td class="t" style="white-space:nowrap"><b>7:00〜9:00</b></td><td><b>起床・朝食・準備</b></td><td></td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>9:00〜9:15</b></td><td><b>開始・サイコロ3回目</b></td><td>昨日のランキングを見る。1人ずつサイコロ。</td><td><button class="sec howgo" data-how="10">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>9:15〜9:30</b></td><td><b>学び</b></td><td>広告・タイトル・伝え方のコツ。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>9:30〜10:45</b></td><td><b>考える時間（75分）</b></td><td>昨日の結果を見て、値段・タイトル・観光スポット・広告を直す。AIにもう一度聞く。早く終わった人は、動画づくりや発表の練習。自由に動いてよい。9:30にルーレット2回目。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>10:45〜10:55</b></td><td><b>ルーレット3回目・最終ピッチの準備</b></td><td>発表の順番と、持ち時間（2〜3分）を確認する。</td><td><button class="sec howgo" data-how="10">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>10:55〜11:50</b></td><td><b>最終ピッチ・お客さんに見せる⑥</b></td><td>1人2〜3分。値段を発表する。1日目からの全部を見せる（最後の一発勝負）。</td><td><button class="sec howgo" data-how="1">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>11:50〜12:05</b></td><td><b>購入</b></td><td>AIのお客さんが買う。みんなは、お客さんコイン50万円で、友だちのツアーを買う。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>12:05〜12:15</b></td><td><b>ルーレット4回目・親へのLINE投票</b></td><td></td><td><button class="sec howgo" data-how="10">📘 やり方</button></td></tr><tr><td class="t" style="white-space:nowrap"><b>12:15〜13:00</b></td><td><b>精算・表彰</b></td><td>ツアーが一番多い人が優勝。全員に賞状。</td><td></td></tr><tr><td class="t" style="white-space:nowrap"><b>13:00〜</b></td><td><b>昼食・解散準備</b></td><td></td><td></td></tr></tbody></table></div></div>
 <div class="tabpane" data-pane="cards"><h2>都道府県カード（47枚）</h2><div class="row"><button id="cardPrint">🖨 カードを印刷する</button><span class="sub">切り取って、配れます。じゃんけんの順に、1人1枚えらびます。</span></div><div id="cardGrid" class="cardgrid2"></div></div>
 <div class="tabpane" data-pane="words"><h2>🔍 ことばチェック</h2>
 <div class="sub" style="font-size:1.05rem">お客さんは、タイトルや 観光スポットの「ことば」を 見て、どんな ツアーか 考えるよ。じぶんの ツアーを 入れて、お客さんに どう 見えるか ためそう！</div>
@@ -1902,8 +1903,8 @@ const INC = {'低':{n:30,b:20},'中':{n:40,b:30},'高':{n:30,b:45}};
 const STAGES=[
  {n:1,name:'1回目',when:'行き先を選んだあと',desc:'ペルソナには「行き先の特徴」だけを見せます（チュートリアル）。値段・宿・コピーはまだ見せません。',show:[1,0,0,0,0]},
  {n:2,name:'2回目',when:'宿を選んだあと',desc:'行き先に加えて、「宿」と「値段」を見せます。',show:[1,1,0,0,0]},
- {n:3,name:'3回目',when:'タイトルを作ったあと',desc:'タイトル（文字）を見せます。画像は見ません。',show:[1,1,1,0,0]},
- {n:4,name:'4回目',when:'旅行スケジュールを作ったあと',desc:'観光スポット3か所を見せます。',show:[1,1,1,1,0]},
+ {n:3,name:'3回目',when:'スポットとタイトルを作ったあと',desc:'観光スポット3か所と、タイトル・キャッチコピー（文字）を見せます。画像は見ません。',show:[1,1,1,1,0]},
+ {n:4,name:'4回目',when:'お客さんの声を見て直したあと',desc:'お客さんの声を参考に、ツアーを直して、もう一度見せます。',show:[1,1,1,1,0]},
  {n:5,name:'5回目',when:'広告を作って、ミニ発表をするとき',desc:'広告を見せます。広告を出したツアーは、ペルソナに知ってもらえる人が増えます。',show:[1,1,1,1,1]},
  {n:6,name:'6回目',when:'2日目の最終ピッチ',desc:'1日目からの全部を見せます（最後の一発勝負）。',show:[1,1,1,1,1]}];
 
@@ -1955,7 +1956,7 @@ function tourInfo(t){
  return {dist:pf[0],cost:d.cost+inn.cost,limit:d.base+inn.add,tags,ps};
 }
 let CUR_BOOM=null;
-function blankUnits(t,stage){let m=0;if(stage>=3){if(!String(t.title||'').trim())m++;if(!String(t.copy||'').trim())m++}if(stage>=4){const n=[t.sp1,t.sp2,t.sp3].filter(x=>x&&String(x).trim()).length;m+=(3-n)/3*1.5}return m}
+function blankUnits(t,stage){let m=0;if(stage>=3){if(!String(t.title||'').trim())m++;if(!String(t.copy||'').trim())m++}if(stage>=3){const n=[t.sp1,t.sp2,t.sp3].filter(x=>x&&String(x).trim()).length;m+=(3-n)/3*1.5}return m}
 const NGWORDS=['うんち','うんこ','ちんちん','ちんこ','ちんぽ','ぽこちん','まんこ','おっぱい','ちくび','しね','ころす','きもい','くそ','ばか','あほ','ぶさいく','でぶ','はげ','おなら','げろ','ゲロ','ぱんつ','ぱんてぃ','えろ','セックス'];
 function kanaH(x){return String(x||'').replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).toLowerCase()}
 function ngWords(t){const tx=kanaH([t.title,t.copy,t.sp1,t.sp2,t.sp3].join(' '));return NGWORDS.filter(w=>tx.includes(kanaH(w)))}
@@ -1964,7 +1965,7 @@ function tagStrength(t,info,stage){
  const s={};TAGS.forEach(g=>s[g]=0);
  TAGS.forEach(g=>{s[g]+=(info.ps&&info.ps[g]?info.ps[g]/5:0)});
  let copyText=stage>=3?((t.title||'')+' '+(t.copy||'')):'';
- let spText=stage>=4?[t.sp1||'',t.sp2||'',t.sp3||''].join(' '):'';
+ let spText=stage>=3?[t.sp1||'',t.sp2||'',t.sp3||''].join(' '):'';
  const an=(stage>=3)?analyzeText((copyText+' '+spText),t.dest):{hits:[],mis:[]};
  an.mis.forEach(m=>{copyText=copyText.split(m.word).join(' ');spText=spText.split(m.word).join(' ')});
 
@@ -1977,7 +1978,7 @@ function tagStrength(t,info,stage){
  COMP.forEach(([w,g])=>{if(copyText.includes(w)){addComp(g,'title',w);copyText=copyText.split(w).join(' ')}});
  IGN.forEach(w=>{copyText=copyText.split(w).join(' ');spText=spText.split(w).join(' ')});
  // 観光スポット：その場所ぜんたいを、複合語のカテゴリーとして数える
- const spots=stage>=4?[t.sp1,t.sp2,t.sp3].filter(x=>x&&String(x).trim()):[];
+ const spots=stage>=3?[t.sp1,t.sp2,t.sp3].filter(x=>x&&String(x).trim()):[];
  spots.forEach(x=>{if(an.mis.some(m=>x.includes(m.word)))return;const c=COMP.find(([w])=>x.includes(w));if(c){addComp(c[1],'spot',x);spText=spText.split(x).join(' ')}});
 
  const fake=[];const rel=g=>{const v=(info.ps&&info.ps[g])||0;return v>=3?1:v>=1?0.6:0.15};
@@ -2012,14 +2013,14 @@ function scoreOne(p,t,info,ts,stage,adOn){
  const ev=[];
  const origSp=[t.sp1,t.sp2,t.sp3].join(' '),origTi=(t.title||'')+' '+(t.copy||'');const srcOf=w=>(!(t.title||'').includes(w)&&(t.copy||'').includes(w))?'copy':'title';const okc=g=>((info.ps&&info.ps[g])||0)>=1;
  p.interests.forEach(g=>{
-  if(ts.comp&&ts.comp[g]){const cp=ts.comp[g];if(stage>=4&&cp.spot.length&&okc(g)){ev.push({src:'spot',cat:g,word:cp.spot[0]});return}if(stage>=3&&cp.title.length&&okc(g)){ev.push({src:srcOf(cp.title[0]),cat:g,word:cp.title[0]});return}}
-  const sp=stage>=4?an.hits.find(h=>h.cat===g&&origSp.includes(h.name)):null;
+  if(ts.comp&&ts.comp[g]){const cp=ts.comp[g];if(stage>=3&&cp.spot.length&&okc(g)){ev.push({src:'spot',cat:g,word:cp.spot[0]});return}if(stage>=3&&cp.title.length&&okc(g)){ev.push({src:srcOf(cp.title[0]),cat:g,word:cp.title[0]});return}}
+  const sp=stage>=3?an.hits.find(h=>h.cat===g&&origSp.includes(h.name)):null;
   if(sp){ev.push({src:'spot',cat:g,word:sp.main});return}
   const tt=stage>=3?an.hits.find(h=>h.cat===g&&origTi.includes(h.name)):null;
   if(tt){ev.push({src:srcOf(tt.name),cat:g,word:tt.name});return}
   const kt=(stage>=3&&okc(g))?KW[g].find(k=>ts.copyText.includes(k)):null;
   if(kt){ev.push({src:srcOf(kt),cat:g,word:kt});return}
-  const ks=(stage>=4&&okc(g))?KW[g].find(k=>ts.spText.includes(k)):null;
+  const ks=(stage>=3&&okc(g))?KW[g].find(k=>ts.spText.includes(k)):null;
   if(ks){ev.push({src:'spot',cat:g,word:[t.sp1,t.sp2,t.sp3].find(x=>x&&x.includes(ks))||ks});return}
   if(info.tags.includes(g))ev.push({src:'dest',cat:g,word:t.dest});
  });
@@ -2305,9 +2306,9 @@ function renderInputs(){
   '<td class="sub">'+(state.stage>=2?lim:'—')+'</td>'+
   '<td data-need="3"><input type="text" data-k="title" value="'+esc(r.title)+'"></td>'+
   '<td data-need="3"><textarea data-k="copy" rows="2" maxlength="60" style="min-width:230px;font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line)">'+esc(r.copy||'')+'</textarea></td>'+
-  '<td data-need="4"><input type="text" class="sp" data-k="sp1" value="'+esc(r.sp1)+'"></td>'+
-  '<td data-need="4"><input type="text" class="sp" data-k="sp2" value="'+esc(r.sp2)+'"></td>'+
-  '<td data-need="4"><input type="text" class="sp" data-k="sp3" value="'+esc(r.sp3)+'"></td>'+
+  '<td data-need="3"><input type="text" class="sp" data-k="sp1" value="'+esc(r.sp1)+'"></td>'+
+  '<td data-need="3"><input type="text" class="sp" data-k="sp2" value="'+esc(r.sp2)+'"></td>'+
+  '<td data-need="3"><input type="text" class="sp" data-k="sp3" value="'+esc(r.sp3)+'"></td>'+
   '<td data-need="5"><input type="checkbox" data-k="ad"'+(r.ad?' checked':'')+'>'+(r.ad?'<br><label style="cursor:pointer;font-size:.8rem">🖼 画像<input type="file" accept="image/*" data-img hidden></label>'+(r.img?'<br><img src="'+r.img+'" style="width:60px;border-radius:6px"><br><label class="sub">画像の点数<select data-k="imgScore">'+[0,1,2,3,4,5].map(n=>'<option value="'+n+'"'+((r.imgScore||0)===n?' selected':'')+'>'+n+'</option>').join('')+'</select></label><br><a href="#" data-rmimg class="sub">消す</a>':''):'')+'</td>';
   {const ck=document.createElement('td');ck.className='chk';ck.dataset.chk=r.id;ck.innerHTML=chkHtml(r);tr.appendChild(ck)}
   tr.querySelectorAll('td[data-need]').forEach(td=>{const n=Number(td.dataset.need);if(n>state.stage){td.classList.add('locked');td.innerHTML='<span class="sub">'+n+'回目から</span>'}});
@@ -2391,6 +2392,7 @@ function showCalcOv(done){
   cd()},4800));
 }
 function runCycleNow(){
+  if(state.rows.some(r=>r.name||r.parent||r.title||r.sp1)){const n=state.rows.length;state.rows=state.rows.filter(r=>r.name||r.parent||r.title||r.sp1);if(state.rows.length!==n){save();try{renderInputs()}catch(e){}}}
  const rows=state.rows.filter(r=>r.dest&&r.inn);
  if(!rows.length){alert('参加者を入力してください');return}
  SFX.click();
@@ -2793,7 +2795,7 @@ function renderSheet(){
  const mx=Math.max(START,...data.map(x=>x.lg.final));
  h+='<div class="tbl" style="max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px"><table style="min-width:1250px;font-size:.88rem"><thead style="position:sticky;top:0;z-index:2"><tr><th>順位</th><th>名前</th><th>行き先</th><th>宿</th><th>値段</th><th>広告</th><th>交通費(かかった)</th><th>宿代(かかった)</th><th>広告費(かかった)</th>';
  for(let k=1;k<=6;k++)h+='<th>稼ぎ'+k+'</th>';
- h+='<th>稼ぎ合計</th><th>サイコロ</th><th>団体客</th><th>手入力・友だち購入</th><th>ドリームコイン</th><th>もうけ</th></tr></thead><tbody>';
+ h+='<th>稼ぎ合計</th><th>サイコロ</th><th>団体客</th><th>手入力・友だち購入</th><th>ツアー</th><th>もうけ</th></tr></thead><tbody>';
  data.forEach((x,i)=>{
   const r=x.r,lg=x.lg;
   const cs=k=>{const c=state.cycles[k];if(!c)return null;let t=0,any=false;toursOf(r).forEach(x=>{if(c.results[x.id]){t+=c.results[x.id].revenue;any=true}});return any?Math.round(t*10)/10:null};
@@ -2819,7 +2821,7 @@ function renderLedger(){
  if(!up||!rows.length){el.innerHTML='';return}
  const data=rows.map(r=>({r,lg:ledgerPerson(r,Math.max(up,state.stage))})).sort((a,b)=>b.lg.final-a.lg.final);
  const K=Math.max(up,state.stage);
- let h='<h2>📈 お金の ふえかた</h2><div class="card tbl"><div class="sub" style="margin-bottom:6px">各回で「費用が引かれて、稼ぎが足された」あとの、ドリームコインです。最後に、サイコロと団体客の増減が足されます。</div><table><thead><tr><th>順位</th><th>名前</th><th>はじめ</th>'+[1,2,3,4,5,6].filter(k=>k<=K).map(k=>'<th>'+k+'回目</th>').join('')+'<th>サイコロ・団体客・手入力</th><th>いまのドリームコイン</th></tr></thead><tbody>';
+ let h='<h2>📈 お金の ふえかた</h2><div class="card tbl"><div class="sub" style="margin-bottom:6px">各回で「費用が引かれて、稼ぎが足された」あとの、ツアーです。最後に、サイコロと団体客の増減が足されます。</div><table><thead><tr><th>順位</th><th>名前</th><th>はじめ</th>'+[1,2,3,4,5,6].filter(k=>k<=K).map(k=>'<th>'+k+'回目</th>').join('')+'<th>サイコロ・団体客・手入力</th><th>いまのツアー</th></tr></thead><tbody>';
  data.forEach((x,i)=>{
   h+='<tr><td>'+(i+1)+'</td><td>'+esc(x.r.name||'(名前なし)')+'</td><td>'+START+'</td>'+x.lg.steps.map(st=>'<td>'+(st.ran?'<b>'+st.bal+'</b><br><span class="sub">'+(st.cost?'<span class="minus">−'+st.cost+'</span> ':'')+'<span class="plus">+'+st.sales+'</span></span>':'<span class="sub">—</span>')+'</td>').join('')+'<td>'+(((x.lg.bonus+x.lg.dice+x.lg.manual))?'<span class="'+((x.lg.bonus+x.lg.dice+x.lg.manual)>=0?'plus':'minus')+'">'+((x.lg.bonus+x.lg.dice+x.lg.manual)>=0?'+':'')+Math.round((x.lg.bonus+x.lg.dice+x.lg.manual)*10)/10+'</span>':'—')+'</td><td><b style="font-size:1.1rem">'+x.lg.final+'</b></td></tr>';
  });
@@ -2829,7 +2831,7 @@ function renderLedger(){
  const all=[];data.forEach(x=>{all.push(START);x.lg.steps.forEach(st=>all.push(st.bal));all.push(x.lg.final)});
  const mn=Math.min(START-20,Math.floor(Math.min(...all)/10)*10),mx=Math.ceil(Math.max(...all)/10)*10+10;
  const X=k=>pl+(Wd-pl-pr)*k/(K+1),Y=v=>Ht-pb-(Ht-pb-pt)*(v-mn)/(mx-mn);
- let svg='<svg viewBox="0 0 '+Wd+' '+Ht+'" style="background:var(--card)" role="img" aria-label="ドリームコインの積み上がり">';
+ let svg='<svg viewBox="0 0 '+Wd+' '+Ht+'" style="background:var(--card)" role="img" aria-label="ツアーの積み上がり">';
  for(let v=mn;v<=mx;v+=Math.max(10,Math.round((mx-mn)/6/10)*10)){svg+='<line x1="'+pl+'" y1="'+Y(v)+'" x2="'+(Wd-pr)+'" y2="'+Y(v)+'" stroke="#8896a5" stroke-opacity=".25"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#8896a5">'+v+'</text>'}
  svg+='<line x1="'+pl+'" y1="'+Y(START)+'" x2="'+(Wd-pr)+'" y2="'+Y(START)+'" stroke="#c0392b" stroke-dasharray="5 4"/><text x="'+(Wd-pr)+'" y="'+(Y(START)-4)+'" font-size="11" text-anchor="end" fill="#c0392b">元手</text>';
  for(let k=0;k<=K+1;k++){svg+='<text x="'+X(k)+'" y="'+(Ht-10)+'" font-size="11" text-anchor="middle" fill="#8896a5">'+(k===0?'はじめ':k===K+1?'最終':k+'回目')+'</text>'}
@@ -2840,7 +2842,7 @@ function renderLedger(){
   const last=pts[pts.length-1];svg+='<circle cx="'+X(last[0])+'" cy="'+Y(last[1])+'" r="4" fill="'+col+'"/><text x="'+(X(last[0])+6)+'" y="'+(Y(last[1])+4)+'" font-size="11" fill="currentColor">'+esc(x.r.name||'')+'</text>';
  });
  svg+='</svg>';
- h+='<div class="card"><h3 style="margin-top:0">ドリームコインの積み上がり（線グラフ）</h3>'+svg+'</div>';
+ h+='<div class="card"><h3 style="margin-top:0">ツアーの積み上がり（線グラフ）</h3>'+svg+'</div>';
  h+='<div class="row"><button class="sec" id="ledgerCsv">スプレッドシート用に保存（CSV）</button><div class="sub">Googleスプレッドシートに「ファイル→インポート」で入れられます。ExcelのひながたでもOKです。</div></div>';
  el.innerHTML=h;
  const btn=document.getElementById('ledgerCsv');if(btn)btn.onclick=exportLedgerCsv;
@@ -2899,7 +2901,7 @@ function exportLedgerCsv(){
   line.push(lg.final);lines.push(line);
  });
  const csv='\ufeff'+lines.map(l=>l.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
- download('ドリームコイン積み上げ表.csv',csv,'text/csv');
+ download('ツアー積み上げ表.csv',csv,'text/csv');
 }
 
 
@@ -3094,7 +3096,7 @@ function renderMap(){
 }
 setInterval(()=>{const p=document.querySelector('.tabpane[data-pane=map]');if(p&&p.classList.contains('on')&&!document.hidden&&!document.activeElement.closest('.tabpane[data-pane=map]')){try{renderMap()}catch(e){}}},4000);
 /* ===== いまやること（動線） ===== */
-const NEED={1:['行き先'],2:['宿','値段'],3:['タイトル','キャッチコピー'],4:['観光スポット1〜3'],5:['広告を出すか']};
+const NEED={1:['行き先'],2:['宿','値段'],3:['観光スポット1〜3','タイトル','キャッチコピー'],4:['ツアーの 見なおし'],5:['広告を出すか']};
 function hueOf(t){let h=0;for(const c of String(t||'x'))h=(h*31+c.charCodeAt(0))%360;return h}
 function posterSvg(r,w,h){
  w=w||240;h=h||90;const hh=hueOf(r.dest);const emo=EMO[r.dest]||'🗾';const t=String(r.title||r.dest||'').slice(0,12);
@@ -3157,7 +3159,7 @@ function showTab(t){
  if(t==='money'||t==='rank'){renderSheet();renderLedger()}
 }
 
-const HOWTO=[{"e": "🗾", "t": "行き先を えらぶ", "steps": ["じゃんけん（かけっこ）で 順番を きめる。", "都道府県カードから 1つ えらぶ。", "同じ県は えらべないよ。", "交通費を 払う（かかるお金：近い 10万円／ちょっと遠い 20万円／北海道・沖縄 30万円）。", "1回目は「行き先」だけ 入れるよ。宿や ねだんは 2回目から。"], "tip": "遠い所は お金が かかるけど、「行きたい！」と思う人も いるよ。"}, {"e": "👀", "t": "お客さんに 見せる（まいかい）", "steps": ["運営が、きみの ツアーの 情報を 入力する。", "「▶ お客さんに見せる」を おす。", "3・2・1 のあと、お客さんが 走って ツアーを えらぶ。", "「結果」で、何人 来たか、いくら もうかったか 見よう。", "「お客さんの こえ」を 読んで、よくするところを 考える。", "「順位」で、この回の ランキングと、ぜんたいの ランキングを 見よう！"], "tip": "お客さんの こえは、ヒントの たからばこ！"}, {"e": "🤖", "t": "AIを ひらこう（さわり方）", "steps": ["👆 iPadの ホーム画面で「ChatGPT」（または Gemini）の アイコンを タップ。", "👆 いちばん下の「文字を 入れる ところ」を タップ。", "👆 れいぶんを 入れる（コピーした ものを 長おし →「ペースト」）。", "👆「↑」の ボタンを タップして 送る。", "⏳ 答えが 出るまで ちょっと 待つ。", "👀 答えを 読んで、つかえそうな ところを メモする。"], "tip": "まちがえても だいじょうぶ。もう一度 聞いて みよう！"}, {"e": "🏨", "t": "AIで 調べよう ①　宿を えらぶ", "steps": ["AIを ひらく。", "れいぶんの「〇〇」を 自分の 県に 直して 送る。", "出てきた 宿の ちがいを 読んで、どの 宿に するか きめる。", "ゲストハウス（10万円）／ホテル（30万円）／高級旅館（60万円）から 1つ えらぶ。（かかるお金）", "ねだんを 5万円ずつで きめる。上限が あるよ（遠い所・いい宿ほど 高くできる）。"], "prompt": "〇〇県に ある 旅行の 宿は、どんな ものが あるか おしえて。ゲストハウスと ホテルと 高級旅館の ちがいも、小学生にも わかる ことばで 教えて。", "ex": {"a": ["ゲストハウス：ねだんが 安い。ほかの お客さんと 同じ 家に とまる。", "ホテル：ふつうの ねだん。ベッドで ゆっくり ねむれる。", "高級旅館：ねだんが 高い。温泉や ごちそうが ある。"], "pick": "お客さんの ねだんに 合う 宿を えらぼう。高い宿は 高く 売れるけど、お金も かかるよ。"}, "tip": "高すぎると 売れない。安すぎると もうからない。ちょうどいい ねだんを さがそう！"}, {"e": "✍️", "t": "AIで 調べよう ②　タイトル", "steps": ["AIを ひらく。", "れいぶんの「〇〇」「△△」を 自分の ツアーに 合わせて 直す。", "👆 送る ボタンを タップ。", "出てきた 5つから 気に入った 1つを えらぶ（自分で 直しても OK）。", "運営に 見せて、入力して もらう。", "タイトルの あとに「キャッチコピー」（長めの ひとこと）も 作る。空欄だと 買われにくいよ。"], "prompt": "〇〇県で、△△が すきな 人に 売る 旅行ツアーの 名前を、10文字くらいで 5つ 考えて。", "ex": {"a": ["1. 古都で ゆったり 歴史さんぽ", "2. 京都 まるごと 抹茶めぐり", "3. 嵐山と 温泉の ごほうび旅", "4. 京の おいしい 歴史旅", "5. 京都 ぐるぐる 神社めぐり"], "pick": "「歴史」「温泉」「抹茶」など、お客さんが すきな ことばが 入ってる 名前が にんき！"}, "tip": "お客さんは タイトルの ことばを 見て えらぶよ（温泉・グルメ・自然…）。"}, {"e": "🔍", "t": "ことばを チェックしよう", "steps": ["「🔍 ことば」タブを ひらく。", "行き先を えらんで、タイトルと 観光スポットを 入れる。", "色の バーが 長い カテゴリーが、お客さんに にんきの ところ。", "⚠が 出たら、行き先と 合わない ことば（ほかの県の 名前や 名物）が あるよ。直そう！", "「🗾 カード」タブで、その県の ゆうめいな 名所・名物を 見ると、えらびやすいよ。"], "tip": "県の ゆうめいな ところを 入れると、お客さんに 伝わりやすいよ！"}, {"e": "📍", "t": "AIで 調べよう ③　観光スポット", "steps": ["AIを ひらく。", "れいぶんを 自分の 県に 直して 送る。", "出てきた 場所から、ツアーで 行く 3か所を えらぶ。", "タイトルと 合う 場所だと、お客さんに にんき！", "運営に 3か所を 伝える。"], "prompt": "〇〇県で、△△が すきな 人に おすすめの 観光スポットを 5つ おしえて。1つずつ ひとこと 説明して。", "ex": {"a": ["清水寺（お寺・歴史）", "嵐山の 竹林（自然）", "伏見稲荷大社（千本鳥居）", "錦市場（食べ歩き）", "京都タワー"], "pick": "3か所：清水寺・嵐山・錦市場 →「歴史」「自然」「グルメ」が 入るよ。"}, "tip": "「お客さんに 来てほしい 場所」を えらぼう。"}, {"e": "🔍", "t": "AIで 調べよう ④　地域調べ ＋ ご当地クイズ", "steps": ["AIを ひらく。", "れいぶんの「〇〇」を 自分の 県の なまえに 直して 送る。", "答えから「食べ物」「歴史」「名所」を 1つずつ えらんで、3行で メモ。", "「🎯 クイズ」タブを ひらく。自分の 県や、ほかの 県を えらんで ちょうせん！", "3つの こたえから 1つ えらぶ。正解しても、まちがえても、ひとこと 説明が 出るよ。", "メモと クイズで 知ったことは、広告の ポスターの ヒントに なるよ。"], "prompt": "〇〇県の 食べ物と 歴史を、小学生にも わかる ことばで 3つずつ おしえて。", "ex": {"a": ["食べ物：湯豆腐、抹茶スイーツ、八つ橋", "歴史：京都は 1000年以上 日本の みやこだった"], "pick": "3行メモ：①お寺が たくさん ②抹茶スイーツが 有名 ③昔の みやこだった"}, "tip": "AIの 答えは まちがうことも あるよ。ほんとうかな？と 思ったら 先生に 聞こう。"}, {"e": "📣", "t": "広告を 作る（出す人だけ）", "steps": ["広告費 10万円を 払うと、お客さんに 知ってもらいやすく なる。（かかるお金）", "ChatGPTを ひらいて、ポスターの 絵を 作って もらう。", "👆 できた 絵を 長おしして「保存」。", "運営に 絵を 見せる。運営が アプリに 貼ってくれる。"], "prompt": "「〇〇ツアー」の 旅行ポスターを 作って。〇〇県の 名物と 名所が 入った、明るくて たのしい 絵で。文字は 入れないで。", "tip": "自分や 友だちの 名前・顔写真は 入れない！ 作りなおしは 3回まで。"}, {"e": "🎤", "t": "ミニ発表（30秒）", "steps": ["自分の ツアーを 30秒で 紹介する。", "「どこに行くか」「どんなところが いいか」「ねだん」を 話す。", "広告を 出した人は、ポスターも 見せる。"], "tip": "大きな こえで、ゆっくり！"}, {"e": "🎲", "t": "サイコロ・ルーレット", "steps": ["サイコロは 1人 3回。出た 目で お金が かわる。", "3は チャンスカード、4は リピーターで 10万円 ふえる。", "ルーレットで 当たると、団体の お客さんが 来る！", "広告を 出した人は ルーレットで 当たりやすい。"], "tip": "運も 大事。ドキドキを たのしもう！"}, {"e": "🏆", "t": "最終ピッチ（2日目）", "steps": ["1日目の 結果を 見て、ツアーを よくする。", "1人 2〜3分で 発表する。", "みんなは お客さんコイン 50万円で、友だちの ツアーを 買う。", "AIの お客さんも 買う。ドリームコインが 一番 多い人が 優勝！"], "tip": "友だちに 「行きたい！」と 思わせよう。"}, {"e": "📝", "t": "キャッチコピーを 作ろう", "steps": ["タイトルの 下に、長めの ひとこと（60字まで）を 書く。", "お客さんが 好きそうな ことば（グルメ・歴史・自然…）を 入れよう。", "その県で ゆうめいな ことばを つかうと ひびくよ。", "先生の「🤖 案だし」を つかうと、案が 出るよ。"], "tip": "空欄だと、お客さんは あまり 買わないよ！"}, {"e": "🗺️", "t": "すごろくで みんなの いまを 見よう", "steps": ["「🗺️ すごろく」タブを ひらく。", "自分の コマが どこの マスか 見る。", "各マスの「🤖 AIに きく」と「🧑 自分で」を 読む。", "🏁 ゴールを めざそう！"], "tip": "AIは アイデアと しらべもの。えらぶのは 自分！"}, {"e": "🌈", "t": "ブームルーレット・キャッチコピー投票", "steps": ["「🎲 サイコロ」タブの 下に ある。", "ブームルーレットを 回すと、好みの ブームと 係数が きまる。", "キャッチコピー投票：自分以外の ツアーに 1票。1票 ＝ 2万円。"], "tip": "ことばの 力で お金が ふえるよ！"}, {"e": "🎫", "t": "ツアーコンダクターの 称号（2つ目の ツアー）", "steps": ["お金（はじめは 20万円）で 称号を 買う。", "先生が「🎫 称号を買った」に チェックを 入れる。", "2つ目の ツアーを 入力できる。", "2つ目にも 交通費・宿代が かかる。"], "tip": "途中の 回からでも 買えるよ。"}, {"e": "🔒", "t": "AIを つかう おやくそく", "steps": ["自分や 友だち、おうちの人の 名前・住所・電話番号・学校の名前・顔の写真は、AIに 入れない。", "AIの 答えは まちがうことが ある。自分でも たしかめる。", "つかい おわったら、チャットの きろくを 消す。"], "tip": "わからない ときは、すぐ 先生に 聞いてね。"}];
+const HOWTO=[{"e": "🗾", "t": "行き先を えらぶ", "steps": ["じゃんけん（かけっこ）で 順番を きめる。", "都道府県カードから 1つ えらぶ。", "同じ県は えらべないよ。", "交通費を 払う（かかるお金：近い 10万円／ちょっと遠い 20万円／北海道・沖縄 30万円）。", "1回目は「行き先」だけ 入れるよ。宿や ねだんは 2回目から。"], "tip": "遠い所は お金が かかるけど、「行きたい！」と思う人も いるよ。"}, {"e": "👀", "t": "お客さんに 見せる（まいかい）", "steps": ["運営が、きみの ツアーの 情報を 入力する。", "「▶ お客さんに見せる」を おす。", "3・2・1 のあと、お客さんが 走って ツアーを えらぶ。", "「結果」で、何人 来たか、いくら もうかったか 見よう。", "「お客さんの こえ」を 読んで、よくするところを 考える。", "「順位」で、この回の ランキングと、ぜんたいの ランキングを 見よう！"], "tip": "お客さんの こえは、ヒントの たからばこ！"}, {"e": "🤖", "t": "AIを ひらこう（さわり方）", "steps": ["👆 iPadの ホーム画面で「ChatGPT」（または Gemini）の アイコンを タップ。", "👆 いちばん下の「文字を 入れる ところ」を タップ。", "👆 れいぶんを 入れる（コピーした ものを 長おし →「ペースト」）。", "👆「↑」の ボタンを タップして 送る。", "⏳ 答えが 出るまで ちょっと 待つ。", "👀 答えを 読んで、つかえそうな ところを メモする。"], "tip": "まちがえても だいじょうぶ。もう一度 聞いて みよう！"}, {"e": "🏨", "t": "AIで 調べよう ①　宿を えらぶ", "steps": ["AIを ひらく。", "れいぶんの「〇〇」を 自分の 県に 直して 送る。", "出てきた 宿の ちがいを 読んで、どの 宿に するか きめる。", "ゲストハウス（10万円）／ホテル（30万円）／高級旅館（60万円）から 1つ えらぶ。（かかるお金）", "ねだんを 5万円ずつで きめる。上限が あるよ（遠い所・いい宿ほど 高くできる）。"], "prompt": "〇〇県に ある 旅行の 宿は、どんな ものが あるか おしえて。ゲストハウスと ホテルと 高級旅館の ちがいも、小学生にも わかる ことばで 教えて。", "ex": {"a": ["ゲストハウス：ねだんが 安い。ほかの お客さんと 同じ 家に とまる。", "ホテル：ふつうの ねだん。ベッドで ゆっくり ねむれる。", "高級旅館：ねだんが 高い。温泉や ごちそうが ある。"], "pick": "お客さんの ねだんに 合う 宿を えらぼう。高い宿は 高く 売れるけど、お金も かかるよ。"}, "tip": "高すぎると 売れない。安すぎると もうからない。ちょうどいい ねだんを さがそう！"}, {"e": "✍️", "t": "AIで 調べよう ②　タイトル", "steps": ["AIを ひらく。", "れいぶんの「〇〇」「△△」を 自分の ツアーに 合わせて 直す。", "👆 送る ボタンを タップ。", "出てきた 5つから 気に入った 1つを えらぶ（自分で 直しても OK）。", "運営に 見せて、入力して もらう。", "タイトルの あとに「キャッチコピー」（長めの ひとこと）も 作る。空欄だと 買われにくいよ。"], "prompt": "〇〇県で、△△が すきな 人に 売る 旅行ツアーの 名前を、10文字くらいで 5つ 考えて。", "ex": {"a": ["1. 古都で ゆったり 歴史さんぽ", "2. 京都 まるごと 抹茶めぐり", "3. 嵐山と 温泉の ごほうび旅", "4. 京の おいしい 歴史旅", "5. 京都 ぐるぐる 神社めぐり"], "pick": "「歴史」「温泉」「抹茶」など、お客さんが すきな ことばが 入ってる 名前が にんき！"}, "tip": "お客さんは タイトルの ことばを 見て えらぶよ（温泉・グルメ・自然…）。"}, {"e": "🔍", "t": "ことばを チェックしよう", "steps": ["「🔍 ことば」タブを ひらく。", "行き先を えらんで、タイトルと 観光スポットを 入れる。", "色の バーが 長い カテゴリーが、お客さんに にんきの ところ。", "⚠が 出たら、行き先と 合わない ことば（ほかの県の 名前や 名物）が あるよ。直そう！", "「🗾 カード」タブで、その県の ゆうめいな 名所・名物を 見ると、えらびやすいよ。"], "tip": "県の ゆうめいな ところを 入れると、お客さんに 伝わりやすいよ！"}, {"e": "📍", "t": "AIで 調べよう ③　観光スポット", "steps": ["AIを ひらく。", "れいぶんを 自分の 県に 直して 送る。", "出てきた 場所から、ツアーで 行く 3か所を えらぶ。", "タイトルと 合う 場所だと、お客さんに にんき！", "運営に 3か所を 伝える。"], "prompt": "〇〇県で、△△が すきな 人に おすすめの 観光スポットを 5つ おしえて。1つずつ ひとこと 説明して。", "ex": {"a": ["清水寺（お寺・歴史）", "嵐山の 竹林（自然）", "伏見稲荷大社（千本鳥居）", "錦市場（食べ歩き）", "京都タワー"], "pick": "3か所：清水寺・嵐山・錦市場 →「歴史」「自然」「グルメ」が 入るよ。"}, "tip": "「お客さんに 来てほしい 場所」を えらぼう。"}, {"e": "🔍", "t": "AIで 調べよう ④　地域調べ ＋ ご当地クイズ", "steps": ["AIを ひらく。", "れいぶんの「〇〇」を 自分の 県の なまえに 直して 送る。", "答えから「食べ物」「歴史」「名所」を 1つずつ えらんで、3行で メモ。", "「🎯 クイズ」タブを ひらく。自分の 県や、ほかの 県を えらんで ちょうせん！", "3つの こたえから 1つ えらぶ。正解しても、まちがえても、ひとこと 説明が 出るよ。", "メモと クイズで 知ったことは、広告の ポスターの ヒントに なるよ。"], "prompt": "〇〇県の 食べ物と 歴史を、小学生にも わかる ことばで 3つずつ おしえて。", "ex": {"a": ["食べ物：湯豆腐、抹茶スイーツ、八つ橋", "歴史：京都は 1000年以上 日本の みやこだった"], "pick": "3行メモ：①お寺が たくさん ②抹茶スイーツが 有名 ③昔の みやこだった"}, "tip": "AIの 答えは まちがうことも あるよ。ほんとうかな？と 思ったら 先生に 聞こう。"}, {"e": "📣", "t": "広告を 作る（出す人だけ）", "steps": ["広告費 10万円を 払うと、お客さんに 知ってもらいやすく なる。（かかるお金）", "ChatGPTを ひらいて、ポスターの 絵を 作って もらう。", "👆 できた 絵を 長おしして「保存」。", "運営に 絵を 見せる。運営が アプリに 貼ってくれる。"], "prompt": "「〇〇ツアー」の 旅行ポスターを 作って。〇〇県の 名物と 名所が 入った、明るくて たのしい 絵で。文字は 入れないで。", "tip": "自分や 友だちの 名前・顔写真は 入れない！ 作りなおしは 3回まで。"}, {"e": "🎤", "t": "ミニ発表（30秒）", "steps": ["自分の ツアーを 30秒で 紹介する。", "「どこに行くか」「どんなところが いいか」「ねだん」を 話す。", "広告を 出した人は、ポスターも 見せる。"], "tip": "大きな こえで、ゆっくり！"}, {"e": "🎲", "t": "サイコロ・ルーレット", "steps": ["サイコロは 1人 3回。出た 目で お金が かわる。", "3は チャンスカード、4は リピーターで 10万円 ふえる。", "ルーレットで 当たると、団体の お客さんが 来る！", "広告を 出した人は ルーレットで 当たりやすい。"], "tip": "運も 大事。ドキドキを たのしもう！"}, {"e": "🏆", "t": "最終ピッチ（2日目）", "steps": ["1日目の 結果を 見て、ツアーを よくする。", "1人 2〜3分で 発表する。", "みんなは お客さんコイン 50万円で、友だちの ツアーを 買う。", "AIの お客さんも 買う。ツアーが 一番 多い人が 優勝！"], "tip": "友だちに 「行きたい！」と 思わせよう。"}, {"e": "📝", "t": "キャッチコピーを 作ろう", "steps": ["タイトルの 下に、長めの ひとこと（60字まで）を 書く。", "お客さんが 好きそうな ことば（グルメ・歴史・自然…）を 入れよう。", "その県で ゆうめいな ことばを つかうと ひびくよ。", "先生の「🤖 案だし」を つかうと、案が 出るよ。"], "tip": "空欄だと、お客さんは あまり 買わないよ！"}, {"e": "🗺️", "t": "すごろくで みんなの いまを 見よう", "steps": ["「🗺️ すごろく」タブを ひらく。", "自分の コマが どこの マスか 見る。", "各マスの「🤖 AIに きく」と「🧑 自分で」を 読む。", "🏁 ゴールを めざそう！"], "tip": "AIは アイデアと しらべもの。えらぶのは 自分！"}, {"e": "🌈", "t": "ブームルーレット・キャッチコピー投票", "steps": ["「🎲 サイコロ」タブの 下に ある。", "ブームルーレットを 回すと、好みの ブームと 係数が きまる。", "キャッチコピー投票：自分以外の ツアーに 1票。1票 ＝ 2万円。"], "tip": "ことばの 力で お金が ふえるよ！"}, {"e": "🎫", "t": "ツアーコンダクターの 称号（2つ目の ツアー）", "steps": ["お金（はじめは 20万円）で 称号を 買う。", "先生が「🎫 称号を買った」に チェックを 入れる。", "2つ目の ツアーを 入力できる。", "2つ目にも 交通費・宿代が かかる。"], "tip": "途中の 回からでも 買えるよ。"}, {"e": "🔒", "t": "AIを つかう おやくそく", "steps": ["自分や 友だち、おうちの人の 名前・住所・電話番号・学校の名前・顔の写真は、AIに 入れない。", "AIの 答えは まちがうことが ある。自分でも たしかめる。", "つかい おわったら、チャットの きろくを 消す。"], "tip": "わからない ときは、すぐ 先生に 聞いてね。"}];
 let howIdx=0;
 function renderHowto(){
  const box=document.getElementById('howtoBox');if(!box)return;
@@ -3183,7 +3185,7 @@ function renderFlow(){
  }else if(st<6){
   h+='<div style="font-size:1.05rem"><b>✓ '+st+'回目は、結果が出ました。</b> 結果を見て、ツアーを直してみましょう。</div><div style="margin-top:6px"><button id="nextStage">次へ進む：'+(st+1)+'回目（'+STAGES[st].when+'）</button> <span class="sub">次に入力するところ：'+(NEED[st+1]?NEED[st+1].join('、'):'なし')+'</span></div>';
  }else{
-  h+='<div style="font-size:1.05rem"><b>✓ 6回目（最終ピッチ）の結果が出ました。</b> サイコロ・団体客ルーレットを回して、最終のドリームコインを決めましょう。</div>';
+  h+='<div style="font-size:1.05rem"><b>✓ 6回目（最終ピッチ）の結果が出ました。</b> サイコロ・団体客ルーレットを回して、最終のツアーを決めましょう。</div>';
  }
   h+='<div style="margin-top:6px"><button id="flowHow" class="sec">📘 この回の やり方を 見る</button></div>';
  h+='<div class="sub" style="margin-top:4px">※ 前の回の入力を変えたときは、その回をもう一度押すと、お金が計算し直されます。</div></div>';
@@ -3249,7 +3251,7 @@ function whyHtml(res,r,stage){
  h+=arr.map(x=>'<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><div style="min-width:19em;font-size:.95rem">'+esc(x.l)+'</div><div style="flex:1;height:14px;border-radius:7px;background:var(--line)"><i style="display:block;height:100%;width:'+(x.v/mx*100)+'%;border-radius:7px;background:linear-gradient(90deg,#ffd43b,#ff6b6b)"></i></div><b style="min-width:3.2em;text-align:right">'+x.v+'人</b></div>').join('');
  const tip=[];const info=tourInfo(r);const tg=info?info.tags.slice(0,2).map(g=>(CATINFO[g]?CATINFO[g].e:'')+g).join('・'):'';
  if(stage>=3&&!(w.title||w.copy))tip.push('タイトルやキャッチコピーに、お客さんが好きな言葉（'+tg+'など）を入れると、もっと響くよ');
- if(stage>=4&&!w.spot)tip.push('観光スポットに、'+r.dest+'の有名な場所を入れてみよう');
+ if(stage>=3&&!w.spot)tip.push('観光スポットに、'+r.dest+'の有名な場所を入れてみよう');
  if(stage>=2&&w.price<w.n*0.4)tip.push('値段が少し高めかも。お客さんの予算も見てみよう');
  if(tip.length)h+='<div class="sub" style="margin-top:4px">💡 のびしろ：'+tip.map(esc).join('／')+'</div>';
  return h+'</div>';
@@ -3534,13 +3536,14 @@ function init(){
  document.getElementById('rankClose').onclick=()=>{document.getElementById('rankOv').style.display='none'};
  document.getElementById('rlAdd').onclick=()=>{const nm=document.getElementById('rlName').value.trim();if(!nm)return;rlState().extra.push({name:nm,w:Math.max(1,Number(document.getElementById('rlW').value)||1)});document.getElementById('rlName').value='';save();renderRoulette()};
  document.getElementById('rlReset').onclick=()=>{if(confirm('ルーレットの記録を消します。よいですか？')){rlState().history=[];save();renderRoulette();renderResults()}};
+ document.getElementById('replay2').onclick=()=>document.getElementById('replay').click();
  document.getElementById('replay').onclick=()=>{if(!state.cycles[state.stage]){alert('この回の結果がまだありません');return}showTab('plaza');setTimeout(()=>drawPlaza(true),150)};
  document.getElementById('togglePersona').onclick=()=>document.getElementById('personaWrap').classList.toggle('hide');
  ['seed'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{renderPersonas();drawPlaza(false)}));
  document.getElementById('stageBtns').addEventListener('click',()=>{renderResults()});
 }
 if(typeof document!=='undefined'&&document.getElementById('run'))init();
-/* ===== v11 ゲームHUD（社長ランク・ドリームコイン演出）。計算は変えず、表示だけ足す ===== */
+/* ===== v11 ゲームHUD（社長ランク・ツアー演出）。計算は変えず、表示だけ足す ===== */
 (function(){
  const RANKS=[[0,'見習い社長','#b87333'],[1.15,'新米社長','#8d9aa6'],[1.5,'やり手社長','#e0a800'],[2,'敏腕社長','#2fb36d'],[3,'カリスマ社長','#7c4dff'],[4.5,'伝説の大社長','#ff4d6d']];
  function rk(final){const r=final/Math.max(1,START);let i=0;RANKS.forEach((x,k)=>{if(r>=x[0])i=k});return i}
@@ -3561,7 +3564,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   h.innerHTML='<div class="hav"><svg viewBox="0 0 48 56" width="46" height="54"><path d="M24 3 44 10v18c0 12-9 20-20 25C13 48 4 40 4 28V10z" fill="'+RANKS[i][2]+'" stroke="#fff" stroke-width="3"/><path d="M24 9 38 14v14c0 8-6 14-14 18" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/><text x="24" y="35" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="1" paint-order="stroke">'+(i+1)+'</text></svg><span class="hlv">Lv.'+(i+1)+'</span></div>'+
    '<div class="hmain"><div class="hrow"><span class="hrank">'+RANKS[i][1]+'</span><span class="hname">'+(top?esc(top.r.name||'(名前なし)'):'参加者を入れてね')+'</span></div>'+
    '<div class="hbar"><i style="width:'+ni.pct+'%"></i></div><div class="hnext">'+ni.txt+'</div></div>'+
-   '<div class="hcoin"><i class="cn hc">D</i><b id="hudCoin">'+Math.round(shown)+'</b><small>万 ドリームコイン</small></div>';
+   '<div class="hcoin"><i class="cn hc">D</i><b id="hudCoin">'+Math.round(shown)+'</b><small>万 ツアー</small></div>';
   const el=document.getElementById('hudCoin');if(el){if(Math.round(shown)!==Math.round(final))count(el,shown,final);shown=final}}
  function titles(d){const big=document.getElementById('rankBig');if(!big)return;
   [...big.children].forEach((c,k)=>{if(!d[k]||c.querySelector('.ttl'))return;const i=rk(d[k].lg.final);
@@ -3577,7 +3580,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
     if(df>0){gain+=df;if(!best||df>best.df)best={x,df}}
     if(rk(x.lg.final)>rk(p)&&(!promo||x.lg.final>promo.x.lg.final))promo={x,i:rk(x.lg.final)}});
    if(best){try{SFX.coin()}catch(e){};rain(Math.min(26,8+Math.round(gain/10)));
-    toast('+'+best.df+'万 ドリームコイン！<small>'+esc(best.x.r.name||'(名前なし)')+'</small>','up',1900);
+    toast('+'+best.df+'万 ツアー！<small>'+esc(best.x.r.name||'(名前なし)')+'</small>','up',1900);
     const h=document.getElementById('hud');if(h){h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}}
    if(promo){setTimeout(()=>{try{SFX.fanfare()}catch(e){};toast('しょうしん！<br>'+esc(promo.x.r.name||'(名前なし)')+' が<br><b>'+RANKS[promo.i][1]+'</b> に！','promo',2800)},best?900:0)}}
   prev=cur};
@@ -3848,7 +3851,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const msg=ri===0?'お客さんの気持ちを いちばん つかんだ社長！ すばらしい！':(last!=null&&first!=null&&last>first)?'回を かさねるごとに 売上が のびたね！ くふうする力が すごい！':'お客さんの声を よく聞いて、しっかり 考えていたね！ つぎも たのしみ！';
    return '<section class="pg"><div class="hd"><div class="tt">社長の 通知表</div><div class="sb">AIビジネスキャンプ ・ AI旅行会社</div></div>'+
     '<div class="nm">'+esc(r.name||'なまえなし')+' 社長</div><div class="tour">'+esc(joinT(r,'dest'))+(joinT(r,'title','／')?'　「'+esc(joinT(r,'title','／'))+'」':'')+'</div>'+
-    '<div class="kpi"><div><span>さいごの ドリームコイン</span><b>'+x.lg.final+'<small>万</small></b></div><div><span>ぜんたいの 順位</span><b>'+(ri+1)+'<small>位 / '+fin.length+'人</small></b></div><div><span>スタート</span><b>'+START+'<small>万</small></b></div></div>'+
+    '<div class="kpi"><div><span>さいごの ツアー</span><b>'+x.lg.final+'<small>万</small></b></div><div><span>ぜんたいの 順位</span><b>'+(ri+1)+'<small>位 / '+fin.length+'人</small></b></div><div><span>スタート</span><b>'+START+'<small>万</small></b></div></div>'+
     '<h3>回ごとの 売上</h3><div class="bars">'+revs.map((v,k)=>'<div class="br"><span>'+(k+1)+'回目</span><i style="width:'+(v==null?0:Math.max(2,v/mx*82))+'%"></i><em>'+(v==null?'—':v+'万')+'</em></div>').join('')+'</div>'+
     (voicesH?'<h3>お客さんの 声</h3>'+voicesH:'')+
     (hintsH?'<h3>つぎは こうしたら もっと 売れる！</h3><ul>'+hintsH+'</ul>':'')+
@@ -4127,7 +4130,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  const GUIDES={
   game:[
    {t:'ようこそ！ きみは 旅行会社の 社長！',v:'<div class="gBadge">社長</div>',s:'s0',say:'ようこそ！ きみたちは、きょうから 旅行会社の 社長です。AIと いっしょに、たのしい 旅行ツアーを 作って、売ってみよう！'},
-   {t:'さいしょの お金は 150万円',v:'<div class="gCoin"><b data-count="150">0</b><span>万 ドリームコイン</span></div>',s:'s0',say:'さいしょに、みんなに 150万 ドリームコインを くばるよ。ツアーが 売れると、お金が ふえていく。いちばん お金が 多い 社長が、ゆうしょう！'},
+   {t:'さいしょの お金は 150万円',v:'<div class="gCoin"><b data-count="150">0</b><span>万 ツアー</span></div>',s:'s0',say:'さいしょに、みんなに 150万 ツアー（お金）を くばるよ。ツアーが 売れると、お金が ふえていく。いちばん お金が 多い 社長が、ゆうしょう！'},
    {t:'ツアーは こうやって 作る',v:'<div class="gSteps">'+['行き先','宿','値段','タイトル','観光スポット','広告'].map((x,i)=>'<span style="animation-delay:'+(0.4+i*0.6)+'s">'+(i+1)+'. '+x+'</span>').join('')+'</div>',s:'s1',say:'ツアーは、行き先、宿、値段、タイトル、観光スポット、そして 広告の じゅんばんで 作っていくよ。'},
    {t:'見てくれるのは AIの お客さん 100人',v:'<div class="gCrowd">'+Array.from({length:24},(_,i)=>icon(ICS[i%ICS.length],'pop')).join('')+'</div>',s:'s0',say:'ツアーを 見るのは、AIが 作った 100人の お客さん。年れいも、好きなものも、予算も、みんな ちがうよ。'},
    {t:'お客さんが ツアーを えらぶ',v:'<div class="gShop"><div class="gStore">きみの ツアー</div>'+Array.from({length:7},(_,i)=>icon(ICS[i],'walk'+(i%4))).join('')+'</div>',s:'s1',say:'お客さんは、じぶんに ぴったりの ツアーを 1つ えらぶ。たくさん 来てくれたら、売上 アップ！'},
@@ -4228,7 +4231,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
 
 /* ===== v23：ターン紹介（マリオパーティー風）＝回が進むと、すごろくでコマが進んで「○回目の ターン！」 ===== */
 (function(){
- const TODO=['行き先を えらぶ','宿と 値段を きめる','タイトルと キャッチコピーを 作る','旅行スケジュール（観光スポット 3つ）を 作る','広告ポスター（画像）を 作って 入れて、ミニ発表！','さいごの ピッチ！ ぜんぶで 勝負！'];
+ const TODO=['行き先を えらぶ','宿と 値段を きめる','観光スポットを 3つ えらんで、タイトルと キャッチコピーを 作る','お客さんの 声を 見て、ツアーを 直す','広告ポスター（画像）を 作って 入れて、ミニ発表！','さいごの ピッチ！ ぜんぶで 勝負！'];
  const SHORT=['行き先','宿・値段','タイトル','スケジュール','広告','さいご'];
  const HEADS=['行き先','宿・値段','タイトル・コピー','観光スポット','広告'];
  const ov=document.createElement('div');ov.id='turnOv';document.body.appendChild(ov);
@@ -4682,7 +4685,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   function kidEvent(ev){
    let o=document.getElementById('kEv');if(!o){o=document.createElement('div');o.id='kEv';document.body.appendChild(o)}
    const mine=(ev.hits||[]).find(h=>h.id===me.id);
-   o.innerHTML='<div class="evBox"><div class="evHead"><i class="sensei s1"></i><div class="evT">イベント タイム！</div></div><div class="evCard hit '+esc(ev.c||'good')+'"><b>'+esc(ev.t)+'</b><span>'+esc(ev.d)+'</span></div>'+(mine?'<div class="kEvMe '+(mine.amt>0?'plus':'minus')+'">きみに <b>'+(mine.amt>0?'+':'')+mine.amt+'万</b> ドリームコイン！</div>':'<div class="kEvMe">きみは こんかいは セーフ！</div>')+'<button id="kEvOk">OK</button></div>';
+   o.innerHTML='<div class="evBox"><div class="evHead"><i class="sensei s1"></i><div class="evT">イベント タイム！</div></div><div class="evCard hit '+esc(ev.c||'good')+'"><b>'+esc(ev.t)+'</b><span>'+esc(ev.d)+'</span></div>'+(mine?'<div class="kEvMe '+(mine.amt>0?'plus':'minus')+'">きみに <b>'+(mine.amt>0?'+':'')+mine.amt+'万</b> ツアー！</div>':'<div class="kEvMe">きみは こんかいは セーフ！</div>')+'<button id="kEvOk">OK</button></div>';
    o.classList.add('on');try{mine&&mine.amt>0?SFX.fanfare():SFX.tick()}catch(e){}
    document.getElementById('kEvOk').onclick=()=>o.classList.remove('on');
   }
@@ -4701,7 +4704,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const mpB=(host?host.players:[]).find(p=>p.id===me.id)||{};if(mpB.lk&&mpB.dest){if(me.dest!==mpB.dest){me.dest=mpB.dest;saveMe()}f+=(window.__buddyCard?__buddyCard(mpB.dest,me,1):'')}else f+='<label>相棒の 県（行き先）'+sel('dest',PRF,used)+'</label>'+(window.__jpMap?__jpMap(me.dest,used,'1'):'')+'<div class="kBudNote">えらんだ 県は きみの <b>相棒</b>！ 1回目の お客さんに 見せたら、さいごまで かわらないよ</div>'+(me.dest&&window.__buddyCard?__buddyCard(me.dest,me,0):'');
    if(st>=2)f+='<label>宿'+sel('inn',INNS)+'</label><label>値段（万円）<select data-k="price">'+prices.map(p=>'<option'+(Number(me.price)===p?' selected':'')+'>'+p+'</option>').join('')+'</select></label>';
    if(st>=3)f+='<label>タイトル<textarea class="kLong" data-k="title" maxlength="24" rows="2">'+esc(me.title||'')+'</textarea></label><label>キャッチコピー<textarea class="kLong" data-k="copy" maxlength="30" rows="2">'+esc(me.copy||'')+'</textarea></label>';
-   if(st>=4)f+='<label>観光スポット 1<input data-k="sp1" maxlength="20" value="'+esc(me.sp1||'')+'"></label><label>観光スポット 2<input data-k="sp2" maxlength="20" value="'+esc(me.sp2||'')+'"></label><label>観光スポット 3<input data-k="sp3" maxlength="20" value="'+esc(me.sp3||'')+'"></label>';
+   if(st>=3)f+='<label>観光スポット 1<input data-k="sp1" maxlength="20" value="'+esc(me.sp1||'')+'"></label><label>観光スポット 2<input data-k="sp2" maxlength="20" value="'+esc(me.sp2||'')+'"></label><label>観光スポット 3<input data-k="sp3" maxlength="20" value="'+esc(me.sp3||'')+'"></label>';
    let f2='';
    const mine2=(host?host.players:[]).find(p=>p.id===me.id);
    if(mine2&&mine2.has2){me.t2=me.t2||{inn:'ホテル',price:20};const t2=me.t2;
@@ -4711,7 +4714,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
     const pr2=[];for(let q=5;q<=Math.max(5,lim2);q+=5)pr2.push(q);
     let g=(mine2.lk2&&mine2.d2)?'<div class="kBud2">2つ目の 相棒の 県：<b>'+esc(mine2.d2)+'</b>（さいごまで いっしょ）</div>':'<label>2つ目の 相棒の 県'+sel2('dest',PRF,used2)+'</label>'+(window.__jpMap?__jpMap(t2.dest,used2,'2'):'');if(mine2.lk2&&mine2.d2&&t2.dest!==mine2.d2){t2.dest=mine2.d2;saveMe()}if(st>=2)g+='<label>宿'+sel2('inn',INNS)+'</label><label>値段（万円）<select data-k2="price">'+pr2.map(q=>'<option'+(Number(t2.price)===q?' selected':'')+'>'+q+'</option>').join('')+'</select></label>';
     if(st>=3)g+='<label>タイトル<textarea class="kLong" data-k2="title" maxlength="24" rows="2">'+esc(t2.title||'')+'</textarea></label><label>キャッチコピー<textarea class="kLong" data-k2="copy" maxlength="30" rows="2">'+esc(t2.copy||'')+'</textarea></label>';
-    if(st>=4)g+='<label>観光スポット 1<input data-k2="sp1" maxlength="20" value="'+esc(t2.sp1||'')+'"></label><label>観光スポット 2<input data-k2="sp2" maxlength="20" value="'+esc(t2.sp2||'')+'"></label><label>観光スポット 3<input data-k2="sp3" maxlength="20" value="'+esc(t2.sp3||'')+'"></label>';
+    if(st>=3)g+='<label>観光スポット 1<input data-k2="sp1" maxlength="20" value="'+esc(t2.sp1||'')+'"></label><label>観光スポット 2<input data-k2="sp2" maxlength="20" value="'+esc(t2.sp2||'')+'"></label><label>観光スポット 3<input data-k2="sp3" maxlength="20" value="'+esc(t2.sp3||'')+'"></label>';
     f2='<div class="kCard k2"><h3>2つ目の ツアー（ツアーコンダクター）</h3><div class="kForm">'+g+'</div></div>'+(st>=5?'<!--A2--><div class="kCard kAdCard k2ad"><h3>2つ目の ツアーの 広告ポスター</h3><div class="kAdRule"><b>ツアーコンダクターは ポスターも 2まい 出せる！</b>2つ目の ツアー用の ポスターを 作って 入れよう。</div><button type="button" class="kSmall kPwBtn" data-pw="ad2">2つ目の 命令文づくり ワーク</button><button id="kTpl2" class="kSmall">れいを 見る</button><div id="kTplOut2"></div><label class="kFile">2つ目の 広告の 画像を えらぶ<input type="file" id="kImg2" accept="image/*"></label>'+(t2.adImg?'<img class="kAdImg" src="'+t2.adImg+'" alt="">':'')+'<label class="kChk"><input type="checkbox" id="kAd2"'+(t2.ad?' checked':'')+'> 2つ目の 広告も 出す（お金が かかるよ）</label></div>':'')}
    let ad='';
    if(st>=5){ad='<div class="kCard kAdCard"><h3>広告ポスターを 作ろう！</h3><div class="kAdRule"><b>広告＝ツアーの ポスター（画像）だよ</b>画像が ないと、広告は みんなに 見てもらえないよ。</div><ol class="kAdSteps"><li>「命令文づくり ワーク」で、7つの しつもんに 自分の ことばで こたえる</li><li>できた 命令文を コピーして、ChatGPTに はりつける →「ポスターの 画像」を 作ってもらう</li><li>できた 画像を 長おしして 保存する</li><li>「広告の 画像を えらぶ」を おして、保存した 画像を 入れる</li><li>「広告を 出す」に チェック（お金が かかるよ）</li></ol>'+(me.ad&&!me.adImg?'<div class="kAdWarn">まだ 画像が 入っていないよ！ 画像を 入れてね</div>':'')+''+
@@ -4772,15 +4775,14 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
 /* ===== v26：進行ナビ（AI先生が しゃべりながら「つぎへ」で ゲームを すすめる） ===== */
 (function(){
  if(document.documentElement.classList.contains('kidMode'))return;
- const TODO=['行き先を えらんでね','宿と 値段を きめてね','タイトルと キャッチコピーを 考えてね','観光スポットを 3つ えらんでね','広告を 作って 貼ってね','さいごの 仕上げを してね'];
+ const TODO=['行き先を えらんでね','宿と 値段を きめてね','観光スポットを 3つ えらんで、タイトルと キャッチコピーを 考えてね','お客さんの 声を 見て、ツアーを 直してね','広告を 作って 貼ってね','さいごの 仕上げを してね'];
  const NEED=[['dest','行き先'],['inn','宿'],['title','タイトル'],['sp1','観光スポット']];
  function players(){return persons().filter(r=>r.name)}
- function missing(k){const P=players();const need=NEED.slice(0,Math.min(k,4));const out=[];P.forEach(r=>{const m=need.filter(n=>!r[n[0]]).map(n=>n[1]);if(m.length)out.push(r.name+'（'+m.join('・')+'）')});return out}
+ function missing(k){const P=players();const need=NEED.slice(0,k>=3?4:k);const out=[];P.forEach(r=>{const m=need.filter(n=>!r[n[0]]).map(n=>n[1]);if(m.length)out.push(r.name+'（'+m.join('・')+'）')});return out}
  function steps(){
   const S=[];
   S.push({t:'みんなの スマホと つなごう',say:'まずは、みんなの スマホと つなごう！ 画面の QRコードを 読んで、社長の 登録を してね。',go:()=>{try{openSync();const b=document.getElementById('syStart');if(b&&!(state.sync&&state.sync.on))b.click()}catch(e){}}});
-  S.push({t:'ものがたり と ゴール（デモ）',say:'',go:()=>{try{document.getElementById('syncOv').classList.remove('on')}catch(e){};closeAll();try{openDemo()}catch(e){}},quiet:true});
-  S.push({t:'ゲームの せつめい',say:'みんな そろったかな？ じゃあ、ゲームの せつめいを するよ！',go:()=>{closeAll();openGuide('game')}});
+  S.push({t:'きみは 社長！ ゲームの しくみ',say:'',go:()=>{try{document.getElementById('syncOv').classList.remove('on')}catch(e){};closeAll();try{openDemo()}catch(e){}},quiet:true});
   S.push({t:'AIの 使い方 べんきょう会',say:'AIの 使い方を べんきょう するよ！',go:()=>{closeAll();try{openEx('ai')}catch(e){}},quiet:true});
   S.push({t:'AIラボ：AIの やくそく ○×クイズ',say:'',go:()=>{closeAll();try{openLab('rule')}catch(e){}},quiet:true});
   S.push({t:'発表の じゅんばんを きめよう',say:'発表の じゅんばんを、ルーレットで きめよう！',go:()=>{closeAll();try{openOrder()}catch(e){}}});
@@ -4788,33 +4790,39 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const RSN=['','どんな 県が あるかな？','宿の ちがい','タイトルの アイデア','グルメと 観光スポット','名物と 歴史'];
   const rs=k=>S.push({t:'AIで しらべよう：'+RSN[k],say:'AIで しらべよう タイム！',go:()=>{closeAll();try{openResearch(k)}catch(e){}},quiet:true});
   const ex=(t,id,sy)=>S.push({t,say:sy,go:()=>{closeAll();try{openEx(id)}catch(e){}},quiet:true});
-  const turn=k=>S.push({t:(k===6?'さいごの ターン':k+'回目の ターン'+(k<=2?'（れんしゅう）':''))+'：'+TODO[k-1],say:(k===6?'さいごの ターン！ ':k+'回目の ターン！ ')+'スマホで、'+TODO[k-1]+'。できたら 手を あげてね！',go:()=>{closeAll();const f=state.stage;state.stage=k;save();renderStage();renderResults();try{markNeed()}catch(e){};if(k<=f)showTurn(k,Math.max(0,k-1));showTab('input')},quiet:true});
-  const show=k=>{if(k>=3&&k<=5)S.push({t:'ツアー 発表タイム（お客さんに 見せる 前に）',say:'',go:()=>{closeAll();try{openPresent('3')}catch(e){}},quiet:true});S.push({t:'お客さんに 見せる'+'①②③④⑤⑥'[k-1],say:'みんな できたかな？ それじゃあ、お客さん 100人に 見せるよ！ どの ツアーに あつまるかな？',check:()=>missing(k),go:()=>{closeAll();if(players().length){const before=state.rows.length;state.rows=state.rows.filter(r=>r.name||r.parent||r.title||r.sp1);if(state.rows.length!==before){save();try{renderInputs()}catch(e){}}}state.stage=k;runCycleNow()}});
-   if(k>2)S.push({t:k+'回目の ランキング発表',say:k+'回目の ランキングを 発表するよ！',go:()=>{closeAll();showTab('rank');setTimeout(()=>rankShow('cycle'),300)},quiet:true});
-   S.push({t:'けっかを 見る 時間（'+k+'回目）',say:'けっかを 見る 時間だよ！',go:()=>{closeAll();try{openResultTime()}catch(e){}},quiet:true})};
+  const turn=(k,pr)=>S.push({t:(pr?'れんしゅう '+k+'回目の ターン':(k===6?'さいごの ターン':'本番 '+k+'回目の ターン'))+'：'+TODO[k-1],say:(pr?'れんしゅう '+k+'回目！ ':(k===6?'さいごの ターン！ ':'本番 '+k+'回目の ターン！ '))+'スマホで、'+TODO[k-1]+'。できたら 手を あげてね！',go:()=>{closeAll();const f=state.stage;state.stage=k;save();renderStage();renderResults();try{markNeed()}catch(e){};if(k<=f)showTurn(k,Math.max(0,k-1));showTab('input')},quiet:true});
+  const show=(k,pr)=>{const PR=pr?'（れんしゅう）':'';if(k>=3&&k<=5)S.push({t:'ツアー 発表タイム（お客さんに 見せる 前に）'+PR,say:'',go:()=>{closeAll();try{openPresent('3')}catch(e){}},quiet:true});S.push({t:'お客さんに 見せる'+'①②③④⑤⑥'[k-1]+PR,say:'みんな できたかな？ それじゃあ、お客さん 100人に 見せるよ！ どの ツアーに あつまるかな？',check:()=>missing(k),go:()=>{closeAll();if(players().length){const before=state.rows.length;state.rows=state.rows.filter(r=>r.name||r.parent||r.title||r.sp1);if(state.rows.length!==before){save();try{renderInputs()}catch(e){}}}state.stage=k;runCycleNow()}});
+   if(k>2)S.push({t:k+'回目の ランキング発表'+PR,say:k+'回目の ランキングを 発表するよ！',go:()=>{closeAll();showTab('rank');setTimeout(()=>{if(maxRun())rankShow('cycle')},300)},quiet:true});
+   S.push({t:'けっかを 見る 時間（'+k+'回目）'+PR,say:'けっかを 見る 時間だよ！',go:()=>{closeAll();try{openResultTime()}catch(e){}},quiet:true})};
   const dice=n=>S.push({t:'サイコロ '+n+'回目',say:'サイコロ タイム！ ひとりずつ、大きな サイコロを ふるよ！',go:()=>{closeAll();try{openDiceTime()}catch(e){}},quiet:true});
   const roul=n=>S.push({t:'団体客 ルーレット '+n+'回目',say:'お客さん 団体 ルーレット！',go:()=>{closeAll();try{openRoulBig(n)}catch(e){}},quiet:true});
   const evt=()=>S.push({t:'イベント タイム！',say:'ここで… イベント タイム！ なにが おきるかな？',go:()=>{closeAll();try{openEvent()}catch(e){}},quiet:true});
-  const boss=n=>S.push({t:(n===2?'ゾンビ神':'コロナ大魔王')+'が おそって きた！（ボス戦）',say:'たいへん！',go:()=>{closeAll();try{openBoss(n)}catch(e){}},quiet:true});
+  const boss=n=>S.push({t:'とつぜん '+(n===2?'ゾンビ神':'コロナ大魔王')+'（お邪魔キャラ）が あらわれた！',say:'あっ、お邪魔キャラが とつぜん やってきた！ みんなで 力を あわせよう！',go:()=>{closeAll();try{openBoss(n)}catch(e){}},quiet:true});
   const tc=k=>S.push({t:'ツアーコンダクター タイム（'+k+'回目）',say:'ツアーコンダクター タイム！',go:()=>{closeAll();try{openTC()}catch(e){}},quiet:true});
   const buzz=()=>S.push({t:'ハプニング ルーレット！（炎上マン？ バズりマン？）',say:'',go:()=>{closeAll();try{openHappening()}catch(e){}},quiet:true});
   const voice=()=>S.push({t:'お客さんの 声タイム',say:'お客さんの 声を 聞いてみよう！',go:()=>{closeAll();try{openVoiceTime()}catch(e){}},quiet:true});
   const talk=(t,sy)=>S.push({t,say:sy,go:()=>{closeAll()}});
   const tk=m=>S.push({t:m==='tour'?'サイコロ はっぴょう：ツアー しょうかい':'サイコロ はっぴょう：学んだ こと',say:'',go:()=>{closeAll();try{openTalkDice(m)}catch(e){}},quiet:true});
-  /* 1日目 */
-  S.push({t:'軍資金タイム（25歳の 社長、サイコロで スタートの お金）',say:'',go:()=>{closeAll();try{openGunshikin()}catch(e){}},quiet:true});
-  rs(1);ex('せつめい：交通費（出発は 京都）','travel','お金の しくみを せつめい するよ。');turn(1);
+  /* 練習（3回）：行き先 → 宿・値段 → スポット＋タイトル＋キャッチコピー。しらべるワークは先に */
+  talk('れんしゅう スタート（3回）','まずは れんしゅう！ ルールを おぼえるために、3回 やってみよう。お金と 順位は、あとで ぜんぶ リセット されるよ。');
+  rs(1);turn(1,1);
   S.push({t:'日本地図で みんなの 相棒の 県を 見よう',say:'',go:()=>{closeAll();try{openMap()}catch(e){}},quiet:true});
   S.push({t:'命令文づくり ワーク（相棒キャラ）',say:'',go:()=>{closeAll();try{openPromptWork('buddy')}catch(e){}},quiet:true});
   S.push({t:'ChatGPTで 相棒キャラを 作ろう',say:'',go:()=>{closeAll();try{openBuddy()}catch(e){}},quiet:true});
-  show(1);S.push({t:'地図で けっかを 見よう（1回目）',say:'',go:()=>{closeAll();try{openMap()}catch(e){}},quiet:true});voice();dice(1);
-  S.push({t:'AIラボ：AIの まちがい さがし',say:'',go:()=>{closeAll();try{openLab('fake')}catch(e){}},quiet:true});rs(2);ex('せつめい：宿・人件費・値段','inn','宿と 値段の せつめいだよ。');turn(2);show(2);
+  show(1,1);voice();ex('ふりかえり：交通費の しくみ（やってみて どうだった？）','travel','やってみて 分かったかな？ 交通費の しくみを ふりかえるよ。');
+  rs(2);turn(2,1);show(2,1);ex('ふりかえり：宿と 値段（やってみて どうだった？）','inn','宿と 値段を えらんで みて、どうだったかな？ ふりかえるよ。');
+  rs(4);rs(3);turn(3,1);show(3,1);voice();
+  S.push({t:'ここから 本番！（お金と 順位を リセット）',say:'れんしゅう おしまい！ ここから 本番！ お金も 順位も ぜんぶ ゼロから スタートだよ。',go:()=>{closeAll();['events','flame','buzz','mini','miniAns','race','jump','tcAsk','tcAns','calcTally','calcPid','buy','boss','bossLv','pres','pbDone','diceTurn','talkDone','snap','dice','rl','lastEvent','votes','manual','boomNext','resDist','bvote','quizNow','quizN','quizUsed','amb'].forEach(k=>{delete state[k]});state.cycles={};state.stage=1;state.adGallery=[];save();try{renderInputs();renderResults();renderStage();markNeed()}catch(e){}},quiet:true});
+  /* 本番（6回）：ルールが分かった上で、1回目から */
+  S.push({t:'軍資金タイム（25歳の 社長、サイコロで スタートの お金）',say:'',go:()=>{closeAll();try{openGunshikin()}catch(e){}},quiet:true});
+  turn(1);show(1);S.push({t:'地図で けっかを 見よう（1回目）',say:'',go:()=>{closeAll();try{openMap()}catch(e){}},quiet:true});voice();dice(1);
+  S.push({t:'AIラボ：AIの まちがい さがし',say:'',go:()=>{closeAll();try{openLab('fake')}catch(e){}},quiet:true});turn(2);show(2);
   S.push({t:'ミニゲーム：お金の 計算',say:'ミニゲームの 時間だよ！',go:()=>{closeAll();try{openCalc()}catch(e){}},quiet:true});
   S.push({t:'おやつタイム',say:'おやつタイム！',go:()=>{closeAll();try{openSnack()}catch(e){}},quiet:true});
   roul(1);dice(2);evt();
-  rs(3);turn(3);show(3);voice();S.push({t:'地図で けっかを 見よう（3回目）',say:'',go:()=>{closeAll();try{openMap()}catch(e){}},quiet:true});tk('learn');
+  turn(3);show(3);voice();S.push({t:'地図で けっかを 見よう（3回目）',say:'',go:()=>{closeAll();try{openMap()}catch(e){}},quiet:true});tk('learn');
   buzz();
-  rs(4);turn(4);buzz();show(4);tk('tour');
+  turn(4);buzz();show(4);tk('tour');
   talk('地域しらべ：自分の 行き先を しらべよう','今から、じっさいに 自分たちが 行く ところを しらべて みよう！ しらべたら、ご当地 クイズ 大会だよ！');
   rs(5);
   S.push({t:'ご当地 はやおし クイズ 大会！',say:'しらべた かな？ それじゃあ、ご当地 クイズ 大会！ みんなの 行き先から 出るよ！',go:()=>{closeAll();window.__quizMine=true;try{openQuiz()}catch(e){}},quiet:true});boss(1);
@@ -4836,10 +4844,10 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   show(6);
   S.push({t:'購入：お客さんコインで 友だちの ツアーを 買おう',say:'さいごは 購入タイム！',go:()=>{closeAll();try{openBuy()}catch(e){}},quiet:true});
   roul(4);
-  S.push({t:'広告大賞の 発表',say:'つぎは、広告大賞の 発表だよ！ お客さんを いちばん 連れてきた 広告は どれかな？',go:()=>{closeAll();showTab('ads');setTimeout(()=>{const b=document.getElementById('adAwardShow');if(b)b.click();else v18speak('まだ 広告の 記録が ないよ。',null,{})},500)},quiet:true});
-  S.push({t:'相棒キャラ 大賞（みんなで 投票）',say:'',go:()=>{closeAll();try{openBuddyVote()}catch(e){}},quiet:true});
-  S.push({t:'さいごの ボーナス賞',say:'さいごの ボーナス賞！',go:()=>{closeAll();try{openBonus()}catch(e){}},quiet:true});
-  S.push({t:'ニッポン観光大使 はっぴょう（さいごの 発表）',say:'',go:()=>{closeAll();try{openAmbassador('final')}catch(e){}},quiet:true});
+  S.push({t:'バッジ①：広告大賞の 発表',say:'つぎは、広告大賞の 発表だよ！ お客さんを いちばん 連れてきた 広告は どれかな？',go:()=>{closeAll();showTab('ads');setTimeout(()=>{const b=document.getElementById('adAwardShow');if(b)b.click();else v18speak('まだ 広告の 記録が ないよ。',null,{})},500)},quiet:true});
+  S.push({t:'バッジ②：相棒キャラ 大賞（みんなで 投票）',say:'',go:()=>{closeAll();try{openBuddyVote()}catch(e){}},quiet:true});
+  S.push({t:'バッジ③：さいごの ボーナス賞',say:'さいごの ボーナス賞！',go:()=>{closeAll();try{openBonus()}catch(e){}},quiet:true});
+  S.push({t:'売上ランキング はっぴょう（ニッポン観光大使）',say:'',go:()=>{closeAll();try{openAmbassador('final')}catch(e){}},quiet:true});
   S.push({t:'社長カード（名刺・通知表）',say:'',go:()=>{closeAll();try{openCeoCard()}catch(e){}},quiet:true});
   return S;
  }
@@ -4906,7 +4914,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  if(rules){const b=document.createElement('button');b.className='guideBtn';b.innerHTML='<i class="sensei s0"></i><span>オープニング画面を 出す</span>';b.onclick=openOpening;rules.appendChild(b)}
 })();
 
-/* ===== v28：イベントタイム（マリオパーティー風）＝ルーレットで イベントが おきて、ドリームコインが うごく ===== */
+/* ===== v28：イベントタイム（マリオパーティー風）＝ルーレットで イベントが おきて、ツアーが うごく ===== */
 (function(){
  if(document.documentElement.classList.contains('kidMode'))return;
  function evs(){if(!Array.isArray(state.events))state.events=[];return state.events}
@@ -5095,7 +5103,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   }
   const c=kidsOf(r)[0];
   if(c&&d.t2&&typeof d.t2==='object'){
-   const st2=state.stage||1;const okK={dest:1,inn:2,title:3,copy:3,sp1:4,sp2:4,sp3:4};
+   const st2=state.stage||1;const okK={dest:1,inn:2,title:3,copy:3,sp1:3,sp2:3,sp3:3};
    if(st2<2){if(c.inn!=='ホテル'){c.inn='ホテル';ch=true}if(c.price!==20){c.price=20;ch=true}}
    ['dest','inn','title','copy','sp1','sp2','sp3'].forEach(k=>{if(st2<okK[k])return;if(d.t2[k]!=null&&c[k]!==d.t2[k]){c[k]=String(d.t2[k]).slice(0,40);ch=true}});
    if(st2>=2&&d.t2.price!=null){const p=Math.max(5,Math.min(limitOf(c)||100,Math.round(Number(d.t2.price)/5)*5||5));if(c.price!==p){c.price=p;ch=true}}
@@ -6178,13 +6186,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  const S=[
   {t:'ものがたり 1　にぎやかな ニッポン',b:'<div class="stS st1"><div class="stArt"><i class="stSun"></i><i class="stM m1"></i><i class="stM m2"></i><i class="stM m3"></i><span class="stP p1"></span><span class="stP p2"></span><span class="stP p3"></span><span class="stP p4"></span></div><div class="stTx"><p>ここは ニッポン。</p><p>北は 北海道から 南は 沖縄まで、<b>おいしい ものと すてきな 場所</b>で いっぱい。</p><p>たくさんの 人が 旅行を 楽しんで いました。</p></div></div>'},
   {t:'ものがたり 2　コロナ大魔王が あらわれた！',b:'<div class="stS st2"><div class="stArt dark"><div class="stBoss">'+(window.BOSS_SVG?BOSS_SVG('b1'):'')+'</div></div><div class="stTx"><p>ところが ある日、<b class="bad">コロナ大魔王</b>が あらわれました。</p><p>「旅行なんて やめちまえ〜！」</p><p>旅行に 行く 人が へって、<b>町も 旅館も しょんぼり</b>…。そして どこかで <b class="bad">ゾンビ神</b>も 目を さまそうと しています。</p></div></div>'},
-  {t:'ものがたり 3　京都の 小さな 旅行会社',b:'<div class="stS st3"><div class="stArt"><div class="stShop"><b>旅行会社</b><i></i></div><div class="stYou">きみ</div></div><div class="stTx"><p>京都の 小さな 旅行会社に、<b>新しい 社長</b>が やって きました。</p><p>それが <b class="you">きみ</b>です！</p><p>手もとの お金は <b>150万円</b>。出発は いつも <b>京都</b>から。</p></div></div>'},
-  {t:'ものがたり 4　相棒の 県',b:'<div class="stS st4"><div class="stArt">'+mini()+'</div><div class="stTx"><p>きみには <b>相棒の 県</b>が 1つ つきます。</p><p>相棒とは さいごまで いっしょ。名物や 景色を いかして、<b>世界に 1つの ツアー</b>を 作ろう。</p><p>ChatGPTで <b>相棒キャラ</b>も 作れるよ！</p></div></div>'},
-  {t:'ミッション と ゴール',b:'<div class="dmGoal"><div class="dmTrophy"></div><div><div class="dmBig">お客さん 100人を 笑顔に して<br><b>ニッポンを 元気に しよう！</b></div><p>ボスが 出たら みんなで 力を あわせて たおそう。<br>2日目の さいごに <b>いちばん お金を ふやした 社長</b>が<br><b class="stTitle">ニッポン観光大使</b>に えらばれるよ！</p></div></div>'},
+  {t:'きみは 旅行会社の 社長！',b:'<div class="stS st3"><div class="stArt"><div class="stShop"><b>旅行会社</b><i></i></div><div class="stYou">きみ</div><svg viewBox="0 0 120 90" width="150" aria-label="社長と旅行カバン"><rect x="64" y="46" width="38" height="28" rx="5" fill="#e8a33d" stroke="#2b2b3a" stroke-width="3"/><path d="M76 46v-6h14v6" fill="none" stroke="#2b2b3a" stroke-width="3"/><circle cx="38" cy="26" r="13" fill="#ffd9b0" stroke="#2b2b3a" stroke-width="3"/><path d="M14 80c0-18 10-28 24-28s24 10 24 28z" fill="#3d7bff" stroke="#2b2b3a" stroke-width="3"/><path d="M38 52l-4 8 4 14 4-14z" fill="#e8455f" stroke="#2b2b3a" stroke-width="2"/><path d="M32 25h2M42 25h2M34 32q4 3 8 0" stroke="#2b2b3a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M92 12l20 6-20 6 4-6z" fill="#fff" stroke="#2b2b3a" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div class="stTx"><p>きみは 京都の 旅行会社の <b class="you">社長</b>。</p><p><b>旅行を 企画して 売る</b>のが しごとだよ。</p><p>手もとの お金は <b>150万 ツアー</b>。AIの お客さん 100人が、いちばん ほしい 旅行を えらぶよ。</p></div></div>'},
+  {t:'相棒の 県',b:'<div class="stS st4"><div class="stArt">'+mini()+'</div><div class="stTx"><p>きみには <b>相棒の 県</b>が 1つ つきます。</p><p>相棒とは さいごまで いっしょ。名物や 景色を いかして、<b>世界に 1つの ツアー</b>を 作ろう。</p><p>ChatGPTで <b>相棒キャラ</b>も 作れるよ！</p></div></div>'},
+  {t:'ミッション と ゴール',b:'<div class="dmGoal"><div class="dmTrophy"></div><div><div class="dmBig">お客さん 100人を 笑顔に して<br><b>ニッポンを 元気に しよう！</b></div><p>とちゅうで ハプニングが 起きる ことも！<br>2日目の さいごに <b>いちばん お金を ふやした 社長</b>が<br><b class="stTitle">ニッポン観光大使</b>に えらばれるよ！</p></div></div>'},
   {t:'① 日本地図で 相棒の 県を えらぶ',b:'<div class="dmRow">'+phone('<div class="dmL">行き先</div>'+mini()+'<div class="dmPick">高知 に きめた！</div>')+'<div class="dmTxt"><p>スマホの 地図を タップ。えらんだ 県は きみの <b>相棒</b>。さいごまで いっしょ！</p><p>ChatGPTで <b>相棒キャラの イラスト</b>も 作るよ。</p><p>ほかの 人と <b>おなじ 県は えらべない</b>よ。</p><p>遠い 県は 交通費が 高いけど、<b>特別な 旅</b>に なる。</p></div></div>'},
-  {t:'② スマホで ツアーを 作る',b:'<div class="dmRow">'+phone('<div class="dmF"><span>宿</span><b class="ty t1">ホテル</b></div><div class="dmF"><span>値段</span><b class="ty t2">20万円</b></div><div class="dmF"><span>タイトル</span><b class="ty t3">カツオと 海の 高知旅</b></div><div class="dmF"><span>観光スポット</span><b class="ty t4">桂浜・ひろめ市場</b></div>')+'<div class="dmTxt"><p>ターンごとに すこしずつ 入力するよ。</p><p>1回目＝行き先 → 2回目＝宿と 値段 → 3回目＝タイトル …</p><p>AIで しらべる 時間も あるよ。</p></div></div>'},
-  {t:'③ AIの お客さん 100人が えらぶ',b:'<div class="dmCust"><div class="dmDots">'+Array.from({length:24},(_,i)=>'<i style="--d:'+(i*0.12)+'s;--x:'+[0,1,2][i%3]+'"></i>').join('')+'</div><div class="dmTours"><span>北海道 ツアー</span><span class="hot">高知 ツアー</span><span>沖縄 ツアー</span></div></div><p class="dmC">お客さんには 1人ずつ 好みが ある。<b>好みに あう ツアー</b>に あつまるよ。</p>'},
-  {t:'④ 売上 ＝ 来た 人 × 値段',b:'<div class="dmCalc"><span>12人</span><em>×</em><span>20万円</span><em>＝</em><b>240万円！</b></div><p class="dmC">交通費や 宿代を はらって、のこった お金で 順位が きまる。</p>'},
+  {t:'スマホで ツアーを 作る',b:'<div class="dmRow">'+phone('<div class="dmF"><span>宿</span><b class="ty t1">ホテル</b></div><div class="dmF"><span>値段</span><b class="ty t2">20万円</b></div><div class="dmF"><span>タイトル</span><b class="ty t3">カツオと 海の 高知旅</b></div><div class="dmF"><span>観光スポット</span><b class="ty t4">桂浜・ひろめ市場</b></div>')+'<div class="dmTxt"><p>ターンごとに すこしずつ 入力するよ。</p><p>1回目＝行き先 → 2回目＝宿と 値段 → 3回目＝タイトル …</p><p>AIで しらべる 時間も あるよ。</p></div></div>'},
+  {t:'AIの お客さん 100人が えらぶ',b:'<div class="dmCust"><div class="dmDots">'+Array.from({length:24},(_,i)=>'<i style="--d:'+(i*0.12)+'s;--x:'+[0,1,2][i%3]+'"></i>').join('')+'</div><div class="dmTours"><span>北海道 ツアー</span><span class="hot">高知 ツアー</span><span>沖縄 ツアー</span></div></div><p class="dmC">お客さんには 1人ずつ 好みが ある。<b>好みに あう ツアー</b>に あつまるよ。</p>'},
+  {t:'売上 ＝ 来た 人 × 値段',b:'<div class="dmCalc"><span>12人</span><em>×</em><span>20万円</span><em>＝</em><b>240万円！</b></div><p class="dmC">交通費や 宿代を はらって、のこった お金で 順位が きまる。</p>'},
   {t:'⑤ ランキング と イベント',b:'<div class="dmIcons"><span><i class="ic dice"></i>サイコロ</span><span><i class="ic boss"></i>ボス戦</span><span><i class="ic run"></i>レース・ジャンプ</span><span><i class="ic fire"></i>炎上マン</span><span><i class="ic quiz"></i>はやおし クイズ</span><span><i class="ic talk"></i>サイコロ はっぴょう</span></div><p class="dmC">見せる たびに ランキング発表。とちゅうで いろんな ことが おきるよ！</p>'},
   {t:'⑥ さいごは 発表！',b:'<div class="dmStory"><div class="dmBig">ツアーを みんなに<br><b>しょうかい しよう</b></div><p>学んだ ことも 発表するよ。<br>じゅんびが できたら … ゲーム スタート！</p></div>'}
  ];
@@ -6200,6 +6208,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   g('dmA').onclick=()=>{if(auto){clearInterval(auto);auto=null}else auto=setInterval(()=>{if(i<S.length-1){i++;render()}else{clearInterval(auto);auto=null;render()}},7000);render()};
  }
  function close(){clearInterval(auto);auto=null;ov.classList.remove('on')}
+ S.splice(0,S.length,S[2],S[3],S[6],S[7],S[8],S[4]);
  window.openDemo=function(){i=0;ov.classList.add('on');render()};
 })();
 
@@ -6862,7 +6871,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   const head=fin?'ニッポン観光大使 はっぴょう':'1日目 チャンピオン はっぴょう';
   const row=(x,i)=>'<div class="amRow r'+(i+1)+'"><span class="amN">'+(i+1)+'位</span><span class="amF">'+face(x.r)+'</span><span class="amNm">'+esc(x.r.name)+' 社長<small>'+esc(joinT(x.r,'dest'))+'・'+esc(joinT(x.r,'title','／'))+'</small></span><span class="amC">'+Math.round(x.f)+'万円</span></div>';
   function render(){const shown=order.slice(0,step+1);const last=step>=order.length-1;
-   o.innerHTML='<div class="amBox"><div class="amT">'+head+'</div>'+(step<0?'<div class="amIntro">'+(fin?'コロナ大魔王で 元気を なくした 日本…<br>きみたちの ツアーに、のべ <b>'+tot+'人</b>の お客さんが 来て くれた！<br>日本を いちばん 元気に した 社長は……？':'1日目、いちばん お金を ふやした 社長は……？<br>あしたは 2倍の ターンで ぎゃくてん できるよ！')+'</div>':'')+
+   o.innerHTML='<div class="amBox"><div class="amT">'+head+'</div>'+(step<0?'<div class="amIntro">'+(fin?'旅行会社の 社長として がんばった きみたち！<br>きみたちの ツアーに、のべ <b>'+tot+'人</b>の お客さんが 来て くれた！<br>日本を いちばん 元気に した 社長は……？':'1日目、いちばん お金を ふやした 社長は……？<br>あしたは 2倍の ターンで ぎゃくてん できるよ！')+'</div>':'')+
     '<div class="amList">'+shown.slice().sort((a,b)=>a-b).map(i=>row(show[i],i)).join('')+'</div>'+
     (last&&fin?'<div class="amLeg"><div class="amLegT">みんなの 相棒が でんせつに しんか！</div><div class="amLegG">'+data.map(x=>'<span>'+face(x.r)+'<small>'+esc(x.r.name)+'</small></span>').join('')+'</div></div>':'')+
     '<div class="amBtns">'+(last?'':'<button id="amNext" class="big">'+(step<0?'はっぴょう スタート':(order[step+1]===0?'いよいよ 1位！':'つぎ'))+'</button>')+'<button id="amX">とじる</button></div></div>';
