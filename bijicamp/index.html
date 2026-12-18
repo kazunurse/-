@@ -4794,7 +4794,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const show=(k,pr)=>{const PR=pr?'（れんしゅう）':'';if(k>=3&&k<=5)S.push({t:'ツアー 発表タイム（お客さんに 見せる 前に）'+PR,say:'',go:()=>{closeAll();try{openPresent('3')}catch(e){}},quiet:true});S.push({t:'お客さんに 見せる'+'①②③④⑤⑥'[k-1]+PR,say:'みんな できたかな？ それじゃあ、お客さん 100人に 見せるよ！ どの ツアーに あつまるかな？',check:()=>missing(k),go:()=>{closeAll();if(players().length){const before=state.rows.length;state.rows=state.rows.filter(r=>r.name||r.parent||r.title||r.sp1);if(state.rows.length!==before){save();try{renderInputs()}catch(e){}}}state.stage=k;runCycleNow()}});
    if(k>2)S.push({t:k+'回目の ランキング発表'+PR,say:k+'回目の ランキングを 発表するよ！',go:()=>{closeAll();showTab('rank');setTimeout(()=>{if(maxRun())rankShow('cycle')},300)},quiet:true});
    S.push({t:'けっかを 見る 時間（'+k+'回目）'+PR,say:'けっかを 見る 時間だよ！',go:()=>{closeAll();try{openResultTime()}catch(e){}},quiet:true})};
-  const dice=n=>S.push({t:'サイコロ '+n+'回目',say:'サイコロ タイム！ ひとりずつ、大きな サイコロを ふるよ！',go:()=>{closeAll();try{openDiceTime()}catch(e){}},quiet:true});
+  const dice=n=>S.push({t:'サイコロ '+n+'回目（やっても やらなくても OK）',say:'サイコロ タイム！ やりたい 人は、大きな サイコロを ふってみよう！ やらなくても だいじょうぶ！',go:()=>{closeAll();try{openDiceTime()}catch(e){}},quiet:true});
   const roul=n=>S.push({t:'団体客 ルーレット '+n+'回目',say:'お客さん 団体 ルーレット！',go:()=>{closeAll();try{openRoulBig(n)}catch(e){}},quiet:true});
   const evt=()=>S.push({t:'イベント タイム！',say:'ここで… イベント タイム！ なにが おきるかな？',go:()=>{closeAll();try{openEvent()}catch(e){}},quiet:true});
   const boss=n=>S.push({t:'とつぜん '+(n===2?'ゾンビ神':'コロナ大魔王')+'（お邪魔キャラ）が あらわれた！',say:'あっ、お邪魔キャラが とつぜん やってきた！ みんなで 力を あわせよう！',go:()=>{closeAll();try{openBoss(n)}catch(e){}},quiet:true});
@@ -4826,7 +4826,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   talk('地域しらべ：自分の 行き先を しらべよう','今から、じっさいに 自分たちが 行く ところを しらべて みよう！ しらべたら、ご当地 クイズ 大会だよ！');
   rs(5);
   S.push({t:'ご当地 はやおし クイズ 大会！',say:'しらべた かな？ それじゃあ、ご当地 クイズ 大会！ みんなの 行き先から 出るよ！',go:()=>{closeAll();window.__quizMine=true;try{openQuiz()}catch(e){}},quiet:true});boss(1);
-  ex('せつめい：広告で なぜ 売れる？','ad','広告の せつめいだよ。');ex('広告ポスターの 作り方 べんきょう会','poster','広告ポスターの 作り方を べんきょう するよ。');S.push({t:'命令文づくり ワーク（広告ポスター）',say:'',go:()=>{closeAll();try{openPromptWork('ad')}catch(e){}},quiet:true});S.push({t:'AIラボ：命令文の 書きくらべ',say:'',go:()=>{closeAll();try{openLab('cmp')}catch(e){}},quiet:true});turn(5);S.push({t:'広告ポスターを 作って えらぶ 時間',say:'広告ポスターを 作って えらぶ 時間！',go:()=>{closeAll();try{openAdPick()}catch(e){}},quiet:true});
+  ex('広告ポスターの 作り方 べんきょう会','poster','広告ポスターの 作り方を べんきょう するよ。');S.push({t:'命令文づくり ワーク（広告ポスター）',say:'',go:()=>{closeAll();try{openPromptWork('ad')}catch(e){}},quiet:true});S.push({t:'AIラボ：命令文の 書きくらべ',say:'',go:()=>{closeAll();try{openLab('cmp')}catch(e){}},quiet:true});turn(5);S.push({t:'広告ポスターを 作って えらぶ 時間',say:'広告ポスターを 作って えらぶ 時間！',go:()=>{closeAll();try{openAdPick()}catch(e){}},quiet:true});
   S.push({t:'ミニ発表：営業トーク たいけつ',say:'ミニ発表の 時間！ 営業トーク たいけつ だよ！',go:()=>{closeAll();try{openPitch()}catch(e){}},quiet:true});
   show(5);
   S.push({t:'みんなの 広告を 大画面で 見よう',say:'みんなの 広告を 見てみよう！',go:()=>{closeAll();try{openAdShow()}catch(e){}},quiet:true});
@@ -4835,7 +4835,6 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   /* 2日目 */
   talk('2日目 スタート','おはよう！ 2日目 スタート！ きのうの ランキングを 見てみよう。');
   dice(3);tk('learn');
-  ex('学び：広告・タイトル・伝え方の コツ','ad','広告と 伝え方の コツを おさらい するよ。');
   
   S.push({t:'さいごの ターンは 得点2倍！（ぎゃくてん チャンス）',say:'',go:()=>{closeAll();try{openX2()}catch(e){}},quiet:true});
   turn(6);roul(2);roul(3);evt();buzz();tk('tour');
@@ -5207,13 +5206,12 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    {t:'やってみよう！',b:'<p class="exEx">あなたは 旅行の プロです。小学生に わかるように、<br>京都で 人気の グルメを 3つ 教えて。</p><p>この あと、ゲームの 中で 何回も AIで しらべるよ！</p>',say:'じゃあ、やってみよう！ この あと、ゲームの 中で 何回も AIで しらべる 時間が あるよ。'}
   ]},
   travel:{title:'お金の しくみ　交通費',slides:[
-   {t:'出発は 京都！',b:'<p>みんなの ツアーは、<b>京都から 出発</b> するよ。</p><p>行き先が <b>遠いほど、交通費が 高い</b>。</p><div class="exRow"><span>近い<b>10万</b></span><span>ちょっと 遠い<b>20万</b></span><span>北海道・沖縄<b>30万</b></span></div>',say:'みんなの ツアーは、京都から 出発するよ。行き先が 遠いほど、交通費が 高く なる。近いと 10万円、ちょっと 遠いと 20万円、北海道や 沖縄は 30万円。'},
-   {t:'だから お金が ちがう',b:'<p>さいしょは みんな <b>150万</b>。</p><p>遠い 県を えらんだ 人は、交通費が 多く 引かれて、お金が 少なく 見えるよ。</p><p>でも 遠い ところは <b>「特別な 旅」</b>に なるから、高い 値段でも 来てくれる お客さんが いる！</p>',say:'さいしょは みんな 150万円。遠い 県を えらぶと、交通費が 多く 引かれる。でも、遠い ところは 特別な 旅に なるから、高い 値段でも 来てくれる お客さんが いるよ。'}
+   {t:'さっきの けっかを 見てみよう',b:'<p>みんなの ツアーは <b>京都から 出発</b>。行き先が 遠いほど <b>交通費</b> が かかったね。</p><div class="exRow"><span>近い<b>10万</b></span><span>ちょっと 遠い<b>20万</b></span><span>北海道・沖縄<b>30万</b></span></div>',say:'さっきの けっかを 見てみよう。ツアーは 京都から 出発。遠いほど 交通費が かかったね。近いと 10万円、ちょっと 遠いと 20万円、北海道や 沖縄は 30万円。'},
+   {t:'遠い 旅は「とくべつ」',b:'<p>遠い 県は、お客さんが <b>へる</b> かも。でも <b>とくべつな 旅</b> だから、高い 値段でも 来てくれる 人が いる。</p><p>つぎは <b>宿と 値段</b> を きめて、ツアーを 作りなおそう！</p>',say:'遠い 県は、お客さんが へるかも。でも とくべつな 旅だから、高い 値段でも 来てくれる 人が いるよ。つぎは、宿と 値段を きめて、ツアーを 作りなおそう！'}
   ]},
   inn:{title:'お金の しくみ　宿と 値段',slides:[
-   {t:'宿代が かかる',b:'<div class="exRow"><span>ゲストハウス<b>10万</b></span><span>ホテル<b>30万</b></span><span>高級旅館<b>60万</b></span></div><p>いい 宿ほど 高い 値段を つけられる。でも 宿代も 高い。</p>',say:'宿にも お金が かかるよ。ゲストハウスは 10万円、ホテルは 30万円、高級旅館は 60万円。いい 宿ほど、高い 値段を つけられるけど、宿代も 高いよ。'},
-   {t:'人件費って なに？',b:'<p>本物の 旅行会社では、<b>ガイドさん・運転手さん・宿の 人</b> の お給料（<b>人件費</b>）も かかる。</p><p>このゲームでは、宿代と 交通費の 中に 入っているよ。</p>',say:'本物の 旅行会社では、ガイドさんや 運転手さん、宿の 人の お給料も かかる。これを 人件費と いうよ。このゲームでは、宿代と 交通費の 中に 入っているんだ。'},
-   {t:'値段の きめ方',b:'<p><b>安い</b> → 来る人が ふえる。でも 1人ぶんの 売上は 少ない。</p><p><b>高い</b> → 1人ぶんの 売上は 多い。でも 来る人が へるかも。</p><p>来た人が 多いほど・値段が 高いほど、売上は ふえる。ちょうどいい 値段を さがそう！</p>',say:'値段が 安いと、来る人は ふえるけど、1人ぶんの 売上は 少ない。高いと、1人ぶんの 売上は 多いけど、来る人が へるかも。来た人が 多いほど、値段が 高いほど、売上は ふえる。ちょうどいい 値段を さがそう！'}
+   {t:'宿しだいで 宿代が ちがう',b:'<div class="exRow"><span>ゲストハウス<b>10万</b></span><span>ホテル<b>30万</b></span><span>高級旅館<b>60万</b></span></div><p>宿代の 中に、ガイドさんや 運転手さんの お給料（人件費）も 入っているよ。</p>',say:'宿代は、ゲストハウスが 10万円、ホテルが 30万円、高級旅館が 60万円。宿代の 中に、ガイドさんや 運転手さんの お給料も 入っているよ。'},
+   {t:'値段は「こんな 考え方」',b:'<p>安いと 来る人が ふえやすい。高いと 1人ぶんの 売上が 大きい。</p><p>きみの ツアーに 合う 値段を、けっかを 見ながら 見つけて、<b>ツアーを 作りなおそう！</b></p>',say:'値段は、安いと 来る人が ふえやすくて、高いと 1人ぶんの 売上が 大きいよ。けっかを 見ながら、きみの ツアーに 合う 値段を 見つけて、ツアーを 作りなおそう！'}
   ]},
   poster:{title:'広告ポスターの 作り方 べんきょう会',slides:[
    {t:'広告って なに？',b:'<p>広告は、<b>「この ツアー、行きたい！」と 思って もらう ための お知らせ</b>。</p><p>駅や お店に はってある ポスターを 思い出してね。パッと 見て、なんの ポスターか わかるよね。</p>',say:'広告って なにかな？ この ツアー、行きたい！と 思って もらう ための お知らせだよ。駅や お店の ポスターを 思い出してね。パッと 見て、なんの ポスターか わかるよね。'},
@@ -5223,10 +5221,8 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    {t:'やくそく',b:'<p>本当の 人の <b>顔や 名前</b>、有名な キャラクターは 入れない。</p><p><b>本当に ないこと</b>（「日本一！」など）は 書かない。</p><p>だれが 見ても いやな 気持ちに ならない ことばに しよう。</p>',say:'やくそく。本当の 人の 顔や 名前、有名な キャラクターは 入れないよ。本当に ないことは 書かない。だれが 見ても いやな 気持ちに ならない ことばに しようね。'},
    {t:'やってみよう！',b:'<p>スマホの「広告ポスターを 作ろう！」を ひらいて、</p><p>①「命令文の ひな形を 作る」→ ② ChatGPTに はりつけて <b>ポスターの 画像を 作る</b> → ③ 画像を 保存 → ④「広告の 画像を えらぶ」で 入れる</p><p>うまく いかなかったら、ことばを かえて もう一度 たのもう！</p>',say:'じゃあ、やってみよう！ スマホで 命令文の ひな形を 作って、チャットジーピーティーで ポスターの 画像を 作ってね。できたら 保存して、広告の 画像を えらぶ から 入れよう。うまく いかなかったら、ことばを かえて もう一度 たのもう！'}
   ]},
-  ad:{title:'お金の しくみ　広告',slides:[
-   {t:'広告を 出さないと…',b:'<p>お客さんの 中には、きみの ツアーを <b>知らない 人</b> が いる。</p><p>知らない ツアーは、えらべない。</p>',say:'広告を 出さないと、お客さんの 中には、きみの ツアーを 知らない 人が いるよ。知らない ツアーは、えらべないよね。'},
-   {t:'広告を 出すと',b:'<p><b>知ってくれる 人が ぐんと ふえる</b> → えらばれやすく なる → 売上 アップ！</p><p>でも 広告費 <b>10万円</b> が かかる。</p><p>いい 広告ほど、お客さんの 心が 動くよ。</p>',say:'広告を 出すと、知ってくれる 人が ぐんと ふえて、えらばれやすく なる。だから 売上が 上がるんだ。でも、広告費 10万円が かかるよ。いい 広告ほど、お客さんの 心が 動くよ。'},
-   {t:'広告ポスターを 作ろう！',b:'<p>広告は <b>ツアーの ポスター（画像）</b> で 作るよ。ChatGPTに 命令文を 打って、広告の 画像を 作ってもらおう。</p><p>できた 画像を スマホの「広告の 画像を えらぶ」から 入れる。</p><p><b>画像が ないと、広告は みんなに 見てもらえない</b>よ。</p>',say:'広告には、画像が ひつようだよ。チャットジーピーティーで 広告の 画像を 作って、スマホから 入れてね。画像が ないと、広告は みんなに 見てもらえないよ。'}
+  ad:{title:'広告で 知ってもらう',slides:[
+   {t:'広告で 知ってもらう',b:'<p>広告を 出すと、きみの ツアーを <b>知ってくれる 人が ふえる</b>。広告費は <b>10万円</b>。</p><p>広告は <b>ポスター（画像）</b>。ChatGPTで 作って、スマホの「広告の 画像を えらぶ」から 入れよう。</p>',say:'広告を 出すと、ツアーを 知ってくれる 人が ふえるよ。広告費は 10万円。広告は ポスターの 画像で、チャットジーピーティーで 作って スマホから 入れてね。'}
   ]}
  };
  const exOv=document.createElement('div');exOv.id='exOv';document.body.appendChild(exOv);
@@ -5323,7 +5319,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
 
  /* 入口（サイコロタブ） */
  const game=document.querySelector('.tabpane[data-pane="game"]');
- if(game){const box=document.createElement('div');box.className='guideBtnRow';box.innerHTML='<button class="guideBtn" data-ex="ai"><i class="sensei s0"></i><span>AIの 使い方 べんきょう会</span></button><button class="guideBtn" data-ex="travel"><i class="sensei s0"></i><span>せつめい：交通費（出発は 京都）</span></button><button class="guideBtn" data-ex="inn"><i class="sensei s0"></i><span>せつめい：宿・人件費・値段</span></button><button class="guideBtn" data-ex="ad"><i class="sensei s0"></i><span>せつめい：広告で なぜ 売れる？</span></button>'+[1,2,3,4,5].map(n=>'<button class="guideBtn" data-rs="'+n+'"><i class="sensei s1"></i><span>AIで しらべよう：'+RS[n].t+'</span></button>').join('');
+ if(game){const box=document.createElement('div');box.className='guideBtnRow';box.innerHTML='<button class="guideBtn" data-ex="ai"><i class="sensei s0"></i><span>AIの 使い方 べんきょう会</span></button><button class="guideBtn" data-ex="travel"><i class="sensei s0"></i><span>せつめい：交通費（出発は 京都）</span></button><button class="guideBtn" data-ex="inn"><i class="sensei s0"></i><span>ふりかえり：宿と 値段</span></button><button class="guideBtn" data-ex="ad"><i class="sensei s0"></i><span>広告で 知ってもらう</span></button>'+[1,2,3,4,5].map(n=>'<button class="guideBtn" data-rs="'+n+'"><i class="sensei s1"></i><span>AIで しらべよう：'+RS[n].t+'</span></button>').join('');
   box.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>openEx(b.dataset.ex));box.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>openResearch(+b.dataset.rs));
   const h=game.querySelector('h2');game.insertBefore(box,h?h.nextSibling:game.firstChild)}
  /* 子どもの メモ */
