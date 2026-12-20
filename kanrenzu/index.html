@@ -32,7 +32,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .top .more:active{background:var(--bg)}
 
 /* 図の場所 */
-#viewport{position:fixed;left:0;right:0;top:calc(56px + env(safe-area-inset-top));bottom:calc(64px + env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch}
+#viewport{position:fixed;left:0;right:0;top:calc(56px + env(safe-area-inset-top));bottom:calc(64px + env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 #stage{position:relative;margin:16px}
 #board{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #e5e5ea}
 .band{position:absolute;left:0;right:0}
@@ -598,7 +598,7 @@ function bindNode(el, n){
     try { el.setPointerCapture(ev.pointerId); } catch(e){}
   });
   el.addEventListener('pointermove', function(ev){
-    if (!st || connect) return;
+    if (!st || connect || pinching) return;
     var dx = (ev.clientX - st.x)/scale, dy = (ev.clientY - st.y)/scale;
     if (!st.moved && Math.abs(dx) + Math.abs(dy) < 5/scale) return;
     if (!st.moved){ st.moved = true; snap(); el.style.cursor = 'grabbing'; }
@@ -611,6 +611,7 @@ function bindNode(el, n){
   function end(){
     if (!st) return;
     var moved = st.moved; st = null; el.style.cursor = '';
+    if (pinching) return;
     if (moved){ save(); return; }
     tapNode(n.id);
   }
@@ -793,14 +794,35 @@ $('shade').onclick = closeSheets;
 document.querySelectorAll('[data-close]').forEach(function(b){ b.onclick = closeSheets; });
 
 // ---- 大きさ ----
-function setScale(s){
-  var vp = $('viewport'), cx = (vp.scrollLeft + vp.clientWidth/2)/scale, cy = (vp.scrollTop + vp.clientHeight/2)/scale;
+function setScale(s, ax, ay){
+  var vp = $('viewport'), r = vp.getBoundingClientRect();
+  if (ax == null){ ax = vp.clientWidth/2; ay = vp.clientHeight/2; } else { ax -= r.left; ay -= r.top; }
+  var cx = (vp.scrollLeft + ax)/scale, cy = (vp.scrollTop + ay)/scale;
   scale = Math.max(0.25, Math.min(1.6, Math.round(s*100)/100));
   board.style.transform = 'scale(' + scale + ')';
   var st = $('stage'); st.style.width = (W*scale) + 'px'; st.style.height = (H*scale) + 'px';
-  vp.scrollLeft = cx*scale - vp.clientWidth/2; vp.scrollTop = cy*scale - vp.clientHeight/2;
+  vp.scrollLeft = cx*scale - ax; vp.scrollTop = cy*scale - ay;
   $('btnOut').disabled = scale <= 0.25; $('btnIn').disabled = scale >= 1.6;
 }
+// 2本指のピンチで拡大・縮小（指のあいだを中心に）
+var pinch = null, pinching = false;
+(function(){
+  var vp = $('viewport');
+  function d(t){ return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+  vp.addEventListener('touchstart', function(e){
+    if (e.touches.length === 2){ pinching = true; pinch = {d:d(e.touches), s:scale}; }
+  }, {passive:true});
+  vp.addEventListener('touchmove', function(e){
+    if (e.touches.length !== 2 || !pinch) return;
+    e.preventDefault();
+    var t = e.touches;
+    setScale(pinch.s * d(t)/pinch.d, (t[0].clientX + t[1].clientX)/2, (t[0].clientY + t[1].clientY)/2);
+  }, {passive:false});
+  function endP(e){ if (e.touches.length < 2){ pinch = null; if (e.touches.length === 0) setTimeout(function(){ pinching = false; }, 60); } }
+  vp.addEventListener('touchend', endP); vp.addEventListener('touchcancel', endP);
+  document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
+  document.addEventListener('gesturechange', function(e){ e.preventDefault(); });
+})();
 function fit(){ var vp = $('viewport'), sw = (vp.clientWidth - 32)/W, sh = (vp.clientHeight - 32)/H; setScale(Math.min(vp.clientWidth >= 760 ? Math.min(sw, sh) : sw, 1)); vp.scrollTo(0,0); }
 $('btnIn').onclick = function(){ setScale(scale*1.2); };
 $('btnOut').onclick = function(){ setScale(scale/1.2); };
