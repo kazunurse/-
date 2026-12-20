@@ -171,6 +171,19 @@ body.side-open #side{display:flex}
 @media (max-width:420px){.act{padding:4px}.act button{padding:9px 7px;font-size:13.5px}.act .seg button{padding:6px 8px}.act .msg{padding:0 4px;font-size:13px}}
 #shEdit .row{position:sticky;bottom:0;background:#fff;padding:10px 0}
 .b-title{max-width:1150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acct{position:sticky;left:0;box-sizing:border-box;width:100%;padding:8px 16px 8px}
+#acct .box{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left}
+#acct h2{font-size:17px;margin:0 0 4px}
+#acct p{font-size:13px;color:var(--sub);margin:0 0 10px}
+#acct input{box-sizing:border-box;width:100%;font:16px var(--font);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;background:#fff;color:var(--text)}
+#acct .tabs{display:flex;gap:8px;margin-bottom:10px}
+#acct .tabs button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:14px;font-weight:600}
+#acct .tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#acct .go,#acct a.buy{display:block;box-sizing:border-box;width:100%;text-align:center;text-decoration:none;padding:11px;border-radius:10px;background:var(--blue);color:#fff;font-size:15px;font-weight:600;margin-bottom:8px}
+#acct a.buy.sub{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+#acct .out{background:none;color:var(--sub);font-size:13px;text-decoration:underline;width:100%;padding:6px}
+#acct button:disabled{opacity:.5}
+#acct .err{color:#c0392b;font-size:13px;min-height:1em;margin:0 0 6px}
 #fb{position:sticky;left:0;box-sizing:border-box;width:100%;padding:8px 16px 32px;display:none}
 #fb.ready{display:block}
 #fb .box{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left}
@@ -190,7 +203,29 @@ body.side-open #side{display:flex}
   <button class="more" id="btnMenu" aria-label="メニュー"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
 </header>
 
-<main id="viewport"><div id="stage"><div id="board"></div></div><div id="fb"><form class="box" id="fbForm">
+<main id="viewport"><div id="stage"><div id="board"></div></div><div id="acct"><div class="box">
+  <div id="acOut">
+    <h2>アカウント</h2>
+    <p>登録すると、購入の手続きに進めます（いまはテスト中で、本当の支払いは発生しません）。</p>
+    <div class="tabs"><button type="button" id="tabUp" class="on">新しく登録</button><button type="button" id="tabIn">ログイン</button></div>
+    <form id="acForm" autocomplete="on">
+      <input id="acName" type="text" maxlength="40" placeholder="お名前（ニックネーム可）" autocomplete="name">
+      <input id="acMail" type="email" placeholder="メールアドレス" autocomplete="email" required>
+      <input id="acPass" type="password" minlength="8" placeholder="パスワード（8文字以上）" autocomplete="new-password" required>
+      <input id="acPass2" type="password" minlength="8" placeholder="パスワード（もう一度）" autocomplete="new-password">
+      <p class="err" id="acErr"></p>
+      <button type="submit" class="go" id="acGo">登録する</button>
+    </form>
+  </div>
+  <div id="acIn" style="display:none">
+    <h2 id="acHello">ログイン中</h2>
+    <p>購入のボタンです（テスト用・本当の支払いは発生しません）。</p>
+    <a class="buy" id="buyApp" target="_blank" rel="noopener">アプリを買う　490円（買い切り）</a>
+    <a class="buy sub" id="buyLib" target="_blank" rel="noopener">オンライン図書館をつける　月2,500円</a>
+    <button type="button" class="out" id="acLogout">ログアウト</button>
+  </div>
+</div></div>
+<div id="fb"><form class="box" id="fbForm">
   <h2>ご意見・不具合を送る</h2>
   <p>使いにくい所や、ほしい機能を教えてください。名前は要りません。患者さんや自分の個人情報は書かないでください。</p>
   <select id="fbType" aria-label="種類"><option>ご意見</option><option>不具合</option><option>ほしい機能</option></select>
@@ -1076,6 +1111,39 @@ $('viewport').scrollTo(0, 0);
 if (vw < 900) doc.nodes.some(function(n){ if (n.kind !== 'core') return false; $('viewport').scrollLeft = (n.x + NW/2)*scale + 16 - vw/2; return true; });
 window.__kz = {get doc(){ return doc; }, exportPNG: exportPNG, setScale: setScale, fit: fit};
 })();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+var $=function(i){return document.getElementById(i);};
+var app = initializeApp({apiKey:"AIzaSyAymR4yteL_SznpiuF11Bs4TCDvUa_Ceyk",authDomain:"kanrenzu-app.firebaseapp.com",projectId:"kanrenzu-app",storageBucket:"kanrenzu-app.firebasestorage.app",messagingSenderId:"120971175086",appId:"1:120971175086:web:8eb12b839c69dac595393f"});
+var auth = getAuth(app), mode = 'up';
+var LINK_APP = 'https://buy.stripe.com/test_aFa9ATaDGcHMaNm9NEa3u01', LINK_LIB = 'https://buy.stripe.com/test_cNi5kDaDGfTYcVu4tka3u02';
+function setMode(m){ mode=m; $('tabUp').classList.toggle('on',m==='up'); $('tabIn').classList.toggle('on',m==='in');
+  $('acName').style.display = $('acPass2').style.display = m==='up' ? '' : 'none';
+  $('acGo').textContent = m==='up' ? '登録する' : 'ログインする'; $('acErr').textContent='';
+  $('acPass').autocomplete = m==='up' ? 'new-password' : 'current-password'; }
+$('tabUp').onclick=function(){setMode('up');}; $('tabIn').onclick=function(){setMode('in');};
+function msg(e){ var c=(e&&e.code)||''; return ({'auth/email-already-in-use':'このメールアドレスは登録済みです。「ログイン」をお使いください','auth/invalid-email':'メールアドレスの形が違います','auth/weak-password':'パスワードは8文字以上にしてください','auth/invalid-credential':'メールアドレスかパスワードが違います','auth/user-not-found':'メールアドレスかパスワードが違います','auth/wrong-password':'メールアドレスかパスワードが違います','auth/too-many-requests':'何度も失敗しました。しばらくしてからもう一度お願いします','auth/network-request-failed':'通信できませんでした'})[c] || 'うまくいきませんでした。もう一度お願いします'; }
+$('acForm').addEventListener('submit', function(ev){
+  ev.preventDefault(); var mail=$('acMail').value.trim(), pw=$('acPass').value, name=$('acName').value.trim(), btn=$('acGo'); $('acErr').textContent='';
+  if (mode==='up'){
+    if (!name){ $('acErr').textContent='お名前を入れてください'; return; }
+    if (pw.length<8){ $('acErr').textContent='パスワードは8文字以上にしてください'; return; }
+    if (pw!==$('acPass2').value){ $('acErr').textContent='パスワードが2回で合っていません'; return; }
+  }
+  btn.disabled=true;
+  var p = mode==='up' ? createUserWithEmailAndPassword(auth,mail,pw).then(function(c){ return updateProfile(c.user,{displayName:name}).then(function(){ $('acHello').textContent = name + ' さん、ログイン中'; }); }) : signInWithEmailAndPassword(auth,mail,pw);
+  p.then(function(){ $('acForm').reset(); }).catch(function(e){ $('acErr').textContent=msg(e); }).then(function(){ btn.disabled=false; });
+});
+$('acLogout').onclick=function(){ signOut(auth); };
+onAuthStateChanged(auth, function(u){
+  $('acOut').style.display = u ? 'none' : ''; $('acIn').style.display = u ? '' : 'none';
+  if (u){ $('acHello').textContent = (u.displayName||'あなた') + ' さん、ログイン中';
+    var q='?prefilled_email='+encodeURIComponent(u.email)+'&client_reference_id='+encodeURIComponent(u.uid);
+    $('buyApp').href=LINK_APP+q; $('buyLib').href=LINK_LIB+q; }
+});
+setMode('up');
 </script>
 </body>
 </html>
