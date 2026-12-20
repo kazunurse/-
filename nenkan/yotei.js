@@ -6,7 +6,7 @@
 // ※このファイルは公開されます。Zoomのリンク・パスコード・生徒の名前は書かないでください
 window.YOTEI = {
   year: 2027,
-  updated: '2026-12-15',
+  updated: '2026-12-20',
 
   // 月ごとのテーマと、日にちがまだ決まっていないもの（書いていない月は「未定」）
   months: {
@@ -27,6 +27,7 @@ window.YOTEI = {
   events: [
     { date: '2026-12-29', start: '20:00', end: '22:00', title: '冬季講習｜国試 全範囲総復習', who: 'かず学長', place: 'Zoom', attend: true },
     { date: '2027-01-03', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
+    { date: '2027-01-16', start: '21:00', end: '22:00', title: '感染と免疫｜国試直前の復習', who: '佐藤さん', place: 'Zoom', attend: true },
     { date: '2027-02-07', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
     { date: '2027-02-14', title: '第116回 看護師国家試験', attend: false },
     { date: '2027-03-07', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
