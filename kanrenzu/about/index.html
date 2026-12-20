@@ -4,7 +4,7 @@
 <title>関連図をつくる｜会員になるとどうなる？</title>
 <meta name="description" content="実習の関連図をスマホでつくるアプリ。会員になると何ができるか、料金と使い方をまとめました。">
 <style>
-:root{--t:#1d1d1f;--s:#6e6e73;--g:#f5f5f7;--l:#d2d2d7;--b:#0071e3}
+:root{--t:#1d1d1f;--s:#6e6e73;--g:#f5f5f7;--l:#d2d2d7;--b:#5b8def;--b2:#7dcde1;--tint:#eef6fd}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--t);background:#fff;word-break:auto-phrase;padding-bottom:84px}
 h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0;letter-spacing:-.01em}
@@ -19,22 +19,26 @@ img{display:block;width:100%;height:auto}
 .hero p{color:var(--s);font-size:clamp(17px,4.4vw,21px);margin:16px auto 0;max-width:560px}
 .cta{display:inline-block;margin-top:24px;padding:14px 30px;border-radius:999px;background:var(--b);color:#fff;text-decoration:none;font-weight:600;min-height:48px}
 .cta.o{background:none;color:var(--b);padding:14px 12px}
-.frame{border-radius:28px;overflow:hidden;background:var(--g)}
+.frame{border-radius:28px;overflow:hidden;background:var(--tint)}
+.kz{background:var(--tint);border-radius:28px;display:flex;align-items:flex-end;justify-content:center;height:100%;min-height:280px;overflow:hidden}.kz img{width:min(62%,300px);height:auto}
+.band{border-radius:28px;overflow:hidden;position:relative;background:var(--tint)}
+.logo{height:26px;width:auto}
+.bar b{display:flex;align-items:center}
 .sec{padding:72px 0 8px}
 .sec h2{font-size:clamp(30px,7.4vw,48px);font-weight:700;text-align:center}
 .sec .lead{color:var(--s);text-align:center;margin:14px auto 32px;max-width:560px;font-size:clamp(16px,4.2vw,19px)}
 .tiles{display:grid;gap:12px}
-.tile{background:var(--g);border-radius:28px;padding:28px}
+.tile{background:var(--tint);border-radius:28px;padding:28px}
 .tile h3{font-size:22px;margin-bottom:8px}.tile p{margin:0;color:var(--s);font-size:16px}
-.tile .no{font-size:44px;font-weight:700;line-height:1;margin-bottom:12px;background:linear-gradient(90deg,#0a6fd6,#38b6ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile .no{font-size:44px;font-weight:700;line-height:1;margin-bottom:12px;background:linear-gradient(90deg,#5b8def,#7dcde1);-webkit-background-clip:text;background-clip:text;color:transparent}
 .split{display:grid;gap:20px;align-items:center}
 .split .tx h2{text-align:left}.split .tx .lead{text-align:left;margin:14px 0 0}
 .plans{display:grid;gap:12px}
 .plan{border-radius:28px;padding:32px 28px;background:var(--g)}
-.plan.k{background:var(--t);color:#fff}
-.plan small{font-size:15px;color:var(--s)}.plan.k small{color:#a1a1a6}
-.plan .pr{font-size:clamp(48px,13vw,64px);font-weight:700;line-height:1.05;margin:10px 0 4px;white-space:nowrap;background:linear-gradient(90deg,#0a6fd6,#38b6ea);-webkit-background-clip:text;background-clip:text;color:transparent}
-.plan.k .pr{background:linear-gradient(90deg,#6cb6ff,#8fe3ff);-webkit-background-clip:text;background-clip:text}
+.plan.k{background:linear-gradient(160deg,#e3eeff,#dff3f8)}
+.plan small{font-size:15px;color:var(--s)}.plan.k small{color:var(--s)}
+.plan .pr{font-size:clamp(48px,13vw,64px);font-weight:700;line-height:1.05;margin:10px 0 4px;white-space:nowrap;background:linear-gradient(90deg,#5b8def,#7dcde1);-webkit-background-clip:text;background-clip:text;color:transparent}
+
 .plan .pr span{font-size:18px;font-weight:500}
 .plan ul{list-style:none;margin:16px 0 0;padding:0}.plan li{padding:10px 0;border-top:1px solid rgba(128,128,128,.3);font-size:16px}
 .n{color:var(--s);font-size:13px;text-align:center;margin-top:16px}
@@ -43,11 +47,11 @@ img{display:block;width:100%;height:auto}
 .fix a{display:block;max-width:420px;margin:0 auto;background:var(--b);color:#fff;border-radius:999px;padding:14px;font-weight:600;text-decoration:none}
 @media(min-width:760px){.tiles.c3{grid-template-columns:repeat(3,1fr)}.plans{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr 1fr;gap:48px}.split.r .tx{order:2}body{padding-bottom:0}.fix{display:none}}
 </style></head><body>
-<div class="bar"><div><b>関連図をつくる</b><a href="https://kazunurse.github.io/-/kanrenzu/">アプリを開く</a></div></div>
+<div class="bar"><div><b><img class="logo" src="img/logo.png" alt="NursePath+（ナースパス）"></b><a href="https://kazunurse.github.io/-/kanrenzu/">アプリを開く</a></div></div>
 
 <div class="w">
 <header class="hero">
-<small>実習の関連図アプリ</small>
+<small>NursePath+　あなたの夢への道標</small>
 <h1>関連図を、<br>スマホで、すいすい。</h1>
 <p>箱と矢印をつなぐだけ。できた図は画像で保存できます。</p>
 <a class="cta" href="https://kazunurse.github.io/-/kanrenzu/">アプリを開く</a><a class="cta o" href="#plan">料金を見る</a>
@@ -55,12 +59,26 @@ img{display:block;width:100%;height:auto}
 <div class="frame"><img src="img/hero.jpg" alt="スマホの画面に表示された関連図のイメージ" width="1440" height="810"></div>
 
 <section class="sec">
+<div class="band"><img src="img/path.jpg" alt="夢へ続く道と道標のイラスト" width="1440" height="810" loading="lazy"></div>
+<h2 style="margin-top:40px">実習を、ひとりで抱えない。</h2>
+<p class="lead">関連図は、実習でいちばん手がかかるもののひとつ。迷う時間を減らして、考える時間を増やします。</p>
+</section>
+
+<section class="sec" style="padding-top:24px">
 <h2>できること。</h2>
 <p class="lead">登録しなくても、ここまでは誰でも使えます。</p>
+<div class="frame" style="margin-bottom:12px"><img src="img/desk.jpg" alt="実習の準備のイメージ" width="1440" height="810" loading="lazy"></div>
 <div class="tiles c3">
 <div class="tile"><div class="no">01</div><h3>箱を足して書く</h3><p>病気・症状・検査値・本人の言葉・看護問題を、種類ごとの色で書き分けられます。</p></div>
 <div class="tile"><div class="no">02</div><h3>矢印でつなぐ</h3><p>今起きていることは実線、これから起こりうることは点線。線の通り道も動かせます。</p></div>
 <div class="tile"><div class="no">03</div><h3>画像で保存</h3><p>できた図を画像にして、レポートや記録に。書いた内容は端末の中だけに残ります。</p></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="split">
+<div class="kz"><img src="img/kazu1.png" alt="看護師かずのイラスト" width="480" height="825" loading="lazy"></div>
+<div class="tx"><h2>NursePath+ が、<br>つくっています。</h2><p class="lead">看護学生さんの実習と国試を支える NursePath+ のアプリです。実習で困りやすいところから、少しずつ育てています。</p></div>
 </div>
 </section>
 
@@ -101,7 +119,7 @@ img{display:block;width:100%;height:auto}
 <div style="text-align:center"><a class="cta" href="https://kazunurse.github.io/-/kanrenzu/">アプリを開く</a></div>
 </section>
 
-<div class="foot">NursePath+｜書いた内容はこの端末の中にだけ残ります。患者さんが特定できる名前は書かないでください。</div>
+<div class="foot">NursePath+（ナースパス）｜書いた内容はこの端末の中にだけ残ります。患者さんが特定できる名前は書かないでください。</div>
 </div>
 <div class="fix"><a href="https://kazunurse.github.io/-/kanrenzu/">アプリを開く</a></div>
 </body></html>
