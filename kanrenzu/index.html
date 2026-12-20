@@ -220,6 +220,7 @@ body.side-open #side{display:flex}
   <div id="acIn" style="display:none">
     <h2 id="acHello">ログイン中</h2>
     <p>購入のボタンです（テスト用・本当の支払いは発生しません）。</p>
+    <p id="acState" style="font-weight:600;color:var(--blue)"></p>
     <a class="buy" id="buyApp" target="_blank" rel="noopener">アプリを買う　490円（買い切り）</a>
     <a class="buy sub" id="buyLib" target="_blank" rel="noopener">オンライン図書館をつける　月2,500円</a>
     <button type="button" class="out" id="acLogout">ログアウト</button>
@@ -1071,6 +1072,9 @@ $('sdAI').onclick = function(){
 $('sdDis').onchange = function(){ snap(); doc.disease = this.value; save(); drawKyozai(); if (doc.disease) try { gtag('event', 'kanrenzu_disease', {disease: doc.disease}); } catch(e){} };
 function drawKyozai(){
   var ul = $('sdKz'), more = $('sdKzMore'); ul.innerHTML = ''; more.innerHTML = '';
+  var gate = !window.__libOk;
+  $('sdDis').style.display = gate ? 'none' : '';
+  if (gate){ var lk = document.createElement('p'); lk.className = 'note'; lk.textContent = '病態の教材は「オンライン図書館プラン（月2,500円）」の方向けです。ページ下の「アカウント」で登録・ログインして、購入すると使えるようになります。'; more.appendChild(lk); return; }
   var d = doc.disease; if (!d || !KYOZAI[d]) return;
   var by = {}, order = [];
   KYOZAI[d].forEach(function(x){ var key = x[1]; if (!by[key]){ by[key] = {subj:x[0], file:x[1], secs:[]}; order.push(key); } if (x[2]) by[key].secs.push(x[2] + (x[3] ? '（' + x[3] + 'ページ）' : '')); });
@@ -1088,6 +1092,7 @@ if (!AI_ON) $('sdAISec').style.display = 'none';
 try { if (localStorage.getItem(KEY + '_side') === '1' || (localStorage.getItem(KEY + '_side') === null && window.innerWidth >= 900)) document.body.classList.add('side-open'); } catch(e){}
 
 window.drawSideHook = drawSide;
+window.drawKyozaiHook = drawKyozai;
 
 // ---- ご意見 ----
 var FB_URL = 'https://script.google.com/macros/s/AKfycbwQaPl_T09CvS4lqk_RYJnCPLiAGrQCcRxcdAzfAAW6CQ-7q7w99XM5k-iEOEuHqjJ1/exec';
@@ -1117,6 +1122,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 var $=function(i){return document.getElementById(i);};
 var app = initializeApp({apiKey:"AIzaSyAymR4yteL_SznpiuF11Bs4TCDvUa_Ceyk",authDomain:"kanrenzu-app.firebaseapp.com",projectId:"kanrenzu-app",storageBucket:"kanrenzu-app.firebasestorage.app",messagingSenderId:"120971175086",appId:"1:120971175086:web:8eb12b839c69dac595393f"});
+var PURCHASE_URL = 'https://script.google.com/macros/s/AKfycbwq7hjRNJd2qbmtxlGtEp6HBw8EMMc4OF7YWXTlYIk9lm8V-776Iv3Wlh2-h9YS3Cdokw/exec';
 var auth = getAuth(app), mode = 'up';
 var LINK_APP = 'https://buy.stripe.com/test_aFa9ATaDGcHMaNm9NEa3u01', LINK_LIB = 'https://buy.stripe.com/test_cNi5kDaDGfTYcVu4tka3u02';
 function setMode(m){ mode=m; $('tabUp').classList.toggle('on',m==='up'); $('tabIn').classList.toggle('on',m==='in');
@@ -1139,6 +1145,11 @@ $('acForm').addEventListener('submit', function(ev){
 $('acLogout').onclick=function(){ signOut(auth); };
 onAuthStateChanged(auth, function(u){
   $('acOut').style.display = u ? 'none' : ''; $('acIn').style.display = u ? '' : 'none';
+  window.__libOk = false; if (window.drawKyozaiHook) window.drawKyozaiHook();
+  if (u){ u.getIdToken().then(function(t){ return fetch(PURCHASE_URL,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain'},body:JSON.stringify({idToken:t})}); }).then(function(r){return r.json();}).then(function(r){
+      if (!r.ok) return; window.__libOk = !!r.library; $('buyApp').style.display = r.app ? 'none' : ''; $('buyLib').style.display = r.library ? 'none' : '';
+      $('acState').textContent = (r.app ? '✔ アプリ購入済み　' : '') + (r.library ? '✔ オンライン図書館 利用中' : ''); if (window.drawKyozaiHook) window.drawKyozaiHook(); }).catch(function(){});
+  }
   if (u){ $('acHello').textContent = (u.displayName||'あなた') + ' さん、ログイン中';
     var q='?prefilled_email='+encodeURIComponent(u.email)+'&client_reference_id='+encodeURIComponent(u.uid);
     $('buyApp').href=LINK_APP+q; $('buyLib').href=LINK_LIB+q; }
