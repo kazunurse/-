@@ -70,6 +70,12 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .legend .ar{display:inline-block;width:30px;height:0;border-top:2px solid #55555a;vertical-align:4px;margin-right:6px}
 .legend .ar.d{border-top:2px dashed #8e8e93}
 
+.newb{flex:none;height:34px;padding:0 12px;border-radius:17px;background:var(--blue);color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.newb:active{opacity:.6}
+.wl h2{margin-bottom:4px}.wl .lead{color:var(--sub);font-size:14px;margin-bottom:14px}
+.wl .cd{display:flex;gap:12px;align-items:flex-start;background:#f5f5f7;border-radius:14px;padding:12px;margin-bottom:10px}
+.wl .cd svg{flex:none;width:44px;height:44px}.wl .cd b{display:block;font-size:15px;margin-bottom:2px}.wl .cd span{font-size:13px;color:var(--sub);line-height:1.5}
+
 /* 下の道具 */
 .tools{position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
   background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid #e5e5ea;display:flex;justify-content:center;z-index:20}
@@ -200,6 +206,7 @@ body.side-open #side{display:flex}
 <header class="top">
   <span class="app">関連図をつくる</span>
   <input id="title" aria-label="関連図のタイトル" placeholder="タイトル（例：Aさん 70代 心不全）">
+  <button class="newb" id="btnNew">＋新規作成</button>
   <button class="more" id="btnMenu" aria-label="メニュー"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
 </header>
 
@@ -221,7 +228,8 @@ body.side-open #side{display:flex}
     <h2 id="acHello">ログイン中</h2>
     <p>購入のボタンです（テスト用・本当の支払いは発生しません）。</p>
     <p id="acState" style="font-weight:600;color:var(--blue)"></p>
-    <a class="buy" id="buyApp" target="_blank" rel="noopener">アプリを買う　490円（買い切り）</a>
+    <a class="buy" id="buyApp" target="_blank" rel="noopener">アプリを使う　月490円</a>
+    <a class="buy" id="openLib" target="_blank" rel="noopener" style="display:none">オンライン図書館を開く（教材・事前学習）</a>
     <a class="buy sub" id="buyLib" target="_blank" rel="noopener">オンライン図書館をつける　月2,500円</a>
     <button type="button" class="out" id="acLogout">ログアウト</button>
   </div>
@@ -266,12 +274,25 @@ body.side-open #side{display:flex}
 <section class="sheet" id="shMenu" role="dialog" aria-label="メニュー">
   <div class="grab"></div>
   <div class="list">
+    <button id="mWel"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v5M12 16h.01"/></svg>できることを見る</button>
     <button id="mHow"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>使い方と書き方のコツ</button>
     <button id="mFit"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>全体を画面に合わせる</button>
     <button id="mSample"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>見本を開く（架空の患者さん）</button>
     <button id="mNew" class="del"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>まっさらにして新しく作る</button>
   </div>
-  <p class="note" style="margin-top:14px">書いた内容はこの端末の中にだけ自動で残ります（送信はしません）。生徒さんや患者さんが特定できる名前は書かないでください。<br>試作 v0.3</p>
+  <p class="note" style="margin-top:14px">書いた内容はこの端末の中にだけ自動で残ります（送信はしません）。生徒さんや患者さんが特定できる名前は書かないでください。<br>試作 v0.8</p>
+</section>
+
+<!-- できること -->
+<section class="sheet wl" id="shWel" role="dialog" aria-label="できること">
+  <div class="grab"></div>
+  <h2>関連図をつくる で、できること</h2>
+  <p class="lead">実習の患者さんの情報を、箱と矢印でつないで「関連図」にします。</p>
+  <div class="cd"><svg viewBox="0 0 44 44"><rect x="3" y="12" width="38" height="20" rx="7" fill="#e8f1ff" stroke="#0071e3" stroke-width="2"/><path d="M22 17v10M17 22h10" stroke="#0071e3" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>① 箱を足して書く</b><span>病気・症状・検査値・本人の言葉・看護問題を、種類ごとに色分けして書けます。</span></div></div>
+  <div class="cd"><svg viewBox="0 0 44 44"><rect x="3" y="5" width="15" height="12" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><rect x="26" y="27" width="15" height="12" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><path d="M18 11h8c4 0 6 3 6 8v8" fill="none" stroke="#1d1d1f" stroke-width="2"/><path d="M29 24l3 4 3-4" fill="none" stroke="#1d1d1f" stroke-width="2"/></svg><div><b>② 矢印でつなぐ</b><span>今起きていることは実線、これから起こりうることは点線。線の通り道も動かせます。</span></div></div>
+  <div class="cd"><svg viewBox="0 0 44 44"><rect x="5" y="5" width="34" height="34" rx="8" fill="#fff" stroke="#8e8e93" stroke-width="2"/><path d="M12 15h20M12 22h20M12 29h12" stroke="#8e8e93" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>③ 「整理」で材料を並べる</b><span>情報を種類ごとにメモして、まとめて図に置けます。病態の教材も見られます（オンライン図書館プラン）。</span></div></div>
+  <div class="cd"><svg viewBox="0 0 44 44"><path d="M22 6v20M13 18l9 9 9-9" fill="none" stroke="#0071e3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 32v4h28v-4" fill="none" stroke="#0071e3" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>④ 画像で保存</b><span>できた図を画像にして保存。レポートや記録に貼れます。書いた内容はこの端末の中だけに残ります。</span></div></div>
+  <div class="row"><button class="btn sec" id="welSample">見本を見る</button><button class="btn pri" id="welNew">新しく作る</button></div>
 </section>
 
 <!-- 使い方 -->
@@ -888,6 +909,11 @@ $('mNew').onclick = function(){
   snap(); doc = {title:'', nodes:[], edges:[], memo:{}, disease:''}; sel = null; connect = null; save(); closeSheets(); render();
   setTimeout(function(){ $('title').focus(); }, 50);
 };
+$('mWel').onclick = function(){ openSheet('shWel'); };
+$('btnNew').onclick = function(){ $('mNew').onclick(); };
+$('welNew').onclick = function(){ $('mNew').onclick(); };
+$('welSample').onclick = function(){ $('mSample').onclick(); };
+try{ if (!localStorage.getItem('kmap_welcome')){ localStorage.setItem('kmap_welcome','1'); setTimeout(function(){ openSheet('shWel'); }, 400); } }catch(e){}
 $('btnAdd').onclick = function(){ connect = null; openEdit(null); };
 
 // ---- 画像で保存（kmap.py と同じ描き方を canvas で） ----
@@ -1124,7 +1150,7 @@ var $=function(i){return document.getElementById(i);};
 var app = initializeApp({apiKey:"AIzaSyAymR4yteL_SznpiuF11Bs4TCDvUa_Ceyk",authDomain:"kanrenzu-app.firebaseapp.com",projectId:"kanrenzu-app",storageBucket:"kanrenzu-app.firebasestorage.app",messagingSenderId:"120971175086",appId:"1:120971175086:web:8eb12b839c69dac595393f"});
 var PURCHASE_URL = 'https://script.google.com/macros/s/AKfycbwq7hjRNJd2qbmtxlGtEp6HBw8EMMc4OF7YWXTlYIk9lm8V-776Iv3Wlh2-h9YS3Cdokw/exec';
 var auth = getAuth(app), mode = 'up';
-var LINK_APP = 'https://buy.stripe.com/test_aFa9ATaDGcHMaNm9NEa3u01', LINK_LIB = 'https://buy.stripe.com/test_cNi5kDaDGfTYcVu4tka3u02';
+var LINK_APP = 'https://buy.stripe.com/test_6oU5kDdPS37c3kUe3Ua3u03', LINK_LIB = 'https://buy.stripe.com/test_cNi5kDaDGfTYcVu4tka3u02';
 function setMode(m){ mode=m; $('tabUp').classList.toggle('on',m==='up'); $('tabIn').classList.toggle('on',m==='in');
   $('acName').style.display = $('acPass2').style.display = m==='up' ? '' : 'none';
   $('acGo').textContent = m==='up' ? '登録する' : 'ログインする'; $('acErr').textContent='';
@@ -1147,7 +1173,7 @@ onAuthStateChanged(auth, function(u){
   $('acOut').style.display = u ? 'none' : ''; $('acIn').style.display = u ? '' : 'none';
   window.__libOk = false; if (window.drawKyozaiHook) window.drawKyozaiHook();
   if (u){ u.getIdToken().then(function(t){ return fetch(PURCHASE_URL,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain'},body:JSON.stringify({idToken:t})}); }).then(function(r){return r.json();}).then(function(r){
-      if (!r.ok) return; window.__libOk = !!r.library; $('buyApp').style.display = r.app ? 'none' : ''; $('buyLib').style.display = r.library ? 'none' : '';
+      if (!r.ok) return; window.__libOk = !!r.library; $('buyApp').style.display = r.app ? 'none' : ''; $('buyLib').style.display = r.library ? 'none' : ''; $('openLib').href = LIB_URL; $('openLib').style.display = r.library ? '' : 'none';
       $('acState').textContent = (r.app ? '✔ アプリ購入済み　' : '') + (r.library ? '✔ オンライン図書館 利用中' : ''); if (window.drawKyozaiHook) window.drawKyozaiHook(); }).catch(function(){});
   }
   if (u){ $('acHello').textContent = (u.displayName||'あなた') + ' さん、ログイン中';
