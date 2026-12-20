@@ -1683,6 +1683,8 @@ body:has([id$="Ov"].on) #flowBar:not(.mini) .fbT{font-size:15px;white-space:nowr
 }
 
 /* ===== v70：残りの直し ===== */
+[id^=cnt_]{white-space:normal!important}
+.mpBtns{position:sticky;bottom:0;background:#fff;padding:8px 0;z-index:3}
 @media(max-width:600px){
  .mpWrap{flex-direction:column;align-items:stretch}
  .mpBox{overflow-x:auto}
@@ -1755,7 +1757,7 @@ body:has([id$="Ov"].on) #flowBar:not(.mini) .fbT{font-size:15px;white-space:nowr
 <h3 style="margin-top:0">使い方（3ステップ）</h3>
 <ol style="margin:4px 0 0 1.2em;padding:0">
 <li><b>参加者の情報を入力</b>する（行き先・宿・値段・タイトル・観光スポット・広告）。</li>
-<li><b>いまの回（1〜6回目）を選んで</b>、「ペルソナ100人に見せる」ボタンを押す。</li>
+<li><b>いまの回（1〜6回目）を選んで</b>、「ペルソナ（お客さん）100人に見せる」ボタンを押す。</li>
 <li><b>結果</b>（誰が何人に買われたか、売上、ツアー）と、<b>アンケート</b>（選んだ理由）を見る。気づいたことを直して、次の回へ。</li></ol></div>
 
 </details>
@@ -1763,11 +1765,11 @@ body:has([id$="Ov"].on) #flowBar:not(.mini) .fbT{font-size:15px;white-space:nowr
 <div id="flow"></div>
 <div id="rankOv" style="display:none;position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#3b2a8c,#14103a);color:#fff;overflow:auto;padding:24px 16px"><div style="max-width:720px;margin:0 auto;text-align:center"><div id="rankTitle" style="font-size:1.6rem;font-weight:800;margin-bottom:12px">🏆 ランキング発表！</div><div id="rankList"></div><button id="rankClose" style="margin-top:18px;background:#fff;color:#3b2a8c">とじる</button></div></div>
 <div class="stick"><div id="calcOv" style="display:none;position:fixed;inset:0;z-index:70;background:radial-gradient(circle at 50% 40%,#2b5876,#10263a);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center"><div style="font-size:4rem;animation:spin 1.2s linear infinite;display:inline-block">🔍</div><div id="calcMsg" style="font-size:1.5rem;font-weight:800">集計中…</div><button id="calcSkip" style="position:absolute;right:20px;bottom:20px;background:rgba(255,255,255,.2);padding:8px 16px;border-radius:999px;font-size:.9rem">スキップ ▶</button><div style="width:min(420px,80vw);height:14px;border-radius:7px;background:rgba(255,255,255,.2)"><div id="calcBar" style="height:14px;border-radius:7px;width:0;background:linear-gradient(90deg,#4dabf7,#ffd43b);transition:width .8s"></div></div></div>
-<button id="runFloat" style="display:none;position:fixed;left:20px;bottom:20px;z-index:40;font-size:1.15rem;padding:14px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)">▶ ペルソナ100人に見せる</button>
+<button id="runFloat" style="display:none;position:fixed;left:20px;bottom:20px;z-index:40;font-size:1.15rem;padding:14px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)">▶ ペルソナ（お客さん）100人に見せる</button>
 <div id="bannerOv"><div class="crown">👑</div><div class="t" id="bnT"></div><div class="u" id="bnU"></div></div>
 <div id="mascot" title="さわると ヒントが かわるよ"><div class="b" id="mascotMsg">こんにちは！ビジキャンくんだよ</div><div class="m">🧳</div></div>
 <div id="rankPrompt" style="display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40"><button id="rankGo" style="font-size:1.3rem;padding:14px 28px;border-radius:999px;background:linear-gradient(135deg,#f59f00,#ff6b6b);box-shadow:0 8px 24px rgba(0,0,0,.35);animation:bob 1.4s ease-in-out infinite">🏆 ランキングを見る ▶</button></div>
-<div id="tabs" class="tabs"><button data-tab="rules">📖 ルール</button><button data-tab="howto">📘 やり方</button><button data-tab="sched">📅 予定</button><button data-tab="map">🗺️ すごろく</button><button data-tab="input">✏️ 入力</button><button data-tab="plaza">🎪 広場</button><button data-tab="result">📋 結果</button><button data-tab="rank">🏆 順位</button><button data-tab="money">💰 収支</button><button data-tab="game">🎲 サイコロ</button><button data-tab="cards">🗾 カード</button><button data-tab="words">🔍 ことば</button><button data-tab="quiz">🎯 クイズ</button><button data-tab="persona">👥 しくみ</button></div>
+<div id="tabs" class="tabs"><button data-tab="rules">📖 ルール</button><button data-tab="howto">📘 やり方</button><button data-tab="sched">📅 予定</button><button data-tab="map">🗺️ すごろく</button><button data-tab="input">✏️ 入力</button><button data-tab="plaza">🎪 広場</button><button data-tab="result">📋 結果</button><button data-tab="rank">🏆 順位</button><button data-tab="money">💰 お金の まとめ</button><button data-tab="game">🎲 サイコロ</button><button data-tab="cards">🗾 カード</button><button data-tab="words">🔍 ことば</button><button data-tab="quiz">🎯 クイズ</button><button data-tab="persona">👥 しくみ</button></div>
 <div id="rankBar"></div></div>
 <div class="tabpane" data-pane="rank"><h2>ランキング</h2><div class="row" style="margin:14px 0"><button id="rankShowC" style="font-size:1.1rem;padding:10px 22px;background:linear-gradient(135deg,#37b24d,#69db7c);border-radius:12px">📋 この回のランキング発表</button><button id="rankShow" style="font-size:1.1rem;padding:10px 22px;background:linear-gradient(135deg,#f59f00,#ff6b6b);border-radius:12px">🏆 ぜんたいのランキング発表</button></div>
 <h3 id="rankCycleT">📋 この回のランキング</h3><div class="sub">この回で、いくら 稼いだか（売上）の じゅんばんだよ。</div><div id="rankCycle"></div>
@@ -1817,17 +1819,17 @@ body:has([id$="Ov"].on) #flowBar:not(.mini) .fbT{font-size:15px;white-space:nowr
 <div class="tbl" style="margin-top:8px"><table id="showTbl"></table></div>
 <p class="sub" id="stageDesc"></p>
 <div class="row" style="margin-top:6px">
-<button id="run" style="font-size:1.05rem;padding:10px 18px">ペルソナ100人に見せる（結果を出す）</button>
+<button id="run" style="font-size:1.05rem;padding:10px 18px">ペルソナ（お客さん）100人に見せる（結果を出す）</button>
 </div>
-<p class="sub">ボタンを押すと、ペルソナ100人が1人ずつ、いちばん気に入ったツアーを1つ選びます。選ばれた人数×値段が、そのツアーの売上になります。</p>
+<p class="sub">ボタンを押すと、お客さん100人が 1人ずつ、いちばん気に入ったツアーを1つ選びます。選ばれた人数×値段が、そのツアーの売上になります。</p>
 <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">くわしい設定（ふだんは触らなくてOK）</summary>
 <div class="row" style="margin-top:8px">
-<div style="max-width:300px"><label>赤字にならない保証</label>
+<div style="max-width:300px"><label>赤字に ならない しくみ</label>
 <select id="guard">
 <option value="cost">つける（おすすめ）：売上が元手を下回らないようにする</option>
 <option value="100">つける：売上が元手を上回るようにする</option>
 <option value="none">つけない：自然な結果のまま</option></select>
-<div class="sub">元手＝交通費＋宿代＋広告費。もし自然な結果で売上が元手に届かないツアーがあれば、好みが近い人をそのツアーに回して届くようにします（結果の欄に「保証枠」と出ます）。</div></div>
+<div class="sub">元手＝交通費＋宿代＋広告費。もし自然な結果で売上が元手に届かないツアーがあれば、好みが近い人をそのツアーに回して届くようにします（結果の欄に「ささえの 枠」と出ます）。</div></div>
 <div><label>最初の元手（万ツアー）</label><input type="number" id="startCoin" value="150" min="50" step="10"><div class="sub">ツアーの<br>最初の金額</div></div>
 <div><label>毎回、最低これだけは増える（万ツアー）</label><input type="number" id="margin" value="2" min="0" step="1"><div class="sub">元手が、1回ごとに<br>これだけ増えていきます</div></div>
 <div><label>広告費（万ツアー）</label><input type="number" id="adcost" value="10" min="0" step="5"><div class="sub">広告を出す1人あたり</div></div>
@@ -1875,7 +1877,7 @@ body:has([id$="Ov"].on) #flowBar:not(.mini) .fbT{font-size:15px;white-space:nowr
 <div style="text-align:center"><canvas id="wheel" width="380" height="380" style="max-width:100%"></canvas>
 <div class="row" style="margin:10px 0;align-items:flex-end;justify-content:center"><div><label>団体客の人数（人）</label><input type="number" id="rlN" value="20" min="1" step="1" style="width:90px"></div></div>
 <div class="sub" style="text-align:center;margin-bottom:6px">当たると「値段 × 人数 × 売上の大きさ」が入ります。</div>
-<div style="text-align:center"><button id="rlSpin" style="font-size:1.1rem;padding:10px 24px">ルーレットを回す</button></div>
+<div style="text-align:center"><button id="rlSpin" style="font-size:1.1rem;padding:10px 24px">ルーレット スタート</button></div>
 <div id="rlResult" style="font-size:1.25rem;font-weight:800;margin-top:8px;min-height:2.4em"></div></div>
 <div style="flex:1;min-width:280px">
 <h3>名前と口数（口数が多いほど当たりやすい）</h3>
@@ -1946,12 +1948,12 @@ body:has([id$="Ov"].on) #flowBar:not(.mini) .fbT{font-size:15px;white-space:nowr
 
 <h2>🔍 どうやって 買うツアーを きめるの？</h2>
 <div class="card"><ul>
-<li>お客さん役の<b>ペルソナ100人</b>が、ツアーを1つずつ見て、いちばん気に入ったものを1つだけ買います。</li>
+<li>お客さん役の<b>ペルソナ（お客さん）100人</b>が、ツアーを1つずつ見て、いちばん気に入ったものを1つだけ買います。</li>
 <li><b>「ことば」の見つけ方</b>：タイトルと観光スポットの文字から、12のカテゴリー（山・海・自然・グルメ・歴史・温泉・アクティブ・買い物・動物・乗り物・アート・アウトドア）のことばを探します。ことば一覧と、県ごとの有名な名所・名物（カードに書いてあります）は、「🔍 ことば」タブで見られます。その県の有名な名所・名物が入っていると、そのカテゴリーの点が上がります。</li>
 <li><b>行き先と合わない言葉</b>：別の県の名前や、別の県の名所・名物（例：沖縄のツアーに「清水寺」）が入っていると、点が下がります。その言葉は、点にも数えません。入力の表の「ことばチェック」に⚠が出ます。</li>
 <li>気に入る基準は3つ：<b>好み</b>（行き先の特徴やタイトルの言葉が好きか）／<b>値段</b>（自分の予算に合うか）／<b>知名度</b>（そのツアーを知っているか。広告を出すと知ってもらえる人が増える）。</li>
 <li><b>稼いだ金額 ＝ 買った人数 × 値段</b>。そこから元手（交通費＋宿代＋広告費）を引いたものが、もうけです。</li>
-<li><b>赤字にならない保証</b>：売上が元手に届かないツアーがあれば、好みが近い人をそのツアーに回して届くようにします（「保証枠」と表示）。</li>
+<li><b>赤字に ならない しくみ</b>：売上が元手に届かないツアーがあれば、好みが近い人をそのツアーに回して届くようにします（「ささえの 枠」と表示）。</li>
 <li>ペルソナはみんな、買った理由・買わなかった理由を「ひとこと」で話します。</li></ul></div>
 </div>
 
@@ -2192,7 +2194,7 @@ function misText(sc){const m=sc.mis&&sc.mis[0];if(!m)return '';return m.kind==='
 function reasonText(p,t,sc,stage,guarantee){
  const who=p.age+'・'+p.gender+'・'+p.family+'（所得'+p.income+'）';
  const parts=[];
- if(guarantee){parts.push('興味は強くないが、保証枠として購入')}
+ if(guarantee){parts.push('興味は強くないが、ささえの 枠として購入')}
  if(sc.ev&&sc.ev.length)sc.ev.slice(0,2).forEach(e=>parts.push(evText(e,1,t.dest).replace(/、$/,'')+'選んだ'));
  else parts.push('好みは少し外れていたが、ほかよりは近かった');
  if(stage>=3&&sc.mis&&sc.mis.length)parts.push(misText(sc).replace(/。$/,''));
@@ -2518,7 +2520,7 @@ function runCycle(){
 }
 function showCalcOv(done){
  const ov=document.getElementById('calcOv');ov.style.display='flex';
- const msgs=['ペルソナ100人が集まっています…','ツアーのポスターを見ています…','タイトルを読んでいます…','お財布と相談しています…','どれにするか、迷っています…','まもなく、結果発表！'];
+ const msgs=['お客さん100人が 集まっています…','ツアーのポスターを見ています…','タイトルを読んでいます…','お財布と相談しています…','どれにするか、迷っています…','まもなく、結果発表！'];
  const bar=document.getElementById('calcBar'),mt=document.getElementById('calcMsg');let i=0,finished=false;const timers=[];
  bar.style.width='0%';
  const finish=()=>{if(finished)return;finished=true;timers.forEach(clearTimeout);clearInterval(iv);ov.style.display='none';SFX.fanfare();done()};
@@ -2552,7 +2554,7 @@ function renderResults(){
  const warnEl=document.getElementById('warn');warnEl.innerHTML='';
  drawPlaza(false);
  renderLedger();renderFlow();renderAwards();renderKidResult();
- if(!cur){tb.innerHTML='<tr><td colspan="11" class="sub">この回の結果は、まだありません。上の「ペルソナ100人に見せる」ボタンを押してください。</td></tr>';document.getElementById('survey').innerHTML='';renderCalc();renderLoc();const pt=document.getElementById('plazaTotal');if(pt)pt.textContent='まだ結果がありません。100人は、ここで待っています。';const vz=document.getElementById('voices');if(vz)vz.innerHTML='';return}
+ if(!cur){tb.innerHTML='<tr><td colspan="11" class="sub">この回の結果は、まだありません。上の「ペルソナ（お客さん）100人に見せる」ボタンを押してください。</td></tr>';document.getElementById('survey').innerHTML='';renderCalc();renderLoc();const pt=document.getElementById('plazaTotal');if(pt)pt.textContent='まだ結果がありません。100人は、ここで待っています。';const vz=document.getElementById('voices');if(vz)vz.innerHTML='';return}
  if(cur.warn&&cur.warn.length)warnEl.innerHTML='<div class="warnbox">'+cur.warn.map(esc).join('<br>')+'</div>';
  const list=state.rows.filter(r=>cur.results[r.id]).map(r=>{
   const res=cur.results[r.id];const lg=ledgerFor(r,state.stage);
@@ -2588,7 +2590,7 @@ function renderLoc(){
  // 地方ごと：行き先、住んでいる人、買った人（地方内の行き先へ）
  const toRegion={};REGIONS.forEach(r=>toRegion[r]=0);
  if(cur&&cur.assign){Object.entries(cur.assign).forEach(([pid,a])=>{const r=state.rows.find(x=>x.id===a.tid);if(r)toRegion[REGION_OF[r.dest]]=(toRegion[REGION_OF[r.dest]]||0)+1})}
- let h='<h2>🗾 お客さんは どこから 来たの？</h2><div class="card"><div class="sub">北から南へ、地方ごとに並べています。京都（出発地）は関西です。ツアーの行き先と、ペルソナ100人が住んでいる地方、そこに向かった人数が分かります。</div><div style="display:grid;grid-template-columns:repeat('+REGIONS.length+',minmax(120px,1fr));gap:8px;margin-top:10px;overflow-x:auto">';
+ let h='<h2>🗾 お客さんは どこから 来たの？</h2><div class="card"><div class="sub">北から南へ、地方ごとに並べています。京都（出発地）は関西です。ツアーの行き先と、お客さん100人が 住んでいる地方、そこに向かった人数が分かります。</div><div style="display:grid;grid-template-columns:repeat('+REGIONS.length+',minmax(120px,1fr));gap:8px;margin-top:10px;overflow-x:auto">';
  REGIONS.forEach(rg=>{
   const tours=rows.filter(r=>REGION_OF[r.dest]===rg);
   h+='<div style="border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)"><div style="font-weight:800;text-align:center;background:var(--accent2);border-radius:8px;padding:2px">'+rg+(rg==='関西'?' ⛩️出発':'')+'</div>'+
@@ -2618,9 +2620,9 @@ function renderCalc(){
  '<li><b>知っているか</b>：5回目以降は、ペルソナごとの情報感度（0.2〜0.55）＋広告ありなら0.45 の確率で知っている（上限0.95）。知らないツアーは選べません。</li>'+
  '<li>点数が一番高いツアーを選びます。ただし、人気のツアーに人が集まるほど少し選ばれにくくなり（1人増えるごとに2%、最大60%）、1つのツアーに入れる上限（'+Math.max(Math.ceil(100/Math.max(rows.length,1)*1.7),12)+'人）もあります。これで100人がばらけます。</li>'+
  '<li>ツアーを1つも知らない人は、友だちの口コミで選びます。総合点が0.5に届かない人は「ぴったりではないけれど、いちばんましなもの」を選びます。</li>'+
- '<li>赤字にならない保証がオンのとき、売上が元手に届かないツアーには、好みが近い人を回して届かせます（「保証枠」）。</li></ol></div>';
+ '<li>赤字に ならない しくみがオンのとき、売上が元手に届かないツアーには、好みが近い人を回して届かせます（「ささえの 枠」）。</li></ol></div>';
  // ツアーごとの平均
- h+='<div class="card tbl"><h3 style="margin-top:0">ツアーごとの数字（ペルソナ100人の平均）</h3><table><thead><tr><th>ツアー</th><th>好み（平均）</th><th>値段（平均）</th><th>知っている人</th><th>広告の後押し（平均）</th><th>総合点（平均）</th><th>実際に選んだ人数</th></tr></thead><tbody>'+
+ h+='<div class="card tbl"><h3 style="margin-top:0">ツアーごとの数字（お客さん100人の平均）</h3><table><thead><tr><th>ツアー</th><th>好み（平均）</th><th>値段（平均）</th><th>知っている人</th><th>広告の後押し（平均）</th><th>総合点（平均）</th><th>実際に選んだ人数</th></tr></thead><tbody>'+
  rows.map(r=>{const x=cur.results[r.id].stats||{};return '<tr><td>'+(EMO[r.dest]||'')+' '+esc(r.name||'(名前なし)')+'　<span class="sub">'+esc(r.dest)+'・'+esc(r.inn)+'・'+r.price+'万ツアー'+(r.ad&&st>=5?'・広告':'')+'</span></td><td>'+x.interest+'</td><td>'+x.price+'</td><td>'+x.aware+'%</td><td>'+(x.ad||0)+'</td><td><b>'+x.total+'</b></td><td><b>'+cur.results[r.id].count+'人</b></td></tr>'}).join('')+
  '</tbody></table><div class="sub">総合点が高いツアーほど、たくさん選ばれます。ただし、混雑補正や人数の上限で、選んだ人数は少しならされます。</div></div>';
  // ペルソナ1人の中身
@@ -2629,7 +2631,7 @@ function renderCalc(){
  h+='<div class="card tbl"><h3 style="margin-top:0">ペルソナ1人の中身を見る</h3><div class="row"><div><label>ペルソナの番号（1〜100）</label><input type="number" id="calcPid" min="1" max="100" value="'+pid+'"></div><div class="sub">広場の人をクリックしても選べます。</div></div>'+
  '<p><b>'+(FEMO[p.family]||'')+' '+esc(whoText(p))+'</b>　予算 '+p.budget+'万ツアー／住んでいる地方：'+p.region+'／好み：'+p.interests.join('・')+'／情報感度 '+p.sense+'</p>'+
  '<table><thead><tr><th>ツアー</th><th>好み</th><th>値段</th><th>知っている？</th><th>広告の後押し</th><th>行きやすさ</th><th>総合点</th><th>結果</th></tr></thead><tbody>'+
- list.map(({r,v})=>'<tr style="'+(as.tid===r.id?'background:var(--goldbg);font-weight:700':'')+'"><td>'+(EMO[r.dest]||'')+' '+esc(r.name||'(名前なし)')+'<br><span class="sub">'+esc(r.dest)+'・'+esc(r.inn)+'・'+r.price+'万ツアー</span></td><td>'+v[0]+'</td><td>'+v[1]+'</td><td>'+(v[2]?'知っている':'<span class="minus">知らない</span>')+'</td><td>'+(v[3]||'—')+'</td><td>'+((v[5]>0?'+':'')+(v[5]||0))+'</td><td>'+v[4]+'</td><td>'+(as.tid===r.id?'★ 選んだ'+(as.g?'（保証枠）':as.wom?'（口コミ）':as.weak?'（ぴったりではないがいちばんまし）':''):'')+'</td></tr>').join('')+'</tbody></table>';
+ list.map(({r,v})=>'<tr style="'+(as.tid===r.id?'background:var(--goldbg);font-weight:700':'')+'"><td>'+(EMO[r.dest]||'')+' '+esc(r.name||'(名前なし)')+'<br><span class="sub">'+esc(r.dest)+'・'+esc(r.inn)+'・'+r.price+'万ツアー</span></td><td>'+v[0]+'</td><td>'+v[1]+'</td><td>'+(v[2]?'知っている':'<span class="minus">知らない</span>')+'</td><td>'+(v[3]||'—')+'</td><td>'+((v[5]>0?'+':'')+(v[5]||0))+'</td><td>'+v[4]+'</td><td>'+(as.tid===r.id?'★ 選んだ'+(as.g?'（ささえの 枠）':as.wom?'（口コミ）':as.weak?'（ぴったりではないがいちばんまし）':''):'')+'</td></tr>').join('')+'</tbody></table>';
  const ch=rows.find(r=>r.id===as.tid);
  if(ch){const v=d[ch.id];h+='<div class="sub" style="margin-top:6px">計算例（'+esc(ch.name||'')+'さんのツアー）：'+(st>=2?'0.5 × '+v[0]+'（好み） ＋ 0.3 × '+v[1]+'（値段） ＋ 0.2 × '+v[2]+'（知っている）':'0.6 × '+v[0]+'（好み） ＋ 0.4 × 0.6')+(v[3]?' ＋ '+v[3]+'（広告の後押し）':'')+(v[5]?' ＋ '+v[5]+'（行きやすさ）':'')+' ＝ '+v[4]+'。'+(list[0]&&list[0].r.id===ch.id?'いちばん高い点数のツアーを選びました。':'総合点では別のツアーが上でしたが、人気が集まって混雑補正がかかったため、このツアーになりました。')+'</div>'}
  h+='</div>';
@@ -2824,7 +2826,7 @@ function exportPersonasCsv(){
  csvDownload('ペルソナ100人_数値.csv',L);
 }
 function exportDetailCsv(){
- const L=[['回','ペルソナID','ツアー(名前)','行き先','好み点','値段点','気づく(1/0)','気づく乱数','広告の後押し','行きやすさ','総合点','選んだ(1/0)','保証枠(1/0)']];
+ const L=[['回','ペルソナID','ツアー(名前)','行き先','好み点','値段点','気づく(1/0)','気づく乱数','広告の後押し','行きやすさ','総合点','選んだ(1/0)','ささえの 枠(1/0)']];
  const seed=currentOpts().seed;
  Object.keys(state.cycles).sort().forEach(k=>{
   const c=state.cycles[k];if(!c.detail)return;
@@ -2988,7 +2990,7 @@ function renderLedger(){
 function rankShow(mode){
  const cyc=(mode==='cycle');
  const rows=persons().filter(r=>r.dest&&r.inn);
- if(!maxRun()||!rows.length){alert('先にペルソナ100人に見せてください');return}
+ if(!maxRun()||!rows.length){alert('先に ペルソナ（お客さん）100人に見せてください');return}
  const K=Math.max(maxRun(),state.stage);
  let data;
  if(cyc){data=cycleRankData().slice(0,5).map(x=>({r:x.r,lg:{final:x.rev},cyc:x}));if(!data.length){alert('この回の結果が、まだ ありません');return}}
@@ -3262,7 +3264,7 @@ function mascotSay(t){const m=document.getElementById('mascotMsg');if(!m)return;
 function renderKidResult(){
  const el=document.getElementById('kidResult');if(!el)return;
  const cur=state.cycles[state.stage];
- if(!cur){el.innerHTML='<div class="card" style="text-align:center;font-size:1.2rem">まだ けっかは ありません。<br>「▶ ペルソナ100人に見せる」を おしてね！</div>';return}
+ if(!cur){el.innerHTML='<div class="card" style="text-align:center;font-size:1.2rem">まだ けっかは ありません。<br>「▶ ペルソナ（お客さん）100人に見せる」を おしてね！</div>';return}
  const L=state.rows.filter(r=>cur.results[r.id]).map(r=>({r,res:cur.results[r.id]})).sort((a,b)=>b.res.revenue-a.res.revenue);
  const mx=Math.max(1,...L.map(x=>x.res.revenue));const med=['🥇','🥈','🥉'];
  el.innerHTML='<div class="kids">'+L.map((x,i)=>'<div class="kcard'+(i===0?' first':'')+'" style="animation-delay:'+(i*0.08)+'s"><img class="kp" src="'+tourPic(x.r)+'" alt=""><div class="km">'+(med[i]||'')+'</div><div class="kb"><div class="kn">'+esc(x.r.name||'')+'</div><div class="kd">'+esc(x.r.dest)+'・'+esc(x.r.title||'')+'</div>'+(x.r.copy?'<div class="sub" style="font-style:italic;white-space:normal">「'+esc(x.r.copy)+'」</div>':'')+'<div class="kbig">👥 '+x.res.count+'人　💰 +'+x.res.revenue+'万ツアー</div><div class="kbar"><i style="width:'+Math.max(4,x.res.revenue/mx*100)+'%"></i></div></div></div>').join('')+'</div>';
@@ -3297,7 +3299,7 @@ function showTab(t){
  if(t==='money'||t==='rank'){renderSheet();renderLedger()}
 }
 
-const HOWTO=[{"e": "🗾", "t": "行き先を えらぶ", "steps": ["じゃんけん（かけっこ）で 順番を きめる。", "都道府県カードから 1つ えらぶ。", "同じ県は えらべないよ。", "交通費を 払う（かかるお金：近い 10万ツアー／ちょっと遠い 20万ツアー／北海道・沖縄 30万ツアー）。", "1回目は「行き先」だけ 入れるよ。宿や ねだんは 2回目から。"], "tip": "遠い所は お金が かかるけど、「行きたい！」と思う人も いるよ。"}, {"e": "👀", "t": "お客さんに 見せる（まいかい）", "steps": ["運営が、きみの ツアーの 情報を 入力する。", "「ペルソナ100人に見せる」を おす。", "3・2・1 のあと、お客さんが 走って ツアーを えらぶ。", "「結果」で、何人 来たか、いくら もうかったか 見よう。", "「お客さんの こえ」を 読んで、よくするところを 考える。", "「順位」で、この回の ランキングと、ぜんたいの ランキングを 見よう！"], "tip": "お客さんの こえは、ヒントの たからばこ！"}, {"e": "🤖", "t": "AIを ひらこう（さわり方）", "steps": ["👆 iPadの ホーム画面で「ChatGPT」（または Gemini）の アイコンを タップ。", "👆 いちばん下の「文字を 入れる ところ」を タップ。", "👆 れいぶんを 入れる（コピーした ものを 長おし →「ペースト」）。", "👆「↑」の ボタンを タップして 送る。", "⏳ 答えが 出るまで ちょっと 待つ。", "👀 答えを 読んで、つかえそうな ところを メモする。"], "tip": "まちがえても だいじょうぶ。もう一度 聞いて みよう！"}, {"e": "🏨", "t": "AIで 調べよう ①　宿を えらぶ", "steps": ["AIを ひらく。", "れいぶんの「〇〇」を 自分の 県に 直して 送る。", "出てきた 宿の ちがいを 読んで、どの 宿に するか きめる。", "ゲストハウス（10万ツアー）／ホテル（30万ツアー）／高級旅館（60万ツアー）から 1つ えらぶ。（かかるお金）", "ねだんを 5万ツアーずつで きめる。上限が あるよ（遠い所・いい宿ほど 高くできる）。"], "prompt": "〇〇県に ある 旅行の 宿は、どんな ものが あるか おしえて。ゲストハウスと ホテルと 高級旅館の ちがいも、小学生にも わかる ことばで 教えて。", "ex": {"a": ["ゲストハウス：ねだんが 安い。ほかの お客さんと 同じ 家に とまる。", "ホテル：ふつうの ねだん。ベッドで ゆっくり ねむれる。", "高級旅館：ねだんが 高い。温泉や ごちそうが ある。"], "pick": "お客さんの ねだんに 合う 宿を えらぼう。高い宿は 高く 売れるけど、お金も かかるよ。"}, "tip": "高すぎると 売れない。安すぎると もうからない。ちょうどいい ねだんを さがそう！"}, {"e": "✍️", "t": "AIで 調べよう ②　タイトル", "steps": ["AIを ひらく。", "れいぶんの「〇〇」「△△」を 自分の ツアーに 合わせて 直す。", "👆 送る ボタンを タップ。", "出てきた 5つから 気に入った 1つを えらぶ（自分で 直しても OK）。", "運営に 見せて、入力して もらう。", "タイトルの あとに「キャッチコピー」（長めの ひとこと）も 作る。空欄だと 買われにくいよ。"], "prompt": "〇〇県で、△△が すきな 人に 売る 旅行ツアーの 名前を、10文字くらいで 5つ 考えて。", "ex": {"a": ["1. 古都で ゆったり 歴史さんぽ", "2. 京都 まるごと 抹茶めぐり", "3. 嵐山と 温泉の ごほうび旅", "4. 京の おいしい 歴史旅", "5. 京都 ぐるぐる 神社めぐり"], "pick": "「歴史」「温泉」「抹茶」など、お客さんが すきな ことばが 入ってる 名前が にんき！"}, "tip": "お客さんは タイトルの ことばを 見て えらぶよ（温泉・グルメ・自然…）。"}, {"e": "🔍", "t": "ことばを チェックしよう", "steps": ["「🔍 ことば」タブを ひらく。", "行き先を えらんで、タイトルと 観光スポットを 入れる。", "色の バーが 長い カテゴリーが、お客さんに にんきの ところ。", "⚠が 出たら、行き先と 合わない ことば（ほかの県の 名前や 名物）が あるよ。直そう！", "「🗾 カード」タブで、その県の ゆうめいな 名所・名物を 見ると、えらびやすいよ。"], "tip": "県の ゆうめいな ところを 入れると、お客さんに 伝わりやすいよ！"}, {"e": "📍", "t": "AIで 調べよう ③　観光スポット", "steps": ["AIを ひらく。", "れいぶんを 自分の 県に 直して 送る。", "出てきた 場所から、ツアーで 行く 3か所を えらぶ。", "タイトルと 合う 場所だと、お客さんに にんき！", "運営に 3か所を 伝える。"], "prompt": "〇〇県で、△△が すきな 人に おすすめの 観光スポットを 5つ おしえて。1つずつ ひとこと 説明して。", "ex": {"a": ["清水寺（お寺・歴史）", "嵐山の 竹林（自然）", "伏見稲荷大社（千本鳥居）", "錦市場（食べ歩き）", "京都タワー"], "pick": "3か所：清水寺・嵐山・錦市場 →「歴史」「自然」「グルメ」が 入るよ。"}, "tip": "「お客さんに 来てほしい 場所」を えらぼう。"}, {"e": "🔍", "t": "AIで 調べよう ④　地域調べ ＋ ご当地クイズ", "steps": ["AIを ひらく。", "れいぶんの「〇〇」を 自分の 県の なまえに 直して 送る。", "答えから「食べ物」「歴史」「名所」を 1つずつ えらんで、3行で メモ。", "「🎯 クイズ」タブを ひらく。自分の 県や、ほかの 県を えらんで ちょうせん！", "3つの こたえから 1つ えらぶ。正解しても、まちがえても、ひとこと 説明が 出るよ。", "メモと クイズで 知ったことは、広告の ポスターの ヒントに なるよ。"], "prompt": "〇〇県の 食べ物と 歴史を、小学生にも わかる ことばで 3つずつ おしえて。", "ex": {"a": ["食べ物：湯豆腐、抹茶スイーツ、八つ橋", "歴史：京都は 1000年以上 日本の みやこだった"], "pick": "3行メモ：①お寺が たくさん ②抹茶スイーツが 有名 ③昔の みやこだった"}, "tip": "AIの 答えは まちがうことも あるよ。ほんとうかな？と 思ったら 先生に 聞こう。"}, {"e": "📣", "t": "広告を 作る（出す人だけ）", "steps": ["広告費 10万ツアーを 払うと、お客さんに 知ってもらいやすく なる。（かかるお金）", "ChatGPTを ひらいて、ポスターの 絵を 作って もらう。", "👆 できた 絵を 長おしして「保存」。", "運営に 絵を 見せる。運営が アプリに 貼ってくれる。"], "prompt": "「〇〇ツアー」の 旅行ポスターを 作って。〇〇県の 名物と 名所が 入った、明るくて たのしい 絵で。文字は 入れないで。", "tip": "自分や 友だちの 名前・顔写真は 入れない！ 作りなおしは 3回まで。"}, {"e": "🎤", "t": "ミニ発表（30秒）", "steps": ["自分の ツアーを 30秒で 紹介する。", "「どこに行くか」「どんなところが いいか」「ねだん」を 話す。", "広告を 出した人は、ポスターも 見せる。"], "tip": "大きな こえで、ゆっくり！"}, {"e": "🎲", "t": "サイコロ・ルーレット", "steps": ["サイコロは 1人 3回。出た 目で お金が かわる。", "3は チャンスカード、4は リピーターで 10万ツアー ふえる。", "ルーレットで 当たると、団体の お客さんが 来る！", "広告を 出した人は ルーレットで 当たりやすい。"], "tip": "運も 大事。ドキドキを たのしもう！"}, {"e": "🏆", "t": "さいごの 発表（2日目）", "steps": ["1日目の 結果を 見て、ツアーを よくする。", "1人 2〜3分で 発表する。", "みんなは お客さんコイン 50万ツアーで、友だちの ツアーを 買う。", "AIの お客さんも 買う。ツアーが 一番 多い人が 優勝！"], "tip": "友だちに 「行きたい！」と 思わせよう。"}, {"e": "📝", "t": "キャッチコピーを 作ろう", "steps": ["タイトルの 下に、長めの ひとこと（60字まで）を 書く。", "お客さんが 好きそうな ことば（グルメ・歴史・自然…）を 入れよう。", "その県で ゆうめいな ことばを つかうと ひびくよ。", "先生の「🤖 案だし」を つかうと、案が 出るよ。"], "tip": "空欄だと、お客さんは あまり 買わないよ！"}, {"e": "🗺️", "t": "すごろくで みんなの いまを 見よう", "steps": ["「🗺️ すごろく」タブを ひらく。", "自分の コマが どこの マスか 見る。", "各マスの「🤖 AIに きく」と「🧑 自分で」を 読む。", "🏁 ゴールを めざそう！"], "tip": "AIは アイデアと しらべもの。えらぶのは 自分！"}, {"e": "🌈", "t": "ブームルーレット・キャッチコピー投票", "steps": ["「🎲 サイコロ」タブの 下に ある。", "ブームルーレットを 回すと、好みの ブームと ふえかたが きまる。", "キャッチコピー投票：自分以外の ツアーに 1票。1票 ＝ 2万ツアー。"], "tip": "ことばの 力で お金が ふえるよ！"}, {"e": "🎫", "t": "ツアーコンダクターの 称号（2つ目の ツアー）", "steps": ["称号の ねだんは 20万ツアー。お金で 買う。", "先生が「🎫 称号を買った」に チェックを 入れる。", "2つ目の ツアーを 入力できる。", "2つ目にも 交通費・宿代が かかる。"], "tip": "途中の 回からでも 買えるよ。"}, {"e": "🔒", "t": "AIを つかう おやくそく", "steps": ["自分や 友だち、おうちの人の 名前・住所・電話番号・学校の名前・顔の写真は、AIに 入れない。", "AIの 答えは まちがうことが ある。自分でも たしかめる。", "つかい おわったら、チャットの きろくを 消す。"], "tip": "わからない ときは、すぐ 先生に 聞いてね。"}];
+const HOWTO=[{"e": "🗾", "t": "行き先を えらぶ", "steps": ["じゃんけん（かけっこ）で 順番を きめる。", "都道府県カードから 1つ えらぶ。", "同じ県は えらべないよ。", "交通費を 払う（かかるお金：近い 10万ツアー／ちょっと遠い 20万ツアー／北海道・沖縄 30万ツアー）。", "1回目は「行き先」だけ 入れるよ。宿や ねだんは 2回目から。"], "tip": "遠い所は お金が かかるけど、「行きたい！」と思う人も いるよ。"}, {"e": "👀", "t": "お客さんに 見せる（まいかい）", "steps": ["運営が、きみの ツアーの 情報を 入力する。", "「ペルソナ（お客さん）100人に見せる」を おす。", "3・2・1 のあと、お客さんが 走って ツアーを えらぶ。", "「結果」で、何人 来たか、いくら もうかったか 見よう。", "「お客さんの こえ」を 読んで、よくするところを 考える。", "「順位」で、この回の ランキングと、ぜんたいの ランキングを 見よう！"], "tip": "お客さんの こえは、ヒントの たからばこ！"}, {"e": "🤖", "t": "AIを ひらこう（さわり方）", "steps": ["👆 iPadの ホーム画面で「ChatGPT」（または Gemini）の アイコンを タップ。", "👆 いちばん下の「文字を 入れる ところ」を タップ。", "👆 れいぶんを 入れる（コピーした ものを 長おし →「ペースト」）。", "👆「↑」の ボタンを タップして 送る。", "⏳ 答えが 出るまで ちょっと 待つ。", "👀 答えを 読んで、つかえそうな ところを メモする。"], "tip": "まちがえても だいじょうぶ。もう一度 聞いて みよう！"}, {"e": "🏨", "t": "AIで 調べよう ①　宿を えらぶ", "steps": ["AIを ひらく。", "れいぶんの「〇〇」を 自分の 県に 直して 送る。", "出てきた 宿の ちがいを 読んで、どの 宿に するか きめる。", "ゲストハウス（10万ツアー）／ホテル（30万ツアー）／高級旅館（60万ツアー）から 1つ えらぶ。（かかるお金）", "ねだんを 5万ツアーずつで きめる。上限が あるよ（遠い所・いい宿ほど 高くできる）。"], "prompt": "〇〇県に ある 旅行の 宿は、どんな ものが あるか おしえて。ゲストハウスと ホテルと 高級旅館の ちがいも、小学生にも わかる ことばで 教えて。", "ex": {"a": ["ゲストハウス：ねだんが 安い。ほかの お客さんと 同じ 家に とまる。", "ホテル：ふつうの ねだん。ベッドで ゆっくり ねむれる。", "高級旅館：ねだんが 高い。温泉や ごちそうが ある。"], "pick": "お客さんの ねだんに 合う 宿を えらぼう。高い宿は 高く 売れるけど、お金も かかるよ。"}, "tip": "高すぎると 売れない。安すぎると もうからない。ちょうどいい ねだんを さがそう！"}, {"e": "✍️", "t": "AIで 調べよう ②　タイトル", "steps": ["AIを ひらく。", "れいぶんの「〇〇」「△△」を 自分の ツアーに 合わせて 直す。", "👆 送る ボタンを タップ。", "出てきた 5つから 気に入った 1つを えらぶ（自分で 直しても OK）。", "運営に 見せて、入力して もらう。", "タイトルの あとに「キャッチコピー」（長めの ひとこと）も 作る。空欄だと 買われにくいよ。"], "prompt": "〇〇県で、△△が すきな 人に 売る 旅行ツアーの 名前を、10文字くらいで 5つ 考えて。", "ex": {"a": ["1. 古都で ゆったり 歴史さんぽ", "2. 京都 まるごと 抹茶めぐり", "3. 嵐山と 温泉の ごほうび旅", "4. 京の おいしい 歴史旅", "5. 京都 ぐるぐる 神社めぐり"], "pick": "「歴史」「温泉」「抹茶」など、お客さんが すきな ことばが 入ってる 名前が にんき！"}, "tip": "お客さんは タイトルの ことばを 見て えらぶよ（温泉・グルメ・自然…）。"}, {"e": "🔍", "t": "ことばを チェックしよう", "steps": ["「🔍 ことば」タブを ひらく。", "行き先を えらんで、タイトルと 観光スポットを 入れる。", "色の バーが 長い カテゴリーが、お客さんに にんきの ところ。", "⚠が 出たら、行き先と 合わない ことば（ほかの県の 名前や 名物）が あるよ。直そう！", "「🗾 カード」タブで、その県の ゆうめいな 名所・名物を 見ると、えらびやすいよ。"], "tip": "県の ゆうめいな ところを 入れると、お客さんに 伝わりやすいよ！"}, {"e": "📍", "t": "AIで 調べよう ③　観光スポット", "steps": ["AIを ひらく。", "れいぶんを 自分の 県に 直して 送る。", "出てきた 場所から、ツアーで 行く 3か所を えらぶ。", "タイトルと 合う 場所だと、お客さんに にんき！", "運営に 3か所を 伝える。"], "prompt": "〇〇県で、△△が すきな 人に おすすめの 観光スポットを 5つ おしえて。1つずつ ひとこと 説明して。", "ex": {"a": ["清水寺（お寺・歴史）", "嵐山の 竹林（自然）", "伏見稲荷大社（千本鳥居）", "錦市場（食べ歩き）", "京都タワー"], "pick": "3か所：清水寺・嵐山・錦市場 →「歴史」「自然」「グルメ」が 入るよ。"}, "tip": "「お客さんに 来てほしい 場所」を えらぼう。"}, {"e": "🔍", "t": "AIで 調べよう ④　地域調べ ＋ ご当地クイズ", "steps": ["AIを ひらく。", "れいぶんの「〇〇」を 自分の 県の なまえに 直して 送る。", "答えから「食べ物」「歴史」「名所」を 1つずつ えらんで、3行で メモ。", "「🎯 クイズ」タブを ひらく。自分の 県や、ほかの 県を えらんで ちょうせん！", "3つの こたえから 1つ えらぶ。正解しても、まちがえても、ひとこと 説明が 出るよ。", "メモと クイズで 知ったことは、広告の ポスターの ヒントに なるよ。"], "prompt": "〇〇県の 食べ物と 歴史を、小学生にも わかる ことばで 3つずつ おしえて。", "ex": {"a": ["食べ物：湯豆腐、抹茶スイーツ、八つ橋", "歴史：京都は 1000年以上 日本の みやこだった"], "pick": "3行メモ：①お寺が たくさん ②抹茶スイーツが 有名 ③昔の みやこだった"}, "tip": "AIの 答えは まちがうことも あるよ。ほんとうかな？と 思ったら 先生に 聞こう。"}, {"e": "📣", "t": "広告を 作る（出す人だけ）", "steps": ["広告費 10万ツアーを 払うと、お客さんに 知ってもらいやすく なる。（かかるお金）", "ChatGPTを ひらいて、ポスターの 絵を 作って もらう。", "👆 できた 絵を 長おしして「保存」。", "運営に 絵を 見せる。運営が アプリに 貼ってくれる。"], "prompt": "「〇〇ツアー」の 旅行ポスターを 作って。〇〇県の 名物と 名所が 入った、明るくて たのしい 絵で。文字は 入れないで。", "tip": "自分や 友だちの 名前・顔写真は 入れない！ 作りなおしは 3回まで。"}, {"e": "🎤", "t": "ミニ発表（30秒）", "steps": ["自分の ツアーを 30秒で 紹介する。", "「どこに行くか」「どんなところが いいか」「ねだん」を 話す。", "広告を 出した人は、ポスターも 見せる。"], "tip": "大きな こえで、ゆっくり！"}, {"e": "🎲", "t": "サイコロ・ルーレット", "steps": ["サイコロは 1人 3回。出た 目で お金が かわる。", "3は チャンスカード、4は リピーターで 10万ツアー ふえる。", "ルーレットで 当たると、団体の お客さんが 来る！", "広告を 出した人は ルーレットで 当たりやすい。"], "tip": "運も 大事。ドキドキを たのしもう！"}, {"e": "🏆", "t": "さいごの 発表（2日目）", "steps": ["1日目の 結果を 見て、ツアーを よくする。", "1人 2〜3分で 発表する。", "みんなは お客さんコイン 50万ツアーで、友だちの ツアーを 買う。", "AIの お客さんも 買う。ツアーが 一番 多い人が 優勝！"], "tip": "友だちに 「行きたい！」と 思わせよう。"}, {"e": "📝", "t": "キャッチコピーを 作ろう", "steps": ["タイトルの 下に、長めの ひとこと（60字まで）を 書く。", "お客さんが 好きそうな ことば（グルメ・歴史・自然…）を 入れよう。", "その県で ゆうめいな ことばを つかうと ひびくよ。", "先生の「🤖 案だし」を つかうと、案が 出るよ。"], "tip": "空欄だと、お客さんは あまり 買わないよ！"}, {"e": "🗺️", "t": "すごろくで みんなの いまを 見よう", "steps": ["「🗺️ すごろく」タブを ひらく。", "自分の コマが どこの マスか 見る。", "各マスの「🤖 AIに きく」と「🧑 自分で」を 読む。", "🏁 ゴールを めざそう！"], "tip": "AIは アイデアと しらべもの。えらぶのは 自分！"}, {"e": "🌈", "t": "ブームルーレット・キャッチコピー投票", "steps": ["「🎲 サイコロ」タブの 下に ある。", "ブームルーレットを 回すと、好みの ブームと ふえかたが きまる。", "キャッチコピー投票：自分以外の ツアーに 1票。1票 ＝ 2万ツアー。"], "tip": "ことばの 力で お金が ふえるよ！"}, {"e": "🎫", "t": "ツアーコンダクターの 称号（2つ目の ツアー）", "steps": ["称号の ねだんは 20万ツアー。お金で 買う。", "先生が「🎫 称号を買った」に チェックを 入れる。", "2つ目の ツアーを 入力できる。", "2つ目にも 交通費・宿代が かかる。"], "tip": "途中の 回からでも 買えるよ。"}, {"e": "🔒", "t": "AIを つかう おやくそく", "steps": ["自分や 友だち、おうちの人の 名前・住所・電話番号・学校の名前・顔の写真は、AIに 入れない。", "AIの 答えは まちがうことが ある。自分でも たしかめる。", "つかい おわったら、チャットの きろくを 消す。"], "tip": "わからない ときは、すぐ 先生に 聞いてね。"}];
 let howIdx=0;
 function renderHowto(){
  const box=document.getElementById('howtoBox');if(!box)return;
@@ -3319,9 +3321,9 @@ function renderFlow(){
  h+='</div>';
  const need=NEED[st];
  if(!done){
-  h+='<div style="font-size:1.05rem"><b>▶ いま：'+st+'回目（'+STAGES[st-1].when+'）</b></div><div>'+(need?'<b>入力するところ：</b>'+need.join('、')+'（下の表の、色がついた列）':'入力はそのままでOK。')+'　入れたら、「ペルソナ100人に見せる」を押してください。</div>';
+  h+='<div style="font-size:1.05rem"><b>▶ いま：'+st+'回目（'+STAGES[st-1].when+'）</b></div><div>'+(need?'<b>入力するところ：</b>'+need.join('、')+'（下の表の、色がついた列）':'入力はそのままでOK。')+'　入れたら、「ペルソナ（お客さん）100人に見せる」を押してください。</div>';
  }else if(st<6){
-  h+='<div style="font-size:1.05rem"><b>✓ '+st+'回目は、結果が出ました。</b> 結果を見て、ツアーを直してみましょう。</div><div style="margin-top:6px"><button id="nextStage" style="background:#fff;color:#1a56c8;border:2px solid #1a56c8">表のロックを あける：'+(st+1)+'回目（'+STAGES[st].when+'）</button> <span class="sub">次に入力するところ：'+(NEED[st+1]?NEED[st+1].join('、'):'なし')+'</span></div>';
+  h+='<div style="font-size:1.05rem"><b>✓ '+st+'回目は、結果が出ました。</b> 結果を見て、ツアーを直してみましょう。</div><div style="margin-top:6px"><button id="nextStage" style="background:#fff;color:#1a56c8;border:2px solid #1a56c8">つぎの 回の 入力を ひらく：'+(st+1)+'回目（'+STAGES[st].when+'）</button> <span class="sub">次に入力するところ：'+(NEED[st+1]?NEED[st+1].join('、'):'なし')+'</span></div>';
  }else{
   h+='<div style="font-size:1.05rem"><b>✓ 6回目（さいごの 発表）の結果が出ました。</b> サイコロ・団体客ルーレットを回して、最終のツアーを決めましょう。</div>';
  }
@@ -3412,8 +3414,8 @@ function renderSummaries(){
   h+='<details'+(aiKey()?'':' open')+' style="margin:6px 0"><summary style="cursor:pointer;font-weight:800">📖 くわしく見る（買った人の ようす・ぜんぶの声）</summary>';
   h+='<div style="margin:4px 0"><b>買った人の声のまとめ（'+res.count+'人）</b></div>'+buyerAttr(res,cur)+summarize(res);
   const first=res.voices.slice(0,3);
-  h+='<ul class="reasons">'+first.map(x=>'<li><span class="sub">'+esc(x.who)+'</span><br>'+voiceHtml(x)+(x.g?' <span class="tag">保証枠</span>':'')+'</li>').join('')+'</ul>';
-  if(res.voices.length>3)h+='<details><summary style="cursor:pointer;font-weight:700">全員の声を開く（残り'+(res.voices.length-3)+'人）</summary><ol class="reasons" start="4">'+res.voices.slice(3).map(x=>'<li><span class="sub">'+esc(x.who)+'</span><br>'+voiceHtml(x)+(x.g?' <span class="tag">保証枠</span>':'')+'</li>').join('')+'</ol></details>';
+  h+='<ul class="reasons">'+first.map(x=>'<li><span class="sub">'+esc(x.who)+'</span><br>'+voiceHtml(x)+(x.g?' <span class="tag">ささえの 枠</span>':'')+'</li>').join('')+'</ul>';
+  if(res.voices.length>3)h+='<details><summary style="cursor:pointer;font-weight:700">全員の声を開く（残り'+(res.voices.length-3)+'人）</summary><ol class="reasons" start="4">'+res.voices.slice(3).map(x=>'<li><span class="sub">'+esc(x.who)+'</span><br>'+voiceHtml(x)+(x.g?' <span class="tag">ささえの 枠</span>':'')+'</li>').join('')+'</ol></details>';
   if(res.near&&res.near.length)h+='<details><summary style="cursor:pointer;font-weight:700">迷ったけれど選ばなかった人の声</summary><ul class="reasons">'+res.near.map(x=>'<li><span class="sub">'+esc(x.who)+'</span><br>'+esc(x.text)+'</li>').join('')+'</ul></details>';
   h+='<div class="sub" style="margin-top:4px">改善のヒント：'+res.hints.map(esc).join('／')+'</div></details></div>';
  });
@@ -3428,7 +3430,7 @@ function renderVoices(){
  const opts=['<option value="all">全員</option>',].concat(state.rows.filter(r=>cur.results[r.id]).map(r=>'<option value="'+r.id+'">'+esc(r.name||'(名前なし)')+'さんのツアーを買った人</option>')).join('');
  let list=cur.voices;
  if(fv!=='all')list=list.filter(v=>v.tid===fv);
- el.innerHTML='<h2>ペルソナ100人全員の声</h2>'+VT_LEGEND+'<div class="card"><div class="row"><div><label>見る人</label><select id="voiceFilter">'+opts+'</select></div><div class="sub">いまの回（'+state.stage+'回目）の、ペルソナ全員の意見です。買った理由と、買わなかった理由が分かります。</div></div><ol class="reasons" style="margin-top:8px">'+list.map(v=>'<li><span class="sub">'+(v.bought?'【'+esc(nameOf(v.tid))+'さんのツアーを購入】':'【買わなかった】')+' '+esc(v.who)+'</span><br>'+(v.bought===false?esc(v.text):voiceHtml(v))+''+(v.g?' <span class="tag">保証枠</span>':'')+'</li>').join('')+'</ol></div>';
+ el.innerHTML='<h2>お客さん100人全員の声</h2>'+VT_LEGEND+'<div class="card"><div class="row"><div><label>見る人</label><select id="voiceFilter">'+opts+'</select></div><div class="sub">いまの回（'+state.stage+'回目）の、ペルソナ全員の意見です。買った理由と、買わなかった理由が分かります。</div></div><ol class="reasons" style="margin-top:8px">'+list.map(v=>'<li><span class="sub">'+(v.bought?'【'+esc(nameOf(v.tid))+'さんのツアーを購入】':'【買わなかった】')+' '+esc(v.who)+'</span><br>'+(v.bought===false?esc(v.text):voiceHtml(v))+''+(v.g?' <span class="tag">ささえの 枠</span>':'')+'</li>').join('')+'</ol></div>';
  const sel=document.getElementById('voiceFilter');sel.value=fv;sel.onchange=renderVoices;
 }
 
@@ -3454,7 +3456,7 @@ function renderPersonas(){
   renderCust(ps);
   const tb=(h,rows)=>'<table style="width:auto;min-width:300px;margin:6px 0"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   const avg=ps.reduce((a,p)=>a+p.sense,0)/ps.length;
-  document.getElementById('paramTbl').innerHTML='<h3 style="margin-top:0">ペルソナ100人の決め方（数字）</h3><div class="sub">100人は、下の「人数の枠」を守って、乱数の種（'+o.seed+'）で入れ替えて作ります。種が同じなら、毎回同じ100人です。</div>'+
+  document.getElementById('paramTbl').innerHTML='<h3 style="margin-top:0">お客さん100人の決め方（数字）</h3><div class="sub">100人は、下の「人数の枠」を守って、乱数の種（'+o.seed+'）で入れ替えて作ります。種が同じなら、毎回同じ100人です。</div>'+
   '<div class="row" style="align-items:flex-start;gap:24px">'+
   '<div>'+tb(['年代','人数'],AGES.map(a=>[a,20]))+tb(['性別','人数'],[['男性',50],['女性',50]])+'</div>'+
   '<div>'+tb(['家族','人数','入る年代'],FAMS.map(([k,n])=>[k,n,FAM_AGES[k].join('・')]))+'</div>'+
@@ -3534,7 +3536,7 @@ function drawPlaza(animate){
  const tot=document.getElementById('plazaTotal');
  if(tot&&!animate){const sum=Object.values(cnts).reduce((a,b)=>a+b,0);tot.textContent=cur?('合計 '+sum+' 人 ／ '+ps.length+' 人（全員が、どれかのツアーを選びました）'):'まだ結果がありません。100人は、ここで待っています。'}
  if(animate&&cur){plazaTimers.push(setTimeout(()=>{rows.forEach(r=>{const res=cur.results[r.id];if(!res)return;const pp=pos[r.id];const p=document.createElement('div');p.className='pop';p.textContent='稼いだ額 +'+res.revenue+'万ツアー';p.style.left=(pp.cI*colW+30)+'px';p.style.top=(rowTop[pp.g]+cardH-6)+'px';el.appendChild(p)})},300+100*22+1000))}
- document.getElementById('legend').innerHTML='<span class="chips">'+Object.entries(FEMO).map(([k,v])=>'<span>'+v+' '+k+'</span>').join('')+'<span>ふちの色：灰＝所得低／青＝中／金＝高</span><span>赤の点線＝保証枠</span><span>📣＝広告あり</span></span>';
+ document.getElementById('legend').innerHTML='<span class="chips">'+Object.entries(FEMO).map(([k,v])=>'<span>'+v+' '+k+'</span>').join('')+'<span>ふちの色：灰＝所得低／青＝中／金＝高</span><span>赤の点線＝ささえの 枠</span><span>📣＝広告あり</span></span>';
 }
 /* ===== 団体客ルーレット ===== */
 const RL_COLORS=['#e57373','#64b5f6','#81c784','#ffb74d','#ba68c8','#4db6ac','#f06292','#a1887f','#7986cb','#dce775','#ff8a65','#90a4ae'];
@@ -3651,7 +3653,7 @@ function init(){
  document.getElementById('exportJson').onclick=()=>download('AIペルソナ審査_保存.json',JSON.stringify(state),'application/json');
  document.getElementById('importJson').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const s=JSON.parse(rd.result);if(s.rows){state=s;dedupeIds();save();renderStage();renderInputs();renderResults()}else alert('ファイルの形式が違います')}catch(x){alert('読み込めませんでした')}};rd.readAsText(f)};
  document.getElementById('exportCsv').onclick=()=>{
-  const lines=[['サイクル','名前','行き先','宿','値段(万)','広告','購入人数','売上(万)','保証枠','選んだ理由(最大10人)']];
+  const lines=[['サイクル','名前','行き先','宿','値段(万)','広告','購入人数','売上(万)','ささえの 枠','選んだ理由(最大10人)']];
   Object.keys(state.cycles).sort().forEach(k=>{const c=state.cycles[k];state.rows.forEach(r=>{const x=c.results[r.id];if(!x)return;lines.push([k,r.name,r.dest,r.inn,r.price,r.ad?'あり':'なし',x.count,x.revenue,x.guaranteeCount,x.reasons.slice(0,10).map(y=>y.text).join(' / ')])})});
   const csv='﻿'+lines.map(l=>l.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
   download('AIペルソナ審査_結果.csv',csv,'text/csv');
@@ -4011,7 +4013,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    '</style></head><body><div class="bar0"><button onclick="print()">🖨 印刷する</button><span>'+fin.length+'人ぶん（1人1枚）。PDFにしたいときは、印刷の画面で「PDFとして保存」を選んでね。</span></div>'+pages+'</body></html>';
  }
  window.openReport=function(){
-  if(!maxRun()){alert('先にペルソナ100人に見せてください');return}
+  if(!maxRun()){alert('先に ペルソナ（お客さん）100人に見せてください');return}
   const w=window.open('','_blank');if(!w){alert('新しいタブが開けませんでした。ポップアップを許可してください。');return}
   w.document.open();w.document.write(reportHtml());w.document.close();
  };
@@ -4069,7 +4071,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   /* 表彰 */
   const ranked=gal().map(it=>({it,e:effect(it)})).filter(x=>x.e.sum>0).sort((a,b)=>b.e.sum-a.e.sum);
   let h='<div class="card adAward"><h3 style="margin-top:0">広告で 来た お客さん ランキング</h3>';
-  if(!ranked.length){h+='<div class="sub">'+(st<5?'広告は 5回目から 使えます。5回目以降に「ペルソナ100人に見せる」と、ここに「この広告を見て 来た人」の数が出ます。':'まだ 広告で 来た人の 記録が ありません。広告に チェックを入れて、画像を貼ってから「ペルソナ100人に見せる」を押してね。')+'</div>'}
+  if(!ranked.length){h+='<div class="sub">'+(st<5?'広告は 5回目から 使えます。5回目以降に「ペルソナ（お客さん）100人に見せる」と、ここに「この広告を見て 来た人」の数が出ます。':'まだ 広告で 来た人の 記録が ありません。広告に チェックを入れて、画像を貼ってから「ペルソナ（お客さん）100人に見せる」を押してね。')+'</div>'}
   else{
    const top=ranked[0];const tt=tourById(top.it.tid);const ow=ownerOf(tt);
    h+='<div class="adTop"><img src="'+top.it.img+'" alt=""><div><div class="adCrown">いちばん 効いた 広告！</div><div class="adWho">'+esc((ow&&ow.name)||'なまえなし')+' 社長　<span class="sub">'+esc((tt&&tt.dest)||'')+'</span></div><div class="adBig">広告を見て 来た人 <b>'+top.e.sum+'</b> 人</div>'+(top.it.prompt?'<details><summary>どんな 命令文で 作った？</summary><pre class="adPrompt">'+esc(top.it.prompt)+'</pre></details>':'')+'</div></div>';
@@ -4929,7 +4931,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   const rs=k=>S.push({t:'AIで しらべよう：'+RSN[k],say:'AIで しらべよう タイム！',go:()=>{closeAll();try{openResearch(k)}catch(e){}},quiet:true});
   const ex=(t,id,sy)=>S.push({t,say:sy,go:()=>{closeAll();try{openEx(id)}catch(e){}},quiet:true});
   const turn=(k,pr)=>S.push({t:(pr?'れんしゅう '+k+'回目の ターン':(k===6?'さいごの ターン':'本番 '+k+'回目の ターン'))+'：'+TODO[k-1],say:(pr?'れんしゅう '+k+'回目！ ':(k===6?'さいごの ターン！ ':'本番 '+k+'回目の ターン！ '))+'スマホで、'+TODO[k-1]+'。できたら 手を あげてね！',go:()=>{closeAll();const f=state.stage;state.stage=k;save();renderStage();renderResults();try{markNeed()}catch(e){};if(k<=f)showTurn(k,Math.max(0,k-1));showTab('input')},quiet:true});
-  const show=(k,pr)=>{const PR=pr?'（れんしゅう）':'';if(k>=3&&k<=5)S.push({t:'ツアー 発表タイム（お客さんに 見せる 前に）'+PR,say:'',go:()=>{closeAll();try{openPresent('3')}catch(e){}},quiet:true});S.push({t:'ペルソナ100人に見せる（結果を出す）'+'①②③④⑤⑥'[k-1]+PR,say:'みんな できたかな？ それじゃあ、お客さん 100人に 見せるよ！ どの ツアーに あつまるかな？',check:()=>missing(k),go:()=>{closeAll();if(players().length){const before=state.rows.length;state.rows=state.rows.filter(r=>r.name||r.parent||r.title||r.sp1);if(state.rows.length!==before){save();try{renderInputs()}catch(e){}}}state.stage=k;runCycleNow()}});
+  const show=(k,pr)=>{const PR=pr?'（れんしゅう）':'';if(k>=3&&k<=5)S.push({t:'ツアー 発表タイム（お客さんに 見せる 前に）'+PR,say:'',go:()=>{closeAll();try{openPresent('3')}catch(e){}},quiet:true});S.push({t:'ペルソナ（お客さん）100人に見せる（結果を出す）'+'①②③④⑤⑥'[k-1]+PR,say:'みんな できたかな？ それじゃあ、お客さん 100人に 見せるよ！ どの ツアーに あつまるかな？',check:()=>missing(k),go:()=>{closeAll();if(players().length){const before=state.rows.length;state.rows=state.rows.filter(r=>r.name||r.parent||r.title||r.sp1);if(state.rows.length!==before){save();try{renderInputs()}catch(e){}}}state.stage=k;runCycleNow()}});
    if(k>2)S.push({t:k+'回目の ランキング発表'+PR,say:k+'回目の ランキングを 発表するよ！',go:()=>{closeAll();showTab('rank');setTimeout(()=>{if(maxRun())rankShow('cycle')},300)},quiet:true});
    S.push({t:'けっかを 見る 時間（'+k+'回目）'+PR,say:'けっかを 見る 時間だよ！',go:()=>{closeAll();try{openResultTime()}catch(e){}},quiet:true})};
   const dice=n=>S.push({t:'サイコロ '+n+'回目（やっても やらなくても OK）',say:'サイコロ タイム！ やりたい 人は、大きな サイコロを ふってみよう！ やらなくても だいじょうぶ！',go:()=>{closeAll();try{openDiceTime()}catch(e){}},quiet:true});
@@ -4990,7 +4992,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
  }
  function bigNotice(t,m){let o=document.getElementById('bnOv2');if(!o){o=document.createElement('div');o.id='bnOv2';document.body.appendChild(o)}o.innerHTML='<div class="bn2Box"><div class="bn2T">'+t+'</div><div class="bn2M">'+m+'</div><button class="bn2B" type="button">OK！</button></div>';o.className='on';const c=()=>{o.className=''};o.querySelector('.bn2B').onclick=c;o.onclick=e=>{if(e.target===o)c()};}
  window.bigNotice=bigNotice;
- function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['prOv','gnOv','turnOv','hpOv','ambOv','ckOv','syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','bsOv','bnOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv','raceOv','jumpOv','mapOv','demoOv','tdOv','bdOv','ocOv','pwOv','labOv','x2Ov','bvOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none'}
+ function closeAll(){try{window.closeNlmKid&&closeNlmKid()}catch(e){}['prOv','gnOv','turnOv','hpOv','ambOv','ckOv','syncOv','joinOv','ordOv','tkOv','guideOv','evOv','dcOv','tcOv','qtOv','exOv','rsOv','bkOv','flOv','mgOv','pbOv','agOv','byOv','fpOv','apOv','bsOv','bnOv','nlOv','ncOv','cvOv','snOv','rbOv','bzOv','rtOv','raceOv','jumpOv','mapOv','demoOv','tdOv','bdOv','ocOv','pwOv','labOv','x2Ov','bvOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const r=document.getElementById('rankOv');if(r)r.style.display='none';const _b=document.getElementById('bnOv2');if(_b)_b.classList.remove('on')}
  const say=t=>{try{window.v18speak&&v18speak(t,null,{rate:1.02,pitch:1.15})}catch(e){}};
  const bar=document.createElement('div');bar.id='flowBar';document.body.appendChild(bar);
  function idx(){const S=steps();let i=Math.max(0,Math.min(S.length,Number(state.flowStep||0)));if(state.flowT&&i>0&&(!S[i-1]||S[i-1].t!==state.flowT)){let best=-1,bd=1e9;S.forEach((x,j)=>{if(x.t===state.flowT&&Math.abs(j-(i-1))<bd){bd=Math.abs(j-(i-1));best=j}});if(best>=0){i=best+1;state.flowStep=i;save()}}return i}
@@ -5923,7 +5925,7 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
   ov.innerHTML='<div class="cvBox"><div class="cvHead"><i class="sensei s1"></i><div><div class="cvT">お客さんの 声タイム</div><div class="cvS">'+x.k+'回目に 見せた ときの 声だよ。つぎの ターンで なおす ヒントに しよう！</div></div></div>'+
    '<div class="cvTour">'+playerAvatarHtml(x.r)+'<div><b>'+E(x.r.name)+' 社長</b><span>'+E(x.t.dest)+(x.t.title?'「'+E(x.t.title)+'」':'')+(x.t.price?'　'+x.t.price+'万ツアー':'')+'</span></div><em>'+x.n+'<small>人</small></em></div>'+
    line(x.yes,'yes','えらんだ 人：なんで えらんだの？')+line(x.no,'no','えらばなかった 人：どうしたら 買った？')+
-   '<div class="cvBtns"><button id="cvPrev">← まえ</button><span class="cvNum">'+(i+1)+' / '+L.length+'</span><button id="cvNext">つぎの 社長 →</button><button id="cvAgain" class="cvSub">もう一回 きく</button><button id="cvX" class="cvSub">とじる</button></div></div>';
+   '<div class="cvBtns"><button id="cvPrev">← まえ</button><span class="cvNum">'+(i+1)+' / '+L.length+'</span><button id="cvNext">つぎの 社長へ ▶</button><button id="cvAgain" class="cvSub">もう一回 きく</button><button id="cvX" class="cvSub">とじる</button></div></div>';
   document.getElementById('cvPrev').onclick=()=>{i=(i-1+L.length)%L.length;render();talk()};
   document.getElementById('cvNext').onclick=()=>{i=(i+1)%L.length;render();talk()};
   document.getElementById('cvAgain').onclick=talk;
@@ -7063,7 +7065,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   o.innerHTML='<div class="prBox"><div class="prT">ツアー 発表タイム！</div><div class="prSub">お客さんに 見せる 前に、ツアーを しょうかいしよう（'+(pr.i+1)+' / '+pr.list.length+'人目）</div>'+
    (r?'<div class="prCard">'+playerAvatarHtml(r,'big')+'<div class="prInfo"><b>'+esc(r.name)+' 社長</b><div class="prTour">'+esc(T.dest||'')+(T.title?'「'+esc(T.title)+'」':'')+'</div>'+(T.copy?'<div class="prCopy">'+esc(T.copy)+'</div>':'')+'<div class="prSp">'+[T.sp1,T.sp2,T.sp3].filter(Boolean).map(esc).join('・')+(T.price?'　1人 '+T.price+'万ツアー':'')+'</div></div>'+(im?'<img src="'+im+'" alt="">':'')+'</div>':'')+
    '<div class="prHint">① だれに？　② なにが いい？　③ いくら？　④ いまだけ！（広告の れんしゅう用の 言葉）</div><div class="prTime'+(pr.left<=5?' end':'')+'">'+pr.left+'</div>'+
-   '<div class="prBtns"><button id="prGo" class="big">'+(pr.run?'ストップ':'スタート')+'</button><button id="prClap">はくしゅ！</button><button id="prNext">'+(pr.i<pr.list.length-1?'つぎの 社長へ':'おわり')+'</button><button id="prX">とじる</button></div>'+
+   '<div class="prBtns"><button id="prGo" class="big">'+(pr.run?'ストップ':'スタート')+'</button><button id="prClap">はくしゅ！</button><button id="prNext">'+(pr.i<pr.list.length-1?'つぎの 社長へ ▶':'おわり')+'</button><button id="prX">とじる</button></div>'+
    '<div class="prOpt"><span>1人の 時間：</span>'+[20,30,60].map(s=>'<button data-s="'+s+'" class="'+(pr.sec===s?'on':'')+'">'+s+'びょう</button>').join('')+'<span>　発表する 人：</span><button data-m="all" class="'+(pr.mode==='all'?'on':'')+'">全員</button><button data-m="3" class="'+(pr.mode==='3'?'on':'')+'">くじで 3人</button></div></div>';
   o.classList.add('on');
   o.querySelector('#prGo').onclick=()=>{if(pr.run){stop();prRender();return}if(pr.left<=0)pr.left=pr.sec;pr.run=1;clearInterval(tm);tm=setInterval(()=>{if(!pr){clearInterval(tm);return}pr.left--;if(pr.left<=0){stop();try{SFX.fanfare()}catch(e){}}prRender()},1000);prRender();push()};
@@ -7087,7 +7089,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   o.innerHTML='<div class="gnBox"><div class="gnT">はじめの お金 タイム！</div><div class="gnStory">きみは 25歳。ゆめは 日本を 元気に する 旅行会社の 社長！<br>会社を つくる お金（はじめの お金）を、サイコロで あつめよう！</div>'+
    '<div class="gnTbl">'+[1,2,3,4,5,6].map(n=>'<span><b>'+n+'</b>+'+GUN[n]+'万ツアー</span>').join('')+'</div>'+
    (r?'<div class="gnWho">'+playerAvatarHtml(r,'big')+'<b>'+esc(r.name)+' 社長の ばん（'+(gs.i+1)+' / '+gs.list.length+'）</b></div><div class="gnDie" id="gnDie">'+(gs.got[r.id]?gs.got[r.id].n:'？')+'</div>'+(gs.got[r.id]?'<div class="gnGot">+'+gs.got[r.id].amt+'万ツアー ゲット！</div>':''):'<div class="gnWho"><b>みんな おわったよ！</b></div>')+
-   '<div class="gnBtns">'+(r&&!gs.got[r.id]?'<button id="gnRoll" class="big">サイコロを ふる</button><div class="offRow"><span>本物の サイコロの 目：</span>'+[1,2,3,4,5,6].map(n=>'<button data-n="'+n+'">'+n+'</button>').join('')+'</div>':'')+'<button id="gnNext">'+(gs.i<gs.list.length-1?'つぎの 社長へ':'おわり')+'</button><button id="gnX">とじる</button></div></div>';
+   '<div class="gnBtns">'+(r&&!gs.got[r.id]?'<button id="gnRoll" class="big">サイコロを ふる</button><div class="offRow"><span>本物の サイコロの 目：</span>'+[1,2,3,4,5,6].map(n=>'<button data-n="'+n+'">'+n+'</button>').join('')+'</div>':'')+'<button id="gnNext">'+(gs.i<gs.list.length-1?'つぎの 社長へ ▶':'おわり')+'</button><button id="gnX">とじる</button></div></div>';
   o.classList.add('on');
   const give=n=>{if(!r||gs.got[r.id])return;const amt=GUN[n];gs.got[r.id]={n,amt};addCoins('はじめの お金タイム（サイコロ '+n+'）',[{id:r.id,amt}]);try{SFX.coin()}catch(e){}gRender();say(r.name+'社長、'+n+'！ はじめの お金 '+amt+'万ツアー ゲット！')};
   const rb=o.querySelector('#gnRoll');if(rb)rb.onclick=()=>{rb.disabled=true;const d=o.querySelector('#gnDie');let i=0;const t=setInterval(()=>{d.textContent=1+Math.floor(Math.random()*6);try{SFX.tick()}catch(e){}if(++i>14){clearInterval(t);give(1+Math.floor(Math.random()*6))}},80)};
