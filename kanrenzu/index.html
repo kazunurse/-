@@ -14,7 +14,7 @@
 </script>
 <style>
 :root{
-  --bg:#f5f5f7; --line:#d2d2d7; --text:#1d1d1f; --sub:#6e6e73; --blue:#5b8def;
+  --bg:#f5f5f7; --line:#d2d2d7; --text:#1d1d1f; --sub:#6e6e73; --blue:#3a6dd8;
   --font:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -74,7 +74,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .newb:active{opacity:.6}
 .wl h2{margin-bottom:4px}.wl .lead{color:var(--sub);font-size:14px;margin-bottom:14px}
 .wl .cd{display:flex;gap:12px;align-items:flex-start;background:#f5f5f7;border-radius:14px;padding:12px;margin-bottom:10px}
-.wl .cd svg{flex:none;width:44px;height:44px}.wl .cd b{display:block;font-size:15px;margin-bottom:2px}.wl .cd span{text-wrap:pretty;font-size:14px;color:var(--sub);line-height:1.5}
+.wl .cd svg{flex:none;width:44px;height:44px}.wl .cd b{display:block;font-size:15px;margin-bottom:2px}.wl .cd span{word-break:auto-phrase;text-wrap:pretty;font-size:14px;color:var(--sub);line-height:1.5}
 
 /* 下の道具 */
 .tools{position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
@@ -187,7 +187,7 @@ body.side-open #side{display:flex}
 #acct .tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 #acct .go,#acct a.buy{display:block;box-sizing:border-box;width:100%;text-align:center;text-decoration:none;padding:11px;border-radius:10px;background:var(--blue);color:#fff;font-size:15px;font-weight:600;margin-bottom:8px}
 #acct a.buy.sub{background:#fff;color:var(--blue);border:1px solid var(--blue)}
-#acct .out{background:none;color:var(--sub);font-size:13px;text-decoration:underline;width:100%;padding:6px}
+#acct .out{background:none;color:var(--sub);font-size:14px;text-decoration:underline;width:100%;min-height:44px;padding:6px}
 #acct button:disabled{opacity:.5}
 #acct .err{color:#c0392b;font-size:13px;min-height:1em;margin:0 0 6px}
 #fb{position:sticky;left:0;box-sizing:border-box;width:100%;padding:8px 16px 32px;display:none}
@@ -230,7 +230,7 @@ p,.note,.lead{text-wrap:pretty}
     <p>購入のボタンです（テスト用・本当の支払いは発生しません）。</p>
     <p id="acState" style="font-weight:600;color:var(--blue)"></p>
     <a class="buy" id="buyApp" target="_blank" rel="noopener">アプリを使う　月490円</a>
-    <a class="buy" id="openLib" target="_blank" rel="noopener" style="display:none">オンライン図書館を開く（教材・事前学習）</a>
+    <a class="buy" id="openLib" target="_blank" rel="noopener" style="display:none">オンライン図書館を開く</a>
     <a class="buy sub" id="buyLib" target="_blank" rel="noopener">オンライン図書館をつける　月2,500円</a>
     <button type="button" class="out" id="acLogout">ログアウト</button>
   </div>
@@ -289,11 +289,12 @@ p,.note,.lead{text-wrap:pretty}
   <div class="grab"></div>
   <h2>関連図をつくる で、できること</h2>
   <p class="lead">実習の患者さんの情報を、箱と矢印でつないで「関連図」にします。</p>
-  <div class="cd"><svg viewBox="0 0 44 44"><rect x="3" y="12" width="38" height="20" rx="7" fill="#eef6fd" stroke="#5b8def" stroke-width="2"/><path d="M22 17v10M17 22h10" stroke="#5b8def" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>① 箱を足して書く</b><span>病気・症状・検査値・本人の言葉・看護問題を、種類ごとに色分けして書けます。</span></div></div>
+  <div class="cd"><svg viewBox="0 0 44 44"><rect x="3" y="12" width="38" height="20" rx="7" fill="#eef6fd" stroke="#3a6dd8" stroke-width="2"/><path d="M22 17v10M17 22h10" stroke="#3a6dd8" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>① 箱を足して書く</b><span>病気・症状・検査値・本人の言葉・看護問題を、種類ごとに色分けして書けます。</span></div></div>
   <div class="cd"><svg viewBox="0 0 44 44"><rect x="3" y="5" width="15" height="12" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><rect x="26" y="27" width="15" height="12" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><path d="M18 11h8c4 0 6 3 6 8v8" fill="none" stroke="#1d1d1f" stroke-width="2"/><path d="M29 24l3 4 3-4" fill="none" stroke="#1d1d1f" stroke-width="2"/></svg><div><b>② 矢印でつなぐ</b><span>今起きていることは実線、これから起こりうることは点線。線の通り道も動かせます。</span></div></div>
   <div class="cd"><svg viewBox="0 0 44 44"><rect x="5" y="5" width="34" height="34" rx="8" fill="#fff" stroke="#8e8e93" stroke-width="2"/><path d="M12 15h20M12 22h20M12 29h12" stroke="#8e8e93" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>③ 「整理」で材料を並べる</b><span>情報を種類ごとにメモして、まとめて図に置けます。病態の教材も見られます（オンライン図書館プラン）。</span></div></div>
-  <div class="cd"><svg viewBox="0 0 44 44"><path d="M22 6v20M13 18l9 9 9-9" fill="none" stroke="#5b8def" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 32v4h28v-4" fill="none" stroke="#5b8def" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>④ 画像で保存</b><span>できた図を画像にして保存。レポートや記録に貼れます。書いた内容はこの端末の中だけに残ります。</span></div></div>
+  <div class="cd"><svg viewBox="0 0 44 44"><path d="M22 6v20M13 18l9 9 9-9" fill="none" stroke="#3a6dd8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 32v4h28v-4" fill="none" stroke="#3a6dd8" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>④ 画像で保存</b><span>できた図を画像にして保存。レポートや記録に貼れます。書いた内容はこの端末の中だけに残ります。</span></div></div>
   <div class="row"><button class="btn sec" id="welSample">見本を見る</button><button class="btn pri" id="welNew">新しく作る</button></div>
+  <div class="row"><button class="btn sec" data-close>あとで</button></div>
 </section>
 
 <!-- 使い方 -->
@@ -365,8 +366,8 @@ var FONT = '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Goth
 var KINDS = {
   cause:{name:'原因・背景', band:0, bg:'#f2f2f5', bd:'#c7c7cc', w:1.5},
   now:{name:'現在の状態', band:1, bg:'#ffffff', bd:'#86868b', w:1.5},
-  core:{name:'中心の問題（疾患）', band:1, bg:'#5b8def', bd:'#5b8def', w:1.5, bold:true, fg:'#ffffff'},
-  str:{name:'強み', band:1, bg:'#ffffff', bd:'#5b8def', w:1.5},
+  core:{name:'中心の問題（疾患）', band:1, bg:'#3a6dd8', bd:'#3a6dd8', w:1.5, bold:true, fg:'#ffffff'},
+  str:{name:'強み', band:1, bg:'#ffffff', bd:'#3a6dd8', w:1.5},
   risk:{name:'起こりうること', band:2, bg:'#ffffff', bd:'#86868b', w:1.5, dash:[6,5]},
   prob:{name:'看護問題 #', band:2, bg:'#ffffff', bd:'#1d1d1f', w:2.5, bold:true},
   ask:{name:'？要確認', band:1, bg:'#ffffff', bd:'#aeaeb2', w:1.5, dash:[2,4], fg:'#6e6e73'}
@@ -1101,7 +1102,7 @@ function drawKyozai(){
   var ul = $('sdKz'), more = $('sdKzMore'); ul.innerHTML = ''; more.innerHTML = '';
   var gate = !window.__libOk;
   $('sdDis').style.display = gate ? 'none' : '';
-  if (gate){ var lk = document.createElement('p'); lk.className = 'note'; lk.textContent = '病態の教材は「オンライン図書館プラン（月2,500円）」の方向けです。ページ下の「アカウント」で登録・ログインして、購入すると使えるようになります。'; more.appendChild(lk); return; }
+  if (gate){ var lk = document.createElement('p'); lk.className = 'note'; lk.textContent = '病態の教材は、アプリの月490円に足せる「オンライン図書館プラン（月2,500円）」の方向けです。ページ下の「アカウント」で登録・ログインして、購入すると使えるようになります。'; more.appendChild(lk); return; }
   var d = doc.disease; if (!d || !KYOZAI[d]) return;
   var by = {}, order = [];
   KYOZAI[d].forEach(function(x){ var key = x[1]; if (!by[key]){ by[key] = {subj:x[0], file:x[1], secs:[]}; order.push(key); } if (x[2]) by[key].secs.push(x[2] + (x[3] ? '（' + x[3] + 'ページ）' : '')); });
