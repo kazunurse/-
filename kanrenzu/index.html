@@ -72,6 +72,10 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 .newb{flex:none;height:44px;padding:0 14px;border-radius:22px;background:var(--blue);color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
 .newb:active{opacity:.6}
+.gd h2{margin-bottom:4px}.gd .lead{color:var(--sub);font-size:14px;margin-bottom:14px}
+.gd .gs{display:flex;gap:12px;align-items:flex-start;background:#f5f5f7;border-radius:14px;padding:14px;margin-bottom:10px}
+.gd .gs i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.gd .gs b{display:block;font-size:16px;margin-bottom:3px}.gd .gs span{display:block;font-size:16px;line-height:1.6;color:var(--sub);word-break:auto-phrase;text-wrap:pretty}
 .wl h2{margin-bottom:4px}.wl .lead{color:var(--sub);font-size:14px;margin-bottom:14px}
 .wl .cd{display:flex;gap:12px;align-items:flex-start;background:#f5f5f7;border-radius:14px;padding:12px;margin-bottom:10px}
 .wl .cd svg{flex:none;width:44px;height:44px}.wl .cd b{display:block;font-size:15px;margin-bottom:2px}.wl .cd span{word-break:auto-phrase;text-wrap:pretty;font-size:14px;color:var(--sub);line-height:1.5}
@@ -276,6 +280,7 @@ p,.note,.lead{text-wrap:pretty}
   <div class="grab"></div>
   <div class="list">
     <button id="mWel"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v5M12 16h.01"/></svg>できることを見る</button>
+    <button id="mGuide"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 10l2 2 4-4"/></svg>はじめての使い方</button>
     <button id="mHow"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>使い方と書き方のコツ</button>
     <button id="mFit"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>全体を画面に合わせる</button>
     <button id="mSample"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>見本を開く（架空の患者さん）</button>
@@ -284,15 +289,30 @@ p,.note,.lead{text-wrap:pretty}
   <p class="note" style="margin-top:14px">書いた内容はこの端末の中にだけ自動で残ります（送信はしません）。生徒さんや患者さんが特定できる名前は書かないでください。<br>試作 v0.8</p>
 </section>
 
+<!-- はじめての使い方 -->
+<section class="sheet gd" id="shGuide" role="dialog" aria-label="はじめての使い方">
+  <div class="grab"></div>
+  <h2>はじめての使い方</h2>
+  <p class="lead">5つの手順で、関連図ができます。</p>
+  <div class="gs"><i>1</i><div><b>箱を足して、書く</b><span>画面下の<span style="white-space:nowrap">「箱を足す」</span>を押して、種類（原因・現在の状態・看護問題など）を選びます。出てきた箱をタップすると、文字を書けます。</span></div></div>
+  <div class="gs"><i>2</i><div><b>箱を動かす</b><span>箱は指でドラッグして動かせます。上の段は原因、真ん中は今の状態、下の段は看護問題、と置くと整います。</span></div></div>
+  <div class="gs"><i>3</i><div><b>矢印でつなぐ</b><span>つなぎたい箱をタップして<span style="white-space:nowrap">「矢印をのばす」</span>を押し、つなぐ先の箱をタップします。今起きていることは実線、これから起こりうることは点線です。</span></div></div>
+  <div class="gs"><i>4</i><div><b>材料が多いときは「整理」</b><span>「整理」を開いて、思いついた順にメモします。あとで「図に置く」を押すと、まとめて箱になります。</span></div></div>
+  <div class="gs"><i>5</i><div><b>できたら「画像で保存」</b><span>「画像で保存」を押すと、図が画像になります。iPhoneは出てきた画像を長押しして「写真に保存」を選びます。</span></div></div>
+  <p class="lead">書いた内容は、この端末の中だけに残ります。</p>
+  <div class="row"><button class="btn sec" data-close>とじる</button><button class="btn pri" id="gdSample">見本で試す</button></div>
+</section>
+
 <!-- できること -->
 <section class="sheet wl" id="shWel" role="dialog" aria-label="できること">
   <div class="grab"></div>
   <h2>関連図をつくる で、できること</h2>
-  <p class="lead">実習の患者さんの情報を、箱と矢印でつないで「関連図」にします。</p>
+  <p class="lead">実習の患者さんの情報を、箱と矢印でつないで<span style="white-space:nowrap">「関連図」</span>にします。</p>
   <div class="cd"><svg viewBox="0 0 44 44"><rect x="3" y="12" width="38" height="20" rx="7" fill="#eef6fd" stroke="#3a6dd8" stroke-width="2"/><path d="M22 17v10M17 22h10" stroke="#3a6dd8" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>① 箱を足して書く</b><span>病気・症状・検査値・本人の言葉・看護問題を、種類ごとに色分けして書けます。</span></div></div>
   <div class="cd"><svg viewBox="0 0 44 44"><rect x="3" y="5" width="15" height="12" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><rect x="26" y="27" width="15" height="12" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><path d="M18 11h8c4 0 6 3 6 8v8" fill="none" stroke="#1d1d1f" stroke-width="2"/><path d="M29 24l3 4 3-4" fill="none" stroke="#1d1d1f" stroke-width="2"/></svg><div><b>② 矢印でつなぐ</b><span>今起きていることは実線、これから起こりうることは点線。線の通り道も動かせます。</span></div></div>
   <div class="cd"><svg viewBox="0 0 44 44"><rect x="5" y="5" width="34" height="34" rx="8" fill="#fff" stroke="#8e8e93" stroke-width="2"/><path d="M12 15h20M12 22h20M12 29h12" stroke="#8e8e93" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>③ 「整理」で材料を並べる</b><span>情報を種類ごとにメモして、まとめて図に置けます。病態の教材も見られます（オンライン図書館プラン）。</span></div></div>
   <div class="cd"><svg viewBox="0 0 44 44"><path d="M22 6v20M13 18l9 9 9-9" fill="none" stroke="#3a6dd8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 32v4h28v-4" fill="none" stroke="#3a6dd8" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>④ 画像で保存</b><span>できた図を画像にして保存。レポートや記録に貼れます。書いた内容はこの端末の中だけに残ります。</span></div></div>
+  <div class="row"><button class="btn pri" id="welGuide" style="width:100%">はじめての使い方を見る</button></div>
   <div class="row"><button class="btn sec" id="welSample">見本を見る</button><button class="btn pri" id="welNew">新しく作る</button></div>
   <div class="row"><button class="btn sec" data-close>あとで</button></div>
 </section>
@@ -913,6 +933,9 @@ $('mNew').onclick = function(){
 };
 $('mWel').onclick = function(){ openSheet('shWel'); };
 $('btnNew').onclick = function(){ $('mNew').onclick(); };
+$('mGuide').onclick = function(){ openSheet('shGuide'); };
+$('welGuide').onclick = function(){ openSheet('shGuide'); };
+$('gdSample').onclick = function(){ $('mSample').onclick(); };
 $('welNew').onclick = function(){ $('mNew').onclick(); };
 $('welSample').onclick = function(){ $('mSample').onclick(); };
 try{ if (!localStorage.getItem('kmap_welcome')){ localStorage.setItem('kmap_welcome','1'); setTimeout(function(){ openSheet('shWel'); }, 400); } }catch(e){}
