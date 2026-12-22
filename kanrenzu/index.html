@@ -26,7 +26,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .top{position:fixed;left:0;right:0;top:0;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0 16px;
   display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #e5e5ea;z-index:20}
 .top .app{font-size:13px;color:var(--sub);white-space:nowrap}
-.top input{flex:1;min-width:0;font:600 17px var(--font);color:var(--text);border:0;background:transparent;padding:8px 6px;border-radius:8px;outline:none}
+.top input{flex:1;min-width:0;min-height:44px;font:600 17px var(--font);color:var(--text);border:0;background:transparent;padding:8px 6px;border-radius:8px;outline:none}
 .top input:focus{background:var(--bg)}
 .top .more{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--blue)}
 .top .more:active{background:var(--bg)}
@@ -181,6 +181,8 @@ body.side-open #side{display:flex}
 @media (max-width:420px){.act{padding:4px}.act button{padding:9px 7px;font-size:13.5px}.act .seg button{padding:6px 8px}.act .msg{padding:0 4px;font-size:13px}}
 #shEdit .row{position:sticky;bottom:0;background:#fff;padding:10px 0}
 .b-title{max-width:1150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 無料公開中：アカウント（購入）と病態の教材（図書館）を隠す。戻すときは body の class="free" を外す */
+body.free #acct,body.free #kzSec{display:none!important}
 #acct{position:sticky;left:0;box-sizing:border-box;width:100%;padding:8px 16px 8px}
 #acct .box{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left}
 #acct h2{font-size:17px;margin:0 0 4px}
@@ -199,7 +201,7 @@ body.side-open #side{display:flex}
 #fb .box{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left}
 #fb h2{font-size:17px;margin:0 0 4px}
 #fb p{font-size:13px;color:var(--sub);margin:0 0 10px}
-#fb select,#fb textarea{box-sizing:border-box;width:100%;font:16px var(--font);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;background:#fff;color:var(--text)}
+#fb select,#fb textarea{box-sizing:border-box;min-height:44px;width:100%;font:16px var(--font);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;background:#fff;color:var(--text)}
 #fb textarea{min-height:88px;resize:vertical}
 #fb button{width:100%;padding:11px;border-radius:10px;background:var(--blue);color:#fff;font-size:15px;font-weight:600}
 #fb button:disabled{opacity:.5}
@@ -207,7 +209,7 @@ body.side-open #side{display:flex}
 p,.note,.lead{text-wrap:pretty}
 </style>
 </head>
-<body>
+<body class="free">
 <header class="top">
   <span class="app">関連図をつくる</span>
   <input id="title" aria-label="関連図のタイトル" placeholder="タイトル（例：Aさん 70代 心不全）">
@@ -310,7 +312,7 @@ p,.note,.lead{text-wrap:pretty}
   <p class="lead">実習の患者さんの情報を、箱と矢印でつないで<span style="white-space:nowrap">「関連図」</span>にします。</p>
   <div class="cd"><svg viewBox="0 0 44 44"><rect x="3" y="12" width="38" height="20" rx="7" fill="#eef6fd" stroke="#3a6dd8" stroke-width="2"/><path d="M22 17v10M17 22h10" stroke="#3a6dd8" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>① 箱を足して書く</b><span>病気・症状・検査値・本人の言葉・看護問題を、種類ごとに色分けして書けます。</span></div></div>
   <div class="cd"><svg viewBox="0 0 44 44"><rect x="3" y="5" width="15" height="12" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><rect x="26" y="27" width="15" height="12" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><path d="M18 11h8c4 0 6 3 6 8v8" fill="none" stroke="#1d1d1f" stroke-width="2"/><path d="M29 24l3 4 3-4" fill="none" stroke="#1d1d1f" stroke-width="2"/></svg><div><b>② 矢印でつなぐ</b><span>今起きていることは実線、これから起こりうることは点線。線の通り道も動かせます。</span></div></div>
-  <div class="cd"><svg viewBox="0 0 44 44"><rect x="5" y="5" width="34" height="34" rx="8" fill="#fff" stroke="#8e8e93" stroke-width="2"/><path d="M12 15h20M12 22h20M12 29h12" stroke="#8e8e93" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>③ 「整理」で材料を並べる</b><span>情報を種類ごとにメモして、まとめて図に置けます。病態の教材も見られます（オンライン図書館プラン）。</span></div></div>
+  <div class="cd"><svg viewBox="0 0 44 44"><rect x="5" y="5" width="34" height="34" rx="8" fill="#fff" stroke="#8e8e93" stroke-width="2"/><path d="M12 15h20M12 22h20M12 29h12" stroke="#8e8e93" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>③ 「整理」で材料を並べる</b><span>情報を種類ごとにメモして、まとめて図に置けます。</span></div></div>
   <div class="cd"><svg viewBox="0 0 44 44"><path d="M22 6v20M13 18l9 9 9-9" fill="none" stroke="#3a6dd8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 32v4h28v-4" fill="none" stroke="#3a6dd8" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>④ 画像で保存</b><span>できた図を画像にして保存。レポートや記録に貼れます。書いた内容はこの端末の中だけに残ります。</span></div></div>
   <div class="row"><button class="btn pri" id="welGuide" style="width:100%">はじめての使い方を見る</button></div>
   <div class="row"><button class="btn sec" id="welSample">見本を見る</button><button class="btn pri" id="welNew">新しく作る</button></div>
@@ -359,7 +361,7 @@ p,.note,.lead{text-wrap:pretty}
       <div class="sd-row"><button class="sd-btn" id="sdAI">AIで整理する</button></div>
       <div class="sd-st" id="sdSt"></div>
     </section>
-    <section class="sd-sec">
+    <section class="sd-sec" id="kzSec">
       <h3>病態の教材</h3>
       <p class="note">病態を選ぶと、オンライン図書館の事前学習から関係する教材が出ます。</p>
       <select class="sd-dis" id="sdDis"></select>
