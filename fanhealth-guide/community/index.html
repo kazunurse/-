@@ -51,9 +51,19 @@ table{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff}th,td{
 .note{font-size:.85rem;color:var(--ink2)}.ok{color:var(--tealD);font-weight:700}
 .qa details{background:#fff;border:1.5px solid var(--dust);border-radius:12px;padding:12px 16px;margin:8px 0}.qa summary{cursor:pointer;font-weight:600;color:var(--navy)}
 footer{text-align:center;font-size:.72rem;color:var(--ink2);padding:34px}
+/* 動画枠 */
+.vid{background:#fff;border:2px solid var(--teal);border-radius:16px;padding:14px 14px 12px;margin:14px 0}
+.vid h3{margin:0 0 8px;font-size:1.02rem;color:var(--navy)}
+.vid .vbox{position:relative;max-width:360px;margin:0 auto;aspect-ratio:9/16;max-height:70vh;background:var(--tealL);border-radius:12px;overflow:hidden}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:2}
+.vid .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--tealD);font-weight:700;text-align:center;padding:10px}
+.vid .soon svg{width:64px;height:64px}
+.vid .cap{font-size:.8rem;color:var(--ink2);text-align:center;margin:8px 0 0}
 </style></head><body>
 <header><small>FUN AND HEALTH</small><h1>コミュニティ（ファン＆ヘルス会員）に入る流れ</h1><p>先生みんなのコミュニティに入って、会員向けの動画や交流を楽しむまで</p></header>
 <main>
+<div class="vid" id="video"><h3>🎬 動画で見る（約1分）</h3><div class="vbox"><div class="soon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#2fa6a0" stroke-width="3"/><polygon points="26,20 26,44 46,32" fill="#f08a6c"/></svg><span>動画を準備中です</span></div><video controls playsinline preload="metadata" onerror="this.style.display='none'" aria-label="会員さん向け：先生を見つけて入るまで"><source src="../video/fh-member.mp4" type="video/mp4" onerror="this.parentNode.style.display='none'"></video></div><p class="cap">会員さん向け：先生を見つけて入るまで。音が出ます。</p></div>
+<p>先生向けの動画はこちら：<a href="../#video">先生向けの案内と動画</a></p>
 <h2><span class="n">★</span>入るまでの流れ</h2>
 <div class="step"><div class="no">1</div><div style="flex:1"><h3>先生のページを見る</h3><p>先生一覧から、いろいろな先生のページを見てみます。<b>無料の動画</b>は、会員になる前でも見られます。</p><svg viewBox="0 0 220 130" width="100%" style="max-width:260px;display:block;margin:8px auto" role="img" aria-hidden="true"><rect width="220" height="130" rx="14" fill="#e8f5f4"/><rect x="75" y="10" width="70" height="112" rx="10" fill="#fff" stroke="#1d3a4a" stroke-width="3"/><rect x="95" y="15" width="30" height="4" rx="2" fill="#d6e4e2"/><circle cx="110" cy="42" r="12" fill="#ffd86b"/><rect x="88" y="62" width="44" height="8" rx="4" fill="#2fa6a0"/><rect x="88" y="76" width="44" height="8" rx="4" fill="#d6e4e2"/><polygon points="104,96 104,112 118,104" fill="#f08a6c"/></svg></div></div>
 <div class="step"><div class="no">2</div><div style="flex:1"><h3>会員登録フォームに回答する</h3><p>お名前・メールアドレスなどを入れて、<b>「ファン&ヘルス会員（コミュニティ全体）」</b>を選んで送信します。</p><svg viewBox="0 0 220 130" width="100%" style="max-width:260px;display:block;margin:8px auto" role="img" aria-hidden="true"><rect width="220" height="130" rx="14" fill="#e8f5f4"/><rect x="75" y="10" width="70" height="112" rx="10" fill="#fff" stroke="#1d3a4a" stroke-width="3"/><rect x="95" y="15" width="30" height="4" rx="2" fill="#d6e4e2"/><rect x="87" y="28" width="46" height="9" rx="3" fill="#d6e4e2"/><rect x="87" y="44" width="46" height="9" rx="3" fill="#d6e4e2"/><rect x="87" y="60" width="46" height="9" rx="3" fill="#d6e4e2"/><circle cx="92" cy="82" r="4" fill="#2fa6a0"/><rect x="100" y="79" width="32" height="6" rx="3" fill="#2fa6a0"/><rect x="90" y="98" width="40" height="14" rx="7" fill="#f08a6c"/></svg></div></div>
