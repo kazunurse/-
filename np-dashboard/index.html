@@ -879,7 +879,7 @@ function guide() {
     ['meet', 0, '面談', '前回の内容と「次にやること」が見られます。'],
     ['ext', 1, '開けないとき', 'LINEの中で開けないときは、「ブラウザでひらく」を押してね。']
   ];
-  return '<h2>このアプリの使い方</h2>' + lk('https://youtu.be/YAwGoLkEOkk', 'link', '使い方の動画を見る', 'アプリとサポートLINE・約3分').replace('class="lk"', 'class="lk" style="margin:0 0 10px"') + '<div class="card guide">' +
+  return '<h2>このアプリの使い方</h2>' + lk('https://youtu.be/eg2xwhM9TyE', 'link', '使い方の動画を見る', 'アプリとサポートLINE・約2分').replace('class="lk"', 'class="lk" style="margin:0 0 10px"') + '<div class="card guide">' +
     G.map(function (g) { return '<div class="g">' + tile(g[0], g[1]) + '<div><b>' + g[2] + '</b><span>' + g[3] + '</span></div></div>'; }).join('') + '</div>';
 }
 
