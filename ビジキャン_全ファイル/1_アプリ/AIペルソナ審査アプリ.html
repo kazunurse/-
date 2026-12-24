@@ -1683,6 +1683,18 @@ body:has([id$="Ov"].on) #flowBar:not(.mini) .fbT{font-size:15px;white-space:nowr
 }
 
 /* ===== v70：残りの直し ===== */
+@media(max-width:600px){
+ #turnOv>div,#kArr>div,#kEv>div,#kPlan>div,#kLab>div{max-height:calc(100vh - 96px);overflow-y:auto}
+ #kTurn,.kTurn{white-space:nowrap}
+}
+@media(max-height:700px) and (min-width:601px){
+ [id$="Ov"].on:not(#bnOv2):not(#opOv){padding-top:6px!important;padding-bottom:78px!important;align-items:flex-start!important}
+ [id$="Ov"].on:not(#bnOv2):not(#opOv)>div{zoom:.62;max-height:calc((100vh - 84px)/.62)!important;overflow-y:auto}
+ [id="byOv"].on>div{zoom:.55!important;max-height:calc((100vh - 84px)/.55)!important}
+ #opOv{overflow-y:auto;align-items:flex-start!important}
+ #opOv>*{zoom:.72}
+}
+}
 [id^=cnt_]{white-space:normal!important}
 .mpBtns{position:sticky;bottom:0;background:#fff;padding:8px 0;z-index:3}
 @media(max-width:600px){
@@ -4580,7 +4592,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
   return out;
  }
  function hostDoc(){
-  return (window.__v63Gate||(x=>x))({stage:state.stage,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):'',lk:window.__tourLocked&&__tourLocked(r)?1:0,lk2:c&&window.__tourLocked&&__tourLocked(c)?1:0,bd:r.buddyId||''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,name:state.flame.name,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||'',apo:state.flame.apology||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,nlm:window.__nlmPublic?__nlmPublic():null,bv:window.__bvPublic?__bvPublic():null,boss:window.__bossPublic?__bossPublic():null,pw:window.__pwPublic?__pwPublic():null,lab:window.__labPublic?__labPublic():null,race:window.__racePublic?__racePublic():null,jump:window.__jumpPublic?__jumpPublic():null,talk:window.__talkPublic?__talkPublic():null,pres:window.__presPublic?__presPublic():null,amb:state.amb?{seq:state.amb.seq,mode:state.amb.mode,done:state.amb.done?1:0}:null,fast:window.__fast?(__fast()?1:0):0,quiz:(()=>{const z=state.quizNow;if(!z||state.quizOff)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[];o.amt=z.amt||{}}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()});
+  return (window.__v63Gate||(x=>x))({stage:state.stage,pr:state.realSeeded?0:1,seq:Number(S().seq||0),players:persons().filter(r=>r.name).map(r=>{const c=kidsOf(r)[0];return {id:r.id,name:r.name,av:r.avatar,dest:r.dest||'',has2:!!c,d2:c?(c.dest||''):'',lk:window.__tourLocked&&__tourLocked(r)?1:0,lk2:c&&window.__tourLocked&&__tourLocked(c)?1:0,bd:r.buddyId||''}}),tc:state.tcAsk||null,rs:state.research||null,mg:window.__miniPublic?__miniPublic():null,buy:window.__buyPublic?__buyPublic():null,fl:state.flame?{pid:state.flame.pid,seq:state.flame.seq,why:state.flame.why||'',lesson:state.flame.lesson||'',apo:state.flame.apology||''}:null,bz:state.buzz?{pid:state.buzz.pid,name:state.buzz.name,seq:state.buzz.seq,why:state.buzz.why||''}:null,ai:(typeof aiKey==='function'&&aiKey())?1:0,nlm:window.__nlmPublic?__nlmPublic():null,bv:window.__bvPublic?__bvPublic():null,boss:window.__bossPublic?__bossPublic():null,pw:window.__pwPublic?__pwPublic():null,lab:window.__labPublic?__labPublic():null,race:window.__racePublic?__racePublic():null,jump:window.__jumpPublic?__jumpPublic():null,talk:window.__talkPublic?__talkPublic():null,pres:window.__presPublic?__presPublic():null,amb:state.amb?{seq:state.amb.seq,mode:state.amb.mode,done:state.amb.done?1:0}:null,fast:window.__fast?(__fast()?1:0):0,quiz:(()=>{const z=state.quizNow;if(!z||state.quizOff)return null;const o={seq:z.seq,pref:z.pref,q:z.q,ch:z.ch,reveal:z.reveal?1:0};if(z.reveal){o.ans=z.ans;o.exp=z.exp;o.right=z.right||[];o.amt=z.amt||{}}return o})(),res:resultsFor(),order:state.presentOrder||[],ev:state.lastEvent||null,dice:state.diceTurn||null,at:Date.now()});
  }
  function pushSoon(){clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
  let pushing=false,pushAgain=false,lastPush=0;
@@ -4870,7 +4882,7 @@ if(typeof document!=='undefined'&&document.getElementById('run'))init();
    const nowHtml=rsHtml+memoHtml+'<div class="kNow"><b>いま やること</b>'+esc(NOW[Math.min(6,Math.max(1,st))-1])+'<span>できたら 手を あげてね。先生が お客さん 100人に 見せるよ。</span></div>';
    root.innerHTML='<div id="kMain"><div class="kTop">'+'<i class="pav pa'+(me.av||0)+'"></i><div><b>'+esc(me.name)+' 社長</b><span id="kTurn"></span></div><div id="kCoin"></div></div>'+
     nowHtml+'<div class="kCard"><h3>きみの ツアー</h3><div class="kForm">'+f+'</div>'+(st>=3?'<div class="kChgNote"><b>値段・タイトル・キャッチコピーは 毎回 かえて いいよ</b>かえると お客さんの 数が どう かわるか 見てみよう！</div>':'')+'<div id="kSend" class="sub"></div></div>'+f2.split('<!--A2-->')[0]+ad+(f2.split('<!--A2-->')[1]||'')+
-    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v63</div></div>';
+    '<div class="kCard" id="kRes"></div><div class="kFoot sub">へや '+esc(room)+'　v73</div></div>';
    root.querySelectorAll('[data-k]').forEach(el=>{const ev=((el.tagName==='INPUT'&&el.type!=='checkbox')||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;me[k]=el.type==='checkbox'?el.checked:(k==='price'?Number(el.value):el.value);saveMe();send();if(k==='dest'||k==='inn')draw()})});
    root.querySelectorAll('[data-k2]').forEach(el=>{const ev=(el.tagName==='INPUT'||el.tagName==='TEXTAREA')?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k2;me.t2=me.t2||{};me.t2[k]=k==='price'?Number(el.value):el.value;saveMe();send();if(k==='dest'||k==='inn')draw()})});
    const rc=document.getElementById('kRsCopy');if(rc)rc.onclick=()=>{const t=document.getElementById('kRsAsk').textContent;try{navigator.clipboard.writeText(t)}catch(e){}rc.textContent='コピーしたよ！ ChatGPTに はりつけてね'};
@@ -5494,7 +5506,7 @@ window.flameF=function(t,stage){try{const f=state.flame;if(!f||stage<f.k)return 
  function flRender(phase,r){
   const f=state.flame;
   flOv.innerHTML='<div class="flBox">'+FLAME_IMG(phase==='spin'?0:phase==='bye'?2:1)+'<div class="flT">'+(phase==='spin'?'SNSで 炎上！ 炎上マン 出現！':phase==='hit'?'ある 社長に 炎上マンが ついた！':'炎上マン')+'</div>'+
-   '<div class="flSlot" id="flSlot">'+(r?'<b title="先生用：'+esc(r.name)+'">ある 社長</b>':'')+'</div>'+
+   '<div class="flSlot" id="flSlot">'+(r?'<b title="先生用：'+esc(r.name)+'">？</b>':'')+'</div>'+
    (f&&(phase==='hit'||phase==='info')?'<div class="flApo"><small>ある 社長の おわび（スマホで 書いている とちゅうも ここに 出るよ）</small><div class="flApoT">'+esc(f.apology||'')+'</div></div>':'')+
    ((phase==='hit'||phase==='info')&&f&&f.why?'<div class="flWhy"><small>なんで 炎上したの？</small><b>'+esc(f.why)+'</b>'+(f.lesson?'<span>どうすれば よかった？ → '+esc(f.lesson)+'</span>':'')+'</div>':'')+
    (phase==='hit'||phase==='info'?'<div class="flHow"><div><b>こうなる</b>炎上マンが ついている あいだ、その 社長の お客さんが <b>半分 より 少なく</b> なる</div><div><b>はなす には</b>スマホで「おわびと、これから どうするか」を 書いて、先生が「ゆるされた！」を おす（すぐ はなれて、ファンが ふえて <b>+10万ツアー</b>！）</div><div><b>ゆるされ なかったら</b>お客さんに 見せる 時間を あと <b>'+Math.max(0,((f&&f.left)||2)-((f&&f.runs)||0))+'回</b> がまんすると、はなれて いく</div><div><b>炎上マンは 1人だけ</b>ほかの 社長には つかないよ（つぎに 出るのは、炎上マン タイムの とき）</div></div>':'')+
@@ -6764,7 +6776,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  window.__labKidOpen=kOpen;
  window.__kidHooks=window.__kidHooks||[];
  window.__kidHooks.push(function(d){const K=window.__kid;const z=d.lab;let fb=document.getElementById('kLabBtn');
-  if(!K||!K.me.name||!z){if(fb)fb.classList.remove('on');return}
+  if(!K||!K.me.name||!z){if(fb)fb.classList.remove('on');const kl=document.getElementById('kLab');if(kl&&kl.classList.contains('on'))kl.classList.remove('on');return}
   if(!fb){fb=document.createElement('button');fb.id='kLabBtn';document.body.appendChild(fb);fb.onclick=()=>kOpen(window.__labK)}
   window.__labK=z.k;fb.textContent='AIラボ：'+(LAB[z.k]?LAB[z.k].t:'');fb.classList.add('on');
   if(window.__labSeq===z.seq)return;const first=window.__labSeq===undefined;window.__labSeq=z.seq;if(first&&Date.now()-z.seq>900000)return;kOpen(z.k)});
@@ -6822,7 +6834,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   let o=document.getElementById('kArr');if(!o){o=document.createElement('div');o.id='kArr';document.body.appendChild(o)}
   const n=r.count||0,per=n?Math.round(r.rev/n*10)/10:0,lv=lvOf(r.coin),show=Math.min(n,14);
   const vs=(r.voices||[]);const upN=(me.prevRk&&r.rank<me.prevRk)?me.prevRk-r.rank:0,isBest=me.bestRev!==undefined&&r.rev>me.bestRev;me.prevRk=r.rank;me.bestRev=Math.max(me.bestRev||0,r.rev||0);K.saveMe();
-  o.innerHTML='<div class="arBox"><div class="arT">'+r.k+'回目の けっか！'+(r.k<=2?'<small style="display:block;font-size:.8rem;color:#86868b">（れんしゅう ラウンド：順位は 気に しなくて OK）</small>':'')+'</div><div class="arStage"><div class="arRoad"></div>'+shop(lv)+'<div class="arPeople" id="arP"></div><div class="arBub" id="arBub"></div></div>'+
+  o.innerHTML='<div class="arBox"><div class="arT">'+r.k+'回目の けっか！'+((d.pr&&r.k<=3)?'<small style="display:block;font-size:.8rem;color:#86868b">（れんしゅう ラウンド：順位は 気に しなくて OK）</small>':'')+'</div><div class="arStage"><div class="arRoad"></div>'+shop(lv)+'<div class="arPeople" id="arP"></div><div class="arBub" id="arBub"></div></div>'+
    '<div class="arNums"><div><small>来た お客さん</small><b id="arN">0</b>人</div><div><small>もらえた お金</small><b id="arR">0</b>万ツアー</div></div><div class="arNote">お客さん × 値段 を、ゲームでは 小さく して お金に しているよ（たくさん 来るほど、高いほど ふえる）</div><div class="arEnd" id="arEnd"></div><button id="arOk" class="arOk">スキップ</button></div>';
   o.classList.add('on');
   let i=0,stop=false;const P=document.getElementById('arP'),N=document.getElementById('arN'),R=document.getElementById('arR'),B=document.getElementById('arBub');
@@ -7281,7 +7293,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
   const h='<b>ゲーム おわり！ おつかれさま！</b><span>'+esc2(K.me.name)+' 社長'+(r.rank?'　さいごは '+r.rank+'位':'')+(r.coin!=null?'・'+r.coin+'万ツアー':'')+'</span>';
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}e.classList.add('on');
   /* おわった ときに 残っている 古い 画面を しまう（投票と キャラカードは 残す） */
-  if(!finDone){finDone=true;['kPlan','kArr','turnOv','kEv','kDice','kTC','kMg','kPb','kBy'].forEach(id=>{const o=document.getElementById(id);if(o&&o.classList.contains('on')){o.classList.remove('on');if(id==='turnOv')o.style.display=''}});upd()}}
+  if(!finDone){finDone=true;['kPlan','kArr','turnOv','kEv','kDice','kTC','kMg','kPb','kBy','kQz','kLab','kBoss','kRace','kJump','kTalk','kPw','kNl','kAmb'].forEach(id=>{const o=document.getElementById(id);if(o&&o.classList.contains('on')){o.classList.remove('on');if(id==='turnOv')o.style.display=''}});const lb=document.getElementById('kLabBtn');if(lb)lb.classList.remove('on');upd()}}
  /* 新しい 回の けっかが 来たら、前の 回の 作戦カードは しまう */
  let lastK=0;function stalePlan(d){const K=window.__kid;if(!K)return;const r=(d.res||{})[K.me.id]||{};if(r.k&&r.k>lastK){if(lastK){const o=document.getElementById('kPlan');if(o&&o.classList.contains('on')&&new RegExp('^\\s*'+lastK+'回目').test(o.textContent))o.classList.remove('on')}lastK=r.k}}
  /* ---------- スマホ：毎回の 受け取り ---------- */
@@ -7294,7 +7306,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
 
  /* ==================== 先生の PC ==================== */
  /* ---------- 先生が とじた 画面は スマホにも 送らない ---------- */
- const GATE={dice:['dcOv'],boss:['bsOv'],mg:['mgOv'],pres:['prOv','fpOv'],race:['raceOv'],jump:['jumpOv'],buy:['byOv'],tc:['tcOv'],quiz:['qtOv']};
+ const GATE={dice:['dcOv'],boss:['bsOv'],mg:['mgOv'],pres:['prOv','fpOv'],lab:['labOv'],race:['raceOv'],jump:['jumpOv'],buy:['byOv'],tc:['tcOv'],quiz:['qtOv']};
  window.__v63Gate=function(d){try{const fb=document.getElementById('flowBar');d.fin=(fb&&/ぜんぶ おわったよ/.test(fb.textContent))?1:0}catch(e){}try{Object.keys(GATE).forEach(k=>{if(d[k]&&!GATE[k].some(id=>{const e=document.getElementById(id);return e&&e.classList.contains('on')}))d[k]=null})}catch(e){}return d};
 
  /* IndexedDB：相棒キャラを PCに ずっと 残す */
@@ -7392,6 +7404,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
  function sched(){clearTimeout(tm);tm=setTimeout(run,20)}
  try{new MutationObserver(function(m){if(busy)return;sched()}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
  sched()
+})();
+
+/* v73：新しい 画面が 出たら、前の 画面を しまう（スマホ） */
+(function(){
+ var IDS=['turnOv','kEv','kDice','kTC','kQz','kMg','kPb','kBy','kNl','kBoss','kRace','kJump','kTalk','kPw','kLab','kPlan','kArr','kAmb'];
+ var prev={};
+ setInterval(function(){
+  if(!document.documentElement.classList.contains('kidMode'))return;
+  var on={},fresh=[],all=[];
+  IDS.forEach(function(id){var o=document.getElementById(id);var v=!!(o&&o.classList.contains('on')&&getComputedStyle(o).display!=='none');on[id]=v;if(v){all.push(id);if(!prev[id])fresh.push(id)}});
+  if(fresh.length&&all.length>fresh.length&&!(document.getElementById('v63End')&&document.getElementById('v63End').classList.contains('on'))){
+   all.forEach(function(id){if(fresh.indexOf(id)<0){var o=document.getElementById(id);o.classList.remove('on');if(id==='turnOv')o.style.display='';on[id]=false}})}
+  var tv=document.getElementById('turnOv');
+  var kp=document.getElementById('kPres');if(tv&&kp&&kp.classList.contains('on')&&getComputedStyle(kp).display!=='none'&&tv.classList.contains('on')){tv.classList.remove('on');tv.style.display=''}
+  if(tv&&on.turnOv){if(!window.__tvT)window.__tvT=Date.now();if(Date.now()-window.__tvT>25000){tv.classList.remove('on');tv.style.display='';window.__tvT=0}}else window.__tvT=0;
+  var lb=document.getElementById('kLabBtn');if(lb){var rc=document.getElementById('kRsCopy');var hide=!!(rc&&rc.offsetParent!==null)||!!(document.getElementById('v63End')&&document.getElementById('v63End').classList.contains('on'));if(hide)lb.style.setProperty('display','none','important');else lb.style.removeProperty('display')}
+  prev=on},350)
 })();
 </script>
 </body>
