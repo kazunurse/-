@@ -330,6 +330,48 @@ header,.top,nav,.tabbar{background:rgba(255,255,255,.92)}
 .thm button i{width:34px;height:34px;border-radius:50%;display:block}
 .thm button.on{background:#fff;font-weight:600}
 .thm button.on i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--b)}
+
+/* v1.1 Appleに学んだ形・のびかたグラフ（2026-12-26 かずさん「案1と案2の組み合わせ・Appleに学ぶ・グラフを伸びがわかるように」） */
+:root{--bg:#f2f2f7;--ok:#248a3d;--okt:#e4f5e9;--ng:#d70015;--ngt:#fdebec;--line:#e8e8ed}
+html,body,#app,main{background:var(--bg)}
+header{background:rgba(242,242,247,.92);border-bottom:0}
+.card,.lgroup,.tbl,.stat>div,.sumrow>div,.lbtn,.lbtn.main,.an,.banner{background:#fff}
+.card .lk{background:var(--bg)}.card .lk.pri{background:var(--b)}
+.nextbox{background:var(--tb)}
+.card{border-radius:16px}
+h2{font-size:32px;font-weight:800;margin:6px 2px 14px}
+h3{font-size:20px;font-weight:800;margin:26px 4px 8px}
+h3 .lnk,h3 .prog{margin-left:auto;font-size:15px;color:var(--b);font-weight:700;background:none;border:0;padding:0;cursor:pointer}
+.hd2 .dt{font-size:13px;color:var(--g);font-weight:700;margin:2px 2px 0}
+.hd2 .ttl{font-size:30px;font-weight:800;letter-spacing:-.4px;margin:2px 2px 4px;line-height:1.25}
+.hd2 .cdl{font-size:14px;color:var(--g);font-weight:700;margin:0 2px}
+.hd2 .cdl b{font-size:26px;color:var(--b);margin:0 3px;letter-spacing:-.5px}
+.vcard{display:flex;align-items:center;gap:14px;padding:16px;background:var(--b);color:#fff;border-radius:16px;text-decoration:none}
+.vcard .pl{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--b);display:flex;align-items:center;justify-content:center;flex:none}
+.vcard .t{font-size:18px;font-weight:800;flex:1}.vcard small{display:block;font-size:13px;opacity:.85;font-weight:500}
+.ilist{background:#fff;border-radius:16px;overflow:hidden}
+.ilist .it{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--t);text-decoration:none;font-size:16px}
+.ilist .it:first-child{border-top:0}
+.ilist .tx{flex:1;font-weight:700;line-height:1.4;min-width:0}.ilist .tx small{display:block;font-weight:500;color:var(--g);font-size:13px}
+.ilist .it.ok .tx{color:var(--g)}
+.ckc{width:26px;height:26px;border-radius:50%;border:2px solid #c7c7cc;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.it.ok .ckc{background:var(--ok);border-color:var(--ok)}
+.st2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st2>div{background:#fff;border-radius:16px;padding:14px 16px}
+.st2 .l{font-size:14px;color:var(--g);font-weight:700}
+.st2 .v{font-size:34px;font-weight:800;line-height:1.2;margin-top:4px;letter-spacing:-.5px}.st2 .v small{font-size:14px;color:var(--g);font-weight:600;letter-spacing:0}
+.st2 .p{font-size:13px;font-weight:800;margin-top:6px}
+.okc{color:var(--ok)}.ngc{color:var(--ng)}
+.pill2{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;flex:none}.pill2.ok{background:var(--okt);color:var(--ok)}.pill2.ng{background:var(--ngt);color:var(--ng)}
+.ilist .sc2{min-width:40px;text-align:right;font-weight:800;font-size:17px}
+.chips{display:flex;gap:6px;margin-bottom:12px}.chips button{border:0;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--bg);color:var(--t);cursor:pointer}.chips button.on{background:#1d1d1f;color:#fff}
+.gh .l{font-size:15px;color:var(--g);font-weight:700}.gh .n{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-.5px}.gh .n small{font-size:16px;letter-spacing:0}.gh .s{font-size:14px;margin-top:2px}
+.ab3{display:flex;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.ab3>div{flex:1}.ab3 .l{font-size:12px;color:var(--g);font-weight:700}.ab3 b{font-size:20px}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--b);color:#fff;font-weight:800;border-radius:14px;padding:15px;text-decoration:none;font-size:17px;margin-top:12px}
+.bnote{font-size:13px;color:var(--g);text-align:center;margin-top:6px}
+.mlast .l{font-size:13px;color:var(--g)}.mlast .tx{font-size:15px;line-height:1.7;margin-top:6px;white-space:pre-wrap}
+.nb{background:var(--tb);border-radius:12px;padding:12px 14px;margin-top:10px}.nb .l{font-size:13px;color:var(--b);font-weight:800}.nb .v{font-weight:700;margin-top:2px;line-height:1.6;white-space:pre-wrap}
+.next{background:#fff;border:0}
 </style>
 </head>
 <body>
@@ -356,7 +398,7 @@ header,.top,nav,.tabbar{background:rgba(255,255,255,.92)}
 
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbzCcfJ6RtLHx05CJtU9_3izInx4LLXQWLWDifBksO3e-MsbGqVEBy2gpm73yTS3qxZ9oA/exec';
-var VER = '1.0';
+var VER = '1.1';
 var LINKS = {
   line: 'https://lin.ee/seT1pdW',  // サポートLINE（2026-12-07 かずさん指定）                                                                  // 公式LINE（リッチメニューの「模試分析」から申し込み）
   formG: 'https://docs.google.com/forms/d/e/1FAIpQLSdr3maC7MgAGn47evgIboJOOg07QCKObJskx-Bf5cyAJRlptA/viewform', // 模試分析フォーム（Googleアカウントあり）
@@ -489,7 +531,8 @@ function go(t) {
 var THEMES = {
   blue: { n: '明るい青', b: '#0071e3', b2: '#3d93ef', b3: '#0058b0', tb: '#e8f2fd', bl: '#a8cdf6' },
   navy: { n: '紺', b: '#1f3d73', b2: '#3a5a92', b3: '#152c55', tb: '#edf1f7', bl: '#b7c4dc' },
-  teal: { n: '青緑', b: '#0e7c86', b2: '#3a9aa3', b3: '#0a5f67', tb: '#e7f4f5', bl: '#a9d5d9' }
+  teal: { n: '青緑', b: '#0e7c86', b2: '#3a9aa3', b3: '#0a5f67', tb: '#e7f4f5', bl: '#a9d5d9' },
+  orange: { n: 'オレンジ', b: '#d9650b', b2: '#f08a24', b3: '#a94c05', tb: '#fdf0e3', bl: '#f7c99f' }
 };
 var CB = '#0071e3', THEME = 'blue';
 function applyTheme(k) {
@@ -513,6 +556,9 @@ function render() {
   bind('[data-gtab]', function () { S.gtab = this.getAttribute('data-gtab'); render(); });
   bind('[data-stype]', function () { S.stype = this.getAttribute('data-stype'); render(); });
   bind('[data-theme]', function () { var k = this.getAttribute('data-theme'); applyTheme(k); store('npTheme', k); render(); });
+  bind('[data-gkey]', function () { S.gkey = this.getAttribute('data-gkey'); render(); });
+  bind('[data-full]', function () { S.full = !S.full; render(); });
+  bind('[data-mall]', function () { S.mall = !S.mall; render(); });
   bind('[data-mtab]', function () { S.mtab = this.getAttribute('data-mtab'); render(); });
   bind('[data-task]', function () { toggleTask(+this.getAttribute('data-task')); });
   bind('[data-sched]', function () { openSched(+this.getAttribute('data-sched')); });
@@ -595,45 +641,48 @@ function toggleTask(i) {
 }
 
 /* ホーム */
+function firstName() { var n = String(S.d.name || '').trim().split(/[\s　]+/); return n[n.length - 1] || ''; }
+function stat2(lab, v, max, line) {
+  if (v == null) return '<div><div class="l">' + lab + '</div><div class="v">—</div></div>';
+  var d = Math.round((v - line) * 10) / 10;
+  return '<div><div class="l">' + lab + '</div><div class="v">' + v + '<small>/' + max + '</small></div>' + meter(v, max, line) +
+    '<div class="p ' + (d >= 0 ? 'okc">合格ライン＋' + d + '点' : 'ngc">合格ラインまで あと' + (-d) + '点') + '</div></div>';
+}
 function home() {
-  var dl = daysLeft(), list = recs(S.kind), last = list[list.length - 1], m = nowMonth();
-  var ok = last && last.hissu != null && last.ij != null && last.hissu >= LINE_H && last.ij >= LINE_IJ;
-  var h = '<div class="hero"><img src="img/kazu4.png" alt=""><div class="hi">おかえり！</div><div class="nm">' + esc(S.d.name) + ' さん</div><div class="ms">' + (ok ? 'いい調子！このまま続けよう' : last ? 'あと少し。ひとつずつ積み上げよう' : 'まずは成績を記録してみよう') + '</div>' +
-    (dl !== null ? '<div class="cd"><span>本試験（' + EXAM.label + '）まで</span><b>' + dl + '</b><span>日</span></div>' : '') + '</div>';
-  h += myFileBtn();
-  if ((S.d.tasks || []).some(function (t) { return !t.done; })) h += taskCard(false);
-  // 今月やること（順番にタブを進める）
+  var dl = daysLeft(), m = nowMonth(), t = String(S.d.today || '').split('/');
+  var wd = t.length > 2 ? '（' + '日月火水木金土'.charAt(new Date(+t[0], +t[1] - 1, +t[2]).getDay()) + '）' : '';
+  var h = '<div class="hd2">' + (t.length > 2 ? '<div class="dt">' + (+t[1]) + '月' + (+t[2]) + '日' + wd + '</div>' : '') + '<div class="ttl">' + esc(firstName()) + 'さん、おかえり</div>' +
+    (dl !== null ? '<div class="cdl">本試験（' + EXAM.label + '）まで<b>' + dl + '</b>日</div>' : '') + '</div>';
+  // はじめての方へ（はじめにやることが残っている間だけ）
+  var ts = S.d.tasks || [], tl = ts.filter(function (x) { return !x.done; }).length;
+  if (tl) h += '<h3>はじめての方へ</h3><a class="vcard" href="https://youtu.be/_tPu1lYjeBQ" target="_blank" rel="noopener"><span class="pl">' + ic('play', 26) + '</span><span class="t">アプリの使い方<small>動画・約2分半</small></span><span style="font-size:24px;opacity:.8">›</span></a>' +
+    '<div class="ilist" style="margin-top:10px"><button type="button" class="it" data-go="more" data-mt="task">' + tile('list') + '<span class="tx">はじめにやること<small>のこり ' + tl + '件</small></span><span class="arw">›</span></button></div>';
+  // 今月やること
   var g = thisMonthGoal(), mo = recs('moshi').concat(recs('kango')).filter(function (r) { return r.m === m; });
   var dr = (S.d.dream || []).filter(function (x) { return x.goal; }).length, sc = S.d.sched && S.d.sched.rows.some(function (r) { return r.work[0] || r.off[0] || r.school[0]; });
   var ld = lastMeetingDays();
   var steps = [
-    [mo.length > 0, 'score', '今月の模試・カンゴルーを記録', mo.length ? mo.length + '件 記録ずみ' : '模試を受けたら必ず点数を入れてね（そのあと模試分析を申し込めます）'],
+    [mo.length > 0, 'score', '今月の模試・カンゴルーを記録', mo.length ? mo.length + '件 記録ずみ' : '模試を受けたら点数を入れてね'],
     [!!(g && g.goal), 'goal', m + '月の目標を書く', g && g.goal ? g.goal : '目標タブで書けます'],
     [dr >= 3, 'goal', '看護師の夢シートを書く', dr + ' / ' + (S.d.dream || []).length + ' 項目'],
     [!!sc, 'goal', '1日のスケジュールを作る', sc ? '作成ずみ' : '目標タブの「スケジュール」から'],
     [ld !== null && ld < 30, 'meet', '面談を予約して受ける（月1回）', ld === null ? 'まだ記録がありません' : '前の面談から' + ld + '日']
   ];
   var nd = steps.filter(function (s) { return s[0]; }).length;
-  h += '<h3>' + tile('check', 'o', 28) + '今月やること' + ring(nd, steps.length) + '</h3><div class="card steps">' + steps.map(function (s, i) {
-    return '<button type="button" class="st' + (s[0] ? ' ok' : '') + '" data-go="' + s[1] + '"' + (s[1] === 'goal' ? ' data-gt="' + (i === 2 ? 'dream' : i === 3 ? 'sched' : 'month') + '"' : '') + '><span class="num">' + (s[0] ? ic('check', 14, 3) : i + 1) + '</span><span class="tx">' + esc(s[2]) + '<small>' + esc(s[3]) + '</small></span><span class="arw">›</span></button>';
+  h += '<h3>今月やること<span class="prog">' + nd + ' / ' + steps.length + '</span></h3><div class="ilist">' + steps.map(function (s, i) {
+    return '<button type="button" class="it' + (s[0] ? ' ok' : '') + '" data-go="' + s[1] + '"' + (s[1] === 'goal' ? ' data-gt="' + (i === 2 ? 'dream' : i === 3 ? 'sched' : 'month') + '"' : '') + '><span class="ckc">' + (s[0] ? ic('check', 15, 3) : '') + '</span><span class="tx">' + esc(s[2]) + '<small>' + esc(s[3]) + '</small></span><span class="arw">›</span></button>';
   }).join('') + '</div>';
   // 最新の成績
-  h += '<h3>' + tile('score', false, 28) + '最新の成績</h3><div class="seg"><button type="button" data-kind="moshi"' + (S.kind === 'moshi' ? ' class="on"' : '') + '>模試</button><button type="button" data-kind="kango"' + (S.kind === 'kango' ? ' class="on"' : '') + '>カンゴルー</button></div>';
-  if (!last) h += '<div class="card empty">まだ記録がありません。</div>';
+  var kind = recs('moshi').length ? 'moshi' : recs('kango').length ? 'kango' : 'moshi', list = recs(kind), last = list[list.length - 1];
+  h += '<h3>最新の成績' + (last ? '<button type="button" class="lnk" data-go="score">のびかた ›</button>' : '') + '</h3>';
+  if (!last) h += '<div class="card empty">まだ記録がありません。成績タブの「＋記録する」から入れてね。</div>';
   else {
-    var L = lines(last, S.kind);
-    function df(v, line) { if (v == null) return ''; var d = Math.round((v - line) * 10) / 10; return d >= 0 ? '<div class="diff up">合格ライン（' + line + '）＋' + d + '点</div>' : '<div class="diff">合格ライン（' + line + '）まで あと' + (-d) + '点</div>'; }
-    h += '<div class="card"><div class="lab">' + last.m + '月' + (last.label ? '・' + esc(S.kind === 'kango' && /^\d+$/.test(last.label) ? '第' + last.label + '回' : last.label) : '') + '</div><div class="two" style="margin-top:8px">' +
-      '<div><div class="lab">必修</div><div class="big">' + (last.hissu == null ? '—' : last.hissu) + '<small>/50</small></div>' + meter(last.hissu, 50, L.h) + df(last.hissu, L.h) + '</div>' +
-      '<div><div class="lab">一般＋状況</div><div class="big">' + (last.ij == null ? '—' : last.ij) + '<small>/' + L.full + '</small></div>' + meter(last.ij, L.full, L.ij) + df(last.ij, L.ij) + '</div></div>' + (function () { var f = fit(recs(S.kind), 'ij'); if (!f || f.n < 3) return ''; var d = Math.round((f.la - f.fa) * 10) / 10; return '<button type="button" class="glink" data-go="score"><span>はじめの3回より <b>' + (d >= 0 ? '＋' : '') + d + '点</b><small>一般＋状況・のびかたを見る</small></span><span class="arw">›</span></button>'; })() + '</div>';
+    var L = lines(last, kind);
+    h += '<div class="lab" style="margin:-2px 4px 8px">' + (kind === 'kango' ? 'カンゴルー' : '模試') + '・' + last.m + '月' + (last.label ? '・' + esc(kind === 'kango' && /^\d+$/.test(last.label) ? '第' + last.label + '回' : last.label) : '') + '</div>' +
+      '<div class="st2">' + stat2('必修', last.hissu, 50, L.h) + stat2('一般＋状況', last.ij, L.full, L.ij) + '</div>';
   }
   var mt = meetings().filter(function (x) { return x.next; }), lm = mt[mt.length - 1];
-  if (lm) h += '<h3>' + tile('meet', true, 28) + '次にやること</h3><div class="card"><div class="lab">' + esc(lm.date) + 'の面談より</div><div style="font-size:16px;line-height:1.7;margin-top:4px">' + esc(lm.next) + '</div></div>';
-  // すぐ開く
-  h += '<h3>' + tile('more', false, 28) + 'すぐ開く</h3><div class="grid">' +
-    [['score', 'score', '成績', 0], ['goal', 'goal', '目標', 'o'], ['goal', 'heart', '夢シート', 'o'], ['goal', 'clock', 'スケジュール', 1], ['meet', 'meet', '面談', 1], ['more', 'book', '使い方', 0]].map(function (q) {
-      return '<button type="button" class="qt" data-go="' + q[0] + '"' + (q[2] === '夢シート' ? ' data-gt="dream"' : q[2] === '目標' ? ' data-gt="month"' : q[2] === 'スケジュール' ? ' data-gt="sched"' : q[2] === '使い方' ? ' data-mt="guide"' : '') + '>' + tile(q[1], q[3]) + q[2] + '</button>';
-    }).join('') + '</div>';
+  if (lm) h += '<h3>次にやること</h3><div class="card mlast"><div class="l">' + esc(lm.date) + 'の面談より</div><div class="nb" style="margin-top:8px"><div class="v">' + esc(lm.next) + '</div></div></div>';
   return h;
 }
 
@@ -652,51 +701,70 @@ function fit(list, key) {
   function av(q) { return Math.round(q.reduce(function (s, p) { return s + p[1]; }, 0) / q.length * 10) / 10; }
   return { a: a, b: b, pts: pts, first: pts[0][1], last: pts[k - 1][1], fa: av(f3), la: av(l3), n: k };
 }
-function growthCard(list, kind) {
-  var L = { h: LINE_H, ij: LINE_IJ }, rows = [['ij', '一般＋状況', L.ij, 250], ['hissu', '必修', L.h, 50]];
-  var h = '<div class="card grow">';
-  rows.forEach(function (q, idx) {
-    var f = fit(list, q[0]); if (!f) return;
-    var d = Math.round((f.la - f.fa) * 10) / 10, per = Math.round(f.a * 10) / 10;
-    h += '<div class="gr' + (idx ? ' g2' : '') + '"><div class="lab">' + q[1] + '・はじめの3回 → 最近の3回</div>' +
-      '<div class="gnum"><span>' + f.fa + '</span><span class="to">→</span><b>' + f.la + '</b><em class="' + (d >= 0 ? 'up' : 'dn') + '">' + (d >= 0 ? '＋' : '') + d + '点</em></div>' +
-      '<div class="lab">1回ごとに平均 ' + (per >= 0 ? '＋' : '') + per + '点 ' + (per > 0.2 ? 'のびています' : per < -0.2 ? '下がっています' : 'ほぼ横ばい') +
-      (kind === 'kango' ? '' : '・最近の3回は合格ライン（' + q[2] + '）' + (f.la >= q[2] ? 'を超えています' : 'まで あと' + Math.round((q[2] - f.la) * 10) / 10 + '点')) + '</div></div>';
+/* のびかたグラフ（月を横軸に・合格ラインより上を薄い緑・はじめて合格ライン超え・このペースなら本番で約○点） */
+var GK = { ij: ['一般＋状況', 250, LINE_IJ], hissu: ['必修', 50, LINE_H], total: ['合計', 300, LINE_T] };
+function growth(list, kind) {
+  var key = S.gkey || 'ij', G = GK[key], full = G[1], line = kind === 'kango' ? null : G[2];
+  var pts = [], abs = 0, prev = null, dup = 0;
+  list.forEach(function (r) {
+    if (prev !== null) { var step = ((r.m - prev + 12) % 12); if (step === 0) dup++; else { abs += step; dup = 0; } }
+    prev = r.m; if (r[key] != null) pts.push({ x: abs + dup * 0.35, v: r[key], m: r.m });
   });
+  var h = '<div class="card"><div class="chips">' + ['ij', 'hissu', 'total'].map(function (k) { return '<button type="button" data-gkey="' + k + '"' + (k === key ? ' class="on"' : '') + '>' + GK[k][0] + '</button>'; }).join('') + '</div>';
+  if (!pts.length) return h + '<div class="empty">まだ記録がありません。</div></div>';
+  var n = pts.length, a = 0, b = pts[0].v;
+  if (n > 1) { var sx = 0, sy = 0, sxy = 0, sxx = 0; pts.forEach(function (p) { sx += p.x; sy += p.v; sxy += p.x * p.v; sxx += p.x * p.x; }); var dn = n * sxx - sx * sx; if (dn) { a = (n * sxy - sx * sy) / dn; b = (sy - a * sx) / n; } }
+  var d = pts[n - 1].v - pts[0].v, per = Math.round(a * 10) / 10;
+  h += '<div class="gh">' + (n > 1 ? '<div class="l">' + pts[0].m + '月から</div><div class="n ' + (d >= 0 ? 'okc' : 'ngc') + '">' + (d >= 0 ? '＋' : '－') + Math.abs(d) + '<small> 点</small></div>' +
+    '<div class="s">1か月ごとに平均 <b>' + (per >= 0 ? '＋' : '－') + Math.abs(per) + '点</b> ' + (per > 0.2 ? 'のびています' : per < -0.2 ? '下がっています' : 'ほぼ横ばい') + '</div>'
+    : '<div class="l">はじめての記録</div><div class="n">' + pts[0].v + '<small> 点</small></div><div class="s">次の記録から、のびかたが出ます</div>') + '</div>';
+  // このペースなら（模試・3回以上・のびているときだけ）
+  var ahead = (2 - pts[n - 1].m + 12) % 12, fc = null;
+  if (kind !== 'kango' && n >= 3 && a > 0 && ahead >= 1 && ahead <= 6) fc = { x: pts[n - 1].x + ahead, v: Math.min(full, Math.round(a * (pts[n - 1].x + ahead) + b)) };
+  var vals = pts.map(function (p) { return p.v; }).concat(line ? [line] : []).concat(fc ? [fc.v] : []);
+  var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), st = full <= 50 ? 5 : 10;
+  var lo = Math.max(0, Math.floor((mn - st) / st) * st), hi = Math.min(full, Math.ceil((mx + st) / st) * st);
+  var tk = [5, 10, 20, 25, 50, 100].filter(function (q) { return (hi - lo) / q <= 5; })[0] || 50;
+  var W = 440, H = 250, PL = 38, PR = fc ? 56 : 22, PT = 26, PB = 26, xmax = fc ? fc.x : pts[n - 1].x;
+  function X(x) { return xmax ? PL + (W - PL - PR) * x / xmax : (W + PL - PR) / 2; }
+  function Y(v) { return PT + (H - PT - PB) * (1 - (v - lo) / (hi - lo || 1)); }
+  var g = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + G[0] + 'ののびかた">';
+  if (line) g += '<rect x="' + PL + '" y="' + PT + '" width="' + (W - PL - PR + 8) + '" height="' + (Y(line) - PT).toFixed(1) + '" fill="#248a3d" fill-opacity=".07"/>';
+  for (var v = Math.ceil(lo / tk) * tk; v <= hi; v += tk) g += '<line x1="' + PL + '" x2="' + (W - PR + 8) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#ececf0"/><text x="' + (PL - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" font-size="11" fill="#aeaeb2" text-anchor="end">' + v + '</text>';
+  if (line) g += '<line x1="' + PL + '" x2="' + (W - PR + 8) + '" y1="' + Y(line).toFixed(1) + '" y2="' + Y(line).toFixed(1) + '" stroke="#248a3d" stroke-width="1.5" stroke-dasharray="5 4"/><text x="' + (PL + 4) + '" y="' + (Y(line) - 6).toFixed(1) + '" font-size="11" font-weight="700" fill="#248a3d">合格ライン ' + line + '</text>';
+  var lp = pts[n - 1];
+  if (fc) g += '<path d="M' + X(lp.x).toFixed(1) + ' ' + Y(lp.v).toFixed(1) + 'L' + X(fc.x).toFixed(1) + ' ' + Y(fc.v).toFixed(1) + '" stroke="' + CB + '" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" fill="none" opacity=".75"/><circle cx="' + X(fc.x).toFixed(1) + '" cy="' + Y(fc.v).toFixed(1) + '" r="5" fill="#fff" stroke="' + CB + '" stroke-width="2" stroke-dasharray="2 3"/>' +
+    '<text x="' + (X(fc.x) - 8).toFixed(1) + '" y="' + (Y(fc.v) - 26).toFixed(1) + '" font-size="11" font-weight="700" fill="' + CB + '" text-anchor="middle">このペースなら</text><text x="' + (X(fc.x) - 8).toFixed(1) + '" y="' + (Y(fc.v) - 11).toFixed(1) + '" font-size="13" font-weight="800" fill="' + CB + '" text-anchor="middle">約' + fc.v + '</text>';
+  var dp = pts.map(function (p, j) { return (j ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.v).toFixed(1); }).join('');
+  if (n > 1) g += '<path d="' + dp + 'L' + X(lp.x).toFixed(1) + ' ' + (H - PB) + 'L' + X(pts[0].x).toFixed(1) + ' ' + (H - PB) + 'Z" fill="' + CB + '" fill-opacity=".08"/><path d="' + dp + '" fill="none" stroke="' + CB + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  var first = -1; if (line) for (var k = 0; k < n; k++) if (pts[k].v >= line) { first = k; break; }
+  if (first > 0) { var fx = X(pts[first].x), px = Math.max(PL + 75, Math.min(W - PR - 67, fx)); g += '<line x1="' + fx.toFixed(1) + '" x2="' + fx.toFixed(1) + '" y1="' + (Y(pts[first].v) + 8).toFixed(1) + '" y2="' + (H - PB - 28) + '" stroke="#248a3d"/><rect x="' + (px - 75).toFixed(1) + '" y="' + (H - PB - 28) + '" width="150" height="22" rx="11" fill="#248a3d"/><text x="' + px.toFixed(1) + '" y="' + (H - PB - 13) + '" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">はじめて合格ライン超え</text>'; }
+  pts.forEach(function (p, j) {
+    var last = j === n - 1, ok = line ? p.v >= line : false, col = ok ? '#248a3d' : CB;
+    g += '<circle cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="' + (last ? 6.5 : 4.5) + '" fill="' + (last ? col : '#fff') + '" stroke="' + col + '" stroke-width="2.5"/>';
+    if (last || n <= 10) { var below = !last && (j === 0 || p.v < pts[j - 1].v) && (j === n - 1 || p.v < pts[j + 1].v); var fx0 = j === 0 && below && n > 1; g += '<text x="' + (X(p.x) + (fx0 ? 8 : 0)).toFixed(1) + '" y="' + (Y(p.v) + (below ? (fx0 ? 16 : 20) : -11)).toFixed(1) + '" font-size="' + (last ? 13 : 11) + '" font-weight="' + (last ? 800 : 600) + '" fill="' + (last ? '#1d1d1f' : '#86868b') + '" text-anchor="' + (fx0 ? 'start' : 'middle') + '">' + p.v + '</text>'; }
+  });
+  var m0 = pts[0].m, every = xmax > 10 ? 2 : 1;
+  for (var q = 0; q <= Math.round(xmax); q += every) { var mm = ((m0 - 1 + q) % 12) + 1, fut = q > lp.x + 0.01; g += '<text x="' + X(q).toFixed(1) + '" y="' + (H - 7) + '" font-size="11" fill="' + (fut ? CB : '#86868b') + '" text-anchor="middle">' + mm + '月</text>'; }
+  g += '</svg>';
+  h += g + '<div class="legend"><span><i style="background:' + CB + ';height:3px;vertical-align:3px"></i>点数</span>' + (fc ? '<span><i style="background:none;border-top:3px dotted ' + CB + ';height:0;width:16px;vertical-align:3px"></i>このままのペース（目安）</span>' : '') + (line ? '<span><i style="background:#e4f5e9"></i>合格ラインより上</span>' : '') + '</div>';
+  if (n >= 2) { var f3 = pts.slice(0, Math.min(3, n)), l3 = pts.slice(-Math.min(3, n)); function av(x) { return Math.round(x.reduce(function (s, p) { return s + p.v; }, 0) / x.length); }
+    h += '<div class="ab3"><div><div class="l">はじめの' + f3.length + '回の平均</div><b>' + av(f3) + '</b></div><div><div class="l">最近の' + l3.length + '回の平均</div><b class="' + (line && av(l3) >= line ? 'okc' : '') + '">' + av(l3) + '</b></div><div><div class="l">いちばん高い点</div><b>' + Math.max.apply(null, pts.map(function (p) { return p.v; })) + '</b></div></div>'; }
   return h + '</div>';
 }
-function chartArea(list, kind, key, title, min, max, ticks, line) {
-  var f = fit(list, key), pts = list.map(function (r, i) { return [i, r[key]]; }).filter(function (p) { return p[1] != null; });
-  if (!pts.length) return '';
-  var W = 360, H = 200, P = 30, B = 24, n = list.length, cw = (W - P * 2) / Math.max(1, n - 1);
-  function x(i) { return n === 1 ? W / 2 : P + cw * i; }
-  function y(v) { return H - B - (H - B - 16) * Math.min(1, Math.max(0, (v - min) / (max - min))); }
-  var g = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + title + 'の推移">';
-  ticks.forEach(function (v) { g += '<line x1="' + P + '" x2="' + (W - 8) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#ececf0"/><text x="' + (P - 6) + '" y="' + (y(v) + 4) + '" font-size="10" fill="#aeaeb2" text-anchor="end">' + v + '</text>'; });
-  if (line) g += '<line x1="' + P + '" x2="' + (W - 8) + '" y1="' + y(line) + '" y2="' + y(line) + '" stroke="#8e8e93" stroke-width="1" stroke-dasharray="4 4"/><text x="' + (W - 8) + '" y="' + (y(line) - 5) + '" font-size="10" fill="#8e8e93" text-anchor="start" dx="' + (P + 4 - (W - 8)) + '">合格ライン ' + line + '</text>';
-  var d = pts.map(function (p, j) { return (j ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1); }).join('');
-  if (pts.length > 1) g += '<path d="' + d + 'L' + x(pts[pts.length - 1][0]).toFixed(1) + ' ' + (H - B) + 'L' + x(pts[0][0]).toFixed(1) + ' ' + (H - B) + 'Z" fill="' + CB + '" fill-opacity=".08"/>';
-  if (f) g += '<line x1="' + x(f.pts[0][0]) + '" y1="' + y(f.a * f.pts[0][0] + f.b) + '" x2="' + x(f.pts[f.n - 1][0]) + '" y2="' + y(f.a * f.pts[f.n - 1][0] + f.b) + '" stroke="#f08a24" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>';
-  g += '<path d="' + d + '" fill="none" stroke="' + CB + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
-  pts.forEach(function (p, j) {
-    var last = j === pts.length - 1, ok = line ? p[1] >= line : true;
-    g += '<circle cx="' + x(p[0]) + '" cy="' + y(p[1]) + '" r="' + (last ? 5.5 : 3.5) + '" fill="' + (last ? '' + CB + '' : '#fff') + '" stroke="' + CB + '" stroke-width="2"/>';
-    if (last || pts.length <= 8) g += '<text x="' + x(p[0]) + '" y="' + (y(p[1]) - 10) + '" font-size="' + (last ? 12 : 10) + '" font-weight="' + (last ? 700 : 400) + '" fill="' + (last ? '#000' : '#8e8e93') + '" text-anchor="middle">' + p[1] + '</text>';
-  });
-  list.forEach(function (r, i) { if (n <= 8 || i % 2 === 0 || i === n - 1) g += '<text x="' + x(i) + '" y="' + (H - 6) + '" font-size="10" fill="#8e8e93" text-anchor="middle">' + r.m + '月</text>'; });
-  g += '</svg>';
-  return '<div class="card"><div class="chd"><b>' + title + '</b><span class="lab">' + pts.length + '回分</span></div>' + g + '<div class="legend"><span><i style="background:' + CB + ';height:3px;vertical-align:3px"></i>点数</span><span><i style="background:none;border-top:2px dotted #f08a24;height:0;width:16px;vertical-align:3px"></i>のびかた（平均の線）</span>' + (line ? '<span><i style="background:none;border-top:1px dashed #8e8e93;height:0;width:16px;vertical-align:3px"></i>合格ライン</span>' : '') + '</div></div>';
-}
-function chartBars(list, kind) { return chartArea(list, kind, 'ij', '一般＋状況', 100, 250, [100, 150, 200, 250], kind === 'kango' ? null : LINE_IJ); }
-function chartLine(list, kind) { return chartArea(list, kind, 'hissu', '必修', 25, 50, [30, 40, 50], 40); }
 function score() {
   var list = recs(S.kind), kango = S.kind === 'kango';
   var h = '<h2>成績</h2><div class="seg"><button type="button" data-kind="moshi"' + (!kango ? ' class="on"' : '') + '>模試</button><button type="button" data-kind="kango"' + (kango ? ' class="on"' : '') + '>カンゴルー</button></div>';
   if (!list.length) { h += '<div class="card empty">まだ記録がありません。右下の「＋記録する」から入れてね。</div>'; }
   else {
-    var ah = avg(list, 'hissu'), aij = avg(list, 'ij');
-    h += '<div class="sumrow"><div><div class="lab">全期間平均・必修</div><b class="' + (ah >= LINE_H ? 'ok' : '') + '">' + (ah == null ? '—' : ah) + '</b><small>/50</small>' + meter(ah, 50, LINE_H) + '</div><div><div class="lab">全期間平均・一般＋状況</div><b class="' + (aij >= LINE_IJ ? 'ok' : '') + '">' + (aij == null ? '—' : aij) + '</b><small>/250</small>' + meter(aij, 250, LINE_IJ) + '</div></div>';
-    h += '<h3>のびかた</h3>' + growthCard(list, S.kind) + chartBars(list, S.kind) + chartLine(list, S.kind) + '<h3>記録の一覧</h3>';
+    h += '<h3>のびかた</h3>' + growth(list, S.kind);
+    h += '<h3>記録<button type="button" class="lnk" data-full="1">' + (S.full ? 'とじる' : 'くわしい表 ›') + '</button></h3>';
+    if (!S.full) {
+      h += '<div class="lab" style="margin:-2px 4px 8px">一般＋状況の点数（新しい順）</div><div class="ilist">' + list.slice(-3).reverse().map(function (r) {
+        var L = lines(r, S.kind), lab = kango && /^\d+$/.test(r.label) ? '第' + r.label + '回' : r.label, ok = r.ij != null && r.ij >= L.ij;
+        return '<div class="it"><span class="tx">' + r.m + '月' + (r.round > 1 ? '（翌年）' : '') + '<small>' + esc(lab || '') + '</small></span>' + (r.ij == null ? '' : '<span class="pill2 ' + (ok ? 'ok">合格' : 'ng">あと' + Math.round((L.ij - r.ij) * 10) / 10) + '</span>') + '<span class="sc2">' + (r.ij == null ? '—' : r.ij) + '</span></div>';
+      }).join('') + '</div>' + (list.length > 3 ? '<button type="button" class="next" data-full="1" style="margin-top:10px">ぜんぶの記録（' + list.length + '件）を表で見る</button>' : '');
+    } else {
     h += '<div class="tbl"><table><thead><tr><th class="st">月</th><th>' + (kango ? '回' : '種類') + '</th><th>必修<small>/50</small></th><th>判定</th><th>一般<small>/130</small></th><th>状況<small>/120</small></th><th>一般＋状況<small>/250</small></th><th>判定</th><th>合計<small>/300</small></th><th>判定</th>' + (kango ? '<th>その回の<br>合格ライン</th>' : '') + '</tr></thead><tbody>';
     var r3 = list.slice(-3);
     [['全期間平均', list], ['直近3回平均', r3]].forEach(function (a) {
@@ -710,6 +778,7 @@ function score() {
         (kango ? '<td class="lb">' + (BORDER[+r.label] ? '必修' + L.h + '・一般状況' + L.ij + '/' + L.full : esc(r.border || '—')) + '</td>' : '') + '</tr>';
     });
     h += '</tbody></table></div><div class="lab" style="margin:8px 2px 0;line-height:1.6">○＝合格ライン以上（模試は必修40・一般＋状況170）。' + (kango ? 'カンゴルーは、その回の本番の合格ラインで判定しています。' : '') + '表は横にスクロールできます。</div>';
+    }
   }
   if (!kango) h += '<h3>' + tile('doc', 'o', 28) + '模試分析</h3>' + analysisCard();
   h += '<button type="button" class="add" id="addBtn">＋ 記録する</button>';
@@ -806,12 +875,13 @@ function goal() {
 /* 面談 */
 function meet() {
   var ms = meetings(), h = '<h2>面談</h2>', ld = lastMeetingDays(), last = ms[ms.length - 1];
-  h += '<div class="stat"><div><div class="lab">前の面談から</div><b>' + (ld === null ? '—' : ld + '日') + '</b></div><div><div class="lab">これまでの面談</div><b>' + ms.length + '回</b></div></div>';
-  h += '<div class="card" style="margin-top:12px"><div class="lab" style="line-height:1.6">Zoomの面談は月に1回です。枠が埋まる前に、早めに予約してね。</div>' + bookLinks() + '</div>';
-  if (!last) return h + '<div class="card empty">まだ面談の記録がありません。</div>';
-  h += '<h3>' + tile('meet', true, 28) + '前回の面談</h3><div class="card last"><div class="lab">' + esc(last.staff ? '担当：' + last.staff : '') + '</div><div class="date">' + esc(last.date) + '</div><div class="what">' + esc(last.content) + '</div>' +
-    (last.next ? '<div class="nextbox">' + ic('right', 18) + '<div><b>次にやること</b><br>' + esc(last.next) + '</div></div>' : '') + '</div>';
-  if (ms.length > 1) h += '<h3>' + tile('clock', true, 28) + 'これまでの面談</h3><div class="card"><div class="tl">' + ms.slice(0, -1).reverse().map(function (m) {
+  h += '<div class="st2"><div><div class="l">前の面談から</div><div class="v">' + (ld === null ? '—' : ld + '<small> 日</small>') + '</div></div><div><div class="l">これまでの面談</div><div class="v">' + ms.length + '<small> 回</small></div></div></div>';
+  h += '<a class="bigbtn" href="' + esc(LINKS.book) + '" target="_blank" rel="noopener">' + ic('cal', 20) + '次の面談を予約する</a><div class="bnote">Zoomの面談は月1回・LINEで予約画面が開きます</div>';
+  if (!last) return h + '<div class="card empty" style="margin-top:16px">まだ面談の記録がありません。</div>';
+  h += '<h3>前回の面談</h3><div class="card mlast"><div class="l">' + esc(last.date) + (last.staff ? '　担当：' + esc(last.staff) : '') + '</div>' + (last.content ? '<div class="tx">' + esc(last.content) + '</div>' : '') +
+    (last.next ? '<div class="nb"><div class="l">次にやること</div><div class="v">' + esc(last.next) + '</div></div>' : '') + '</div>';
+  var past = ms.slice(0, -1).reverse(), show = S.mall ? past : past.slice(0, 3);
+  if (past.length) h += '<h3>これまでの面談' + (past.length > 3 ? '<button type="button" class="lnk" data-mall="1">' + (S.mall ? 'とじる' : 'すべて見る ›') + '</button>' : '') + '</h3><div class="card"><div class="tl">' + show.map(function (m) {
     return '<div class="it"><div class="d">' + esc(m.date) + '</div><div class="s">' + esc(m.content) + '</div>' + (m.next ? '<div class="n">→ ' + esc(m.next) + '</div>' : '') + '</div>';
   }).join('') + '</div></div>';
   return h;
@@ -864,7 +934,8 @@ function more() {
   if (S.mtab === 'task') return h + (taskCard(true) || '<div class="card empty">はじめにやることはありません。</div>');
   if (S.mtab === 'guide') return h + guide().replace(/^<h2>.*?<\/h2>/, '');
   mine = myFile();
-  h += bookLinks().replace('class="lk pri"', 'class="lk" style="margin:0 0 10px"') + lk(LINKS.line, 'send', 'サポートLINE', '質問・相談はこちらから');
+  function ga(u, n, t, sub) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + tile(n) + '<span class="lt">' + t + '<small>' + sub + '</small></span><span class="arw">›</span></a>'; }
+  h += '<div class="lgroup">' + ga(LINKS.book, 'cal', '面談を予約する', 'LINEで予約画面が開きます（Zoomは月1回）') + ga(LINKS.line, 'send', 'サポートLINE', '質問・相談はこちらから') + (mine ? ga(mine.url, 'folder', '個人ファイル', 'あなた専用のGoogleドライブ（模試分析レポートなど）') : '') + '</div>';
   var rest = ls.filter(function (l) { return l !== mine && l.url; });
   if (rest.length) { h += '<h3>そのほかのリンク</h3><div class="lgroup">'; rest.forEach(function (l) { var n = linkIcon(l); h += '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + tile(n).replace('class="tile"', 'class="tile i-' + n + '"') + '<span class="lt">' + esc(l.title) + (l.cat || l.date ? '<small>' + esc([l.cat, l.date].filter(Boolean).join('・')) + '</small>' : '') + '</span><span class="arw">›</span></a>'; }); h += '</div>'; }
   return h + themePicker();
