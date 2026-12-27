@@ -325,7 +325,7 @@ html,body,#app,main{background:#fff}
 header,.top,nav,.tabbar{background:rgba(255,255,255,.92)}
 .lk.pri,.card .lk.pri{background:var(--b);color:#fff}
 .lk.pri small{color:rgba(255,255,255,.85)}
-.thm{display:flex;gap:8px;padding:10px}
+.thm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 6px;padding:10px}
 .thm button{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:10px 4px;border-radius:12px;font-size:13px;color:var(--t);cursor:pointer}
 .thm button i{width:34px;height:34px;border-radius:50%;display:block}
 .thm button.on{background:#fff;font-weight:600}
@@ -372,6 +372,20 @@ h3 .lnk,h3 .prog{margin-left:auto;font-size:15px;color:var(--b);font-weight:700;
 .mlast .l{font-size:13px;color:var(--g)}.mlast .tx{font-size:15px;line-height:1.7;margin-top:6px;white-space:pre-wrap}
 .nb{background:var(--tb);border-radius:12px;padding:12px 14px;margin-top:10px}.nb .l{font-size:13px;color:var(--b);font-weight:800}.nb .v{font-weight:700;margin-top:2px;line-height:1.6;white-space:pre-wrap}
 .next{background:#fff;border:0}
+
+/* 2026-12-27 かずさん「女の子が使うイメージ・機械っぽくなく・温かい雰囲気・背景は真っ白じゃない」 */
+:root{--bg:#fff6ee;--line:#f1e4d8}
+html,body{background:var(--bg)}
+body{background:var(--bg) linear-gradient(180deg,#ffe9da 0,#fff3e8 320px,var(--bg) 640px) no-repeat}
+.card,.qt{box-shadow:0 1px 2px rgba(120,70,30,.05),0 6px 18px rgba(200,120,70,.07)}
+.tcard{display:flex;align-items:flex-end;gap:4px;background:#fff;border-radius:22px;padding:0 4px 0 20px;margin:4px 0 14px;overflow:hidden;min-height:112px;box-shadow:0 1px 2px rgba(120,70,30,.05),0 6px 18px rgba(200,120,70,.07)}
+.tcard h2{flex:1;margin:0;align-self:center}
+.tcard img{width:170px;height:112px;object-fit:contain;object-position:right bottom;display:block;flex:none}
+.hd2.tcard{align-items:stretch;padding:18px 0 0 20px}
+.hd2.tcard .tx{flex:1;padding-bottom:18px;min-width:0}
+.hd2.tcard .ttl{font-size:26px;word-break:keep-all;overflow-wrap:anywhere}
+.hd2.tcard img{width:150px;height:auto;align-self:flex-end;object-fit:contain}
+.mh{display:flex;align-items:flex-end;justify-content:space-between}.mh img{width:120px;height:auto;margin:0 0 -6px}
 </style>
 </head>
 <body>
@@ -532,7 +546,11 @@ var THEMES = {
   blue: { n: '明るい青', b: '#0071e3', b2: '#3d93ef', b3: '#0058b0', tb: '#e8f2fd', bl: '#a8cdf6' },
   navy: { n: '紺', b: '#1f3d73', b2: '#3a5a92', b3: '#152c55', tb: '#edf1f7', bl: '#b7c4dc' },
   teal: { n: '青緑', b: '#0e7c86', b2: '#3a9aa3', b3: '#0a5f67', tb: '#e7f4f5', bl: '#a9d5d9' },
-  orange: { n: 'オレンジ', b: '#d9650b', b2: '#f08a24', b3: '#a94c05', tb: '#fdf0e3', bl: '#f7c99f' }
+  orange: { n: 'オレンジ', b: '#d9650b', b2: '#f08a24', b3: '#a94c05', tb: '#fdf0e3', bl: '#f7c99f' },
+  pink: { n: 'ピンク', b: '#d23f73', b2: '#e56a95', b3: '#a52d58', tb: '#fdebf1', bl: '#f3b6cb' },
+  purple: { n: 'むらさき', b: '#7a52c7', b2: '#9675d6', b3: '#5c3a9e', tb: '#f2edfb', bl: '#cbb8ee' },
+  green: { n: 'みどり', b: '#2f8a4f', b2: '#4fa76d', b3: '#226b3c', tb: '#e9f5ed', bl: '#acd8bb' },
+  cocoa: { n: 'ココア', b: '#8b5a3c', b2: '#a8775a', b3: '#6b432b', tb: '#f6eee8', bl: '#d9c0b0' }
 };
 var CB = '#0071e3', THEME = 'blue';
 function applyTheme(k) {
@@ -648,11 +666,12 @@ function stat2(lab, v, max, line) {
   return '<div><div class="l">' + lab + '</div><div class="v">' + v + '<small>/' + max + '</small></div>' + meter(v, max, line) +
     '<div class="p ' + (d >= 0 ? 'okc">合格ライン＋' + d + '点' : 'ngc">合格ラインまで あと' + (-d) + '点') + '</div></div>';
 }
+function TC(t, im) { return '<div class="tcard"><h2>' + t + '</h2><img src="img/' + im + '" alt=""></div>'; }
 function home() {
   var dl = daysLeft(), m = nowMonth(), t = String(S.d.today || '').split('/');
   var wd = t.length > 2 ? '（' + '日月火水木金土'.charAt(new Date(+t[0], +t[1] - 1, +t[2]).getDay()) + '）' : '';
-  var h = '<div class="hd2">' + (t.length > 2 ? '<div class="dt">' + (+t[1]) + '月' + (+t[2]) + '日' + wd + '</div>' : '') + '<div class="ttl">' + esc(firstName()) + 'さん、おかえり</div>' +
-    (dl !== null ? '<div class="cdl">本試験（' + EXAM.label + '）まで<b>' + dl + '</b>日</div>' : '') + '</div>';
+  var h = '<div class="hd2 tcard"><div class="tx">' + (t.length > 2 ? '<div class="dt">' + (+t[1]) + '月' + (+t[2]) + '日' + wd + '</div>' : '') + '<div class="ttl">' + esc(firstName()) + 'さん、おかえり</div>' +
+    (dl !== null ? '<div class="cdl">本試験（' + EXAM.label + '）まで<b>' + dl + '</b>日</div>' : '') + '</div><img src="img/k_home.png" alt=""></div>';
   // はじめての方へ（はじめにやることが残っている間だけ）
   var ts = S.d.tasks || [], tl = ts.filter(function (x) { return !x.done; }).length;
   if (tl) h += '<h3>はじめての方へ</h3><a class="vcard" href="https://youtu.be/medA0qEEpZM" target="_blank" rel="noopener"><span class="pl">' + ic('play', 26) + '</span><span class="t">アプリの使い方<small>動画・約2分半</small></span><span style="font-size:24px;opacity:.8">›</span></a>' +
@@ -754,7 +773,7 @@ function growth(list, kind) {
 }
 function score() {
   var list = recs(S.kind), kango = S.kind === 'kango';
-  var h = '<h2>成績</h2><div class="seg"><button type="button" data-kind="moshi"' + (!kango ? ' class="on"' : '') + '>模試</button><button type="button" data-kind="kango"' + (kango ? ' class="on"' : '') + '>カンゴルー</button></div>';
+  var h = TC('成績', 'k_score.png') + '<div class="seg"><button type="button" data-kind="moshi"' + (!kango ? ' class="on"' : '') + '>模試</button><button type="button" data-kind="kango"' + (kango ? ' class="on"' : '') + '>カンゴルー</button></div>';
   if (!list.length) { h += '<div class="card empty">まだ記録がありません。右下の「＋記録する」から入れてね。</div>'; }
   else {
     h += '<h3>のびかた</h3>' + growth(list, S.kind);
@@ -797,7 +816,8 @@ function defaultSlot(info) {
 function openAdd() {
   var info = S.d[S.kind], def = defaultSlot(info), kango = S.kind === 'kango';
   var opts = info.slots.map(function (s) { return '<option value="' + s.key + '"' + (s.key === def ? ' selected' : '') + '>' + slotName(s) + '</option>'; }).join('');
-  $('sheet').innerHTML = '<div class="box"><h2>' + (kango ? 'カンゴルー' : '模試') + 'を記録する</h2>' +
+  $('sheet').innerHTML = '<div class="box"><h2>点数を記録する</h2>' +
+    '<div class="field"><label>どちらの点数？</label><div class="seg" id="fKind" style="margin:0"><button type="button" data-k="moshi"' + (!kango ? ' class="on"' : '') + '>模試</button><button type="button" data-k="kango"' + (kango ? ' class="on"' : '') + '>カンゴルー（過去問）</button></div></div>' +
     '<div class="field"><label for="fM">月</label><select id="fM">' + opts + '</select></div>' +
     '<div class="field"><label for="fL">' + (kango ? '何回の国試（例：114）' : '模試の種類') + '</label>' +
       ((info.labels || []).length ? '<select id="fL"><option value="">（えらぶ）</option>' + info.labels.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select>'
@@ -810,6 +830,7 @@ function openAdd() {
   $('sheet').className = '';
   $('fCancel').onclick = closeSheet;
   $('sheet').onclick = function (e) { if (e.target === $('sheet')) closeSheet(); };
+  Array.prototype.forEach.call($('fKind').querySelectorAll('button'), function (b) { b.onclick = function () { var k = b.getAttribute('data-k'); if (k === S.kind || !S.d[k]) return; S.kind = k; openAdd(); }; });
   $('fSave').onclick = function () {
     function n(id, max) { var v = String($(id).value).replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[^\d]/g, ''); return v === '' || +v > max ? null : +v; }
     var hs = n('fH', 50), ip = n('fI', 130), jk = n('fJ', 120);
@@ -845,7 +866,7 @@ function saveText(btn) {
 
 /* 目標（月目標・夢シート） */
 function goal() {
-  var h = '<h2>目標</h2><div class="seg"><button type="button" data-gtab="month"' + (S.gtab === 'month' ? ' class="on"' : '') + '>月目標</button><button type="button" data-gtab="dream"' + (S.gtab === 'dream' ? ' class="on"' : '') + '>夢シート</button><button type="button" data-gtab="sched"' + (S.gtab === 'sched' ? ' class="on"' : '') + '>スケジュール</button></div>';
+  var h = TC('目標', 'k_goal.png') + '<div class="seg"><button type="button" data-gtab="month"' + (S.gtab === 'month' ? ' class="on"' : '') + '>月目標</button><button type="button" data-gtab="dream"' + (S.gtab === 'dream' ? ' class="on"' : '') + '>夢シート</button><button type="button" data-gtab="sched"' + (S.gtab === 'sched' ? ' class="on"' : '') + '>スケジュール</button></div>';
   if (S.gtab === 'sched') return h + (schedCard().replace(/^<h3>.*?<\/h3>/, '') || '<div class="card empty">スケジュール表が見つかりません。運営に知らせてね。</div>');
   if (S.gtab === 'dream') {
     var ds = S.d.dream || [];
@@ -874,11 +895,11 @@ function goal() {
 
 /* 面談 */
 function meet() {
-  var ms = meetings(), h = '<h2>面談</h2>', ld = lastMeetingDays(), last = ms[ms.length - 1];
+  var ms = meetings(), h = TC('面談', 'st_meet_kazu.png'), ld = lastMeetingDays(), last = ms[ms.length - 1];
   h += '<div class="st2"><div><div class="l">前の面談から</div><div class="v">' + (ld === null ? '—' : ld + '<small> 日</small>') + '</div></div><div><div class="l">これまでの面談</div><div class="v">' + ms.length + '<small> 回</small></div></div></div>';
   h += '<a class="bigbtn" href="' + esc(LINKS.book) + '" target="_blank" rel="noopener">' + ic('cal', 20) + '次の面談を予約する</a><div class="bnote">Zoomの面談は月1回・LINEで予約画面が開きます</div>';
   if (!last) return h + '<div class="card empty" style="margin-top:16px">まだ面談の記録がありません。</div>';
-  h += '<h3>前回の面談</h3><div class="card mlast"><div class="l">' + esc(last.date) + (last.staff ? '　担当：' + esc(last.staff) : '') + '</div>' + (last.content ? '<div class="tx">' + esc(last.content) + '</div>' : '') +
+  h += '<div class="mh"><h3>前回の面談</h3><img src="img/k_memo.png" alt=""></div><div class="card mlast"><div class="l">' + esc(last.date) + (last.staff ? '　担当：' + esc(last.staff) : '') + '</div>' + (last.content ? '<div class="tx">' + esc(last.content) + '</div>' : '') +
     (last.next ? '<div class="nb"><div class="l">次にやること</div><div class="v">' + esc(last.next) + '</div></div>' : '') + '</div>';
   var past = ms.slice(0, -1).reverse(), show = S.mall ? past : past.slice(0, 3);
   if (past.length) h += '<h3>これまでの面談' + (past.length > 3 ? '<button type="button" class="lnk" data-mall="1">' + (S.mall ? 'とじる' : 'すべて見る ›') + '</button>' : '') + '</h3><div class="card"><div class="tl">' + show.map(function (m) {
@@ -930,7 +951,7 @@ function linkIcon(l) {
 function more() {
   var ls = S.d.links || [], mine = null, ts = S.d.tasks || [], left = ts.filter(function (t) { return !t.done; }).length;
   var T = [['link', 'リンク'], ['task', 'やること'], ['guide', '使い方']];
-  var h = '<h2>その他</h2><div class="seg">' + T.map(function (t) { return '<button type="button" data-mtab="' + t[0] + '"' + (S.mtab === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div>';
+  var h = TC('その他', 'k_more.png') + '<div class="seg">' + T.map(function (t) { return '<button type="button" data-mtab="' + t[0] + '"' + (S.mtab === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div>';
   if (S.mtab === 'task') return h + (taskCard(true) || '<div class="card empty">はじめにやることはありません。</div>');
   if (S.mtab === 'guide') return h + guide().replace(/^<h2>.*?<\/h2>/, '');
   mine = myFile();
