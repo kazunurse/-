@@ -4,7 +4,7 @@
   var el = NK.el, T = window.TEACHERS || { photo: {} };
   var d = el('details', 'kall'), s = el('summary'), t = el('span');
   t.appendChild(document.createTextNode('講師のご紹介'));
-  t.appendChild(el('small', '', '先生たち ' + list.length + '人（押すと開きます）'));
+  var sm = el('small'); sm.appendChild(el('span', 'kz', '先生たち ' + list.length + '人')); sm.appendChild(document.createElement('wbr')); sm.appendChild(el('span', 'kz', '（押すと開きます）')); t.appendChild(sm);
   s.appendChild(t);
   var faces = el('span', 'faces');
   Object.keys(T.photo).forEach(function (k) { var i = el('img'); i.src = T.photo[k]; i.alt = ''; faces.appendChild(i); });
