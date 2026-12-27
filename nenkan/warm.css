@@ -279,3 +279,8 @@ img.av,.kall>summary .faces img{background:transparent;mix-blend-mode:multiply}
 .tnote{font-size:14px;color:var(--sub);margin:8px 4px 0}
 /* 講師紹介：絵が無い先生は頭文字の丸（2026-12-27） */
 .kcard .ktop .av.ini{background:#f3ede7;color:#6b5f57;font-size:15px;border-radius:50%}
+/* 講義後アンケートのボタン（2026-12-27）。過ぎた予定のカードは薄くするが、ボタンは濃いまま押せるように */
+.survey{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:10px;border-radius:14px;background:var(--lt);color:var(--c);text-decoration:none;font-weight:800;font-size:16px;-webkit-tap-highlight-color:transparent}
+.survey::before{content:"";width:16px;height:16px;flex:none;border:2px solid currentColor;border-radius:4px;box-sizing:border-box}
+.ev.past{opacity:1}
+.ev.past>.row,.ev.past>.prof,.ev.past>.meta{opacity:.5}

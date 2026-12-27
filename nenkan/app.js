@@ -114,6 +114,18 @@
     return d;
   }
 
+  // 講義後アンケート：講師（かず学長以外）の無料の勉強会に、開始時刻から出す（過ぎても出したまま）
+  var SURVEY = window.NENKAN_SURVEY, NOW = NK.now();
+  function surveyBtn(e) {
+    if (!SURVEY || !SURVEY.url || !e.attend || e.paid || e.kind === '交流会' || !e.who || /かず学長/.test(e.who)) return null;
+    var started = e.date < today || (e.date === today && (!e.start || NOW >= e.start));
+    if (!started) return null;
+    var a = el('a', 'survey', 'アンケートに答える');
+    a.href = SURVEY.url + '?usp=pp_url&' + SURVEY.who + '=' + encodeURIComponent(e.who) + '&' + SURVEY.title + '=' + encodeURIComponent(e.title);
+    a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
+
   // 予定のカード（日付・題名・時間・先生・参加する/しない・Zoom）
   function card(e, opt) {
     opt = opt || {};
@@ -137,6 +149,7 @@
     else if (e.who && !e.attend) c.appendChild(el('p', 'meta sub', e.who));
     if (e.attend && !past) c.appendChild(buttons(e));
     if (!past) { var z = zoomBox(e); if (z) c.appendChild(z); }
+    var sv = surveyBtn(e); if (sv) c.appendChild(sv);
     return c;
   }
 
