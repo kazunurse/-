@@ -113,14 +113,18 @@ h2 small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
 .wait{margin-top:10px;font-size:15px;color:var(--sub)}
 .yt{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hero .hill{float:right;width:150px;height:auto;margin:-8px -10px 4px 6px}
+.toc{clear:both}
+.flow .ic{position:absolute;left:12px;top:62px;width:44px;height:44px}
 footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
-@media (min-width:768px){h1{font-size:34px}.wrap{padding-top:28px}}
+@media (min-width:768px){.hero .hill{width:220px}h1{font-size:34px}.wrap{padding-top:28px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="hero">
+  <img class="hill" src="../nenkan/hero.webp" alt="" width="540" height="482">
   <img class="logo" src="../nenkan/logo.png" alt="Nurse Path+" width="112">
   <p class="eyebrow">講師のみなさんへ</p>
   <h1><span class="kz">勉強会チーム</span> <span class="kz">マニュアル</span> <span class="kz">2027</span></h1>
@@ -134,12 +138,14 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
   <h2>やること<small>この順番で進めます</small></h2>
   <ol class="flow">
     <li>
+      <img class="ic" src="ic/survey.svg" alt="" width="52" height="52">
       <span class="when">年に1回（毎年）</span>
       <h3><span class="kz">担当できる日の</span><wbr><span class="kz">アンケートに答える</span><span class="sub" style="display:block;font-weight:700">（年1回・講師が答える）</span></h3>
       <p>担当できる月・曜日と時間帯・テーマを教えてください。この答えをもとに、かず学長が1年分の予定を組みます。</p>
       <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLScewDkEvc7n9al5RGu9OFbrobGkkdMIEeb0VKTV7DyGGzsNMQ/viewform" target="_blank" rel="noopener"><span><span class="kz">担当できる日の</span><wbr><span class="kz">アンケートをひらく</span></span></a>
     </li>
     <li>
+      <img class="ic" src="ic/form.svg" alt="" width="52" height="52">
       <span class="when">毎月27日まで</span>
       <h3>次の月の日にちとテーマを送る</h3>
       <p>「勉強会 日程・テーマのご連絡（講師用）」のフォームで送ってください。遅れそうなときは、必ずかず学長に連絡してください。</p>
@@ -147,18 +153,21 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
       <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSf7SFcN67UYZeLCBAaalu62SbEMwf2hd4DUI2DTGBsnTvKNCA/viewform" target="_blank" rel="noopener">日程・テーマのフォームをひらく</a>
     </li>
     <li>
+      <img class="ic" src="ic/practice.svg" alt="" width="52" height="52">
       <span class="when">本番まで</span>
       <h3>練習用のZoomで一度練習する</h3>
       <p>画面共有をしながら進めるので、本番までに必ず一度練習しておいてください。</p>
       <a class="go zoom" href="#zoom">練習用のZoomを見る</a>
     </li>
     <li>
+      <img class="ic" src="ic/zoom.svg" alt="" width="52" height="52">
       <span class="when">当日</span>
       <h3>年間スケジュールから Zoom に入る</h3>
       <p>年間スケジュールのページで、自分の回のカードにある「Zoomに参加」から入ってください。</p>
       <a class="go zoom" href="https://kazunurse.github.io/-/nenkan/" target="_blank" rel="noopener">年間スケジュールをひらく</a>
     </li>
     <li>
+      <img class="ic" src="ic/chat.svg" alt="" width="52" height="52">
       <span class="when">講義のあと</span>
       <h3>参加者にアンケートを案内する</h3>
       <p>Zoomのチャットか LINEオープンチャットで、「講師アンケート（講義のあとに参加者が答える）」に答えてもらうよう声をかけてください。年間スケジュールのカードにも「アンケートに答える」ボタンが出ます。</p>
@@ -166,6 +175,7 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
       <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSeVQE31PR2AlhvxLAsgm0SsweuylPJwqDBB_QWjL0V8-osrvg/viewform" target="_blank" rel="noopener"><span><span class="kz">講師アンケートをひらく</span><wbr><span class="kz">（参加者が答える）</span></span></a>
     </li>
     <li>
+      <img class="ic" src="ic/bill.svg" alt="" width="52" height="52">
       <span class="when">その月の末日まで</span>
       <h3>請求書を1回ずつ出す</h3>
       <p>かず学長から共有された請求書のスプレッドシートに、勉強会が終わるたびに1回ずつ書き足してください。月が変わったらタブを1つ増やし、名前をその月（例：2027年1月）にします。その月の分は、その月の末日までに書き終えてください。</p>
@@ -182,7 +192,7 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
 
 <section id="plan">
   <h2>2027年 担当の予定<small>担当できる日のアンケートの答えをもとに割り振りました</small></h2>
-  <p class="planlead">希望をもとに割り振った予定です。日にちは毎月27日までのフォームで決まり、決まると●になります。</p>
+  <p class="planlead">希望をもとに割り振った予定です。日にちは毎月27日までのフォームで決まり、決まると●になります。<span class="nw">1・2月の回は</span>今年度の分なので、<span class="nw">年○回には数えません。</span></p>
   <p class="legend"><span><i class="mc h">○</i>割り振った月</span><span><i class="mc d">●</i>決まった回</span></p>
   <div class="card" id="plan-list"><p class="sub">読み込み中…</p></div>
 </section>
