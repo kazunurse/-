@@ -29,6 +29,7 @@ window.YOTEI = {
     { date: '2027-01-03', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
     { date: '2027-01-12', start: '21:00', end: '22:00', title: 'アレル看護師直伝！国試前の必修問題を整理して弱点克服！vol4', who: 'かじさん', place: 'Zoom', attend: true },
     { date: '2027-01-16', start: '21:00', end: '22:00', title: '感染と免疫｜国試直前の復習', who: '佐藤さん', place: 'Zoom', attend: true },
+    { date: '2027-01-20', start: '21:00', end: '22:00', title: '精神看護｜国試前のおさらい', who: 'ゆぅさん', place: 'Zoom', attend: true },
     { date: '2027-02-07', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
     { date: '2027-02-14', title: '第116回 看護師国家試験', attend: false },
     { date: '2027-03-07', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true },
