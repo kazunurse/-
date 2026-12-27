@@ -255,3 +255,6 @@ body{background:var(--bg) linear-gradient(180deg,#fbf3ea 0,var(--bg) 420px) no-r
 .nextm .theme2 b{color:var(--ink);font-weight:700}
 .exam .xi{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
 img.av,.kall>summary .faces img{background:transparent;mix-blend-mode:multiply}
+/* 交流会の印（勉強会と見分ける） */
+.kindtag{display:inline-block;font-size:13px;font-weight:800;color:#1f7a35;background:#e8f5ec;border-radius:999px;padding:1px 10px}
+.kall>summary .faces img{margin-left:-10px}
