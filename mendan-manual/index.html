@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff6ee">
+<title>面談チーム マニュアル 2027｜Nurse Path+</title>
+<!-- 面談チーム向けマニュアル。元は Googleドキュメント「Nurse Path+ 面談チームマニュアル（2027年版）」（2026-12-28 かずさん指示）。
+     公開ページなので、名簿のURL・テキストサポートチームLINEの招待URL・スタッフ用ダッシュボードの合言葉・顧客の個人情報は載せない。名前は呼び名だけ。 -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#2a221d;--sub:#6f6259;--line:#efe4da;--bg:#fff6ee;--card:#fff;--soft:#f7f2ec;
+  --acc:#a35200;--acc-lt:#fdf0e3;--mark:#ff9500;--zoom:#1d5fc4;--zoom-lt:#eef3fc;--ok:#1f7a35;--ok-lt:#e8f5ec;--warn:#9b3a22;--warn-lt:#fdece6}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg) linear-gradient(180deg,#ffe9da 0,#fff3e8 360px,var(--bg) 720px) no-repeat;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
+.kz{display:inline-block}
+.wrap{max-width:600px;margin:0 auto;padding:12px 16px calc(56px + env(safe-area-inset-bottom))}
+a{color:var(--zoom)}
+.hero{background:var(--card);border-radius:24px;padding:22px 20px 18px;box-shadow:0 1px 2px rgba(120,70,30,.06),0 8px 24px rgba(200,120,70,.08)}
+.hero .logo{display:block;width:112px;height:auto;margin-bottom:12px}
+.eyebrow{font-size:14px;font-weight:700;color:var(--acc)}
+h1{font-size:28px;line-height:1.3;font-weight:800;margin:4px 0 8px}
+.lead{font-size:16px;color:var(--sub)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+section{margin-top:28px}
+h2{font-size:22px;line-height:1.35;font-weight:800;margin:0 4px 10px}
+h2 small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(60,40,20,.04),0 6px 20px rgba(60,40,20,.05)}
+.card+.card{margin-top:10px}
+.card h3{font-size:18px;line-height:1.45;font-weight:800;margin-bottom:6px}
+.card p+p,.card p+ul,.card ul+p,.card p+ol,.card ol+p{margin-top:8px}
+.card ul,.card ol{padding-left:1.3em}
+.card li+li{margin-top:4px}
+.sub{color:var(--sub);font-size:15px}
+/* やることの流れ */
+.flow{list-style:none;counter-reset:f}
+.flow>li{position:relative;background:var(--card);border-radius:20px;padding:16px 16px 16px 64px;box-shadow:0 1px 2px rgba(60,40,20,.04),0 6px 20px rgba(60,40,20,.05)}
+.flow>li+li{margin-top:10px}
+.flow>li::before{counter-increment:f;content:counter(f);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--acc-lt);color:var(--acc);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.when{display:inline-block;font-size:14px;font-weight:800;color:var(--acc);background:var(--acc-lt);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.flow h3{font-size:18px;line-height:1.45;font-weight:800}
+.flow p{margin-top:4px}
+.go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border-radius:14px;background:var(--acc-lt);color:var(--acc);text-decoration:none;font-weight:800;font-size:16px;text-align:center;padding:6px 12px}
+.go.zoom{background:var(--zoom-lt);color:var(--zoom)}
+.go.solid{background:var(--acc);color:#fff}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:1px 6px;vertical-align:2px;margin-left:4px}
+.tag.tmp{background:var(--warn-lt);color:var(--warn)}
+.auto{margin-top:8px;font-size:15px;background:var(--ok-lt);color:var(--ok);border-radius:12px;padding:8px 12px;font-weight:700}
+/* Q&A */
+.qa{background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(60,40,20,.04)}
+.qa+.qa{margin-top:8px}
+.qa summary{display:flex;gap:10px;align-items:flex-start;min-height:48px;padding:12px 16px;cursor:pointer;list-style:none;font-weight:800;line-height:1.55}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"Q";flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc-lt);color:var(--acc);font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.qa summary::after{content:"";flex:none;margin-left:auto;margin-top:8px;width:8px;height:8px;border-right:2px solid #b9aba0;border-bottom:2px solid #b9aba0;transform:rotate(45deg);transition:transform .2s}
+.qa[open] summary::after{transform:rotate(-135deg)}
+.qa .a{padding:0 16px 14px 52px}
+.qa .a p+p,.qa .a p+ol,.qa .a ol+p,.qa .a p+ul{margin-top:6px}
+.qa .a ol,.qa .a ul{padding-left:1.2em}
+/* 表 */
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{text-align:left;padding:10px 4px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:first-child th,.tbl tr:first-child td{border-top:0}
+.tbl th{font-weight:800;color:var(--sub);white-space:nowrap;width:4.2em}
+.tbl td.num{text-align:right;font-weight:800;white-space:nowrap}
+.tbl tr.now th{color:var(--acc)}
+.big{font-size:20px;font-weight:800}
+.warnbox{background:var(--warn-lt);color:var(--warn);border-radius:14px;padding:12px 14px;font-weight:700}
+.warnbox p+p{margin-top:6px}
+/* 担当の回数 */
+.who{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.who:first-child{border-top:0}
+.who img,.who .ini{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;mix-blend-mode:multiply}
+.who .ini{display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--sub);font-weight:800}
+.who .wb{flex:1;min-width:0}
+.who .wn{font-weight:800}
+.who .wt{font-size:15px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:14px;font-weight:700;background:var(--acc-lt);color:var(--acc);border-radius:999px;padding:2px 10px}
+.chip.kr{background:var(--ok-lt);color:var(--ok)}
+.check{list-style:none}
+.check li{position:relative;padding:8px 0 8px 32px;border-top:1px solid var(--line)}
+.check li:first-child{border-top:0}
+.check li::before{content:"";position:absolute;left:2px;top:12px;width:18px;height:18px;border:2px solid var(--acc);border-radius:5px}
+.team{display:flex;flex-wrap:wrap;gap:12px 8px}
+.team .tm{display:flex;flex-direction:column;align-items:center;width:96px;font-size:14px;font-weight:700;text-align:center;line-height:1.4}
+.team img,.team .ini{width:52px;height:52px;border-radius:50%;object-fit:cover;mix-blend-mode:multiply;margin-bottom:4px}
+.team .ini{display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--sub);font-weight:800}
+.nw{white-space:nowrap}
+.planlead{margin:0 4px 8px;font-weight:700}
+.legend{display:flex;gap:16px;margin:0 4px 10px;font-size:14px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.prow{padding:12px 0;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow .ph{display:flex;gap:10px;align-items:center}
+.prow .ph img,.prow .ph .ini{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;mix-blend-mode:multiply}
+.prow .ph .ini{display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--sub);font-weight:800}
+.prow .pn{font-weight:800}
+.prow .pt{font-size:14px;color:var(--sub);font-weight:700}
+.prow .pt em{font-style:normal;margin-left:6px;color:var(--warn);background:var(--warn-lt);border-radius:6px;padding:0 6px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:8px}
+.mc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:38px;border-radius:8px;background:var(--soft);color:#6b5f57;font-size:13px;font-weight:700;line-height:1.2;font-style:normal}
+.mc b{font-size:13px}
+.mc.h{background:var(--acc-lt);color:var(--acc)}
+.mc.d{background:var(--acc);color:#fff}
+.legend .mc{display:inline-flex;min-height:22px;width:22px;font-size:13px}
+.prow .pd{font-size:15px;margin-top:6px}
+.prow .pd span{color:var(--sub)}
+.prow .pd .kz{color:var(--ink)}
+.prow .hope{font-size:14px;color:var(--sub);margin-top:4px}
+.wait{margin-top:10px;font-size:15px;color:var(--sub)}
+.yt{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shot{display:block;width:100%;max-width:300px;height:auto;margin:10px auto 0;border-radius:16px;border:1px solid var(--line)}
+.cap{text-align:center;font-size:14px;color:var(--sub);margin-top:4px}
+.steps{counter-reset:s;list-style:none;padding-left:0!important}
+.steps>li{position:relative;padding-left:34px}
+.steps>li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ex{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:8px}
+.big-warn{background:#c0392b;color:#fff;border-radius:20px;padding:18px 16px}
+.big-warn h3{font-size:20px;line-height:1.4;font-weight:800;margin-bottom:6px}
+.big-warn .flowline{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.big-warn .flowline span{background:#fff;color:#a0281c;border-radius:999px;padding:2px 10px;font-weight:800;font-size:15px}
+.tbl.n th{width:auto;white-space:normal}
+.tbl.st th,.tbl.st td{display:block;width:auto;white-space:normal}
+.tbl.st th{padding-bottom:0}
+.tbl.st td{border-top:0;padding-top:2px}
+.tbl.st tr:first-child td{padding-top:2px}
+footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
+@media (min-width:768px){h1{font-size:34px}.wrap{padding-top:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img class="logo" src="../nenkan/logo.png" alt="Nurse Path+" width="112">
+  <p class="eyebrow">面談チームのみなさんへ</p>
+  <h1><span class="kz">面談チーム</span> <span class="kz">マニュアル</span> <span class="kz">2027</span></h1>
+  <p class="lead">Nurse Path+ の面談チーム全員が、同じ質の高いサポートができるようにするための手順書です。2027年1月からの版です。</p>
+  <a class="go" href="https://youtu.be/INTaD_s2Uco" target="_blank" rel="noopener">マニュアルの説明動画（読んでから見てください）</a>
+  <nav class="toc">
+    <a href="#change">変わったこと</a><a href="#todo">やること</a><a href="#app">アプリ</a><a href="#sheet">スプレッドシート</a><a href="#ai">AI議事録</a><a href="#fee">料金</a><a href="#pay">報酬・請求</a><a href="#contact">連絡</a><a href="#team">チーム</a><a href="#rules">大事なこと</a><a href="#service">サービス</a><a href="#learn">研修</a><a href="#check">チェック</a><a href="#video">動画</a>
+  </nav>
+</header>
+
+<section id="change">
+  <h2>2027年に変わったこと</h2>
+  <div class="card">
+    <ul>
+      <li>メンバーの構成が変わりました（7名）。</li>
+      <li>面談の報酬が1回 1,300円になりました。</li>
+      <li>オーバー料金が変わりました（当日 2,500円）。</li>
+      <li>予約変更の料金ができました。</li>
+      <li>面談のあとのアンケート送信が必須になりました。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="todo">
+  <h2>やること<small>時間の順に、1つずつ</small></h2>
+  <ol class="flow">
+    <li>
+      <span class="when">最初に1回</span>
+      <h3>アプリとツールを用意する</h3>
+      <p>次のアプリ・ツールを入れて、使えるようにしておいてください。</p>
+      <table class="tbl st" style="margin-top:6px">
+        <tr><th>Chrome</th><td>メインのブラウザ</td></tr>
+        <tr><th>LINE Official Account</th><td>お客さまとのやりとり（下の手順で作ります）</td></tr>
+        <tr><th>Googleスプレッドシート</th><td>成績の管理・議事録（お客さまと共有）</td></tr>
+        <tr><th>Googleドライブ</th><td>顧客情報の共有・資料の保存</td></tr>
+        <tr><th>Zoom・Googleミート</th><td>オンラインで面談をする</td></tr>
+        <tr><th>Googleドキュメント</th><td>顧客情報の追加・修正</td></tr>
+        <tr><th>Googleカレンダー</th><td>シフトの管理</td></tr>
+        <tr><th>Gemini</th><td>必要なときに使うAIの補助（あると便利）</td></tr>
+      </table>
+      <p class="sub">携帯で使う方は、スプレッドシート・Zoom・Googleミート・ドキュメント・Gemini をアプリ検索して入れてください。</p>
+    </li>
+    <li>
+      <span class="when">最初に1回</span>
+      <h3>公式LINEのアカウントを作る</h3>
+      <ol class="steps" style="margin-top:6px">
+        <li>下の「作成ページをひらく」で LINE Official Account の作成ページをひらきます（アプリを検索して入れてもかまいません）。</li>
+        <li>「LINEで登録」を押します（おすすめ）。LINEの認証画面で「認証」を押して進めます。できないときは、メールアドレスで登録します。</li>
+        <li>業種などを聞かれますが、無料なので何を選んでもかまいません。「認証済みアカウント」は「なし」でOK。用途は「チャット」を選びます。</li>
+        <li>できたら、かずに「公式LINEアカウント作成完了」と知らせます。</li>
+        <li>かずから、サポートLINE運営チームのURLが届きます。ひらいてメンバーになります。</li>
+      </ol>
+      <div class="warnbox" style="margin-top:10px"><p>使うのは、主にチャットだけです。ほかの機能はさわらないでください。メンバーにならないと、お客さまにLINEは送れません。</p></div>
+      <a class="go" href="https://entry.line.biz/start/jp/" target="_blank" rel="noopener">作成ページをひらく</a>
+      <a class="go" href="https://youtu.be/dzEY7Jm8mdM" target="_blank" rel="noopener"><span><span class="kz">設定の動画</span><wbr><span class="kz">（前半だけ見てください）</span></span></a>
+    </li>
+    <li>
+      <span class="when">前の月の26〜27日まで</span>
+      <h3>シフトを出す</h3>
+      <p>Googleカレンダーでシフトを出します。面談の受付時間は 9:00〜22:30 です。必ず期限までに出してください。</p>
+      <p>面談ができなくなったときは、①自分でお客さまに連絡する、②調整できないときはかずに連絡する、の順です。</p>
+    </li>
+    <li>
+      <span class="when">予約が入ったら</span>
+      <h3>予約と面談指示書を確かめる</h3>
+      <ol class="steps" style="margin-top:6px">
+        <li>お客さまの予約は、自分のGoogleカレンダーに入ります。かずも見ていますが、見落とすことがあるので、自分でも必ず確かめてください。予約の変更は3日前までです。</li>
+        <li>かずから「面談指示書（面談書）」が作られて、共有されます。これを見て準備します。</li>
+        <li>Zoomの部屋がその時間に使われていないか、必ず確かめます。使われているときは、Googleミートか自分のZoomで面談します（その場合、AI議事録は作られません）。</li>
+      </ol>
+    </li>
+    <li>
+      <span class="when">面談の前</span>
+      <h3>お客さまのことを調べておく</h3>
+      <ol class="steps" style="margin-top:6px">
+        <li><b>Googleドライブ</b>をひらき、基本情報・学習の記録・前回までの面談の記録を読みます。</li>
+        <li><b>区分</b>を確かめます：Nursepath生・NURSE WELLNESS生は月1回30分無料、それ以外のコースは30分2,000円。</li>
+        <li><b>コース</b>を確かめます：成績表（スプレッドシート）があるのは、プレミアムフルサポートコースだけです。じっくり学習・かんたんチャット・学びのオールインワンには成績表はありません。</li>
+        <li>成績表のある人は、<b>月ごとの成績と目標の達成ぐあい</b>を見ます（下の「スプレッドシートの使い方」）。</li>
+        <li><b>アプリ</b>で、成績・目標・面談の間隔・スケジュールを見ます（下の「アプリの使い方」）。</li>
+        <li><b>サポートの公式LINE</b>で、毎日の勉強のようすと、最近の質問を見ます。</li>
+      </ol>
+    </li>
+    <li>
+      <span class="when">面談の日の朝</span>
+      <h3>公式LINEであいさつを送る</h3>
+      <p>「看護学生アドバイザーかず」の公式LINEから、その日の朝に必ず連絡します。</p>
+      <p class="ex">例：「本日の面談よろしくお願いいたします」</p>
+      <p class="auto">面談の1時間前には、自動のLINEが届きます。</p>
+    </li>
+    <li>
+      <span class="when">面談中（30分）</span>
+      <h3>目標・進み具合・<span class="nw">スケジュールを話す</span></h3>
+      <ol class="steps" style="margin-top:6px">
+        <li><b>月の目標</b>を確かめます。評価のものさしを決め、ここまでの達成ぐあいを確かめ、次の月の目標を決めます。月の目標が無い人には、必ず決めてもらいます。</li>
+        <li><b>成績表の記入</b>をすすめます。とくに今年の国試を受ける人には、強くすすめてください（チーム全員が進み具合を見られるようになります）。</li>
+        <li>成績表に入力できない人には、「カンゴルー」アプリの「力試し」をすすめます。模試ができていない人には必ずやってもらい、過去問の結果を成績表に足してもらいます。</li>
+        <li><b>スケジュール表</b>がまだ無い人とは、成績表の中の「スケジュール表」のタブを一緒に作ります。</li>
+        <li>30分で終わるようにします。30分を超えたとき・追加の面談になったときは、必ずかずに個別LINEで知らせます（料金はかずがもらいます）。</li>
+      </ol>
+      <div class="warnbox" style="margin-top:10px"><p>次の面談と続いているときは、終わったら一度退室して入り直してください。</p></div>
+      <a class="go" href="#ai">AI議事録の注意を見る</a>
+    </li>
+    <li>
+      <span class="when">面談のあと</span>
+      <h3>記録を書いて、LINEと<span class="nw">アンケートを送る</span></h3>
+      <ol class="steps" style="margin-top:6px">
+        <li>管理者から、議事録のまとめのメールが届きます。</li>
+        <li><b>Googleドキュメント</b>の顧客情報をひらき、<b>いちばん上の行</b>に引き継ぐことを書きます。大事なところは赤い文字やマーカーで目立たせます。</li>
+        <li><b>スプレッドシート</b>（お客さまと共有しているもの）に議事録を書きます。</li>
+        <li>面談で作った資料やスケジュール表を、お客さまの専用ボックス（Googleドライブ）に入れます。お客さまがひらける共有の設定になっているか確かめます。</li>
+        <li>「看護学生アドバイザーかず」の公式LINEで、面談が終わったことと「議事録ができたらお送りします」を伝えます。</li>
+        <li><b>アンケートのURLを必ず送ります。</b></li>
+        <li>つぶやき部屋（LINEのオープンチャット）に、面談の感想や学びを書きます。</li>
+      </ol>
+      <p class="ex">送る文の例：「お疲れ様でした！面談の振り返りアンケートをお送りいたします。今後のサービス向上のため、ご協力をお願いいたします。」＋アンケートのURL</p>
+      <a class="go solid" href="https://docs.google.com/forms/d/e/1FAIpQLSeqdjfvCeEBv8hqwTsFxxdaDbOsZsUXg5eRIvVAx_EPaDsG2w/viewform" target="_blank" rel="noopener">面談のアンケートをひらく（送るURL）</a>
+    </li>
+    <li>
+      <span class="when">月末（奇数月）</span>
+      <h3>請求書のことを確かめる</h3>
+      <p>奇数月の月末に、2か月分をまとめて作り、管理者に送ります。支払いは次の月の10日ごろです。請求書はかずが発行します。くわしくは下の「報酬・請求」と動画を見てください。</p>
+    </li>
+  </ol>
+</section>
+
+<section id="app">
+  <h2>アプリの使い方<small>生徒さんのダッシュボード（2026年12月から）</small></h2>
+  <div class="card">
+    <p>アプリは、Googleスプレッドシート（生徒さんの学習ダッシュボード）とつながっています。見やすくするためにアプリにしただけなので、<b>面談は、これまでどおりスプレッドシートで進めてください。</b>時間のあるときに、一度さわってみてください。</p>
+  </div>
+  <div class="card">
+    <h3>① 生徒さん用（生徒さんに使ってもらう）</h3>
+    <ol class="steps">
+      <li>下のボタンでひらきます。</li>
+      <li>「名前（本名）」と「生徒番号」を入れて、「ひらく」を押します。</li>
+      <li>成績・目標（夢シート）・面談・スケジュールが見られます。生徒さんは、自分の番号の分だけを見られます。</li>
+    </ol>
+    <img class="shot" src="login_np.webp" alt="生徒さん用ダッシュボードの入口の画面（名前と生徒番号を入れる）" width="390" height="650" loading="lazy">
+    <p class="cap">入口の画面</p>
+    <p>案内するのはフルサポートの生徒さんです。生徒番号は、本人にだけ伝えます。</p>
+    <a class="go" href="https://kazunurse.github.io/-/np-dashboard/" target="_blank" rel="noopener">生徒さん用をひらく</a>
+  </div>
+  <div class="card">
+    <h3>② スタッフ用（生徒さんには渡さない）</h3>
+    <ol class="steps">
+      <li>下のボタンでひらきます。</li>
+      <li>合言葉を入れて「ひらく」を押します。合言葉は、かずに確認してください（ここには書きません）。</li>
+      <li>全員の模試・カンゴルーの点数と、面談の間隔を確かめられます。</li>
+    </ol>
+    <img class="shot" src="login_st.webp" alt="スタッフ用ダッシュボードの入口の画面（合言葉を入れる）" width="390" height="410" loading="lazy">
+    <p class="cap">入口の画面</p>
+    <div class="warnbox" style="margin-top:10px"><p>合言葉と、画面の中身は外に出さないでください。</p></div>
+    <a class="go" href="https://kazunurse.github.io/-/dashboard/" target="_blank" rel="noopener">スタッフ用をひらく</a>
+  </div>
+  <div class="card">
+    <h3>③ 名簿（生徒番号の確認）</h3>
+    <p>名簿のスプレッドシートは、<b>かずさんから個別に届いたリンク</b>を使ってください。見るだけにして、書き換えないでください。生徒さんや外の人には共有しないでください。</p>
+  </div>
+  <div class="card">
+    <h3>面談の前に、アプリで見るところ</h3>
+    <ul>
+      <li>成績（模試・カンゴルーの点数）</li>
+      <li>目標（夢シート）</li>
+      <li>面談の間隔（前の面談からどれくらいたったか）</li>
+      <li>スケジュール</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sheet">
+  <h2>スプレッドシートの使い方<small>学習ダッシュボード（成績表）・議事録</small></h2>
+  <div class="card">
+    <h3>成績表を見る</h3>
+    <p>成績表があるのは、プレミアムフルサポートコースの人だけです。Googleドライブのその人のファイルからひらきます。</p>
+    <ul>
+      <li>月ごとの成績</li>
+      <li>目標の達成ぐあい</li>
+    </ul>
+    <table class="tbl st" style="margin-top:8px">
+      <tr><th>必修</th><td>40点以上で合格。40点未満は不合格</td></tr>
+      <tr><th>一般</th><td>170点以上。160〜170点かつ360点未満は<span class="nw">不合格</span></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>成績表に書いてもらう・月目標を決める</h3>
+    <ol class="steps">
+      <li>全員に、成績表に書くようにすすめます（とくに今年の国試を受ける人）。</li>
+      <li>全員に、月の目標を決めてもらいます。気持ちが不安定な人には必ず決めてもらいます（できたと感じやすくなるため）。</li>
+      <li>入力できない人は、カンゴルーの「力試し」で過去問を解き、その結果を成績表に足してもらいます。カンゴルーは各自で入れて、さわっておいてください。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>スケジュール表を一緒に作る</h3>
+    <ol class="steps">
+      <li>その人の成績表（スプレッドシート）をひらきます。</li>
+      <li>下にある「スケジュール表」のタブをひらきます。</li>
+      <li>まだ作られていなければ、面談の中で一緒に作ります。</li>
+      <li>面談のあと、作ったスケジュール表をお客さまの専用ボックス（Googleドライブ）に入れ、共有の設定を確かめます。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>議事録と引き継ぎを書く</h3>
+    <ol class="steps">
+      <li>管理者から届く、議事録のまとめのメールをひらきます。</li>
+      <li>Googleドキュメントの<b>顧客情報</b>をひらき、<b>いちばん上の行</b>に引き継ぐことを書きます。大事なところは赤い文字かマーカーにします。</li>
+      <li>お客さまと共有している<b>スプレッドシート</b>に議事録を書きます。</li>
+    </ol>
+    <div class="warnbox" style="margin-top:10px"><p>専用ボックスに入れた資料は、お客さまがひらけるように共有の設定を確かめてください。</p></div>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>AI議事録の大事な注意</h2>
+  <div class="big-warn">
+    <h3>連続の面談は、1回ごとに一度退室して入り直す</h3>
+    <p>AI議事録は、Zoomに1回ずつ入り直さないと動きません。続けて面談すると、議事録は1つしか作られず、<b>ほかのお客さまの話がまざってしまいます。</b></p>
+    <div class="flowline"><span>お客さま対応が終わる</span><span>一度退室</span><span>入り直す</span><span>次のお客さま</span></div>
+  </div>
+  <div class="card">
+    <h3>例：9:30〜10:00 と 10:00〜10:30 が続いているとき</h3>
+    <ol class="steps">
+      <li>最初の面談が終わったら、お客さまに「一度退室し、再度入室してください」と案内します。</li>
+      <li>面談する人も、一度退室します。</li>
+      <li>お客さまも面談する人も、入り直します。これで、別々の議事録が作られます。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="fee">
+  <h2>料金<small>お客さまが払う金額（2027年版）</small></h2>
+  <div class="card">
+    <h3>無料の人</h3>
+    <table class="tbl st">
+      <tr><th>Nursepath生</th><td>30分・月1回だけ無料</td></tr>
+      <tr><th>NURSE WELLNESS生</th><td>30分・月1回だけ無料</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>有料の人（無料の回なし）</h3>
+    <table class="tbl n">
+      <tr><th>じっくり学習コース</th><td class="num">30分 2,000円</td></tr>
+      <tr><th>かんたんチャットコース</th><td class="num">30分 2,000円</td></tr>
+      <tr><th>学びのオールインワンコース</th><td class="num">30分 2,000円</td></tr>
+      <tr><th>その他AIサービス利用者</th><td class="num">30分 2,000円</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>延長・追加の面談（全コース共通）</h3>
+    <table class="tbl n">
+      <tr><th>予約した日</th><td class="num">お客さま</td><td class="num">面談する人</td></tr>
+      <tr><th>3日前まで</th><td class="num">2,000円</td><td class="num">1,300円</td></tr>
+      <tr><th>2日前</th><td class="num">2,300円</td><td class="num">1,300円</td></tr>
+      <tr><th>前日</th><td class="num">2,400円</td><td class="num">1,300円</td></tr>
+      <tr><th>当日</th><td class="num">2,500円</td><td class="num">1,300円</td></tr>
+    </table>
+    <ul style="margin-top:8px">
+      <li>30分を超えるときは、追加料金 2,000円です（3日前までの予約）。当日の延長・追加は25%増しの 2,500円です。</li>
+      <li>追加料金は、かずがもらいます（面談する人はもらわなくてよい）。</li>
+      <li>30分を超えたとき・追加の面談のときは、必ずかずに個別LINEで知らせてください。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="pay">
+  <h2>報酬・請求<small>2027年1月分から</small></h2>
+  <div class="card">
+    <table class="tbl n">
+      <tr><th>面談 30分</th><td class="num big">1,300円</td></tr>
+      <tr><th>面談 1時間</th><td class="num big">2,600円</td></tr>
+      <tr><th>アセスメント面談 30分</th><td class="num big">2,000円</td></tr>
+    </table>
+    <p>面談の金額は一律 1,300円です。<b>追加の報酬はありません。</b>予約のタイミングや、同じ月の2回目でも、面談は1回30分 1,300円です。</p>
+    <p>実習のアセスメントは内容が重いので、30分 2,000円で請求してください。</p>
+    <p class="sub">金額が変わるときは「何月分から」を前もってお知らせします。それより前の月の分は変わりません。</p>
+  </div>
+  <div class="card">
+    <h3>請求書</h3>
+    <ul>
+      <li>奇数月の月末に、2か月分をまとめて作ります。</li>
+      <li>管理者に送ります。</li>
+      <li>支払いは、次の月の10日ごろです。</li>
+      <li>請求書はかずが発行します。YouTubeの動画を見て確かめてください。</li>
+    </ul>
+    <a class="go" href="https://youtu.be/oJmvphQ0iBI" target="_blank" rel="noopener">請求書の動画をひらく</a>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>連絡のしかた</h2>
+  <div class="card">
+    <h3>使うLINE</h3>
+    <table class="tbl st">
+      <tr><th>公式LINE（看護学生アドバイザー）</th><td>お客さまとのやりとり。面談の前とあとの連絡は必ずここから（メンバーになってから使えます）。<a class="go" href="https://lin.ee/NhhFjUb" target="_blank" rel="noopener">公式LINEをひらく</a></td></tr>
+      <tr><th>スクールLINE</th><td>ふだんのやりとり・情報の確認。テキストサポートチームと一緒に使います。<a class="go" href="https://lin.ee/IGX3hKi" target="_blank" rel="noopener">スクールLINEをひらく</a></td></tr>
+      <tr><th>テキストサポートチームLINE</th><td>テキストサポートチームとの連絡。かずさんから個別に届いたリンクで入ってください。</td></tr>
+      <tr><th>つぶやき部屋</th><td>LINEのオープンチャット。面談の感想や学びをシェアします。</td></tr>
+    </table>
+  </div>
+  <div class="warnbox">
+    <p>スクールLINEで、お客さまのLINEを確認のためにひらいて既読をつけると、既読無視になってしまいます。</p>
+    <p>既読をつけてしまったら、テキストサポートチームのグループに「すいません。既読をつけたので対応お願いいたします」と必ず連絡してください。</p>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <h3>困ったときの連絡先</h3>
+    <table class="tbl st">
+      <tr><th>面談のこと</th><td>かず（面談チームリーダー）に個別LINE</td></tr>
+      <tr><th>時間オーバーの報告</th><td>かずに個別LINE</td></tr>
+      <tr><th>テキストサポートのこと</th><td>ようこさん（テキストサポートチームリーダー）に、テキストサポートチームのグループLINE</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="team">
+  <h2>チーム<small>7名（リーダー1名＋メンバー6名）</small></h2>
+  <div class="card">
+    <div class="team">
+      <div class="tm"><img src="../nenkan/t_kazu.webp" alt="" width="52" height="52">かず<br><span class="sub">リーダー</span></div>
+      <div class="tm"><img src="../nenkan/t_sumi.webp" alt="" width="52" height="52">すみさん</div>
+      <div class="tm"><img src="../nenkan/t_kumi.webp" alt="" width="52" height="52">くみさん</div>
+      <div class="tm"><img src="../nenkan/t_yu.webp" alt="" width="52" height="52">ゆぅさん</div>
+      <div class="tm"><img src="../nenkan/t_kunimoto.webp" alt="" width="52" height="52"><span class="nw">くにもとさん</span></div>
+      <div class="tm"><img src="../nenkan/t_akemi.webp" alt="" width="52" height="52">あけみさん</div>
+      <div class="tm"><img src="../nenkan/t_kaji.webp" alt="" width="52" height="52">かじさん</div>
+    </div>
+    <p style="margin-top:10px">かず：面談チームのまとめ役・面談の方針・面談の質の管理・オーバー料金の受け取り。</p>
+    <p>メンバー：お客さまとの面談・議事録づくり・フォローアップ。</p>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>大事なこと</h2>
+  <div class="card">
+    <table class="tbl st">
+      <tr><th>個人情報</th><td>お客さまの情報は、しっかり管理してください。</td></tr>
+      <tr><th>言葉づかい</th><td>敬語を使ってください。</td></tr>
+      <tr><th>記録</th><td>議事録などは、そのつど新しくしてください。</td></tr>
+      <tr><th>予約</th><td>期限を守ってください（3日前ルール）。</td></tr>
+      <tr><th>スクールLINE</th><td>まちがえて既読をつけたら、テキストサポートチームに連絡。</td></tr>
+      <tr><th>共有</th><td>面談での質問や困ったことは、必ず面談チームで共有。</td></tr>
+      <tr><th>そろえる</th><td>かず学長の思いや方針を理解して、そろったサポートを。</td></tr>
+      <tr><th>時間オーバー</th><td>追加の面談になったら、必ずかずに報告。</td></tr>
+      <tr><th>アンケート</th><td>面談のあとのアンケートURLは必ず送る。</td></tr>
+      <tr><th>資料</th><td>作った資料は、お客さまの専用ボックス（Googleドライブ）に入れる。</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="service">
+  <h2>Nurse Path+ のサービス<small>面談チームが知っておくこと</small></h2>
+  <div class="card">
+    <ul>
+      <li>24時間365日のLINEサポート＋<span class="nw">毎日の国試問題</span></li>
+      <li>月1回の個別ZOOMコンサルティング＋個別の学習プラン</li>
+      <li>看護学に特化したZOOM勉強会（月3回）</li>
+      <li>AI看護チャットボット</li>
+      <li>講義動画の見放題</li>
+      <li>国試厳選問題ファイル（月1回）</li>
+      <li>勉強方法の電子書籍プレゼント</li>
+      <li>オンラインブック（資料集）</li>
+      <li>オンライン自習室</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>コースと月額</h3>
+    <table class="tbl n">
+      <tr><th>プレミアムフルサポートコース</th><td class="num">24,800円</td></tr>
+      <tr><td colspan="2" class="sub">LINEサポート・月1面談・勉強会月3回・動画見放題・問題ファイル・電子書籍・Online Book・AIチャット割引</td></tr>
+      <tr><th>じっくり学習コース</th><td class="num">5,000円</td></tr>
+      <tr><td colspan="2" class="sub">Online TUBE 見放題＋Online BOOK 見放題</td></tr>
+      <tr><th>かんたんチャットコース</th><td class="num">1,980円</td></tr>
+      <tr><td colspan="2" class="sub">AIチャットボット使い放題</td></tr>
+      <tr><th>学びのオールインワンコース</th><td class="num">5,980円</td></tr>
+      <tr><td colspan="2" class="sub">Online TUBE＋Online BOOK＋AIチャット使い放題</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="learn">
+  <h2>研修・教材</h2>
+  <div class="card">
+    <p>新しいメンバーは、必ずマニュアル動画を見てください（くわしい説明と、実際のやり方の見本があります）。</p>
+    <a class="go solid" href="https://us02web.zoom.us/clips/share/XlBqHjNmQ6Wbez5Gv8O-Pw" target="_blank" rel="noopener">マニュアル動画（新メンバー必修）</a>
+    <a class="go" href="https://youtube.com/playlist?list=PLltpanxntiQdAH-LuDF2xFowbjK0DIbyx" target="_blank" rel="noopener"><span><span class="kz">YouTubeのコンテンツ</span><wbr><span class="kz">（お客さまへの説明用）</span></span></a>
+  </div>
+</section>
+
+<section id="check">
+  <h2>チェックリスト<small>毎回の面談で使ってください</small></h2>
+  <div class="card">
+    <ul class="check">
+      <li>顧客情報を確かめた</li>
+      <li>前回の面談の記録を確かめた</li>
+      <li>成績表を確かめた（成績表のある人だけ）</li>
+      <li>当日の朝に、公式LINEで連絡した</li>
+      <li>Zoomで、お客さまに1時間前の通知を送った</li>
+      <li>30分以内に面談を終えた</li>
+      <li>30分を超えたときは、かずに報告した</li>
+      <li>AI議事録がちゃんと作られた</li>
+      <li>顧客情報をGoogleドキュメントで<span class="nw">新しくした</span></li>
+      <li>スプレッドシートに議事録を書いた</li>
+      <li>作ったスケジュール表を、お客さまのボックスに入れた</li>
+      <li>面談が終わったことをLINEで伝えた</li>
+      <li>アンケートのURLを送った（必須）</li>
+      <li>つぶやき部屋に書いた</li>
+      <li>資料の共有の設定を確かめた</li>
+    </ul>
+  </div>
+</section>
+
+<section id="video">
+  <h2>動画のマニュアル<small>準備中</small></h2>
+  <div class="card"><p class="sub">このマニュアルの使い方の動画を準備しています。</p></div>
+</section>
+
+<footer>Nurse Path+ 面談チーム</footer>
+</div>
+</body>
+</html>
