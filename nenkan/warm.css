@@ -258,3 +258,10 @@ img.av,.kall>summary .faces img{background:transparent;mix-blend-mode:multiply}
 /* 交流会の印（勉強会と見分ける） */
 .kindtag{display:inline-block;font-size:13px;font-weight:800;color:#1f7a35;background:#e8f5ec;border-radius:999px;padding:1px 10px}
 .kall>summary .faces img{margin-left:-10px}
+/* かず学長の勉強会｜候補日 */
+.ev.cand .day.q{background:var(--lt);color:var(--c);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;background:#f4efe9;color:var(--ink);font-size:16px;font-weight:700;white-space:nowrap}
+.chip.fixed{background:var(--lt);color:var(--c)}
+.chip b{font-size:13px;background:var(--c);color:#fff;border-radius:999px;padding:0 8px}
+.cnote{font-size:15px;color:var(--sub);margin-top:10px}

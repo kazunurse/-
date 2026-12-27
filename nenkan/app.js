@@ -210,6 +210,29 @@
     return box;
   }
 
+  // かず学長の勉強会｜候補日（チップで並べる。今日より前は出さない。決まった日は「決定」）
+  function candCard(info) {
+    var list = (info.candidates || []).filter(function (c) { return c.date >= today; });
+    if (!list.length) return null;
+    var c = el('article', 'ev cand t-amber'), r = el('div', 'row'), d = el('div', 'day q'), b = el('div', 'body');
+    d.appendChild(el('span', '', '候補'));
+    b.appendChild(el('h3', 'title', 'かず学長の勉強会｜候補日'));
+    var t0 = list[0];
+    if (t0.start) b.appendChild(el('p', 'meta', t0.start + (t0.end ? '〜' + t0.end : '〜') + '　Zoom'));
+    r.appendChild(d); r.appendChild(b); c.appendChild(r);
+    var chips = el('div', 'chips');
+    list.forEach(function (x) {
+      var p = NK.parts(x.date), fixed = events.some(function (e) { return e.date === x.date && /かず学長/.test(e.who || ''); });
+      var ch = el('span', 'chip' + (fixed ? ' fixed' : ''), p.m + '/' + p.d + '(' + p.w + ')');
+      if (fixed) ch.appendChild(el('b', '', '決定'));
+      chips.appendChild(ch);
+    });
+    c.appendChild(chips);
+    var n = el('p', 'cnote'); n.appendChild(el('span', 'kz', '正式な日にちは、')); n.appendChild(document.createElement('wbr')); n.appendChild(el('span', 'kz', '毎週水曜日に')); n.appendChild(document.createElement('wbr')); n.appendChild(el('span', 'kz', 'お知らせします'));
+    c.appendChild(n);
+    return c;
+  }
+
   // 今月のテーマ → 今月の予定
   function monthSection(mm, isNext) {
     var info = window.YOTEI.months[mm] || {}, sec = el('section', 'month');
@@ -224,7 +247,8 @@
       sec.appendChild(t2);
       var nb = el('div', 'list');
       nl.forEach(function (e) { nb.appendChild(card(e)); });
-      if (!nl.length) nb.appendChild(el('p', 'meta', '日にちが決まったらお知らせします'));
+      var cc2 = candCard(info); if (cc2) nb.appendChild(cc2);
+      if (!nl.length && !cc2) nb.appendChild(el('p', 'meta', '日にちが決まったらお知らせします'));
       sec.appendChild(nb);
       $('list').appendChild(sec);
       return;
@@ -246,6 +270,7 @@
       if (!marked && e.date >= today) { box.appendChild(el('div', 'nowline', '今日 ' + t.m + '月' + t.d + '日')); marked = true; }
       box.appendChild(card(e));
     });
+    var cc = candCard(info); if (cc) box.appendChild(cc);
     (info.pending || []).forEach(function (title) {
       var c = el('article', 'ev tbd'), r = el('div', 'row'), d = el('div', 'day q'), b = el('div', 'body');
       d.appendChild(el('span', '', '未定'));
