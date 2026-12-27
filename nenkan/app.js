@@ -125,6 +125,7 @@
     d.appendChild(el('b', '', p.d)); d.appendChild(el('span', '', p.w));
     var tags = el('p', 'tags');
     if (!past) tags.appendChild(el('span', 'until', until(e.date)));
+    if (e.kind === '交流会') tags.appendChild(el('span', 'kindtag', '交流会'));
     if (e.paid) tags.appendChild(el('span', 'paid', '有料'));
     if (tags.children.length) body.appendChild(tags);
     body.appendChild(el('h3', 'title', e.title));
