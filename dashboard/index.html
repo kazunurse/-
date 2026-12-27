@@ -154,6 +154,9 @@
   .nextact { margin-top: 8px; font-size: .76rem; color: var(--green-d); background: var(--green-l); border-radius: 8px; padding: 5px 9px; line-height: 1.45; }
   .nextact span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .sheetbtn { display: inline-block; margin-top: 10px; background: var(--green-d); color: #fff; text-decoration: none; border-radius: 99px; padding: 7px 14px; font-size: .82rem; font-weight: bold; }
+  .rk.mt { grid-template-columns: 1fr auto; padding-left: 10px; }
+  .rk.mt .who i, .rk.mt .tot small { white-space: nowrap; }
+  .rk.mt .who i.nowho { font-weight: normal; color: var(--muted); }
   .legend { font-size: .75rem; color: var(--muted); margin-top: 6px; }
   /* 詳細 */
   #detail { position: fixed; inset: 0; background: rgba(20,30,26,.45); display: none; align-items: flex-end; justify-content: center; z-index: 10; }
@@ -364,9 +367,15 @@ function drawChanges() {
   }));
 }
 
+/** 面談が14日以上あいている（記録なしも入れる） */
+var MEET_GAP = 14;
+function gapped(x) { return !x.error && (x.meet.since === null || x.meet.since >= MEET_GAP); }
+function agoLab(n) { return n <= 0 ? '今日' : n + '日前'; }
+function dayLab(d) { return d ? (d.slice(0, 4) === String(D.today).slice(0, 4) ? d.slice(5) : d) : ''; } // 今年の日付は年を省く
+
 function list() {
   var q = $('q').value.trim(), sort = $('sort').value;
-  var l = D.students.filter(function (x) { return (filter === 'all' || (!x.error && (tierOf(x) === filter || x.level === filter))) && (!q || x.name.indexOf(q) >= 0) && picked(x); });
+  var l = D.students.filter(function (x) { return (filter === 'all' || (filter === 'gap' && gapped(x)) || (!x.error && (tierOf(x) === filter || x.level === filter))) && (!q || x.name.indexOf(q) >= 0) && picked(x); });
   var big = 9999;
   var key = {
     level: function (x) { return [x.error ? 9 : ORDER[tierOf(x)], x.mock && x.mock.last !== null ? x.mock.last : big]; },
@@ -381,7 +390,8 @@ function list() {
 function draw() {
   var cnt = { all: D.students.filter(picked).length };
   D.students.forEach(function (x) { if (!x.error && picked(x)) cnt[tierOf(x)] = (cnt[tierOf(x)] || 0) + 1; });
-  $('chips').replaceChildren.apply($('chips'), [['all', 'すべて'], ['至急', '至急'], ['注意', '注意'], ['様子見', '様子見'], ['順調', '順調']].map(function (c) {
+  cnt.gap = D.students.filter(function (x) { return picked(x) && gapped(x); }).length;
+  $('chips').replaceChildren.apply($('chips'), [['all', 'すべて'], ['至急', '至急'], ['注意', '注意'], ['様子見', '様子見'], ['順調', '順調'], ['gap', '面談' + MEET_GAP + '日以上']].map(function (c) {
     return h('button', { type: 'button', cls: 'chip' + (filter === c[0] ? ' on' : ''), on: { click: function () { filter = c[0]; draw(); } } }, c[1], h('span', { cls: 'n', textContent: cnt[c[0]] || 0 }));
   }));
   var l = list();
@@ -441,7 +451,7 @@ function card(x) {
     scoreBox('模試', x.mock),
     scoreBox('カンゴルー', x.kan),
     h('div', { cls: 'meta' },
-      h('span', { cls: warnMeet ? 'warn' : '', textContent: since === null ? '面談の記録なし' : '最後の面談 ' + since + '日前' }),
+      h('span', { cls: warnMeet ? 'warn' : '', textContent: since === null ? '面談の記録なし' : '最後の面談 ' + dayLab(x.meet.last) + '（' + agoLab(since) + '）・担当 ' + (x.meet.who || '記録なし') }),
       h('span', { textContent: '30日の面談 ' + x.meet.d30 + '回' }),
       x.goal ? h('span', { textContent: '目標 ' + x.goal.m }) : h('span', { cls: 'warn', textContent: '月目標なし' }),
       x.mock.trend && x.mock.n >= 2 ? h('span', { textContent: x.mock.trend }) : null),
@@ -560,12 +570,32 @@ function drawRank() {
   $('bars').replaceChildren.apply($('bars'), body);
   $('legend').textContent = '合計点の高い順。色＝合格圏（' + zoneLab('ok')[1] + '）・ボーダー（' + zoneLab('mid')[1] + '）・要対策（' + zoneLab('ng')[1] + '）。同じ点数は同じ順位。右の▲▼は前回の模試からの点数の増減。必修が' + D.hissuMin + '点以下の人は合計が高くても「要対策」（必修は足切りがあるため）。カンゴルーは模試と難しさが違うので、模試の順位には混ぜていません。名前を押すと詳しく見られます';
 }
+/** 面談のタブ：gap＝14日以上あいている人／many＝よく面談している人 */
+function drawMeet(kind) {
+  var act = D.students.filter(function (x) { return !x.error && picked(x); }), big = 9999, l;
+  function n90(x) { return x.meet.d90 === undefined ? x.meet.d30 : x.meet.d90; }
+  if (kind === 'gap') l = act.filter(gapped).sort(function (a, b) { return (b.meet.since === null ? big : b.meet.since) - (a.meet.since === null ? big : a.meet.since) || a.name.localeCompare(b.name, 'ja'); });
+  else l = act.filter(function (x) { return n90(x) > 0; }).sort(function (a, b) { return n90(b) - n90(a) || b.meet.d30 - a.meet.d30 || b.meet.total - a.meet.total || a.name.localeCompare(b.name, 'ja'); });
+  $('distTitle').textContent = (kind === 'gap' ? '面談から' + MEET_GAP + '日以上あいている人（' + l.length + '名）' : '面談が多い人（直近90日の回数順）') + pickNote();
+  $('avgs').replaceChildren();
+  $('bars').replaceChildren.apply($('bars'), l.length ? l.map(function (x) {
+    var m = x.meet, none = m.since === null, z = kind !== 'gap' ? 'ok' : none || m.since >= 30 ? 'ng' : 'mid';
+    return h('div', { cls: 'rk mt z-' + z, on: { click: function () { openDetail(x); } } },
+      h('span', { cls: 'who' }, h('span', { cls: 'nm', textContent: x.name }),
+        none ? h('small', { textContent: '面談の記録なし' }) :
+        h('small', {}, '最後 ' + dayLab(m.last) + (kind === 'gap' ? '' : '（' + agoLab(m.since) + '）') + ' 担当 ', h('i', { cls: m.who ? '' : 'nowho', textContent: m.who || '記録なし' }))),
+      h('span', { cls: 'tot' }, h('b', { textContent: kind === 'gap' ? (none ? '—' : m.since + '日') : n90(x) + '回' }),
+        h('small', { cls: 'flat', textContent: kind === 'gap' ? '30日で' + m.d30 + '回' : '30日' + m.d30 + '回・計' + m.total + '回' })));
+  }) : [h('div', { cls: 'legend', textContent: '当てはまる生徒はいません' })]);
+  $('legend').textContent = (kind === 'gap' ? '長くあいている順。赤＝30日以上か記録なし・黄＝14〜29日。' : '') + '日付と担当はカレンダーの予約と議事録から（同じ日の面談は1回と数えます）。名前を押すと詳しく見られます';
+}
 /** 必修と一般＋状況を1人2本ずつ並べる（合計は出さない） */
 function drawBars() {
   var K = KIND[barKind];
   $('dist').hidden = false;
-  tabRow('viewTabs', [['rank', '順位表'], ['pair', '必修・一般＋状況の内訳']], barView, function (v) { barView = v; }, '');
+  tabRow('viewTabs', [['rank', '順位表'], ['pair', '必修・一般＋状況の内訳'], ['gap', '面談' + MEET_GAP + '日以上あき'], ['many', '面談が多い人']], barView, function (v) { barView = v; }, '');
   if (barView === 'rank') { ['kindTabs', 'rangeTabs', 'tabs'].forEach(function (id) { $(id).replaceChildren(); }); drawRank(); return; }
+  if (barView === 'gap' || barView === 'many') { ['kindTabs', 'rangeTabs', 'tabs'].forEach(function (id) { $(id).replaceChildren(); }); drawMeet(barView); return; }
   tabRow('kindTabs', [['mock', '模試'], ['kan', 'カンゴルー']], barKind, function (v) { barKind = v; }, 'k');
   tabRow('rangeTabs', [['1', '直近の1回'], ['3', '直近3ヶ月']], barRange, function (v) { barRange = v; }, '');
   $('tabs').replaceChildren();
@@ -652,7 +682,7 @@ function openDetail(x) {
     h('h4', { textContent: '模試の推移（破線＝合格目安 ' + D.passLine + '点）' }), h('div', { html: spark(x.mock.series, D.passLine, 'big') }), table(x.mock, '模試'),
     h('h4', { textContent: 'カンゴルー（過去問）' }), table(x.kan, 'カンゴルー'),
     h('h4', { textContent: '面談' }),
-    h('p', { cls: 'list', textContent: x.meet.last ? '最後 ' + x.meet.last + '（' + x.meet.since + '日前）・合計 ' + x.meet.total + '回・30日以内 ' + x.meet.d30 + '回' : '面談の記録がありません' }),
+    h('p', { cls: 'list', textContent: x.meet.last ? '最後 ' + x.meet.last + '（' + agoLab(x.meet.since) + '）・担当 ' + (x.meet.who || '記録なし') + '・合計 ' + x.meet.total + '回・30日以内 ' + x.meet.d30 + '回' : '面談の記録がありません' }),
     x.meet.next ? h('div', { cls: 'note', textContent: '前回決めた次の一手：' + x.meet.next }) : null,
     x.topics.length ? h('div', {}, h('h4', { textContent: '最近の勉強の様子（面談記録より）' }), h('ul', { cls: 'list' }, x.topics.map(function (t) { return h('li', { textContent: t }); }))) : null,
     x.goal ? h('div', {}, h('h4', { textContent: '月目標' }), h('p', { cls: 'list', textContent: x.goal.m + '：' + x.goal.text + (x.goal.done ? '（達成）' : '') })) : null,
