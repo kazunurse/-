@@ -712,7 +712,7 @@ function sndBtn(){const b=$('#snd');if(!b)return;b.textContent=BGM.on?'♪ BGM O
 // 使い方
 // ====== v1.4.2 ご意見・不具合（早押しバトル専用のGoogleフォーム→スプレッドシート「国試早押しバトル ご意見・不具合（回答）」） ======
 const BUG_URL='https://docs.google.com/forms/d/e/1FAIpQLScHN_k_Pzl2g-BrWz_oLloiIk6u5ZJAbwayfbWna_f5l9ETBQ/formResponse';
-const APP_VER='v1.12.5';
+const APP_VER='v1.12.6';
 function bugWhere(){try{if(H){const q=H.qi>=0&&H.qs[H.qi]?QUESTIONS.find(x=>x.id===H.qs[H.qi]):null;return `司会・${H.phase}・部屋${H.room}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}if(P){const S=P.solo,q=S&&S.qs&&S.qs[S.i];return `${S?'ひとり練習':'参加'}${P.room?'・部屋'+P.room:''}${q?'・問題'+q.id+'('+(q.nid||'')+')':''}`}}catch(e){}return 'タイトル'}
 function bugForm(){
   const el=document.createElement('div');el.className='modal';
@@ -1084,15 +1084,25 @@ function hostNext(){
 function selfAnswer(kind,i){const me=H.self&&H.players[H.self];if(!me)return;
   if(kind==='a'){if(me.a[H.qi])return;me.a[H.qi]=[i,Date.now()-H.qStart]}else{if(me.w[H.qi])return;me.w[H.qi]=[i,'']}
   SE.tap();onPlayers();hostPush()}
+// v1.12.6 司会が自分も答えるときのアイテム（参加者と同じ：1回の対戦で各1回・1問に1つ）
+function hostItemsHTML(me,mine){const it=me.it||{},now=it[H.qi],used=Object.values(it);
+  return `<div class="items" id="items" style="margin:14px 0">${Object.entries(ITEMS).map(([k,v])=>`<button class="ib ${now===k?'used':''}" data-k="${k}" style="--ic:${v.c}" ${mine||now||used.includes(k)?'disabled':''}><b>${v.n}</b><small>${used.includes(k)&&now!==k?'使用済み':v.d}</small></button>`).join('')}</div>`}
+function bindHostItems(q,me){const qi=H.qi;me.it=me.it||{};
+  const cut=()=>fiftyOf(q).forEach(i=>{const c=document.querySelector('#hch .choice[data-i="'+i+'"]');if(c){c.disabled=true;c.classList.add('gone')}});
+  if(me.it[qi]==='fifty')cut();
+  document.querySelectorAll('#items .ib').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(H.phase!=='q'||H.qi!==qi||me.a[qi]||me.it[qi]||Object.values(me.it).includes(k))return;
+    me.it[qi]=k;SE.combo();document.querySelectorAll('#items .ib').forEach(x=>{x.disabled=true;x.classList.toggle('used',x===b)});
+    if(k==='fifty')cut();toast(ITEMS[k].n+' を使いました');hostSave()})}
 function hostQScreen(left){
   BGM.start('q');
   const q=QUESTIONS.find(x=>x.id===H.qs[H.qi]);const me=H.self&&H.players[H.self];const mine=me&&me.a[H.qi];
   app.innerHTML=`<div class="card hostq"><div class="qbar"><span class="chip">${qLabel(q)}</span>${progHTML(H.qi,H.qs.length)}<span class="qn">第${H.qi+1}問<small>/${H.qs.length}</small></span>${H.mult===2?'<span class="x2">×2</span>':''}<span class="chip" style="margin-left:auto" id="ansCount">回答 ${answeredCount()} / ${Object.keys(H.players).length}</span></div>
-   <div class="qgrid ${q.q.length>120?'longq':''}"><div>${qHTML(q.q,[],false)}
+   <div class="qgrid ${q.q.length>120?'longq':''}"><div>${qHTML(q.q,[],false)}${me?hostItemsHTML(me,mine):''}
     <div class="choices ${me?'selfq':''} ${mine?'locked':''}" id="hch">${q.ch.map((c,i)=>me?`<button class="choice ${mine&&mine[0]===i?'picked':''}" data-i="${i}" ${mine?'disabled':''}><span class="n">${NUM[i]}</span>${esc(c)}</button>`:`<div class="choice"><span class="n">${NUM[i]}</span>${esc(c)}</div>`).join('')}</div>
-    ${me?`<p class="center status" id="selfSt">${mine?'回答しました':'あなたも番号を押して答えられます'}</p>`:''}</div>
+    ${me?`<p class="center status" id="selfSt">${mine?'回答しました':'あなたも番号を押して答えられます'+(H.qi===0?'（アイテムは番号を押す前に・1問に1つ）':'')}</p>`:''}</div>
     <aside class="side">${ringHTML(H.tq||H.t)}${bossMini(H.boss)}<div class="sec">押した順</div><div class="buzz" id="buzz"><div class="muted">まだ誰も押していません</div></div><button class="btn" id="skip" style="margin-top:auto">締め切る</button></aside></div></div>`;
-  if(me)document.querySelectorAll('#hch .choice').forEach(b=>b.onclick=()=>{if(me.a[H.qi])return;b.classList.add('picked');$('#hch').classList.add('locked');document.querySelectorAll('#hch .choice').forEach(x=>x.disabled=true);$('#selfSt').innerHTML=`<span class="lock">回答しました　<b>${((Date.now()-H.qStart)/1000).toFixed(2)}</b>秒</span>`;selfAnswer('a',+b.dataset.i)});
+  if(me)bindHostItems(q,me);
+  if(me)document.querySelectorAll('#hch .choice').forEach(b=>b.onclick=()=>{if(me.a[H.qi])return;document.querySelectorAll('#items .ib').forEach(x=>x.disabled=true);b.classList.add('picked');$('#hch').classList.add('locked');document.querySelectorAll('#hch .choice').forEach(x=>x.disabled=true);$('#selfSt').innerHTML=`<span class="lock">回答しました　<b>${((Date.now()-H.qStart)/1000).toFixed(2)}</b>秒</span>`;selfAnswer('a',+b.dataset.i)});
   H._buzzN=0;renderBuzz();
   $('#skip').onclick=e=>{e.currentTarget.disabled=true;hostWhy()};
   runTimer(left,()=>H.phase==='q'&&hostWhy());
@@ -1251,7 +1261,7 @@ async function playerPoll(r0,once){
   if(r&&r.ok)P._okAt=Date.now();else if(Date.now()-(P._okAt||Date.now())>8000&&Date.now()-(P._warnAt||0)>8000){P._warnAt=Date.now();toast('通信をつなぎ直しています…')}
   if(r&&r.ok&&r.items.length){let s;try{s=JSON.parse(r.items[0].json)}catch(e){}
     // WebSocketと聞きに行く分が前後しても、古い状態に戻らないよう 新しい番号だけ使う
-    if(s&&(s.seq>P.lastSeq||P.lastSeq-s.seq>50)){P.lastSeq=s.seq;P.hs=s;if((P.me.g||0)!==(s.game||0)){P.me.g=s.game||0;P.me.a={};P.me.w={};P.me.it={};playerSend()}renderPlayer();
+    if(s&&(s.seq>P.lastSeq||P.lastSeq-s.seq>50)){P.lastSeq=s.seq;P.hs=s;if((P.me.g||0)!==(s.game||0)){P.me.g=s.game||0;P.me.a={};P.me.w={};P.me.it={};P.inv={fifty:1,double:1,shield:1};P.under={};playerSend()}renderPlayer();
       // ほかの人のスタンプ（「まじか」など）を、全員の画面にも出す
       const st=s.st||[];if(P._stSeen==null)P._stSeen=st.reduce((m,x)=>Math.max(m,x[0]),0);else{st.filter(x=>x[0]>P._stSeen).forEach(x=>{if(x[1]!==P.id){const nm=(s.names||{})[x[1]];floatStamp({chara:nm?nm.c:'',name:nm?nm.n:''},x[2])}});P._stSeen=st.reduce((m,x)=>Math.max(m,x[0]),P._stSeen)}}
     if(s){const mine=s.phase==='q'?P.me.a[s.qi]:s.phase==='why'?P.me.w[s.qi]:null;const inLobby=s.phase==='lobby'&&!(s.names||{})[P.id];
