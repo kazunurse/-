@@ -89,6 +89,27 @@ h2 small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
 .team img,.team .ini{width:52px;height:52px;border-radius:50%;object-fit:cover;mix-blend-mode:multiply;margin-bottom:4px}
 .team .ini{display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--sub);font-weight:800}
 .nw{white-space:nowrap}
+.planlead{margin:0 4px 8px;font-weight:700}
+.legend{display:flex;gap:16px;margin:0 4px 10px;font-size:14px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.prow{padding:12px 0;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow .ph{display:flex;gap:10px;align-items:center}
+.prow .ph img,.prow .ph .ini{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;mix-blend-mode:multiply}
+.prow .ph .ini{display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--sub);font-weight:800}
+.prow .pn{font-weight:800}
+.prow .pt{font-size:14px;color:var(--sub);font-weight:700}
+.prow .pt em{font-style:normal;margin-left:6px;color:var(--warn);background:var(--warn-lt);border-radius:6px;padding:0 6px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:8px}
+.mc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:38px;border-radius:8px;background:var(--soft);color:#6b5f57;font-size:13px;font-weight:700;line-height:1.2;font-style:normal}
+.mc b{font-size:13px}
+.mc.h{background:var(--acc-lt);color:var(--acc)}
+.mc.d{background:var(--acc);color:#fff}
+.legend .mc{display:inline-flex;min-height:22px;width:22px;font-size:13px}
+.prow .pd{font-size:15px;margin-top:6px}
+.prow .pd span{color:var(--sub)}
+.prow .pd .kz{color:var(--ink)}
+.wait{margin-top:10px;font-size:15px;color:var(--sub)}
 .video{display:flex;gap:12px;align-items:center}
 .video .pl{flex:none;width:48px;height:48px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center}
 .video .pl::before{content:"";border-left:14px solid #b9aba0;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
@@ -105,7 +126,7 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
   <h1><span class="kz">勉強会チーム</span> <span class="kz">マニュアル</span> <span class="kz">2027</span></h1>
   <p class="lead">看護学生・看護師向けの勉強会を担当してくださる方のための案内です。わからないことは、いつでもかず学長に連絡してください。</p>
   <nav class="toc">
-    <a href="#todo">やること</a><a href="#year">1年のテーマ</a><a href="#count">担当の回数</a><a href="#zoom">Zoom</a><a href="#day">当日</a><a href="#pay">報酬</a><a href="#theme">テーマと著作権</a><a href="#after">終わったら</a><a href="#bill">請求書</a><a href="#team">チーム</a><a href="#check">チェック</a><a href="#video">動画</a>
+    <a href="#todo">やること</a><a href="#year">1年のテーマ</a><a href="#plan">担当の予定</a><a href="#count">担当の回数</a><a href="#zoom">Zoom</a><a href="#day">当日</a><a href="#pay">報酬</a><a href="#theme">テーマと著作権</a><a href="#after">終わったら</a><a href="#bill">請求書</a><a href="#team">チーム</a><a href="#check">チェック</a><a href="#video">動画</a>
   </nav>
 </header>
 
@@ -157,6 +178,13 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
   <h2>1年の講義テーマ<small>年間スケジュールと同じ内容です</small></h2>
   <div class="card"><table class="tbl" id="themes"><tr><td>読み込み中…</td></tr></table></div>
   <p class="sub" style="margin:8px 4px 0">日にちは、月ごとにお知らせします。</p>
+</section>
+
+<section id="plan">
+  <h2>2027年 担当の予定<small>担当できる日のアンケートの答え（希望の月）</small></h2>
+  <p class="planlead">この表は希望です。日にちは毎月27日までのフォームで決まり、決まると●になります。</p>
+  <p class="legend"><span><i class="mc h">○</i>希望の月</span><span><i class="mc d">●</i>決まった回</span></p>
+  <div class="card" id="plan-list"><p class="sub">読み込み中…</p></div>
 </section>
 
 <section id="count">
@@ -248,7 +276,7 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
   <h2>チェックリスト</h2>
   <div class="card">
     <ul class="check">
-      <li>毎年の「担当できる日のアンケート<span class="nw">（年1回・講師が答える）</span>」に答えた</li>
+      <li>毎年の「担当できる日のアンケート<span class="nw">（年1回・講師が答える）」に答えた</span></li>
       <li>毎月27日までに、次の月の日にちとテーマをフォームで送った（遅れるときは、かず学長に連絡した）</li>
       <li>練習用のZoomで、前もって練習した</li>
       <li>当日は、年間スケジュールのカードから Zoom に入った</li>
@@ -271,6 +299,7 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
 
 <script src="../nenkan/yotei.js"></script>
 <script src="../nenkan/teachers.js"></script>
+<script src="kibou.js"></script>
 <script>
 (function () {
   var Y = window.YOTEI || {}, T = window.TEACHERS || { alias: {}, photo: {} };
@@ -293,6 +322,27 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
     var info = (Y.months || {})[m] || {}, tr = el('tr', m === nowM ? 'now' : '');
     tr.appendChild(el('th', '', m + '月')); var td = el('td'); String(info.theme || '未定').split('・').map(function (w, i, arr) { return i < arr.length - 1 ? w + '・' : w; }).forEach(function (w) { td.appendChild(el('span', 'kz', w)); td.appendChild(document.createElement('wbr')); }); tr.appendChild(td); tb.appendChild(tr);
   }
+
+  // 2027年 担当の予定（希望の月＝kibou.js、決まった回＝yotei.js）
+  (function () {
+    var K = window.KIBOU || { list: [], waiting: [] }, pb = document.getElementById('plan-list'), done = {};
+    (Y.events || []).forEach(function (e) {
+      if (!e.date || e.date.slice(0, 4) !== String(K.year || year) || !e.attend || e.paid || !e.who) return;
+      var n = T.alias[e.who] || e.who; (done[n] || (done[n] = {}))[Number(e.date.slice(5, 7))] = true;
+    });
+    pb.textContent = '';
+    K.list.forEach(function (k) {
+      var row = el('div', 'prow'), hd = el('div', 'ph'), ph = T.photo[k.name];
+      if (ph) { var i = el('img'); i.src = '../nenkan/' + ph; i.alt = ''; i.width = 40; i.height = 40; hd.appendChild(i); } else hd.appendChild(el('span', 'ini', k.name.charAt(0)));
+      var nb = el('div'); nb.appendChild(el('p', 'pn', k.name)); var pt = el('p', 'pt', k.times); if (k.note) pt.appendChild(el('em', '', k.note)); nb.appendChild(pt); hd.appendChild(nb); row.appendChild(hd);
+      var g = el('div', 'months'), d = done[k.name] || {};
+      for (var m = 1; m <= 12; m++) { var on = d[m] ? ' d' : (k.months.indexOf(m) >= 0 ? ' h' : ''), c = el('i', 'mc' + on); c.appendChild(el('b', '', String(m))); c.appendChild(el('span', '', d[m] ? '●' : (on ? '○' : ''))); c.title = m + '月'; g.appendChild(c); }
+      row.appendChild(g);
+      if (k.days || k.theme) { var pd = el('p', 'pd'); if (k.days) pd.appendChild(el('span', '', k.days + (k.theme ? '　' : ''))); if (k.theme) String(k.theme).split('・').forEach(function (w, i, arr) { pd.appendChild(el('span', 'kz', i < arr.length - 1 ? w + '・' : w)); pd.appendChild(document.createElement('wbr')); }); row.appendChild(pd); }
+      pb.appendChild(row);
+    });
+    if (K.waiting && K.waiting.length) pb.appendChild(el('p', 'wait', 'アンケート待ち：' + K.waiting.join('・')));
+  })();
 
   // 誰が何回担当するか（かず学長・有料・attend:false は数えない。交流会は別）
   var box = document.getElementById('counts'), by = {};
