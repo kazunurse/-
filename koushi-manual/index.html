@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#fff6ee">
 <title>勉強会チーム マニュアル 2027｜Nurse Path+</title>
 <!-- 講師（勉強会チーム）向けマニュアル。元は Googleドキュメント「勉強会チームマニュアル_2027年版」（2026-12-27 かずさん指示）。
-     名前は呼び名だけ（年間スケジュールの koushi.js の呼び名）。回数の表は ../nenkan/yotei.js から自動で数える。 -->
+     名前は呼び名だけ（年間スケジュールの koushi.js の呼び名）。担当の予定は kibou.js（割り振った月）と ../nenkan/yotei.js（決まった回）から作る。 -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#2a221d;--sub:#6f6259;--line:#efe4da;--bg:#fff6ee;--card:#fff;--soft:#f7f2ec;
@@ -109,6 +109,7 @@ h2 small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
 .prow .pd{font-size:15px;margin-top:6px}
 .prow .pd span{color:var(--sub)}
 .prow .pd .kz{color:var(--ink)}
+.prow .hope{font-size:14px;color:var(--sub);margin-top:4px}
 .wait{margin-top:10px;font-size:15px;color:var(--sub)}
 .video{display:flex;gap:12px;align-items:center}
 .video .pl{flex:none;width:48px;height:48px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center}
@@ -126,7 +127,7 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
   <h1><span class="kz">勉強会チーム</span> <span class="kz">マニュアル</span> <span class="kz">2027</span></h1>
   <p class="lead">看護学生・看護師向けの勉強会を担当してくださる方のための案内です。わからないことは、いつでもかず学長に連絡してください。</p>
   <nav class="toc">
-    <a href="#todo">やること</a><a href="#year">1年のテーマ</a><a href="#plan">担当の予定</a><a href="#count">担当の回数</a><a href="#zoom">Zoom</a><a href="#day">当日</a><a href="#pay">報酬</a><a href="#theme">テーマと著作権</a><a href="#after">終わったら</a><a href="#bill">請求書</a><a href="#team">チーム</a><a href="#check">チェック</a><a href="#video">動画</a>
+    <a href="#todo">やること</a><a href="#year">1年のテーマ</a><a href="#plan">担当の予定</a><a href="#zoom">Zoom</a><a href="#day">当日</a><a href="#pay">報酬</a><a href="#theme">テーマと著作権</a><a href="#after">終わったら</a><a href="#bill">請求書</a><a href="#team">チーム</a><a href="#check">チェック</a><a href="#video">動画</a>
   </nav>
 </header>
 
@@ -181,16 +182,10 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
 </section>
 
 <section id="plan">
-  <h2>2027年 担当の予定<small>担当できる日のアンケートの答え（希望の月）</small></h2>
-  <p class="planlead">この表は希望です。日にちは毎月27日までのフォームで決まり、決まると●になります。</p>
-  <p class="legend"><span><i class="mc h">○</i>希望の月</span><span><i class="mc d">●</i>決まった回</span></p>
+  <h2>2027年 担当の予定<small>担当できる日のアンケートの答えをもとに割り振りました</small></h2>
+  <p class="planlead">希望をもとに割り振った予定です。日にちは毎月27日までのフォームで決まり、決まると●になります。</p>
+  <p class="legend"><span><i class="mc h">○</i>割り振った月</span><span><i class="mc d">●</i>決まった回</span></p>
   <div class="card" id="plan-list"><p class="sub">読み込み中…</p></div>
-</section>
-
-<section id="count">
-  <h2>誰が何回担当するか<small id="cnote">2027年の予定から自動で数えています</small></h2>
-  <div class="card" id="counts"><p class="sub">読み込み中…</p></div>
-  <p class="sub" style="margin:8px 4px 0">かず学長の勉強会・有料の講座は数えていません。交流会は勉強会とは別に数えます。</p>
 </section>
 
 <section id="zoom">
@@ -218,12 +213,12 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
   <div class="card">
     <table class="tbl">
       <tr><th style="width:auto">勉強会 1回</th><td class="num big">4,000円</td></tr>
-      <tr><th style="width:auto">同じ月に3回（3回ごと）</th><td class="num big">15,000円</td></tr>
+      <tr><th style="width:auto">3回できたら（3回ごと）</th><td class="num big">15,000円</td></tr>
       <tr><th style="width:auto">交流会 1回（勉強会とは別）</th><td class="num big">3,000円</td></tr>
     </table>
   </div>
-  <details class="qa" open><summary>月に何回かやると、いくらになりますか？</summary><div class="a"><p>1回 4,000円／2回 8,000円／3回 15,000円／4回 19,000円／6回 30,000円です。</p></div></details>
-  <details class="qa"><summary>2026年から何が変わりましたか？</summary><div class="a"><p>1回の金額が 3,000円から 4,000円になりました。「3回達成ボーナス 10,000円」は、「同じ月に3回で 15,000円」にまとめる形に変わりました（2027年1月分から）。</p><p>金額を変えるときは、何月分から変わるかを前もってお知らせします。</p></div></details>
+  <details class="qa" open><summary>何回かやると、いくらになりますか？</summary><div class="a"><p><span class="nw">1回 4,000円</span>／<span class="nw">2回 8,000円</span>／<span class="nw">3回 15,000円</span>／<span class="nw">4回 19,000円</span>／<span class="nw">6回 30,000円</span>です。</p><p>3回できたら 15,000円です。月をまたいでも、3回ごとに 15,000円になります。</p></div></details>
+  <details class="qa"><summary>2026年から何が変わりましたか？</summary><div class="a"><p>1回の金額が 3,000円から 4,000円になりました。「3回達成ボーナス 10,000円」は、「3回できたら 15,000円（月をまたいでも3回ごと）」にまとめる形に変わりました（2027年1月分から）。</p><p>金額を変えるときは、何月分から変わるかを前もってお知らせします。</p></div></details>
   <details class="qa"><summary>交流会はどう数えますか？</summary><div class="a"><p>交流会は1回 3,000円で、勉強会の回数には数えません。担当は、しおんさん・かず学長・あけみさんです。</p></div></details>
 </section>
 
@@ -323,11 +318,13 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
     tr.appendChild(el('th', '', m + '月')); var td = el('td'); String(info.theme || '未定').split('・').map(function (w, i, arr) { return i < arr.length - 1 ? w + '・' : w; }).forEach(function (w) { td.appendChild(el('span', 'kz', w)); td.appendChild(document.createElement('wbr')); }); tr.appendChild(td); tb.appendChild(tr);
   }
 
-  // 2027年 担当の予定（希望の月＝kibou.js、決まった回＝yotei.js）
+  // 月の並びを「1月・5〜12月」の形にする
+  function span(a) { var o = [], i = 0; a = a.slice().sort(function (x, y) { return x - y; }); while (i < a.length) { var j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; o.push(j - i >= 2 ? a[i] + '〜' + a[j] + '月' : (j > i ? a[i] + '月・' + a[j] + '月' : a[i] + '月')); i = j + 1; } return o.join('・'); }
+  // 2027年 担当の予定（割り振った月＝kibou.js の assigned、決まった回＝yotei.js）
   (function () {
     var K = window.KIBOU || { list: [], waiting: [] }, pb = document.getElementById('plan-list'), done = {};
     (Y.events || []).forEach(function (e) {
-      if (!e.date || e.date.slice(0, 4) !== String(K.year || year) || !e.attend || e.paid || !e.who) return;
+      if (!e.date || e.date.slice(0, 4) !== String(K.year || year) || !e.attend || !e.who || /かず学長/.test(e.who)) return; // 講師の有料の回も数える（2026-12-27 かずさん）
       var n = T.alias[e.who] || e.who; (done[n] || (done[n] = {}))[Number(e.date.slice(5, 7))] = true;
     });
     pb.textContent = '';
@@ -335,39 +332,16 @@ footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
       var row = el('div', 'prow'), hd = el('div', 'ph'), ph = T.photo[k.name];
       if (ph) { var i = el('img'); i.src = '../nenkan/' + ph; i.alt = ''; i.width = 40; i.height = 40; hd.appendChild(i); } else hd.appendChild(el('span', 'ini', k.name.charAt(0)));
       var nb = el('div'); nb.appendChild(el('p', 'pn', k.name)); var pt = el('p', 'pt', k.times); if (k.note) pt.appendChild(el('em', '', k.note)); nb.appendChild(pt); hd.appendChild(nb); row.appendChild(hd);
-      var g = el('div', 'months'), d = done[k.name] || {};
-      for (var m = 1; m <= 12; m++) { var on = d[m] ? ' d' : (k.months.indexOf(m) >= 0 ? ' h' : ''), c = el('i', 'mc' + on); c.appendChild(el('b', '', String(m))); c.appendChild(el('span', '', d[m] ? '●' : (on ? '○' : ''))); c.title = m + '月'; g.appendChild(c); }
+      var g = el('div', 'months'), d = done[k.name] || {}, as = k.assigned || k.months;
+      for (var m = 1; m <= 12; m++) { var on = d[m] ? ' d' : (as.indexOf(m) >= 0 ? ' h' : ''), c = el('i', 'mc' + on); c.appendChild(el('b', '', String(m))); c.appendChild(el('span', '', d[m] ? '●' : (on ? '○' : ''))); c.title = m + '月'; g.appendChild(c); }
       row.appendChild(g);
+      if (k.assigned && k.months) row.appendChild(el('p', 'hope', '希望：' + span(k.months)));
       if (k.days || k.theme) { var pd = el('p', 'pd'); if (k.days) pd.appendChild(el('span', '', k.days + (k.theme ? '　' : ''))); if (k.theme) String(k.theme).split('・').forEach(function (w, i, arr) { pd.appendChild(el('span', 'kz', i < arr.length - 1 ? w + '・' : w)); pd.appendChild(document.createElement('wbr')); }); row.appendChild(pd); }
       pb.appendChild(row);
     });
     if (K.waiting && K.waiting.length) pb.appendChild(el('p', 'wait', 'アンケート待ち：' + K.waiting.join('・')));
   })();
 
-  // 誰が何回担当するか（かず学長・有料・attend:false は数えない。交流会は別）
-  var box = document.getElementById('counts'), by = {};
-  (Y.events || []).forEach(function (e) {
-    if (!e.date || e.date.slice(0, 4) !== String(year)) return;
-    if (!e.attend || e.paid || !e.who || /かず学長/.test(e.who)) return;
-    var name = T.alias[e.who] || e.who, mm = Number(e.date.slice(5, 7));
-    var r = by[name] || (by[name] = { n: 0, k: 0, m: {}, km: {} });
-    if (e.kind === '交流会') { r.k++; r.km[mm] = (r.km[mm] || 0) + 1; } else { r.n++; r.m[mm] = (r.m[mm] || 0) + 1; }
-  });
-  var names = Object.keys(by).sort(function (a, b) { return (by[b].n - by[a].n) || (by[b].k - by[a].k) || a.localeCompare(b, 'ja'); });
-  box.textContent = '';
-  if (!names.length) { box.appendChild(el('p', 'sub', 'まだ予定がありません。')); return; }
-  names.forEach(function (name) {
-    var r = by[name], row = el('div', 'who'), ph = T.photo[name];
-    if (ph) { var i = el('img'); i.src = '../nenkan/' + ph; i.alt = ''; i.width = 44; i.height = 44; row.appendChild(i); }
-    else row.appendChild(el('span', 'ini', name.charAt(0)));
-    var b = el('div', 'wb');
-    b.appendChild(el('p', 'wn', name));
-    b.appendChild(el('p', 'wt', '勉強会 ' + r.n + '回' + (r.k ? '・交流会 ' + r.k + '回' : '')));
-    var ch = el('div', 'chips');
-    Object.keys(r.m).map(Number).sort(function (a, b) { return a - b; }).forEach(function (mm) { ch.appendChild(el('span', 'chip', mm + '月 ' + r.m[mm] + '回')); });
-    Object.keys(r.km).map(Number).sort(function (a, b) { return a - b; }).forEach(function (mm) { ch.appendChild(el('span', 'chip kr', mm + '月 交流会 ' + r.km[mm] + '回')); });
-    b.appendChild(ch); row.appendChild(b); box.appendChild(row);
-  });
 })();
 </script>
 </body>
