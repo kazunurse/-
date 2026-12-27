@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff6ee">
+<title>テキストサポートチーム マニュアル 2027｜Nurse Path+</title>
+<!-- テキストサポートチーム向けマニュアル。元は Googleドキュメント「Nurse Path+ テキストチャット対応マニュアル（2027年版）」（2026-12-28 かずさん指示）。
+     公開ページなので、チームLINEの招待URL・ポイントのURL・名簿・合言葉・顧客の個人情報は載せない。名前は呼び名だけ。 -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#2a221d;--sub:#6f6259;--line:#efe4da;--bg:#fff6ee;--card:#fff;--soft:#f7f2ec;
+  --acc:#a35200;--acc-lt:#fdf0e3;--mark:#ff9500;--zoom:#1d5fc4;--zoom-lt:#eef3fc;--ok:#1f7a35;--ok-lt:#e8f5ec;--warn:#9b3a22;--warn-lt:#fdece6}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg) linear-gradient(180deg,#ffe9da 0,#fff3e8 360px,var(--bg) 720px) no-repeat;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
+.kz{display:inline-block}
+.wrap{max-width:600px;margin:0 auto;padding:12px 16px calc(56px + env(safe-area-inset-bottom))}
+a{color:var(--zoom)}
+.hero{background:var(--card);border-radius:24px;padding:22px 20px 18px;box-shadow:0 1px 2px rgba(120,70,30,.06),0 8px 24px rgba(200,120,70,.08)}
+.hero .logo{display:block;width:112px;height:auto;margin-bottom:12px}
+.eyebrow{font-size:14px;font-weight:700;color:var(--acc)}
+h1{font-size:28px;line-height:1.3;font-weight:800;margin:4px 0 8px}
+.lead{font-size:16px;color:var(--sub)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+section{margin-top:28px}
+h2{font-size:22px;line-height:1.35;font-weight:800;margin:0 4px 10px}
+h2 small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(60,40,20,.04),0 6px 20px rgba(60,40,20,.05)}
+.card+.card{margin-top:10px}
+.card h3{font-size:18px;line-height:1.45;font-weight:800;margin-bottom:6px}
+.card p+p,.card p+ul,.card ul+p,.card p+ol,.card ol+p{margin-top:8px}
+.card ul,.card ol{padding-left:1.3em}
+.card li+li{margin-top:4px}
+.sub{color:var(--sub);font-size:15px}
+/* やることの流れ */
+.flow{list-style:none;counter-reset:f}
+.flow>li{position:relative;background:var(--card);border-radius:20px;padding:16px 16px 16px 64px;box-shadow:0 1px 2px rgba(60,40,20,.04),0 6px 20px rgba(60,40,20,.05)}
+.flow>li+li{margin-top:10px}
+.flow>li::before{counter-increment:f;content:counter(f);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--acc-lt);color:var(--acc);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.when{display:inline-block;font-size:14px;font-weight:800;color:var(--acc);background:var(--acc-lt);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.flow h3{font-size:18px;line-height:1.45;font-weight:800}
+.flow p{margin-top:4px}
+.go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border-radius:14px;background:var(--acc-lt);color:var(--acc);text-decoration:none;font-weight:800;font-size:16px;text-align:center;padding:6px 12px}
+.go.zoom{background:var(--zoom-lt);color:var(--zoom)}
+.go.solid{background:var(--acc);color:#fff}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:1px 6px;vertical-align:2px;margin-left:4px}
+.tag.star{background:var(--acc-lt);color:var(--acc)}
+.tag.tmp{background:var(--warn-lt);color:var(--warn)}
+.auto{margin-top:8px;font-size:15px;background:var(--ok-lt);color:var(--ok);border-radius:12px;padding:8px 12px;font-weight:700}
+/* Q&A */
+.qa{background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(60,40,20,.04)}
+.qa+.qa{margin-top:8px}
+.qa summary{display:flex;gap:10px;align-items:flex-start;min-height:48px;padding:12px 16px;cursor:pointer;list-style:none;font-weight:800;line-height:1.55}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"Q";flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc-lt);color:var(--acc);font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.qa summary::after{content:"";flex:none;margin-left:auto;margin-top:8px;width:8px;height:8px;border-right:2px solid #b9aba0;border-bottom:2px solid #b9aba0;transform:rotate(45deg);transition:transform .2s}
+.qa[open] summary::after{transform:rotate(-135deg)}
+.qa .a{padding:0 16px 14px 52px}
+.qa .a p+p,.qa .a p+ol,.qa .a ol+p,.qa .a p+ul{margin-top:6px}
+.qa .a ol,.qa .a ul{padding-left:1.2em}
+/* 表 */
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{text-align:left;padding:10px 4px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:first-child th,.tbl tr:first-child td{border-top:0}
+.tbl th{font-weight:800;color:var(--sub);white-space:nowrap;width:4.2em}
+.tbl td.num{text-align:right;font-weight:800;white-space:nowrap}
+.tbl tr.now th{color:var(--acc)}
+.big{font-size:20px;font-weight:800}
+.warnbox{background:var(--warn-lt);color:var(--warn);border-radius:14px;padding:12px 14px;font-weight:700}
+.warnbox p+p{margin-top:6px}
+/* 担当の回数 */
+.who{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.who:first-child{border-top:0}
+.who img,.who .ini{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;mix-blend-mode:multiply}
+.who .ini{display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--sub);font-weight:800}
+.who .wb{flex:1;min-width:0}
+.who .wn{font-weight:800}
+.who .wt{font-size:15px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:14px;font-weight:700;background:var(--acc-lt);color:var(--acc);border-radius:999px;padding:2px 10px}
+.chip.kr{background:var(--ok-lt);color:var(--ok)}
+.check{list-style:none}
+.check li{position:relative;padding:8px 0 8px 32px;border-top:1px solid var(--line)}
+.check li:first-child{border-top:0}
+.check li::before{content:"";position:absolute;left:2px;top:12px;width:18px;height:18px;border:2px solid var(--acc);border-radius:5px}
+.team{display:flex;flex-wrap:wrap;gap:12px 8px}
+.team .tm{display:flex;flex-direction:column;align-items:center;width:96px;font-size:14px;font-weight:700;text-align:center;line-height:1.4}
+.team img,.team .ini{width:52px;height:52px;border-radius:50%;object-fit:cover;mix-blend-mode:multiply;margin-bottom:4px}
+.team .ini{display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--sub);font-weight:800}
+.nw{white-space:nowrap}
+.planlead{margin:0 4px 8px;font-weight:700}
+.legend{display:flex;gap:16px;margin:0 4px 10px;font-size:14px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.prow{padding:12px 0;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow .ph{display:flex;gap:10px;align-items:center}
+.prow .ph img,.prow .ph .ini{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;mix-blend-mode:multiply}
+.prow .ph .ini{display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--sub);font-weight:800}
+.prow .pn{font-weight:800}
+.prow .pt{font-size:14px;color:var(--sub);font-weight:700}
+.prow .pt em{font-style:normal;margin-left:6px;color:var(--warn);background:var(--warn-lt);border-radius:6px;padding:0 6px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:8px}
+.mc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:38px;border-radius:8px;background:var(--soft);color:#6b5f57;font-size:13px;font-weight:700;line-height:1.2;font-style:normal}
+.mc b{font-size:13px}
+.mc.h{background:var(--acc-lt);color:var(--acc)}
+.mc.d{background:var(--acc);color:#fff}
+.legend .mc{display:inline-flex;min-height:22px;width:22px;font-size:13px}
+.prow .pd{font-size:15px;margin-top:6px}
+.prow .pd span{color:var(--sub)}
+.prow .pd .kz{color:var(--ink)}
+.prow .hope{font-size:14px;color:var(--sub);margin-top:4px}
+.wait{margin-top:10px;font-size:15px;color:var(--sub)}
+.yt{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shot{display:block;width:100%;max-width:300px;height:auto;margin:10px auto 0;border-radius:16px;border:1px solid var(--line)}
+.cap{text-align:center;font-size:14px;color:var(--sub);margin-top:4px}
+.steps{counter-reset:s;list-style:none;padding-left:0!important}
+.steps>li{position:relative;padding-left:34px}
+.steps>li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ex{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:8px}
+.big-warn{background:#c0392b;color:#fff;border-radius:20px;padding:18px 16px}
+.big-warn h3{font-size:20px;line-height:1.4;font-weight:800;margin-bottom:6px}
+.big-warn .flowline{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.big-warn .flowline span{background:#fff;color:#a0281c;border-radius:999px;padding:2px 10px;font-weight:800;font-size:15px}
+.tbl.n th{width:auto;white-space:normal}
+.tbl.sh th{white-space:nowrap;width:3.5em}
+.tbl.st th,.tbl.st td{display:block;width:auto;white-space:normal}
+.tbl.st th{padding-bottom:0}
+.tbl.st td{border-top:0;padding-top:2px}
+.tbl.st tr:first-child td{padding-top:2px}
+.hero .hill{float:right;width:150px;height:auto;margin:-8px -10px 4px 6px}
+.toc{clear:both}
+.flow .ic{position:absolute;left:12px;top:62px;width:44px;height:44px}
+footer{margin-top:32px;text-align:center;font-size:14px;color:var(--sub)}
+@media (min-width:768px){.hero .hill{width:220px}h1{font-size:34px}.wrap{padding-top:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img class="hill" src="../nenkan/hero.webp" alt="" width="540" height="482">
+  <img class="logo" src="../nenkan/logo.png" alt="Nurse Path+" width="112">
+  <p class="eyebrow">テキストサポートチーム<span class="nw">のみなさんへ</span></p>
+  <h1><span class="kz">テキストチーム</span> <span class="kz">マニュアル</span> <span class="kz">2027</span></h1>
+  <p class="lead">公式LINEでの質問への返信、毎日の国試問題へのフィードバック、ベストアンサーの共有などのやり方です。2027年1月か<span class="nw">らの版です。</span></p>
+  <a class="go" href="https://youtu.be/dzEY7Jm8mdM" target="_blank" rel="noopener"><span><span class="kz">動画版のマニュアル</span><wbr><span class="kz">（まずはこのページを読んでから）</span></span></a>
+  <nav class="toc">
+    <a href="#todo">やること</a><a href="#line">公式LINEの使い方</a><a href="#feedback">フィードバック</a><a href="#best">ベストアンサー</a><a href="#stamp">スタンプカード</a><a href="#report">21時の報告</a><a href="#shift">シフト</a><a href="#work">仕事の中身</a><a href="#tools">ツール</a><a href="#app">ダッシュボード</a><a href="#ai">AIの使い方</a><a href="#pay">報酬・請求</a><a href="#rules">大事なこと</a><a href="#contact">連絡先</a><a href="#video">動画</a>
+  </nav>
+</header>
+
+<section id="todo">
+  <h2>やること<small>時間の順に、1つずつ</small></h2>
+  <ol class="flow">
+    <li>
+      <img class="ic" src="ic/phone.svg" alt="" width="44" height="44">
+      <span class="when">最初に1回</span>
+      <h3>LINEと公式LIN<span class="nw">Eを用意する</span></h3>
+      <ol class="steps" style="margin-top:6px">
+        <li><b>LINE</b>を入れます。Androidは Google Play ストア、iPhoneは App Store をひらき、「LINE」で検索して、LINE Corporation のアプリ<span class="nw">を入れます。</span></li>
+        <li><b>公式LINE（LINE Official Account）</b>のアカウントを作ります。下の「作成ページをひらく」から進み、「LINEで登録」を押します（おすすめ）。LINEの認証画面で「認証」を押します。できないときはメールアドレスで<span class="nw">登録します。</span></li>
+        <li>業種などを聞かれますが、無料なので何でもかまいません。「認証済みアカウント」は「なし」でOK。用途は「チャット」<span class="nw">を選びます。</span></li>
+        <li>できたら、かずに「公式LINEアカウント作成完了」と知らせます。かずから、サポートLINE運営のチームURL<span class="nw">が届きます。</span></li>
+        <li><b>Googleアカウント</b>を用意します。持っていない人は、無料で作れます。国試問題データベースは、Googleフォームで管理<span class="nw">しています。</span></li>
+      </ol>
+      <a class="go" href="https://entry.line.biz/start/jp/" target="_blank" rel="noopener">公式LINEの作成ページをひらく</a>
+      <a class="go" href="https://accounts.google.com" target="_blank" rel="noopener">Googleアカウントを作る</a>
+    </li>
+    <li>
+      <img class="ic" src="ic/sun.svg" alt="" width="44" height="44">
+      <span class="when">担当の日の朝（9:00〜12:00）</span>
+      <h3>前の日からの分を見<span class="nw">て、返信する</span></h3>
+      <ol class="steps" style="margin-top:6px">
+        <li>9:00に仕事を始めます（ようこさんか、その日の担当が確<span class="nw">認します）。</span></li>
+        <li>メールとLINEを見て、前の日からまだ返していないものを<span class="nw">確かめます。</span></li>
+        <li>公式LINEをひらき、学生さんから問題の答えが届いたら、そのつどフィードバックを返します（下の「国試問題のフィード<span class="nw">バック」）。</span></li>
+        <li>質問には、24時間以内に返すよ<span class="nw">うにします。</span></li>
+      </ol>
+    </li>
+    <li>
+      <img class="ic" src="ic/clock.svg" alt="" width="44" height="44">
+      <span class="when">昼（12:00・15:00）</span>
+      <h3>答えと質問を見<span class="nw">て、返信する</span></h3>
+      <ol class="steps" style="margin-top:6px">
+        <li>12:00と15:00に、公式LIN<span class="nw">Eを見ます。</span></li>
+        <li>学生さんからの質問・相談<span class="nw">に答えます。</span></li>
+        <li>朝に配った問題への答えを確かめ、ていねいなフィードバックを作っ<span class="nw">て送ります。</span></li>
+        <li>よい答えがあれば、ベストアンサーの候補にし<span class="nw">ておきます。</span></li>
+      </ol>
+    </li>
+    <li>
+      <img class="ic" src="ic/star.svg" alt="" width="44" height="44">
+      <span class="when">夕方（18:00）</span>
+      <h3>ベストアンサーを決め<span class="nw">て、共有する</span></h3>
+      <ol class="steps" style="margin-top:6px">
+        <li>18:00に公式LINEを見て、急ぎの質問<span class="nw">に答えます。</span></li>
+        <li>その日のベストアンサー<span class="nw">を決めます。</span></li>
+        <li>Nurse Path+ のオープンチャットで共有します（下の「ベストアンサー<span class="nw">の共有」）。</span></li>
+        <li>選ばれた人に、個人LINEでポイント<span class="nw">を送ります。</span></li>
+      </ol>
+    </li>
+    <li>
+      <img class="ic" src="ic/moon.svg" alt="" width="44" height="44">
+      <span class="when">21:00</span>
+      <h3>最後の確認をし<span class="nw">て、報告する</span></h3>
+      <ol class="steps" style="margin-top:6px">
+        <li>21:00に最後の確認をします。まだ返していないものを確かめ、次の担当に引き継ぐ準<span class="nw">備をします。</span></li>
+        <li>テキストサポートチームLINEに、仕事の終わりの報告を送ります。「本日の業務が終了しました」と必ず書きます（下の<span class="nw">「21時の報告」）。</span></li>
+      </ol>
+      <p class="sub">21時より後は、できるときは本部が対応し、むずかしいときは次の日の担当が<span class="nw">対応します。</span></p>
+    </li>
+    <li>
+      <img class="ic" src="ic/form.svg" alt="" width="44" height="44">
+      <span class="when">報告のあと</span>
+      <h3>配った問題をデータベ<span class="nw">ースに入れる</span></h3>
+      <ol class="steps" style="margin-top:6px">
+        <li>下の「国試問題データベース」のフォームを<span class="nw">ひらきます。</span></li>
+        <li>問題文・正解・学生さんの反応・フィードバックの中身・配った日を書いて<span class="nw">、送ります。</span></li>
+      </ol>
+      <div class="warnbox" style="margin-top:10px"><p>配った問題は、必ずデータベースに入れてください。同じ問題を二度配らな<span class="nw">いためです。</span></p></div>
+      <a class="go solid" href="https://forms.gle/xtm1jkHeArcjNDtJ6" target="_blank" rel="noopener">国試問題データベースをひらく</a>
+    </li>
+    <li>
+      <img class="ic" src="ic/bill.svg" alt="" width="44" height="44">
+      <span class="when">奇数月</span>
+      <h3>2か月分の<span class="nw">請求書を出す</span></h3>
+      <p>1・3・5・7・9・11月に、2か月分をまとめて請求します。くわしくは下の「報酬・請求」を見<span class="nw">てください。</span></p>
+    </li>
+  </ol>
+</section>
+
+<section id="line">
+  <h2>公式LINEの使い方<small>お客さまとのメインのやりとり</small></h2>
+  <div class="card">
+    <ol class="steps">
+      <li>公式LINE（LINE Official Account）のアプリをひらき、サポートLINEのアカウントに入ります（かずから届いたチームURLでメンバーになって<span class="nw">おきます）。</span></li>
+      <li>「チャット」をひらくと、学生さんからのメッセージが並びます。まだ返していないトークを<span class="nw">ひらきます。</span></li>
+      <li>返信を始めるときは、最初に名前を伝えます。例：「こんにちは！運営のマコです」。途中で担当が代わったときも、代わった人の最初の返信で名前を伝えます。同じ人が続けて返すときは、毎回名乗らなくてか<span class="nw">まいません。</span></li>
+      <li>1回のやりとりは、2〜3往復が目安です。学生さんのペースに合わせ、むりに追い<span class="nw">かけません。</span></li>
+      <li>すぐに答えられないときは、まず「確認中です」などと返し、調べてからくわし<span class="nw">く答えます。</span></li>
+      <li>自分では対応がむずかしいときは、すぐにかずに知らせます。公式LINEの「要対応」に、お客さまの名前を<span class="nw">設定します。</span></li>
+    </ol>
+    <a class="go" href="https://lin.ee/rw3J9vkL" target="_blank" rel="noopener"><span><span class="kz">サポートLINEを</span><wbr><span class="kz">お客さまの目で見る</span></span></a>
+  </div>
+  <div class="warnbox">
+    <p>スクールLINEでは、メッセージを送らない<span class="nw">でください。</span></p>
+    <p>スクールLINEで既読をつけてしまったら、必ずチームLINEで、@をつけてメンションして知らせ<span class="nw">てください。</span></p>
+  </div>
+</section>
+
+<section id="feedback">
+  <h2>国試問題のフィードバック<small>いちばん大事な仕事</small></h2>
+  <div class="card">
+    <p>毎日の配信、ていねいなフィードバック、データベースへの記録が、ひとつの<span class="nw">セットです。</span></p>
+    <h3 style="margin-top:10px">返し方（5つ<span class="nw">のステップ）</span></h3>
+    <ol class="steps">
+      <li><b>答えを確かめる</b>：学生さんが選んだ答えを<span class="nw">確かめます。</span></li>
+      <li><b>正解の解説</b>：なぜ正しいのか、医学的な根拠<span class="nw">を書きます。</span></li>
+      <li><b>ほかの選択肢</b>：ほかの選択肢がなぜ違うのか<span class="nw">を書きます。</span></li>
+      <li><b>看護のポイント</b>：臨床で大事なこと、患者さんへの対応<span class="nw">を書きます。</span></li>
+      <li><b>はげましのことば</b>：次もがんばれるように、ひとこ<span class="nw">と添えます。</span></li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>国試問題データベース（格納庫）</h3>
+    <p>配った問題は、次のような形で<span class="nw">たまっていきます。</span></p>
+    <p class="ex">膀胱鏡検査の問題（9/8配信）<br>【問題】膀胱鏡による組織検査を受ける成人男性への説明で正しいのはどれか。1.「検査前は膀胱に尿をためてください」2.「尿道から内視鏡を挿入します」3.「膀胱に二酸化炭素を注入します」<span class="nw">4.「検査後24時間は</span><span class="nw">ベッドで安静にします」</span><br>正解：2番</p>
+    <p class="ex">膀胱癌術前観察の問題（9/9配信）<br>【問題】Aさん（56歳、男性）膀胱癌と診断され、膀胱全摘除術・回腸導管造設術の手術目的で入院。手術までの観察項目で緊急の処置を必要とする可能性があるのはどれか。<span class="nw">1.尿閉</span> <span class="nw">2.頻尿</span> <span class="nw">3.潜血尿</span> <span class="nw">4.排尿時痛</span><br><span class="nw">正解：1番（尿閉）</span></p>
+    <table class="tbl st" style="margin-top:8px">
+      <tr><th>配ったあとに入れる</th><td>配った問題は必ず記録します。同じ問題を二度配らない<span class="nw">ためです。</span></td></tr>
+      <tr><th>書くこと</th><td>問題文・正解・学生さんの反応・フィードバックの中身・<span class="nw">配った日</span></td></tr>
+      <tr><th>たまっていく</th><td>問題と解説がたまっていき、質の高いコンテンツの<span class="nw">財産になります。</span></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>フィードバックの例（膀胱鏡<span class="nw">検査の問題）</span></h3>
+    <p class="ex">素晴らしい理解ですね！！2番を選ばれたのは正解です。膀胱鏡は尿道から内視鏡を挿入して膀胱まで到達するため、局所麻酔ゼリーを使用して痛みを軽減します。膀胱鏡検査は膀胱を生理食塩水で満たして観察します。検査前に排尿して空にしておくことが多いです。観察のために膀胱を膨らませるのは生理食塩水です。二酸化炭素は大腸内視鏡など消化器系で使用します。局所麻酔で行うため、長時間の安静は不要です。検査後は一時的に血尿や排尿痛があることがあります。看護のポイント：検査前の説明で不安軽減・検査後の観察（血尿、排尿痛）・水分摂取の促進で感染予防。次の問題も頑張っ<span class="nw">てください！</span></p>
+    <p class="sub">あくまでも例です。疑問に思ったことを「なぜ？」とくり返して聞くようにし<span class="nw">てください。</span></p>
+  </div>
+  <div class="card">
+    <h3>返す<span class="nw">ときの気持ち</span></h3>
+    <table class="tbl st">
+      <tr><th>前向きに</th><td>否定的な言い方はさけ、よくするところを前向き<span class="nw">に伝えます。</span></td></tr>
+      <tr><th>あたたかく</th><td>気持ちを表して、「！！」や顔文字<span class="nw">を使います。</span></td></tr>
+      <tr><th>国試の<span class="nw">大事なところ</span></th><td>試験に出る大事なところ<span class="nw">を伝えます。</span></td></tr>
+      <tr><th>考える力</th><td>考える力が育つような問いか<span class="nw">けをします。</span></td></tr>
+    </table>
+    <p class="ex">よい例：「素晴らしい理解ですね！！特に循環器の部分がとても的確です。次の問題も楽しみにしていますね！頑張っ<span class="nw">てください」</span></p>
+    <p class="ex">さける例：「なぜ？？」「なん<span class="nw">で？？」など</span></p>
+  </div>
+</section>
+
+<section id="best">
+  <h2>ベストアンサーの共有<small>毎日、必ず</small></h2>
+  <div class="card">
+    <ol class="steps">
+      <li>その日の答えの中から、特によかったもの<span class="nw">を選びます。</span></li>
+      <li>Nurse Path+ のオープンチャットで<span class="nw">共有します。</span></li>
+      <li>選ばれた人に、個人LINEでポイントのURLを送りま<span class="nw">す（必須）。</span></li>
+    </ol>
+    <p class="ex">オープンチャット：「運営の○○です！！本日のベストアンサーです。選んだ理由は、<span class="nw">○○です！」</span></p>
+    <p class="ex">個人LINE：「今日選ばせていただきました。今日のポイントです！」＋ポイ<span class="nw">ントのURL</span></p>
+    <p class="sub">ポイントのURLは、かずさんから個別に届いたものを使ってください（このページには載せて<span class="nw">いません）。</span></p>
+    <ul style="margin-top:8px">
+      <li>オープンチャットでは、答えた人の名前を<span class="nw">出しません。</span></li>
+      <li>選んだ理由は、具体的に書きます。ほかの学生さんの参考になるよ<span class="nw">うにします。</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="stamp">
+  <h2>スタンプカード</h2>
+  <div class="card">
+    <table class="tbl st">
+      <tr><th>だれが</th><td>1日一問一<span class="nw">答に答えた人</span></td></tr>
+      <tr><th>ポイント</th><td>答え1回につ<span class="nw">き1ポイント</span></td></tr>
+      <tr><th>特典</th><td>15ポイントたまると、かず学長<span class="nw">との無料面談</span></td></tr>
+      <tr><th>管理</th><td>LINEのスタン<span class="nw">プカード機能</span></td></tr>
+    </table>
+    <p class="ex">学生さんへの案内の例：「毎日の一問一答でポイントが貯まります！15ポイント貯まるとかず学長との無料面談ができます。ポイントカードはこちらから取得 →（ポイントカード<span class="nw">のURL）」</span></p>
+    <p class="sub">ポイントカードのURLも、かずさんから個別に届いたものを使っ<span class="nw">てください。</span></p>
+  </div>
+</section>
+
+<section id="report">
+  <h2>21時の報告<small>テキストサポートチームLINEに送る</small></h2>
+  <div class="card">
+    <p>次の日の担当が前の日のようすを知って、スムーズに引き継げるようにするための報告です。21:00に、テキストサポートチームLINEのグループに送ります。⚫︎を使って見や<span class="nw">すくします。</span></p>
+    <h3 style="margin-top:10px">ひな形</h3>
+    <p class="ex">⚫︎本日（○月○日）の業務が終了しました！<br>⚫︎〇〇さん明日もよろしく<span class="nw">お願いします</span></p>
+    <h3 style="margin-top:10px">いちばん短いひな形（仕事<span class="nw">が少ない日）</span></h3>
+    <p class="ex">⚫︎本日（○月○日）の業務が終了しました！<br>⚫︎本日の対応内容：<br>⚫︎本日のベストアンサー：〇〇さん<br>⚫︎特記事項：追加面談希望者1名（面談チームへ連絡予定）・<span class="nw">未対応案件1件（明日中に回答予定）</span><br>お疲れ様でした</p>
+    <table class="tbl st" style="margin-top:10px">
+      <tr><th>必ず書く</th><td>「本日の業務が終了しました」／本日のベストアンサー（選ん<span class="nw">だ人・理由）</span></td></tr>
+      <tr><th>あればOK</th><td>特に対応が必要だったこと／まだ返していないものと、返す予定の日／明日の担当への申し送り／今日の気づき<span class="nw">・よくする案</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="shift">
+  <h2>シフト<small>2026年1月改訂・2026年9月一部更新</small></h2>
+  <div class="card">
+    <table class="tbl n sh">
+      <tr><th>月曜</th><td>さちさん（2026/2/2〜）</td></tr>
+      <tr><th>火曜</th><td>えんどうさん</td></tr>
+      <tr><th>水曜</th><td>ようこ<span class="nw">さん（当面）</span></td></tr>
+      <tr><th>木曜</th><td>まこさん（土曜輪番2番目）</td></tr>
+      <tr><th>金曜</th><td>ようこさん</td></tr>
+      <tr><th>土曜</th><td>ちさとさん（輪番・2026年9月から<span class="nw">土曜輪番に追加）</span></td></tr>
+      <tr><th>日曜</th><td>りほさん（2025年5月4<span class="nw">日から固定）</span></td></tr>
+    </table>
+    <p>見る時間は、どの曜日も <span class="nw">朝・昼・夕方・21時</span> です。営業時間は <span class="nw">9:00〜21:00</span> です。</p>
+    <p>日中などに対応できないときは、リーダーのようこさんに相談してください。わからないことは、メンバーで<span class="nw">共有します。</span></p>
+  </div>
+  <div class="card">
+    <h3>チーム</h3>
+    <div class="team">
+      <div class="tm"><img src="../nenkan/t_yoko.webp" alt="" width="52" height="52">ようこさん<br><span class="sub">リーダー</span></div>
+      <div class="tm"><img src="../nenkan/t_sachi.webp" alt="" width="52" height="52">さちさん</div>
+      <div class="tm"><img src="../nenkan/t_endo.webp" alt="" width="52" height="52"><span class="nw">えんどうさん</span></div>
+      <div class="tm"><span class="ini">ま</span>まこさん</div>
+      <div class="tm"><span class="ini">り</span>りほさん</div>
+      <div class="tm"><span class="ini">ち</span>ちさとさん</div>
+    </div>
+    <p class="sub" style="margin-top:10px">ようこさん：チームのまとめ役・<span class="nw">最後の判断。</span></p>
+  </div>
+</section>
+
+<section id="work">
+  <h2>仕事の中身</h2>
+  <div class="card">
+    <table class="tbl st">
+      <tr><th>LINEサポート（9時〜21時）<span class="tag star">★★★</span></th><td>問題への答えへのフィードバックや、気持ちのサポート（新人看<span class="nw">護師さんも）</span></td></tr>
+      <tr><th>ベストアンサーの共有<span class="tag star">★★★</span></th><td>よい答えを選び、オープンチャットで共有して、個人LINEでポ<span class="nw">イントを送る</span></td></tr>
+      <tr><th>スタンプカードの管理<span class="tag star">★★</span></th><td>1日一問一答のベストアンサーにポイ<span class="nw">ントをつける</span></td></tr>
+      <tr><th>問題の保存<span class="tag star">★★</span></th><td>Googleドキュメントに<span class="nw">問題を保存する</span></td></tr>
+      <tr><th>新人看護師さんのサポート<span class="tag star">★</span></th><td>職場で<span class="nw">の悩みの相談</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="tools">
+  <h2>使うツール</h2>
+  <div class="card">
+    <table class="tbl st">
+      <tr><th>公式LINE（サポー<span class="nw">トLINE）</span></th><td>お客さまとのメインのやりとり。アプリを入れたあと、かずからURL<span class="nw">が届きます。</span></td></tr>
+      <tr><th>テキストサポートチ<span class="nw">ームLINE</span></th><td>チームの連絡。かずさんから個別に届いたリンクで入っ<span class="nw">てください。</span></td></tr>
+      <tr><th>国試問題<span class="nw">データベース</span></th><td>毎日の問題の記録（Google<span class="nw">フォーム）。</span></td></tr>
+      <tr><th>サポートLINE（お<span class="nw">客さまの目）</span></th><td>お客さまからどう見えるか<span class="nw">を知るため。</span></td></tr>
+    </table>
+    <a class="go" href="https://forms.gle/xtm1jkHeArcjNDtJ6" target="_blank" rel="noopener">国試問題データベースをひらく</a>
+    <a class="go" href="https://lin.ee/rw3J9vkL" target="_blank" rel="noopener"><span><span class="kz">サポートLINEを</span><wbr><span class="kz">お客さまの目で見る</span></span></a>
+  </div>
+</section>
+
+<section id="app">
+  <h2>生徒さんのダッシュボード<small>2026年12月から</small></h2>
+  <div class="card">
+    <h3>アプリとスプレッドシートの関係</h3>
+    <p>生徒さん用のアプリは、Googleスプレッドシート（学習ダッシュボード）と連携しています。見やすくするためにアプリにしたものです。時間のあるときに、一度さわって<span class="nw">みてください。</span></p>
+  </div>
+  <div class="card">
+    <h3>① 生徒さん用</h3>
+    <ol class="steps">
+      <li>下のボタンで<span class="nw">ひらきます。</span></li>
+      <li>「名前（本名）」と「生徒番号」を入れて、「ひらく」<span class="nw">を押します。</span></li>
+      <li>成績・目標（夢シート）・面談・スケジュールが<span class="nw">見られます。</span></li>
+    </ol>
+    <img class="shot" src="login_np.webp" alt="生徒さん用ダッシュボードの入口の画面（名前と生徒番号を入れる）" width="390" height="650" loading="lazy">
+    <p class="cap">入口の画面</p>
+    <p>案内するのはフルサポートの生徒さんです。生徒番号は、本人にだ<span class="nw">け伝えます。</span></p>
+    <a class="go" href="https://kazunurse.github.io/-/np-dashboard/" target="_blank" rel="noopener">生徒さん用をひらく</a>
+  </div>
+  <div class="card">
+    <h3>② スタッフ用（<span class="nw">成績の一覧）</span></h3>
+    <ol class="steps">
+      <li>下のボタンで<span class="nw">ひらきます。</span></li>
+      <li>合言葉を入れて「ひらく」を押します。合言葉は、かずに確認してください（ここには書<span class="nw">きません）。</span></li>
+      <li>全員の模試・カンゴルーの点数と、面談の間隔を確か<span class="nw">められます。</span></li>
+    </ol>
+    <img class="shot" src="login_st.webp" alt="スタッフ用ダッシュボードの入口の画面（合言葉を入れる）" width="390" height="410" loading="lazy">
+    <p class="cap">入口の画面</p>
+    <div class="warnbox" style="margin-top:10px"><p>生徒さんには<span class="nw">渡さないでください。</span></p></div>
+    <a class="go" href="https://kazunurse.github.io/-/dashboard/" target="_blank" rel="noopener">スタッフ用をひらく</a>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>AIの使い方のルール<small>2026年10月5日から</small></h2>
+  <div class="card">
+    <ol class="steps">
+      <li>返信が遅れそうなとき、文の組み立てや言い方を整えるためにAIを使ってか<span class="nw">まいません。</span></li>
+      <li>ただし、中身は必ず自分で考えます。AIの出したものをそのまま貼って<span class="nw">送りません。</span></li>
+      <li>送る前に、事例・記録（受講生のようす）と照らし合わせて<span class="nw">確かめます。</span></li>
+      <li>同じ言い方のくり返しになっていないか、一人ひとりのようすに合っているかを<span class="nw">確かめます。</span></li>
+      <li>「AIを使っていますか？」「人間ですか？」と聞かれたら、本当のとおりに答えます。<span class="nw">偽りません。</span></li>
+      <li>受講生がわかる個人情報を、AIに<span class="nw">入れません。</span></li>
+      <li>迷う中身（看護診断の根拠など）は、送る前に学長に<span class="nw">確かめます。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pay">
+  <h2>報酬・請求</h2>
+  <div class="card">
+    <table class="tbl n">
+      <tr><th>通常の対応（担<span class="nw">当の日1日）</span></th><td class="num big">750円</td></tr>
+      <tr><th>内容の濃い対応をした日<span class="tag tmp">確認中</span></th><td class="num big">1,500円</td></tr>
+      <tr><th>リーダー手当<span class="tag tmp">確認中</span></th><td class="num big">月 <span class="nw">6,800円</span></td></tr>
+    </table>
+    <p>アセスメントをていねいにした、返信をていねいにした、など内容の濃い対応をした日は、自分の判断で 1,500円にしてかまいません。不自然に見えるときは、かず学長から確認の連絡がいくこと<span class="nw">があります。</span></p>
+    <p>午前中の報告が遅れているなど、仕事がきちんとできていない日は <span class="nw">750円のまま</span>にしてください。かず学長も中身をおおまかに<span class="nw">見ています。</span></p>
+  </div>
+  <div class="card">
+    <h3>請求書</h3>
+    <ul>
+      <li>請求するのは奇数月だけです（1・3・5・7・9・11月）。2か月分をまとめて<span class="nw">請求します。</span></li>
+      <li>請求書は、かずが作って、URLを<span class="nw">共有します。</span></li>
+    </ul>
+    <ol class="steps" style="margin-top:8px">
+      <li>Googleスプレッドシートのひな形からコピー<span class="nw">を作ります。</span></li>
+      <li>ファイル名を「請求書_YYYYMM_氏名<span class="nw">」にします。</span></li>
+      <li>2か月分の対応した日と、仕事の中身をくわし<span class="nw">く書きます。</span></li>
+      <li>PDFにして出します。メールの件名は「【請求書】YYYY年MM月分」。奇数月の5日まで<span class="nw">に出します。</span></li>
+    </ol>
+    <a class="go" href="https://youtu.be/oJmvphQ0iBI" target="_blank" rel="noopener">請求書の参考動画をひらく</a>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>大事なこと</h2>
+  <div class="card">
+    <table class="tbl st">
+      <tr><th>個人情報</th><td>お客さまの情報は、しっかり<span class="nw">管理します。</span></td></tr>
+      <tr><th>敬語</th><td>すべてのやりとりで敬語<span class="nw">を使います。</span></td></tr>
+      <tr><th>24時<span class="nw">間以内に返信</span></th><td>質問には、必ず24時間以内<span class="nw">に返します。</span></td></tr>
+      <tr><th>チームで</th><td>困ったことは、必ずチームで<span class="nw">共有します。</span></td></tr>
+      <tr><th>スクールL<span class="nw">INEの既読</span></th><td>既読をつけたら、必ずチームに@をつけて<span class="nw">知らせます。</span></td></tr>
+      <tr><th>問題の記録</th><td>配った問題は必ずデータベースに<span class="nw">記録します。</span></td></tr>
+    </table>
+  </div>
+  <div class="warnbox">
+    <p>やってはいけないこと：否定的なフィードバック／事務的で冷たい対応／個人情報をもらすこと／ひとりで決めること（困ったら相談）／スクールLINEでメッセー<span class="nw">ジを送ること</span></p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>連絡先</h2>
+  <div class="card">
+    <table class="tbl st">
+      <tr><th>チームの中の相談・<span class="nw">シフトの調整</span></th><td>ようこさん（リーダー）に、チ<span class="nw">ームLINE</span></td></tr>
+      <tr><th>問題が起きたとき・システムのトラブル<span class="nw">・緊急のとき</span></th><td>かず学長に、すぐ<span class="nw">個別LINE</span></td></tr>
+      <tr><th>既読をつけて<span class="nw">しまったとき</span></th><td>チーム全体に、チ<span class="nw">ームLINE</span></td></tr>
+      <tr><th>専門的な質問</th><td>かず学長に、<span class="nw">個別LINE</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="video">
+  <h2>動画のマニュアル<small>準備中</small></h2>
+  <div class="card"><p class="sub">このマニュアルの使い方の動画を準備<span class="nw">しています。</span></p></div>
+</section>
+
+<footer>Nurse Path+ テキストサポートチーム</footer>
+</div>
+</body>
+</html>
