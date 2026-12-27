@@ -2,7 +2,9 @@
 // 本名・連絡先は載せません。写真が無い先生は、名前の頭文字の丸になります。
 window.TEACHERS = {
   alias: { 'べっかみ先生': 'べっかみさん', 'ゆぅさん': 'ゆうさん', 'かじ': 'かじさん' },
-  photo: { 'かず学長': 't_kazu.webp', 'ゆうさん': 't_yu.webp', 'かじさん': 't_kaji.webp', '佐藤さん': 't_sato.webp' },
+  photo: { 'かず学長': 't_kazu.webp', 'ゆうさん': 't_yu.webp', 'かじさん': 't_kaji.webp', '佐藤さん': 't_sato.webp',
+    '山科さん': 't_yama.webp', 'えみさん': 't_emi.webp', 'まどかさん': 't_madoka.webp', 'しずほさん': 't_shizuho.webp', 'さやさん': 't_saya.webp', 'しおんさん': 't_shion.webp', 'みなみさん': 't_minami.webp',
+    'あけみさん': 't_akemi.webp', 'みやざきさん': 't_miyazaki.webp', 'えんどうさん': 't_endo.webp', 'くみさん': 't_kumi.webp', 'ようこさん': 't_yoko.webp', 'さちさん': 't_sachi.webp', 'くにもとさん': 't_kunimoto.webp', 'すみさん': 't_sumi.webp', 'くによしさん': 't_kuniyoshi.webp', 'かよさん': 't_kayo.webp' },
   extra: [
     { name: 'かず学長', tag: '学長・看護師・臨床心理カウンセラー', text: '療養病棟・急性期病棟で8年間働き、今は訪問看護をしながら Nurse Path+ を運営しています。看護学生のころ「何をどう学べばいいかわからない」とずっと悩んでいました。あなたは一人じゃない。一緒に、看護師への道を歩んでいきましょう。' }
   ]

@@ -277,3 +277,5 @@ img.av,.kall>summary .faces img{background:transparent;mix-blend-mode:multiply}
 .trow.past{opacity:1}
 .trow.past .tmn,.trow.past .ttx{color:#7a6d64;font-weight:500}
 .tnote{font-size:14px;color:var(--sub);margin:8px 4px 0}
+/* 講師紹介：絵が無い先生は頭文字の丸（2026-12-27） */
+.kcard .ktop .av.ini{background:#f3ede7;color:#6b5f57;font-size:15px;border-radius:50%}
