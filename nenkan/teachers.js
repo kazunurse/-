@@ -1,7 +1,7 @@
 // 予定の「担当（who）」と、講師紹介（koushi.js）をつなぐ表。写真は nurse-kazu.com の講師紹介に公開中のものだけ（いはら・べっかみ・のぞみさんはサイトに絵が無いので、かずさんOKで作った絵 2026-12-27）。
 // 本名・連絡先は載せません。写真が無い先生は、名前の頭文字の丸になります。
 window.TEACHERS = {
-  alias: { 'べっかみ先生': 'べっかみさん', 'ゆぅさん': 'ゆうさん', 'かじ': 'かじさん' },
+  alias: { 'べっかみ先生': 'べっかみさん', 'ゆぅさん': 'ゆうさん', 'かじ': 'かじさん', '今野さん': 'かよさん' },
   photo: { 'かず学長': 't_kazu.webp', 'ゆうさん': 't_yu.webp', 'かじさん': 't_kaji.webp', '佐藤さん': 't_sato.webp',
     '山科さん': 't_yama.webp', 'えみさん': 't_emi.webp', 'まどかさん': 't_madoka.webp', 'しずほさん': 't_shizuho.webp', 'さやさん': 't_saya.webp', 'しおんさん': 't_shion.webp', 'みなみさん': 't_minami.webp',
     'あけみさん': 't_akemi.webp', 'みやざきさん': 't_miyazaki.webp', 'えんどうさん': 't_endo.webp', 'くみさん': 't_kumi.webp', 'ようこさん': 't_yoko.webp', 'さちさん': 't_sachi.webp', 'くにもとさん': 't_kunimoto.webp', 'すみさん': 't_sumi.webp', 'くによしさん': 't_kuniyoshi.webp', 'かよさん': 't_kayo.webp',
