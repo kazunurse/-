@@ -1,5 +1,6 @@
 (function () {
   var API = window.NENKAN_API, el = NK.el, today = NK.today(), events = NK.events(), Y = window.YOTEI.year;
+  var SHOW_YEAR = false; // 「1年の流れ」は今は出さない（将来、月ごとのテーマを見せる場所にする）
   var device = localStorage.getItem('nenkan-device');
   if (!device) {
     device = Array.from(crypto.getRandomValues(new Uint8Array(12)), function (b) { return NK.pad(b.toString(16)); }).join('');
@@ -14,6 +15,46 @@
   function kind(e) { return e.attend ? 'study' : 'big'; }
   function short(e) { return /合格発表/.test(e.title) ? '合格発表' : /国家試験$/.test(e.title) ? '国試' : e.title.replace('勉強会', ''); }
   function inMonth(m) { return events.filter(function (e) { return e.date.indexOf(Y + '-' + NK.pad(m)) === 0; }); }
+  // iPhone（Safari）は文節で折らないので、「・」「｜」「！」の後で折れるように小分けにする
+  function phrased(tag, cls, text) {
+    var n = el(tag, cls), parts = String(text).split(/(?<=[・｜！？])/);
+    parts.forEach(function (x, i) { if (i) n.appendChild(document.createElement('wbr')); n.appendChild(el('span', 'kz', x)); });
+    return n;
+  }
+  function time(e) { return e.start ? e.start + (e.end ? '〜' + e.end : '〜') : ''; }
+  // 先生ごとのやさしい色（同じ先生はいつも同じ色）
+  var TONE_OF = { 'べっかみ先生': 'sky', 'かじさん': 'plum', '佐藤さん': 'mint', 'ゆぅさん': 'rose', 'ゆうさん': 'rose', 'かず学長': 'amber' };
+  var TONES = ['mint', 'sky', 'amber', 'plum', 'rose'];
+  function tone(e) {
+    if (!e.attend) return 'coral';
+    if (TONE_OF[e.who]) return TONE_OF[e.who];
+    var s = e.who || e.title, h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return TONES[h % TONES.length];
+  }
+
+  // 先生のプロフィール（koushi.js と teachers.js から）
+  var T = window.TEACHERS || { alias: {}, photo: {}, extra: [] };
+  var PROF = {};
+  (window.KOUSHI || []).concat(T.extra || []).forEach(function (k) { PROF[k.name] = k; });
+  function profile(who) {
+    if (!who) return null;
+    var key = T.alias[who] || who, k = PROF[key];
+    if (!k && !/さん|先生|学長/.test(who)) return null; // 「厚生労働省のホームページ」などは先生ではない
+    var d = el('details', 'prof'), s = el('summary'), av;
+    var ph = T.photo[key];
+    if (ph) { av = el('img', 'av'); av.src = ph; av.alt = ''; av.width = 40; av.height = 40; }
+    else { av = el('span', 'av ini', who.charAt(0)); }
+    s.appendChild(av);
+    var nm = el('span', 'pn');
+    nm.appendChild(el('b', '', who));
+    nm.appendChild(el('small', '', k ? k.tag : 'プロフィールは準備中です'));
+    s.appendChild(nm);
+    d.appendChild(s);
+    if (!k) { s.className = 'nolink'; return d; }
+    d.appendChild(T.para ? T.para('ptx', k.text) : el('p', 'ptx', k.text));
+    return d;
+  }
 
   $('demo').hidden = !!API;
   var t = NK.parts(today);
@@ -24,7 +65,7 @@
   function buttons(e) {
     var wrap = el('div'), box = el('div', 'btns'), msg = el('p', 'msg');
     var list = [['yes', '参加する'], ['no', '参加しない']].map(function (c) {
-      var b = el('button', '', c[1]);
+      var b = el('button', c[0], c[1]);
       b.type = 'button';
       b.onclick = function () { send(c[0]); };
       box.appendChild(b);
@@ -56,95 +97,164 @@
     return wrap;
   }
 
+  // Zoomに参加（無料の会だけ。有料 paid:true と、zoom が書いていない会は出さない）
+  function zoomBox(e) {
+    if (!e.zoom || e.paid) return null;
+    var d = el('details', 'zoom'), s = el('summary'), in_ = el('div', 'zin');
+    s.appendChild(el('span', 'zi', ''));
+    s.appendChild(el('span', 'zt', 'Zoomに参加'));
+    d.appendChild(s);
+    var a = el('a', 'zgo', 'Zoomをひらく'); a.href = e.zoom; a.target = '_blank'; a.rel = 'noopener';
+    in_.appendChild(a);
+    var dl = el('dl', 'zinfo');
+    if (e.zoomId) { dl.appendChild(el('dt', '', 'ミーティングID')); dl.appendChild(el('dd', '', e.zoomId)); }
+    if (e.zoomPass) { dl.appendChild(el('dt', '', 'パスコード')); dl.appendChild(el('dd', '', e.zoomPass)); }
+    if (dl.children.length) in_.appendChild(dl);
+    d.appendChild(in_);
+    return d;
+  }
+
+  // 予定のカード（日付・題名・時間・先生・参加する/しない・Zoom）
+  function card(e, opt) {
+    opt = opt || {};
+    var past = e.date < today, p = NK.parts(e.date);
+    var c = el('article', 'ev ' + kind(e) + ' t-' + tone(e) + (past ? ' past' : '') + (opt.next ? ' isnext' : ''));
+    if (!opt.next) c.id = 'd' + e.date;
+    var top = el('div', 'row'), d = el('div', 'day'), body = el('div', 'body');
+    if (opt.next) d.appendChild(el('span', 'dm', p.m + '月'));
+    d.appendChild(el('b', '', p.d)); d.appendChild(el('span', '', p.w));
+    var tags = el('p', 'tags');
+    if (!past) tags.appendChild(el('span', 'until', until(e.date)));
+    if (e.paid) tags.appendChild(el('span', 'paid', '有料'));
+    if (tags.children.length) body.appendChild(tags);
+    body.appendChild(el('h3', 'title', e.title));
+    var tm = time(e);
+    if (tm || e.place) body.appendChild(el('p', 'meta', [tm, e.place].filter(Boolean).join('　')));
+    top.appendChild(d); top.appendChild(body); c.appendChild(top);
+    var pr = e.attend ? profile(e.who) : null;
+    if (pr) c.appendChild(pr);
+    else if (e.who && !e.attend) c.appendChild(el('p', 'meta sub', e.who));
+    if (e.attend && !past) c.appendChild(buttons(e));
+    if (!past) { var z = zoomBox(e); if (z) c.appendChild(z); }
+    return c;
+  }
+
   // 国試（発表）までの残り日数
   var big = events.filter(function (e) { return !e.attend && e.date >= today; });
   if (big.length) {
     var x = $('exam'), first = big[0], n = days(first.date);
     x.hidden = false;
-    var xi = el('img', 'xi'); xi.src = /合格発表/.test(first.title) ? 'ill_pass.png' : 'ill_exam.png'; xi.alt = ''; x.appendChild(xi);
+    var xi = el('img', 'xi'); xi.src = 'cheer.webp'; xi.alt = ''; x.appendChild(xi);
     x.appendChild(el('p', 'label', first.title + 'まで'));
     var num = el('p', 'num');
     if (n === 0) num.appendChild(el('b', '', '今日'));
     else { num.appendChild(el('span', '', 'あと')); num.appendChild(el('b', '', n)); num.appendChild(el('span', '', '日')); }
     x.appendChild(num);
     x.appendChild(el('p', 'date', md(first.date)));
-    if (big[1]) x.appendChild(el('p', 'sub', big[1].title.replace('国家試験の', '') + '　' + md(big[1].date) + (big[1].start ? ' ' + big[1].start : '')));
+    if (big[1]) { var sb = el('p', 'sub'); sb.appendChild(el('span', 'kz', big[1].title.replace('国家試験の', '') + '　')); sb.appendChild(document.createElement('wbr')); sb.appendChild(el('span', 'kz', md(big[1].date) + (big[1].start ? ' ' + big[1].start : ''))); x.appendChild(sb); }
   }
 
-  // 次の勉強会
+  // 今月（今がこの年より前なら1月、後なら12月）
+  var thisMonth = today.indexOf(Y + '-') === 0 ? Number(today.slice(5, 7)) : 0;
+  var focus = thisMonth || (today < Y + '-01-01' ? 1 : 12);
+
+  // 次の予定（今月の一覧に出ないものだけ。例：年末の講座）
   var nx = events.filter(function (e) { return e.attend && e.date >= today; })[0];
-  if (nx) {
-    var s = $('next'), card = el('div', 'card next'), p = NK.parts(nx.date);
+  var shown = [Y + '-' + NK.pad(focus)];
+  if (thisMonth && thisMonth < 12 && Number(today.slice(8, 10)) >= 25) shown.push(Y + '-' + NK.pad(thisMonth + 1));
+  if (nx && shown.indexOf(nx.date.slice(0, 7)) < 0) {
+    var s = $('next');
     s.hidden = false;
     s.appendChild(el('h2', 'sec', '次の予定'));
-    var row = el('div', 'nrow'), d = el('div', 'ndate'), b = el('div', 'body');
-    d.appendChild(el('span', '', p.m + '月')); d.appendChild(el('b', '', p.d)); d.appendChild(el('span', '', p.w + '曜'));
-    b.appendChild(el('p', 'until', until(nx.date)));
-    b.appendChild(el('p', 'title', nx.title));
-    b.appendChild(el('p', 'meta', NK.meta(nx)));
-    row.appendChild(d); row.appendChild(b); card.appendChild(row);
-    card.appendChild(buttons(nx));
-    s.appendChild(card);
+    s.appendChild(card(nx, { next: true }));
   }
 
-  // 1年の一覧
-  var thisMonth = today.indexOf(Y + '-') === 0 ? Number(today.slice(5, 7)) : 0;
-  for (var m = 1; m <= 12; m++) {
-    var a = el('a', 'tile' + (m === thisMonth ? ' now' : '') + (thisMonth && m < thisMonth ? ' past' : ''));
-    a.href = '#m' + m;
-    var head = el('p', 'tm', m + '月');
-    if (m === thisMonth) head.appendChild(el('em', '', '今月'));
-    a.appendChild(head);
-    inMonth(m).forEach(function (e) {
-      var line = el('p', 'tl ' + kind(e));
-      line.appendChild(el('i', 'mk ' + kind(e)));
-      line.appendChild(el('b', '', NK.parts(e.date).d));
-      line.appendChild(el('span', '', short(e)));
-      a.appendChild(line);
-    });
-    if ((window.YOTEI.months[m] || {}).pending) {
-      var q = el('p', 'tl'); q.appendChild(el('i', 'mk tbd')); q.appendChild(el('span', '', '学長の会 未定'));
-      a.appendChild(q);
+  // 1年の一覧（今は表示しない）
+  if (SHOW_YEAR) {
+    $('yearwrap').hidden = false;
+    for (var m = 1; m <= 12; m++) {
+      var a = el('a', 'tile' + (m === thisMonth ? ' now' : '') + (thisMonth && m < thisMonth ? ' past' : ''));
+      a.href = '#m' + m;
+      var head = el('p', 'tm', m + '月');
+      if (m === thisMonth) head.appendChild(el('em', '', '今月'));
+      a.appendChild(head);
+      inMonth(m).forEach(function (e) {
+        var line = el('p', 'tl ' + kind(e));
+        line.appendChild(el('i', 'mk ' + kind(e)));
+        line.appendChild(el('b', '', NK.parts(e.date).d));
+        line.appendChild(el('span', '', short(e)));
+        a.appendChild(line);
+      });
+      $('year').appendChild(a);
     }
-    $('year').appendChild(a);
   }
 
-  // 月ごとの予定
-  function row_(cls, dayNode, title, meta) {
-    var ev = el('div', 'ev ' + cls), r = el('div', 'row'), body = el('div', 'body');
-    body.appendChild(el('p', 'title', title));
-    if (meta) body.appendChild(el('p', 'meta', meta));
-    r.appendChild(dayNode); r.appendChild(body); ev.appendChild(r);
-    return ev;
+  // 月のカレンダー（予定のある日に色の丸。押すとその予定へ）
+  function calendar(mm, list) {
+    var box = el('div', 'cal'), head = el('div', 'cw');
+    ['日', '月', '火', '水', '木', '金', '土'].forEach(function (w) { head.appendChild(el('span', '', w)); });
+    box.appendChild(head);
+    var g = el('div', 'cg'), first = new Date(Date.UTC(Y, mm - 1, 1)).getUTCDay(), last = new Date(Date.UTC(Y, mm, 0)).getUTCDate();
+    for (var i = 0; i < first; i++) g.appendChild(el('span', 'cd'));
+    for (var dd = 1; dd <= last; dd++) {
+      var ds = Y + '-' + NK.pad(mm) + '-' + NK.pad(dd), evs = list.filter(function (e) { return e.date === ds; });
+      var c = evs.length ? el('a', 'cd has t-' + tone(evs[0])) : el('span', 'cd');
+      if (evs.length) { c.href = '#d' + ds; c.setAttribute('aria-label', mm + '月' + dd + '日 ' + evs.map(function (e) { return e.title; }).join('、')); }
+      if (ds === today) c.className += ' today';
+      c.appendChild(el('b', '', dd));
+      if (evs.length) c.appendChild(el('i'));
+      g.appendChild(c);
+    }
+    box.appendChild(g);
+    return box;
   }
-  function todayLine() { return el('div', 'nowline', '今日 ' + t.m + '月' + t.d + '日'); }
-  for (var mm = 1; mm <= 12; mm++) {
-    var info = window.YOTEI.months[mm] || {}, sec = el('section', 'month'), h = el('h2', 'mh');
+
+  // 今月のテーマ → 今月の予定
+  function monthSection(mm, isNext) {
+    var info = window.YOTEI.months[mm] || {}, sec = el('section', 'month');
     sec.id = 'm' + mm;
-    h.appendChild(el('b', '', mm)); h.appendChild(el('span', '', '月'));
+    if (isNext) {
+      sec.className += ' nextm';
+      var nl = inMonth(mm), nh = el('h2', 'sec');
+      nh.appendChild(document.createTextNode('来月の予定（' + mm + '月）'));
+      nh.appendChild(el('span', 'cnt', nl.length + '件'));
+      sec.appendChild(nh);
+      var t2 = el('p', 'theme2'); t2.appendChild(el('span', '', mm + '月のテーマ')); t2.appendChild(el('b', '', info.theme || '未定'));
+      sec.appendChild(t2);
+      var nb = el('div', 'list');
+      nl.forEach(function (e) { nb.appendChild(card(e)); });
+      if (!nl.length) nb.appendChild(el('p', 'meta', '日にちが決まったらお知らせします'));
+      sec.appendChild(nb);
+      $('list').appendChild(sec);
+      return;
+    }
+    var th = el('div', 'theme');
+    var thl = el('p', 'tl_'); thl.appendChild(el('span', 'mn', mm + '月')); thl.appendChild(el('span', '', 'のテーマ'));
+    th.appendChild(thl);
+    th.appendChild(phrased('p', 'tx', info.theme || '未定'));
+    var ti = el('img', 'ti'); ti.src = 'books.webp'; ti.alt = ''; th.appendChild(ti);
+    sec.appendChild(th);
+    var list = inMonth(mm);
+    sec.appendChild(calendar(mm, list));
+    var h = el('h2', 'sec');
+    h.appendChild(document.createTextNode(mm + '月の予定'));
+    h.appendChild(el('span', 'cnt', list.length + '件'));
     sec.appendChild(h);
-    sec.appendChild(el('p', 'theme', 'テーマ：' + (info.theme || '未定')));
-    var box = el('div', 'card'), marked = mm !== thisMonth;
-    inMonth(mm).forEach(function (e) {
-      if (!marked && e.date >= today) { box.appendChild(todayLine()); marked = true; }
-      var past = e.date < today, p = NK.parts(e.date), d = el('div', 'day');
-      d.appendChild(el('b', '', p.d)); d.appendChild(el('span', '', p.w + '曜'));
-      var ev = row_(kind(e) + (past ? ' past' : ''), d, e.title, NK.meta(e));
-      if (!e.attend && !past) ev.querySelector('.body').appendChild(el('p', 'until', until(e.date)));
-      if (!e.attend) { var bi = el('img', 'bi'); bi.src = 'logo.png'; bi.alt = 'Nurse Path+'; ev.appendChild(bi); }
-      if (e.attend && !past) ev.appendChild(buttons(e));
-      box.appendChild(ev);
+    var box = el('div', 'list'), marked = mm !== thisMonth;
+    list.forEach(function (e) {
+      if (!marked && e.date >= today) { box.appendChild(el('div', 'nowline', '今日 ' + t.m + '月' + t.d + '日')); marked = true; }
+      box.appendChild(card(e));
     });
-    if (!marked) box.appendChild(todayLine());
-    (info.pending || ['そのほかの勉強会・イベント']).forEach(function (title) {
-      var d = el('div', 'day'); d.appendChild(el('span', 'q', '未定'));
-      box.appendChild(row_('tbd', d, title, info.pending ? '日にちが決まったらお知らせします' : ''));
+    (info.pending || []).forEach(function (title) {
+      var c = el('article', 'ev tbd'), r = el('div', 'row'), d = el('div', 'day q'), b = el('div', 'body');
+      d.appendChild(el('span', '', '未定'));
+      b.appendChild(el('h3', 'title', title)); var pm = el('p', 'meta'); pm.appendChild(el('span', 'kz', '日にちが決まったら')); pm.appendChild(document.createElement('wbr')); pm.appendChild(el('span', 'kz', 'お知らせします')); b.appendChild(pm);
+      r.appendChild(d); r.appendChild(b); c.appendChild(r); box.appendChild(c);
     });
     sec.appendChild(box);
     $('list').appendChild(sec);
   }
-  var jump = el('nav', 'jump'); jump.setAttribute('aria-label', '月へ移動');
-  for (var j = 1; j <= 12; j++) { var ja = el('a', j === thisMonth ? 'now' : '', j + '月'); ja.href = '#m' + j; jump.appendChild(ja); }
-  $('list').insertBefore(jump, $('list').firstChild);
-  var up = el('a', 'up', '1年の流れに戻る'); up.href = '#year'; $('list').appendChild(up);
+  monthSection(focus);
+  // 25日から月末までは、今月の下に来月の予定も出す（24日までは今月だけ）
+  if (thisMonth && thisMonth < 12 && Number(today.slice(8, 10)) >= 25) monthSection(thisMonth + 1, true);
 })();
