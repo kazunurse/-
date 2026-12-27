@@ -281,6 +281,18 @@
     $('list').appendChild(sec);
   }
   monthSection(focus);
+  // 1年の講義テーマ（月とテーマだけ。今月に印、過ぎた月は薄く）
+  (function () {
+    var ol = $('themelist'); if (!ol) return;
+    for (var m = 1; m <= 12; m++) {
+      var info = window.YOTEI.months[m] || {}, li = el('li', 'trow' + (m === focus ? ' now' : '') + (thisMonth && m < thisMonth ? ' past' : ''));
+      li.appendChild(el('span', 'tmn', m + '月'));
+      li.appendChild(phrased('span', 'ttx', info.theme || '未定'));
+      if (m === thisMonth) li.appendChild(el('em', 'tnow', '今月'));
+      ol.appendChild(li);
+    }
+    $('themes').hidden = false;
+  })();
   // 25日から月末までは、今月の下に来月の予定も出す（24日までは今月だけ）
   if (thisMonth && thisMonth < 12 && Number(today.slice(8, 10)) >= 25) monthSection(thisMonth + 1, true);
 })();
