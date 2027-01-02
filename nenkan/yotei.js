@@ -8,7 +8,7 @@
 // 有料のイベントは paid: true を付け、Zoomは書かない（出さない）
 window.YOTEI = {
   year: 2027,
-  updated: '2026-12-27',
+  updated: '2027-01-02',
 
   // 月ごとのテーマと、日にちがまだ決まっていないもの（書いていない月は「未定」）
   months: {
@@ -40,6 +40,7 @@ window.YOTEI = {
   events: [
     { date: '2026-12-29', start: '20:00', end: '22:00', title: '冬季講習｜国試 全範囲総復習', who: 'かず学長', place: 'Zoom', attend: true, paid: true },
     { date: '2027-01-03', start: '21:30', end: '22:30', title: '心電図勉強会', who: 'べっかみ先生', place: 'Zoom', attend: true, zoom: 'https://us06web.zoom.us/j/86406740580?pwd=An2qO2zRCAsyLn32t37HrIbWzCmk4X.1', zoomId: '864 0674 0580', zoomPass: '711280' },
+    { date: '2027-01-05', start: '21:00', end: '23:00', title: '冬季講習｜国試 全範囲総復習', who: 'かず学長', place: 'Zoom', attend: true, zoom: 'https://us02web.zoom.us/j/86190239566?pwd=no5c0E6GawAcHITKUC2YTSuv6Haf7w.1', zoomId: '861 9023 9566', zoomPass: '778436' },
     { date: '2027-01-12', start: '21:00', end: '22:00', title: 'アレル看護師直伝！国試前の必修問題を整理して弱点克服！vol4', who: 'かじさん', place: 'Zoom', attend: true, zoom: 'https://us02web.zoom.us/j/83162840219?pwd=cyRayHQ5MsvPhuhcts6fWVRSfqs7N5.1', zoomId: '831 6284 0219', zoomPass: '468466' },
     { date: '2027-01-16', start: '21:00', end: '22:00', title: '感染と免疫｜国試直前の復習', who: '佐藤さん', place: 'Zoom', attend: true, zoom: 'https://us02web.zoom.us/j/85010970006?pwd=zwH3MHB9ljz2A14t2HTQlknTgJlgUb.1', zoomId: '850 1097 0006', zoomPass: '184062' },
     { date: '2027-01-20', start: '21:00', end: '22:00', title: '精神看護｜国試前のおさらい', who: 'ゆぅさん', place: 'Zoom', attend: true, zoom: 'https://us02web.zoom.us/j/82034675362?pwd=cvAKKRH3b1232Gyu31dHcNgNxK5EoB.1', zoomId: '820 3467 5362', zoomPass: '769852' },

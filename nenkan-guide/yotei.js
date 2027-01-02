@@ -2,7 +2,7 @@
 // Zoomのリンクは入っていません。当日 NursePath+ のオープンチャットで配ります。
 window.YOTEI = {
  "year": 2027,
- "updated": "2026-12-27",
+ "updated": "2027-01-02",
  "months": {
   "1": {
    "theme": "精神看護・在宅看護・社会保障",
@@ -133,6 +133,16 @@ window.YOTEI = {
    "end": "22:30",
    "title": "心電図勉強会",
    "who": "べっかみ先生",
+   "place": "Zoom",
+   "attend": true,
+   "zoomLater": true
+  },
+  {
+   "date": "2027-01-05",
+   "start": "21:00",
+   "end": "23:00",
+   "title": "冬季講習｜国試 全範囲総復習",
+   "who": "かず学長",
    "place": "Zoom",
    "attend": true,
    "zoomLater": true
